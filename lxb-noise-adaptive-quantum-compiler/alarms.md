@@ -129,6 +129,8 @@ For this mean objective two preselected locations improve on one precise locatio
 
 For 224 of these policies, preserving the selected route when one binary reply may be wrong requires exactly five questions. The [comparison theorem and command-line procedure](../reanalysis/reliable_answers.md) give both the questioning rule and its lower bound. The readings must remain fixed during the questions.
 
+What if the compiler can substitute any route meeting the loss limit? With only one guaranteed truthful reply, two comparisons improve on a constant route in ten cases. Three comparisons and up to two errors help in none. A [general counting argument and a continuous calculation](../reanalysis/one_truth.md) explain the difference. With a fixed error allowance the same study gives the exact number of comparisons on each panel for every error budget. [Try a decision](extension/use_panel.py) · [All policies](results/extension/e23_trees.json)
+
 ## Files and execution
 
 The routing and contraction stage uses the [original environment and public suite construction](evaluation.md). Run from this project with the package installed or its `src` directory on `PYTHONPATH`, the portfolio's `reanalysis` modules available, and `PYTHONHASHSEED=0` set before Python starts. Use the suite root containing `S2_qasmbench`.
@@ -140,7 +142,7 @@ python extension/e20_permutations.py
 python extension/e21_complements.py
 ```
 
-The last three commands run directly on the committed corner tables with NumPy, pandas and Numba. We used Python 3.13.5, NumPy 2.3.2, pandas 2.3.1 and Numba 0.65.0 for those two stages.
+The last three commands run directly on the committed corner tables with NumPy, pandas and Numba. We used Python 3.13.5, NumPy 2.3.2, pandas 2.3.1 and Numba 0.65.0 for the decision calculations.
 
 - [Roster and peak sizes](results/extension/e18_roster.csv). Six compressed archives, [1345](results/extension/e18_1345.npz), [1349](results/extension/e18_1349.npz), [1353](results/extension/e18_1353.npz), [1357](results/extension/e18_1357.npz), [1361](results/extension/e18_1361.npz) and [1365](results/extension/e18_1365.npz), each hold four consecutive maps. Keys end in `_wires` and `_corners`. The leading axis follows the original proxy ranking.
 - [Continuous results](results/extension/e19_alarms.csv) · [Per-wire resolution](results/extension/e19_resolution.csv) · [Bounds](results/extension/e19_policies.csv) · [Decisions and witnesses](results/extension/e19_leaves.csv). In a witness mask, bit $w$ selects the upper endpoint for wire $w$ if set, otherwise the lower endpoint. Use the leaf's own bounds for tested wires and zero to one elsewhere.

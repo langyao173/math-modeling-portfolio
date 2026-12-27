@@ -6,6 +6,8 @@
 
 **Earlier editions.** [`report/report_extended.pdf`](report/report_extended.pdf) — the extended edition: the submitted document, unchanged (Part I), followed by the post-competition extensions written up as Part II (pages E-1 to E-5). The file as submitted, `report/report.pdf`, is kept as handed in.
 
+**When a reading may be wrong.** Two comparisons improve worst regret on ten simulated cases even if one reply can be false. At least four different routes are necessary. On a fixed panel the compiler can also exchange routes that meet the same loss target. [Derivation and limits](../reanalysis/one_truth.md) · [Ask the questions](extension/use_panel.py)
+
 **Fresh readout information.** On 224 of 264 simulated program–map pairs, two threshold readings beat a precise reading of the best single wire in worst regret. In 38 cases no single wire helps at all. [Decision trees, continuous bounds and permutation averages](alarms.md)
 
 **December 2026.** On 24 new simulated error maps, fused channels score eight candidates per input in 0.295 seconds per library at the median. The original two take 0.500 seconds and miss 23 of 264 maxima. [Method and results](evaluation.md) · [Research volume, p. 19](../reanalysis/studies.pdf#page=19)

@@ -31,6 +31,12 @@ Every prescribed decision that needs exactly two sequential threshold questions 
 
 [Proof and examples](reanalysis/reliable_answers.md) · [Interactive questions](reanalysis/reliable_answers.py) · [All 268 rules](reanalysis/results/reliable_answers.csv)
 
+### If any route meeting a loss limit is acceptable
+
+With two questions and one possibly false reply, a strict gain over a constant decision requires four distinct actions. Ten of the 264 simulated pools admit such a gain. With three questions and up to two false replies, no pool does. On two calibrated panels the exact cost of a prewritten questionnaire is $5e+3$ for any error allowance $e$.
+
+[Why a single truthful reply can help](reanalysis/one_truth.md) · [Use the policies](lxb-noise-adaptive-quantum-compiler/extension/use_panel.py) · [All 41 improving sets of routes](lxb-noise-adaptive-quantum-compiler/results/extension/e22_quartets.csv)
+
 ## When does a common price work?
 
 A price per request can give the exact total driving cost after rounding. Can the dispatcher also use that price to assign every route? Across 435 recorded periods, 47 of 1,408 pooled quotas require an exception. **Two periods designated in advance suffice for every quota**, with at most one used per plan. No single period suffices, even if the price changes with the quota.

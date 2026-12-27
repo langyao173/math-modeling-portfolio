@@ -4,6 +4,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+plt.rcParams.update({"font.size": 9.8, "legend.fontsize": 8.8, "axes.titlesize": 11.0})
+
 POWER = ROOT/"ising-challenge2026-datacenter-qubo/results/extension"
 ENERGY = ROOT/"simulation-challenge2026-a-energy-transition/results/extension"
 
@@ -155,7 +157,7 @@ def score_intervals():
         b.plot(x.cap, x.changed, ls=ls, lw=1.4, color=color, label=label)
     b.set(title="B   Price of a worst-case guarantee", xlabel="Allowed excess exceptions across folds",
           ylabel="First scores changed", xlim=(-4, 270), ylim=(-12, 369), xticks=[0, 50, 100, 150, 200, 264])
-    b.legend(loc="upper right", borderaxespad=0, fontsize=7.8)
+    b.legend(loc="upper right", borderaxespad=0)
     b.annotate("278 rows", (20, 278), (17, 177), ha="left",
                arrowprops=dict(arrowstyle="->", color=GREY, lw=.85))
     finish(fig, HERE/"figures/score_intervals")
@@ -177,13 +179,13 @@ def dispatch_clock():
         a.plot(x, y, lw=1.6, ls=ls, color=color, label=name)
     a.set(title="A   Where violations occur", xlabel="Reading relative to the hour (min)",
           ylabel="Violation minutes", ylim=(0, 2350), xticks=[-10, -5, 0, 5, 10], xlim=(-10, 12))
-    a.legend(loc="upper left", borderaxespad=0, fontsize=7.8)
+    a.legend(loc="upper left", borderaxespad=0)
     b.plot(d.index, d.minutes/1000, color=INK, lw=1.35, label="Tail controller")
     b.plot(d.index, d.floor/1000, color=GREY, lw=1.35, ls="--", label="Physical lower bound")
     b.axhline(full/1000, ls=":", color=INK, lw=1.1, label="Historical choice")
     b.set(title="B   A 30-minute dispatch window", xlabel="Starting minute of the window",
           ylabel="Violation minutes (thousands)", xticks=[0, 10, 20, 30, 40, 50, 59], xlim=(-1, 60), ylim=(0, 12.7))
-    b.legend(loc="upper right", borderaxespad=0, fontsize=7.8)
+    b.legend(loc="upper right", borderaxespad=0)
     b.scatter(0, d.floor.iloc[0]/1000, marker="o", s=18, color=INK)
     b.annotate("5,473", (0, 5.473), (4, 2.1), arrowprops=dict(arrowstyle="-", lw=.7, color=INK))
     finish(fig, HERE/"figures/dispatch_clock")
@@ -212,7 +214,7 @@ def match_access():
           xlim=(1, 34), xticks=[1, 8, 17, 25, 34], ylim=(-1, 4.7))
     b.annotate("Last six-match day", (17, 1.29), (33, 3.4), ha="right",
                arrowprops=dict(arrowstyle="->", color=GREY, lw=.85))
-    b.legend(loc="lower right", ncols=2, columnspacing=.8, fontsize=7.5, borderaxespad=0)
+    b.legend(loc="lower right", ncols=2, columnspacing=.8, handlelength=1.6, handletextpad=.5, borderaxespad=0)
     finish(fig, HERE/"figures/match_access")
 
 
@@ -247,7 +249,7 @@ def early_information():
                markeredgecolor=INK, markerfacecolor=INK if w > 0 else "white", label=label)
     b.set(title="B   Cost of a different early choice", xlabel="Dates ranked by loss for each rule",
           ylabel="Gap to best choice (nats × 1,000)", xticks=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
-    b.legend(loc="upper right", fontsize=8)
+    b.legend(loc="upper right")
     b.annotate("One miss in 46 dates", (1.11, .004), (3.3, 3.5),
                arrowprops=dict(arrowstyle="->", color=GREY, lw=.85))
     finish(fig, HERE/"figures/early_information")
@@ -263,8 +265,8 @@ def chip_menu():
         a.plot([lo, hi], [y]*2, color="0.72", lw=7, solid_capstyle="butt")
         a.plot([lo+2, hi-2], [y]*2, color=INK, lw=2, solid_capstyle="butt")
     for x in [57.8, 62.7]:
-        a.axvline(x, lw=.8, ls="--", color=GREY)
-        a.text(x, 2.32, str(x), ha="center", fontsize=8)
+        a.axvline(x, ymin=.14, ymax=.855, lw=.8, ls="--", color=GREY)
+        a.text(x, 2.32, str(x), ha="center", fontsize=8.8)
     a.plot([], [], color="0.72", lw=5, label="Exact weight")
     a.plot([], [], color=INK, lw=2, label="Up to 2 points of error")
     a.legend(loc="lower left", ncol=2, borderaxespad=0)
@@ -280,7 +282,7 @@ def chip_menu():
                lw=1.3, marker="|", ms=9, ls="-" if policy else "--")
         b.plot(x, ticks, marker="o" if policy else "x", ms=4.5, color=INK)
         b.text(x+step/2+.4, ticks, f"Row {policy[j]}" if policy else "None",
-               va="center", fontsize=8)
+               va="center", fontsize=8.8)
     b.set(title="B   The cell containing 60%", xlabel="True thermal weight (%)",
           xlim=(54, 68.5), ylim=(15.55, 10.45), xticks=range(54, 69, 2),
           yticks=range(11, 16), ylabel="Equally spaced ticks")
@@ -325,7 +327,7 @@ def assay_stock():
         a.plot(xx, yy, "o", color=color, ms=3)
     low = q[q.scenario == "all_types_no_spares"].guaranteed.iloc[0]*100
     a.axhline(low, color=GREY, lw=1, ls=":")
-    a.text(17.9, low+1.7, "All 47, one loss, no spares", ha="right", fontsize=8)
+    a.text(17.9, low+1.7, "All 47, one loss, no spares", ha="right", fontsize=8.8)
     a.set(title="A   Worst retained information", xlabel="Number of kits", ylabel="Share of full maximum (%)",
           xlim=(2.7, 18.3), xticks=[3, 4, 6, 8, 10, 12, 14, 16, 18], ylim=(33, 103))
     a.legend(loc="lower right", bbox_to_anchor=(1, .19))
@@ -333,7 +335,7 @@ def assay_stock():
     y = np.arange(len(f))
     b.plot(f.after_loss*100, y, "o", ms=4, color=INK)
     for r, v in zip(y, f.after_loss):
-        b.text(v*100+1.8, r, f"{v*100:.1f}", va="center", fontsize=8)
+        b.text(v*100+1.8, r, f"{v*100:.1f}", va="center", fontsize=8.8)
     b.set(title="B   Losing one of 47 types", xlabel="Share of full maximum (%)",
           yticks=y, yticklabels=["Eugenol", "Decadienal", "Cis-3-hexenol", "4-Vinylguaiacol",
                                  "E-2-nonenal", "Furfural"], xlim=(33, 103), ylim=(5.55, -.55))
@@ -390,7 +392,7 @@ def diagnostic_tests():
         values = g[g.rule == key].regret.to_numpy()*1000
         b.plot(values, np.full(len(values), pos), "o", ms=4, mfc="white", mec=GREY, mew=.7)
         b.plot(values.max(), pos, "o", ms=4.4, color=INK)
-        b.text(values.max()+.55, pos, f"{values.max():.2f}", va="center", fontsize=8)
+        b.text(values.max()+.55, pos, f"{values.max():.2f}", va="center", fontsize=8.8)
     b.set(title="B   Unseen seed blocks", yticks=np.arange(len(labels)), yticklabels=labels,
           xlabel="Regret by condition (thousandths)", xlim=(0, 17), ylim=(5.6, -.6))
     finish(fig, HERE/"figures/diagnostic_tests")
@@ -405,7 +407,7 @@ def capacity():
                mfc=c if r == 2 else "white", label=f"{r} unit"+("s" if r > 1 else "")+" per dog")
     t = df.loc[df.dog_units == 2]
     b.axhline(10, ls="--", color="0.5", lw=1.)
-    b.text(1.15, 10.55, "10% limit", fontsize=8, va="bottom", color=GREY)
+    b.text(1.15, 10.55, "10% limit", fontsize=8.8, va="bottom", color=GREY)
     b.plot(t.cap, t.unrestricted_bad*100/(277*128), color=INK, marker="o", ms=4, lw=1.5,
            label="Worst unrestricted pairing")
     b.plot(t.cap, t.independent_bad*100/(277*128), ls="--", color=GREY, marker="s", ms=4,
@@ -523,6 +525,41 @@ def third_route():
     finish(fig, HERE/"figures/third_route")
 
 
+def one_truth():
+    folder = ROOT/"lxb-noise-adaptive-quantum-compiler/results/extension"
+    q = pd.read_csv(folder/"e22_limits.csv")
+    q = q[q.quartets > 0].copy()
+    q["gain"] = 100*(q.none-q.adaptive)
+    q = q.sort_values("gain")
+    names = {"cat": "Cat", "hs4": "HS4", "lpn": "LPN", "toffoli": "Toffoli"}
+    labels = [f"{names[t.family.split('_')[1]]} {t.seed}" for t in q.itertuples()]
+    fig, (a, b) = pair(3.8, widths=(1.05, 1))
+    y = np.arange(len(q))
+    fixed = 100*(q.none-q.fixed)
+    a.hlines(y, fixed, q.gain, color=GREY, lw=1.2)
+    a.scatter(fixed, y, label="Prewritten", marker="s", edgecolor=INK, facecolor="white", s=29, zorder=3)
+    a.scatter(q.gain, y, label="Adaptive", color=INK, s=15, zorder=4)
+    a.set(title="A   Two questions with one false reply allowed", yticks=y, yticklabels=labels,
+          xticks=np.arange(0., .91, .2), xlim=(-.035, .9), ylim=(-.65, 9.65),
+          xlabel="Reduction in worst loss (percentage points)")
+    a.legend(loc="lower right", borderaxespad=.2)
+    panel = pd.read_csv(folder/"e23_panel.csv")
+    k = np.arange(10)
+    for name, color, ls, label, marker in [("fixed", GREY, "--", "Prewritten", "s"),
+                                          ("adaptive", INK, "-", "Adaptive", "o")]:
+        counts = (panel[name+"_target"].to_numpy()[:, None] <= k).sum(0)
+        b.step(k, counts, where="post", label=label, color=color, ls=ls, lw=1.55)
+        i = np.r_[True, np.diff(counts) > 0]
+        b.plot(k[i], counts[i], marker, ms=4, color=color, mfc="white" if name == "fixed" else color)
+    b.set(title="B   Cases reaching the original target", xticks=k, xlim=(-.2, 9.3), ylim=(0, 289),
+          xlabel="Available questions", ylabel="Cases out of 264", yticks=[0, 50, 100, 150, 200, 264])
+    b.text(5.18, 244, "All 264 by five", fontsize=9)
+    b.annotate("Two more at eight", (8, 130), (6.8, 181), ha="center",
+               arrowprops=dict(arrowstyle="-", lw=.75, color=GREY), fontsize=9)
+    b.legend(loc="upper left", borderaxespad=0)
+    finish(fig, HERE/"figures/one_truth")
+
+
 if __name__ == "__main__":
     stable_service()
     dispatch_steps()
@@ -542,3 +579,4 @@ if __name__ == "__main__":
     mailing()
     calibration()
     third_route()
+    one_truth()

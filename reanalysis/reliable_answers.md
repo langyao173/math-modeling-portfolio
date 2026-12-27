@@ -55,7 +55,7 @@ Two designs already fail with exact reports and full preference information. At 
 
 ## Readout alarms
 
-Use the [continuous minimax rules](../lxb-noise-adaptive-quantum-compiler/results/extension/e19_leaves.csv). If the optimal loss matches a shallower rule within $10^{-8}$, use that shallower rule. The compiler must preserve the prescribed route for every input despite the reply errors. This statement concerns the actual policy. A procedure allowed to return a different route on each corrupted transcript under only a loss constraint is a different problem.
+Use the [continuous minimax rules](../lxb-noise-adaptive-quantum-compiler/results/extension/e19_leaves.csv). If the optimal loss matches a shallower rule within $10^{-8}$, use that shallower rule. The compiler must preserve the prescribed route for every input despite the reply errors. This statement concerns the actual policy. [Allowing a different route within a loss limit](one_truth.md) leads to a second problem. On the specified panels this saves prewritten questions on three programs and maps. The adaptive minimum stays unchanged.
 
 | Clean depth | Essential thresholds | Rules | Adaptive, one error | Fixed, one error |
 |---:|---:|---:|---:|---:|
