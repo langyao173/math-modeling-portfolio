@@ -18,6 +18,7 @@ A choice can be optimal at each budget and impossible to maintain across budgets
 | [Grid response](orsc-grid-frequency-response/availability.md) | Choose which half hour can use the actuator | At gain 14 the historical choice incurs 4,399 violations. A window starting on the hour forces at least 5,473 even with foresight. |
 | [Forecast timing](reanalysis/early_result.md) | Settle one match before the other forecasts on its date are due | On fixed expert boards, the best choices are Colombia vs Japan, Cameroon vs Serbia and Canada vs Qatar. A local covariance calculation explains why the other matches matter. |
 | [Chip cooling](reanalysis/chip_menu.md) | Ask only the thermal weight | Three geometries with one width ratio suffice on a scale of 12 or 14 ticks. With 13 ticks even 891 geometries fail. |
+| [Sensory panels](mathorcup2026-bigdata-a-beer/pairing.md) | Give every beer an equal chance of being tasted | With a learned partner and 81 ratings, average error on untouched beers is 0.8308. Two beers chosen uniformly with 100 ratings score 0.8316. |
 
 ## When does a common price work?
 

@@ -287,6 +287,31 @@ def chip_menu():
     finish(fig, HERE/"figures/chip_menu")
 
 
+def panel_pairs():
+    folder = ROOT/"mathorcup2026-bigdata-a-beer/results/extension/pairing"
+    j = pd.read_csv(folder/"joint.csv")
+    fig, (a, b) = pair(height=3.08, widths=(1.04, 1))
+    a.plot(j.budget, j.uniform, color=GREY, ls="--", lw=1.2, label="Random pair")
+    a.plot(j.budget, j.projected, color=INK, lw=1.4, label="Learned pair")
+    a.axhline(j.full[0], color=GREY, ls=":", lw=1.2, label="Random, all 100")
+    a.set(title="A   Same allocation of ratings", ylabel="Standardised mean squared error",
+          xlabel="Ratings on two beers", xlim=(0, 100), ylim=(.825, .865))
+    a.legend(loc="upper right")
+    b.fill_between(j.budget, j.worst_omission*1000, j.best_omission*1000,
+                   color="0.86", label="Omit any one style")
+    b.plot(j.budget, 1000*(j.full-j.projected), color=INK, lw=1.35, label="All styles")
+    b.axhline(0, color=INK, lw=.75)
+    b.plot(77, 1000*(j.full[77]-j.projected[77]), "o", ms=4, color=INK)
+    b.plot(81, j.worst_omission[81]*1000, "o", ms=4, mfc="white", mec=INK)
+    for i, y in [(77, .05), (81, .28)]:
+        b.annotate(str(i), xy=(i, y), xytext=(i+2, -1.32), ha="left",
+                   arrowprops=dict(arrowstyle="-", lw=.7))
+    b.set(title="B   Gain over a full random pair", xlabel="Ratings on the learned pair",
+          ylabel="MSE reduction (thousandths)", xlim=(70, 100), ylim=(-2.35, 5.5))
+    b.legend(loc="upper left")
+    finish(fig, HERE/"figures/panel_pairs")
+
+
 if __name__ == "__main__":
     stable_service()
     dispatch_steps()
@@ -298,3 +323,4 @@ if __name__ == "__main__":
     match_access()
     early_information()
     chip_menu()
+    panel_pairs()

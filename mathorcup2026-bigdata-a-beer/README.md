@@ -4,6 +4,8 @@
 
 **[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [All fourteen studies](../reanalysis/collection.pdf)
 
+**[Which two beers should a panel taste?](pairing.md)** · With equal inclusion probabilities, the learned pairing and 81 ratings reach 0.8308 on the remaining beers. A complete uniformly random pair uses 100 ratings and scores 0.8316. [Partner list](results/extension/pairing/partners_81.csv) · [Panel cards](results/extension/pairing/card_81.csv)
+
 **Earlier editions.** [`paper/MCB2600347_paper_zh_extended.pdf`](paper/MCB2600347_paper_zh_extended.pdf) — the extended edition: the submitted document, unchanged (Part I, in Chinese), followed by the post-competition extensions written up in English as Part II (pages E-1 to E-3). The file as submitted, `paper/MCB2600347_paper_zh.pdf`, is kept as handed in.
 
 **December 2026.** With two tastings of an unfamiliar style, learning an adjustment by attribute lowers standardised mean squared error from 0.861 to 0.832. [Method and results](../reanalysis/small_samples.md#two-tastings-for-a-new-beer-style) · [Research volume, p. 10](../reanalysis/studies.pdf#page=10)

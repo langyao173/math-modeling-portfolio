@@ -1,0 +1,251 @@
+style,name,first_beer,second_beer
+0,Amber,6,92
+0,Amber,11,210
+0,Amber,19,158
+0,Amber,32,137
+0,Amber,43,128
+0,Amber,63,126
+0,Amber,92,6
+0,Amber,126,63
+0,Amber,128,43
+0,Amber,137,32
+0,Amber,158,19
+0,Amber,210,11
+1,Blond,3,215
+1,Blond,5,64
+1,Blond,30,77
+1,Blond,35,234
+1,Blond,46,238
+1,Blond,49,127
+1,Blond,59,246
+1,Blond,62,94
+1,Blond,64,5
+1,Blond,70,125
+1,Blond,71,164
+1,Blond,73,110
+1,Blond,76,101
+1,Blond,77,249
+1,Blond,94,30
+1,Blond,101,76
+1,Blond,110,73
+1,Blond,113,149
+1,Blond,121,193
+1,Blond,125,70
+1,Blond,127,49
+1,Blond,136,248
+1,Blond,149,113
+1,Blond,164,71
+1,Blond,193,121
+1,Blond,215,3
+1,Blond,234,35
+1,Blond,238,62
+1,Blond,246,59
+1,Blond,248,136
+1,Blond,249,46
+2,Brett/cofermented,14,236
+2,Brett/cofermented,122,222
+2,Brett/cofermented,150,203
+2,Brett/cofermented,203,150
+2,Brett/cofermented,222,122
+2,Brett/cofermented,236,14
+3,Brown,25,98
+3,Brown,36,109
+3,Brown,53,78
+3,Brown,78,53
+3,Brown,89,206
+3,Brown,98,25
+3,Brown,108,237
+3,Brown,109,36
+3,Brown,112,129
+3,Brown,129,112
+3,Brown,206,89
+3,Brown,237,108
+4,Brut,1,130
+4,Brut,130,1
+4,Brut,192,205
+4,Brut,205,192
+5,Christmas,13,60
+5,Christmas,38,13
+5,Christmas,60,180
+5,Christmas,95,38
+5,Christmas,102,214
+5,Christmas,106,181
+5,Christmas,180,95
+5,Christmas,181,106
+5,Christmas,214,102
+6,Dubbel,16,48
+6,Dubbel,48,16
+6,Dubbel,100,221
+6,Dubbel,107,174
+6,Dubbel,111,198
+6,Dubbel,174,107
+6,Dubbel,187,194
+6,Dubbel,194,187
+6,Dubbel,198,111
+6,Dubbel,221,100
+7,Faro,74,250
+7,Faro,151,74
+7,Faro,250,151
+8,Flanders old brown,159,179
+8,Flanders old brown,161,159
+8,Flanders old brown,167,190
+8,Flanders old brown,179,161
+8,Flanders old brown,190,167
+9,Fruitbeer,33,177
+9,Fruitbeer,50,165
+9,Fruitbeer,165,50
+9,Fruitbeer,177,33
+9,Fruitbeer,184,207
+9,Fruitbeer,207,184
+9,Fruitbeer,227,247
+9,Fruitbeer,247,227
+10,Hoppy,8,169
+10,Hoppy,9,72
+10,Hoppy,27,143
+10,Hoppy,31,120
+10,Hoppy,39,213
+10,Hoppy,55,219
+10,Hoppy,65,9
+10,Hoppy,72,80
+10,Hoppy,79,97
+10,Hoppy,80,114
+10,Hoppy,97,79
+10,Hoppy,114,39
+10,Hoppy,120,31
+10,Hoppy,143,27
+10,Hoppy,169,8
+10,Hoppy,213,65
+10,Hoppy,219,55
+11,Kriek,24,88
+11,Kriek,54,138
+11,Kriek,82,156
+11,Kriek,88,24
+11,Kriek,138,54
+11,Kriek,153,232
+11,Kriek,156,82
+11,Kriek,220,241
+11,Kriek,232,153
+11,Kriek,241,220
+12,Lambic,12,18
+12,Lambic,18,211
+12,Lambic,21,75
+12,Lambic,41,144
+12,Lambic,42,116
+12,Lambic,75,21
+12,Lambic,115,162
+12,Lambic,116,42
+12,Lambic,144,12
+12,Lambic,162,115
+12,Lambic,211,41
+13,Low/No alcohol,2,141
+13,Low/No alcohol,10,83
+13,Low/No alcohol,40,86
+13,Low/No alcohol,83,10
+13,Low/No alcohol,86,40
+13,Low/No alcohol,141,2
+13,Low/No alcohol,155,223
+13,Low/No alcohol,223,155
+14,Pils/Lager,28,124
+14,Pils/Lager,81,119
+14,Pils/Lager,90,96
+14,Pils/Lager,96,90
+14,Pils/Lager,119,81
+14,Pils/Lager,124,28
+14,Pils/Lager,139,230
+14,Pils/Lager,185,218
+14,Pils/Lager,209,139
+14,Pils/Lager,218,185
+14,Pils/Lager,230,209
+15,Saison,7,20
+15,Saison,20,7
+15,Saison,29,166
+15,Saison,56,132
+15,Saison,58,242
+15,Saison,132,56
+15,Saison,145,183
+15,Saison,166,29
+15,Saison,183,145
+15,Saison,242,58
+16,Scotch,131,216
+16,Scotch,146,168
+16,Scotch,168,233
+16,Scotch,216,131
+16,Scotch,233,146
+17,Stout/Porter,52,87
+17,Stout/Porter,61,173
+17,Stout/Porter,67,231
+17,Stout/Porter,87,52
+17,Stout/Porter,103,201
+17,Stout/Porter,123,202
+17,Stout/Porter,173,188
+17,Stout/Porter,182,212
+17,Stout/Porter,188,61
+17,Stout/Porter,201,103
+17,Stout/Porter,202,123
+17,Stout/Porter,212,182
+17,Stout/Porter,231,67
+18,Strong ale,4,170
+18,Strong ale,37,105
+18,Strong ale,51,148
+18,Strong ale,91,225
+18,Strong ale,99,134
+18,Strong ale,104,235
+18,Strong ale,105,37
+18,Strong ale,117,186
+18,Strong ale,133,175
+18,Strong ale,134,99
+18,Strong ale,148,51
+18,Strong ale,170,4
+18,Strong ale,175,133
+18,Strong ale,186,117
+18,Strong ale,196,226
+18,Strong ale,225,91
+18,Strong ale,226,196
+18,Strong ale,235,104
+19,Tripel,15,69
+19,Tripel,17,163
+19,Tripel,23,204
+19,Tripel,34,240
+19,Tripel,45,245
+19,Tripel,47,189
+19,Tripel,57,157
+19,Tripel,66,239
+19,Tripel,68,154
+19,Tripel,69,15
+19,Tripel,85,147
+19,Tripel,93,217
+19,Tripel,135,228
+19,Tripel,140,191
+19,Tripel,147,85
+19,Tripel,154,68
+19,Tripel,157,57
+19,Tripel,163,17
+19,Tripel,171,199
+19,Tripel,189,47
+19,Tripel,191,140
+19,Tripel,199,171
+19,Tripel,204,23
+19,Tripel,217,93
+19,Tripel,228,135
+19,Tripel,239,66
+19,Tripel,240,34
+19,Tripel,245,45
+20,West Flanders ale,26,200
+20,West Flanders ale,84,178
+20,West Flanders ale,118,244
+20,West Flanders ale,176,84
+20,West Flanders ale,178,176
+20,West Flanders ale,200,26
+20,West Flanders ale,244,118
+21,Wheat,22,243
+21,Wheat,44,208
+21,Wheat,142,224
+21,Wheat,152,195
+21,Wheat,160,172
+21,Wheat,172,160
+21,Wheat,195,152
+21,Wheat,197,229
+21,Wheat,208,44
+21,Wheat,224,142
+21,Wheat,229,197
+21,Wheat,243,22
