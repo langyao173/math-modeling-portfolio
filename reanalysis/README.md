@@ -1,8 +1,34 @@
 # Models and decisions after the competitions
 
-**[English collection, 96 pages](collection.pdf)** · [Research overview, 23 pages](studies.pdf) · [Portfolio](../README.md) · [Overview source](studies.tex)
+**[Decisions under changing constraints, 42 pages](decisions.pdf)** · [Complete English collection, 138 pages](collection.pdf) · [Earlier overview, 23 pages](studies.pdf) · [Portfolio](../README.md)
 
-The collection opens with an interactive contents page. Select a title to read the study or use the adjacent code link to open the project. Each study develops the competition model before turning to a new question. The shorter overview concentrates on the subsequent research.
+The collection opens with two page ranges per project. Select a page range under **Paper** for the earlier English treatment or **Further work** for the new study. Pages 2–96 keep their earlier positions. The new volume occupies PDF pages 97–138 and has its own linked contents, page numbers and methods. [Volume source](decisions.tex) · [Chapters](chapters) · [Figures](policy_figures.py) · [Earlier overview source](studies.tex)
+
+## Decisions under changing constraints
+
+These page numbers refer to the standalone volume. Each study links to the model, assumptions and commands. The last column opens a numerical result or a working decision rule.
+
+| Pages | Study and method | Calculation or decision |
+|---:|---|---|
+| [2](decisions.pdf#page=2) | [A measurement with zero value on its own](../lxb-noise-adaptive-quantum-compiler/alarms.md#a-direct-test-of-diminishing-returns) | [Adverse readings for 38 cases](../lxb-noise-adaptive-quantum-compiler/results/extension/e21_complements.csv) |
+| [3–4](decisions.pdf#page=3) | [Robot procurement across budgets](../math-weekly2026-robot-deployment/pledges.md) | [Stable plans](../math-weekly2026-robot-deployment/results/extension/pledges.csv) · [Seven budgets](../math-weekly2026-robot-deployment/results/extension/obstructions.csv) |
+| [5–6](decisions.pdf#page=5) | [Unknown changes in a data centre power cap](../ising-challenge2026-datacenter-qubo/transfers.md#9-the-exact-revision-limit-when-the-next-cap-is-unknown) | [Schedules](../ising-challenge2026-datacenter-qubo/results/extension/e17_sweep.csv) · [Incompatible transitions](../ising-challenge2026-datacenter-qubo/results/extension/e16_exclusions.csv) |
+| [7–8](decisions.pdf#page=7) | [Ride commitments at successive quotas](../qpool-quantum-ridepooling/commitments.md) | [All trade-offs](../qpool-quantum-ridepooling/results/extension/e10_summary.csv) |
+| [9–10](decisions.pdf#page=9) | [Score decisions before a second review](../fintechathon2026-credit-score-stability/corridor.md) | [Directional forecasts](../fintechathon2026-credit-score-stability/results/extension/e12_direction.csv) · [Exposure limits](../fintechathon2026-credit-score-stability/results/extension/e12_pooled.csv) |
+| [11–13](decisions.pdf#page=11) | [Timing energy investment](../simulation-challenge2026-a-energy-transition/timing.md) | [Opening choices](../simulation-challenge2026-a-energy-transition/results/extension/e21_choices.csv) · [Annual accounts](../simulation-challenge2026-a-energy-transition/results/extension/e22_profiles.csv) |
+| [14–15](decisions.pdf#page=14) | [Power grid control with limited access](../orsc-grid-frequency-response/availability.md) | [Dispatch by minute](../orsc-grid-frequency-response/results/extension/tail_clock.csv) · [Half-hour windows](../orsc-grid-frequency-response/results/extension/tail_duty_test.csv) |
+| [16–18](decisions.pdf#page=16) | [Releasing a World Cup result early](early_result.md) | [Minimax bounds](results/minimax_bounds.csv) · [Early choices](results/release.csv) · [Within dates](results/within_day.csv) |
+| [19–20](decisions.pdf#page=19) | [Cooling designs from one reported weight](chip_menu.md) | [Menus and tolerances](results/chip_menu.json) |
+| [21–22](decisions.pdf#page=21) | [Equal inclusion in a tasting panel](../mathorcup2026-bigdata-a-beer/pairing.md) | [81-rating card](../mathorcup2026-bigdata-a-beer/results/extension/pairing/card_81.csv) · [All budgets](../mathorcup2026-bigdata-a-beer/results/extension/pairing/joint.csv) |
+| [23–26](decisions.pdf#page=23) | [Laboratory stock](../mathorcup2026-bigdata-a-beer/second_round/stock.md) and [all whole-style partitions](../mathorcup2026-bigdata-a-beer/second_round/partitions.md) | [Kit losses](../mathorcup2026-bigdata-a-beer/second_round/results/extension/stock/outages.csv) · [Assay lotteries](../mathorcup2026-bigdata-a-beer/second_round/results/extension/stock/games.json) |
+| [27–28](decisions.pdf#page=27) | [Choosing a warehouse trial](../shuwei2026-c-restocking/comparisons.md) | [85-row card](../shuwei2026-c-restocking/results/extension/comparisons/card.csv) · [Exact solution](../shuwei2026-c-restocking/results/extension/comparisons/exact.json) |
+| [29–31](decisions.pdf#page=29) | [Two readout alarms for a compiler](../lxb-noise-adaptive-quantum-compiler/alarms.md) | [Worst losses](../lxb-noise-adaptive-quantum-compiler/results/extension/e19_alarms.csv) · [Permutation means](../lxb-noise-adaptive-quantum-compiler/results/extension/e20_permutations.csv) |
+| [32–33](decisions.pdf#page=32) | [Shared production with unpaired demand errors](capacity.md) | [Reserves](results/capacity.csv) · [Last saving](results/capacity_switch.csv) |
+| [34–36](decisions.pdf#page=34) | [Choose recipients before offer quotas arrive](../meituan2026-coupon-uplift/commitment.md) | [All quotas](../meituan2026-coupon-uplift/results/extension/e6_summary.csv) · [Narrower ranges](../meituan2026-coupon-uplift/results/extension/e7_bands.csv) |
+| [37–38](decisions.pdf#page=37) | [Preserve a specified decision after false replies](reliable_answers.md) | [268 decisions](results/reliable_answers.csv) · [Question procedure](reliable_answers.py) |
+| [39–42](decisions.pdf#page=39) | [Substitute actions under a loss limit](one_truth.md) | [Continuous limits](../lxb-noise-adaptive-quantum-compiler/results/extension/e22_limits.csv) · [Question panels](../lxb-noise-adaptive-quantum-compiler/results/extension/e23_panel.csv) · [Decoder](../lxb-noise-adaptive-quantum-compiler/extension/use_panel.py) |
+
+The contact and tasting studies use repeated splits of existing samples. The energy, grid and compiler results concern specified simulations. The credit release contains aggregate results and a public example. The finite optima apply to their stated actions, observations and objectives.
 
 ## Common prices and local decisions
 
@@ -10,9 +36,9 @@ The [afterword](common_prices.pdf) on pages 94–96 connects two discrete alloca
 
 [TeX](common_prices.tex) · [Calculation](common_prices.py) · [Dispatch counts](results/dispatch_overrides.csv) · [Fixed prices](results/dispatch_pairs.csv) · [Other valid prices](results/dispatch_alternatives.csv) · [All covering pairs](results/dispatch_pairs_any_price.csv) · [Score decisions](results/common_prices.csv)
 
-## Choose a question
+## Questions in the earlier English papers
 
-The new work starts from the choice a modeller has to make. Some results hold for every feasible decision in a specified model, while others describe held-out data or simulated operation. The linked notes give the assumptions, calculations and limitations.
+Some results hold for every feasible decision in a specified model, while others describe held-out data or simulated operation. The linked notes give the assumptions, calculations and limitations.
 
 | Question | Model or calculation | Output to inspect |
 |---|---|---|
@@ -137,14 +163,17 @@ For the graphics and English papers, install Matplotlib, PyMuPDF and pdfLaTeX wi
 python -m pip install matplotlib pymupdf
 python reanalysis/figures.py
 python reanalysis/decision_figures.py
+python reanalysis/policy_figures.py
 python reanalysis/build_edition.py math-weekly2026-robot-deployment/paper/robot_deployment.pdf
 python reanalysis/build_edition.py mathorcup2026-bigdata-a-beer/second_round/paper/beer_warnings.pdf
 python reanalysis/build_edition.py orsc-grid-frequency-response/paper/grid_frequency.pdf
 python reanalysis/build_studies.py
-python reanalysis/collection.py
 cd reanalysis
+pdflatex -halt-on-error decisions.tex
+pdflatex -halt-on-error decisions.tex
+python collection.py
 pdflatex -halt-on-error studies.tex
 pdflatex -halt-on-error studies.tex
 ```
 
-The three `build_edition.py` commands compile the new projects. `build_studies.py` combines the project-specific TeX files with sections of `studies.tex` for the other eleven papers and also builds the afterword. `collection.py` assembles the fourteen papers and the afterword with a contents page, bookmarks and links to the projects. The original submissions remain separate archival documents. The cross-project volume links directly to the methods. Rebuilding can change PDF metadata. New analysis code is [MIT licensed](LICENSE). New text and figures follow CC BY 4.0. Source data retain their original terms.
+The three `build_edition.py` commands compile the new projects. `build_studies.py` combines the project-specific TeX files with sections of `studies.tex` for the other eleven papers and also builds the afterword. `policy_figures.py` draws the 19 figures of the new volume from the published results. Compile `decisions.tex` twice to resolve page references. The final assembly in `collection.py` combines the fourteen papers, the common-price afterword and the new volume. It links the original and later studies in the contents and preserves internal navigation. The original submissions remain separate archival documents. The cross-project volume links directly to the methods. Rebuilding can change PDF metadata. New analysis code is [MIT licensed](LICENSE). New text and figures follow CC BY 4.0. Source data retain their original terms.

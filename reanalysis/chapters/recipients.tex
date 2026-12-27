@@ -1,0 +1,74 @@
+
+\topic{One flexible place on a locked contact list}{recipients}
+The retailer plans to email 3,840 of 12,800 people. It must submit the list before it learns the split between messages A and B. Once the quota arrives, it can still choose who gets which message. Should the retailer pay for the option to defer the list as well?
+
+\subt{What the model would pay}
+In each of 25 boosting fits, lock 3,839 names and run a lottery between two candidates for the last place. Choose the probabilities to balance the predicted losses when everyone gets A or everyone gets B. In these fits no intermediate quota gives a larger expected loss. The mean of the worst predicted losses is 1.885 visits per 1,000 eligible customers. Ranking by the equally weighted scores gives 2.391.
+
+\pic{mailing}
+\captext{A. The predicted loss from committing early at 30\% contact with boosting. B. Free selection minus the protected lottery, averaged over every integer quota. Points give means and horizontal lines span five repeated partitions of the same email trial.}
+
+\subt{What the held-out outcomes suggest}
+The Hillstrom trial randomised 64,000 people to men's email, women's email or no email. Fit separate models for two-week visits in each arm. For a held observation, correct the arm prediction by adding three times the observed residual if assigned to that arm. Sum the contrasts with no email for the proposed assignments and average over lottery draws.
+
+Under boosting with 30\% contact, free selection raises predicted value by 1.14 visits per thousand, yet the held-out estimate is 0.90 lower. At 50\% it is 1.30 higher. The two signs each hold in all five partitions at their respective rates. Under uniform quota weights, the equal-weight list has the highest visit estimate in all six comparisons. A guarantee on fitted scores does not establish a gain in visits.
+
+\topic{Which two lists cover every quota?}{recipients-sweep}
+Let $a_i,b_i$ be the predicted increments in visits for the two messages. Write $K$ for the number of contacts, $k$ for the number of A messages and $V(k)$ for the optimum with both choices deferred. Preparing a pool larger than $K$ can preserve the whole curve.
+
+\subt{The smallest advance pool}
+Take a top-$K$ list for each arm. Their union suffices. If an outsider receives A, at least one preferred A recipient is uncontacted and can replace the outsider at no loss. Apply the same argument for B. A pool that works for $k=0,K$ must already contain both kinds of lists. Resolve ties to maximise their intersection.
+
+For 3,840 contacts the minimum pool averages 5,927 under logistic regression and 6,031 under boosting. An additional 2,191 eligibility checks in the latter case would therefore preserve all 3,841 fitted optima on average.
+
+\subt{An optimal path through the quotas}
+Start from all B. To increase $k$ by one, switch a B recipient directly to A or drop a B recipient and assign A to someone outside the list. Take the larger of
+\[
+ \max_{i\in B}(a_i-b_i), \qquad
+ \max_{j\in U}a_j-\min_{i\in B}b_i ,
+\]
+where $U$ is the uncontacted group. The change to an optimum at the next quota decomposes into a path from B to A and cycles among the three assignments. A positive cycle would improve the previous optimum. Only these two simple paths are possible. Maintaining the three extrema in heaps permits one sweep in $O((N+K)\log N)$ time.
+
+\subt{A bound for locking the list}
+Put weight $w$ on all A and $1-w$ on all B. Against this distribution, every list lottery has expected regret at least
+\[
+ w V(K)+(1-w)V(0)-\operatorname{TopSum}_K\{w a_i+(1-w)b_i\}.
+\]
+At a change in the weighted ranking, two optimal lists may bracket the target slope $V(K)-V(0)$ in their sums of $a_i-b_i$. Exchange tied names until one pair brackets it. Randomising that single exchange to reach the target equalises endpoint regrets at the lower bound.
+
+\subt{Locating the change without a grid}
+Start with the optimal B and A lists. Intersect their weighted value lines and compute the best list at the intersection. If it improves on both, its slope tells us which bounding line to replace. Otherwise we have found a supporting weight and both lists attain its value. A list with exactly the target slope can settle the problem on its own.
+
+Rounding the scores to millionths allows integer comparisons and rational mixing probabilities. The bound is attained against all quotas in 150 fitted problems, covering 576,150 quota values. The worst extra loss from permanently fixing the better of the two lists is 0.03521 predicted visits across a whole fold.
+
+\topic{How much does seeing the list reveal?}{visibility}
+The two extreme quotas need not suffice. Consider four score pairs $(0,0),(0,0),(1,-2),(-2,1)$ in tenths of a visit and two contacts. The optimal values at quotas zero, one and two are $1,2,1$. Choosing both neutral names minimises the worst endpoint regret at one unit but loses two at the middle quota.
+
+Choose both neutrals with probability one third, and otherwise pair a neutral with either specialist with equal probabilities. Each expected regret is $4/3$. Uniform quota weights give the same lower bound because every fixed list has mean payoff at most zero.
+
+\subt{A lottery that serves all quotas}
+Sort by decreasing $d_i=a_i-b_i$. Let $x_i$ be inclusion probabilities summing to $K$ and $X_j$ their prefix sums. Draw $U$ uniformly in $[0,1)$ and take $i$ if $[X_{i-1},X_i)$ contains an integer plus $U$. Each prefix count $C_j$ rounds its mean $X_j$ either up or down. The realised value is
+\[
+ V_L(k)=\sum_{i\in L} b_i + k d_N+
+ \sum_{j<N}(d_j-d_{j+1})\min(k,C_j).
+\]
+For integer $k$ the expected truncated count equals $\min(k,X_j)$, the largest possible at those marginals. One draw therefore implements the fractional optimum at every quota.
+
+\subt{A sharp bound on the value of seeing the draw}
+Suppose the quota setter can see the actual list. A loss in the random sum of B scores has mean zero and does not depend on the quota. The decrease in each truncated count is at most $(X_j-C_j)_+$ simultaneously at all quotas. Its expectation is $f_j(1-f_j)$ for $f_j=X_j-\lfloor X_j\rfloor$. Hence the extra expected worst loss is at most
+\[
+ \sum_{j<N}(d_j-d_{j+1}) f_j(1-f_j)\ \le\ (d_1-d_N)/4 .
+\]
+For one place and scores $(1,0),(0,1)$, a fair draw loses one half against either fixed quota and one when visible. The bound is attained.
+
+\subt{When only a range is known}
+For a quota set $Q$, minimise $R$ over inclusion probabilities subject to
+\[
+ R\ \ge\ \max_{k\in Q}\{V(k)-kp\}
+       -\sum_i x_i\max(a_i-p,b_i),\qquad p\in\{d_1,\ldots,d_N\}.
+\]
+At each quota the fractional assignment fills the largest differences first. Its marginal difference is a price attaining the bound, which makes these constraints sufficient and necessary.
+
+With boosting at 30\% contact, restrict A to 40--60\%. On this same interval, the original lottery has worst predicted regret 0.865 per thousand on average. Redesigning it for the interval reduces this to 0.185. Estimated visits fall from 25.48 to 24.10 per thousand.
+
+\source{meituan2026-coupon-uplift/commitment.md}{The price formulation, two quota ranges and all fits.}

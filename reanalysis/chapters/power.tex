@@ -1,0 +1,64 @@
+\topic{How many jobs must change when power shifts?}{power}
+A data centre prepares 588 jobs before execution. A new power cap may arrive after a schedule has been announced. At each cap the five-scenario risk cost must stay within one US cent of its minimum. Count one edit for each job whose action changes. How many edits must the operator be ready to make if the size and direction of the next move are unknown?
+
+\subt{A sharp guarantee over the feasible range}
+The cap is an integer number of milliwatts, with one million ticks per kW. For a maximum step of $s$ ticks, the least possible worst revision count is
+\[
+ D(s)=\begin{cases}
+ 99,&1\le s\le 4{,}416,\\
+ 100,&4{,}417\le s\le 10{,}000.
+ \end{cases}
+\]
+These are discrete breakpoints of the instance. No assumption about physical meter precision is required. The minimum feasible cap is 24.603648 kW. One path works in both directions, including moves that skip several intermediate offers.
+
+\pic{dispatch_steps}
+\captext{\textbf{Changing the schedule before execution.} A. The connected path improves the worst step at a small cost in total edits. A second search reduces the total. B. The lower bounds on the next page match the construction throughout both step ranges.}
+
+\subt{From two schedules to a policy}
+The earlier catalogue of load profiles left twelve transitions above 99 edits. We searched for additional schedules near neighbouring job counts, using the spare tariff allowance to accommodate intermediate choices. Each plan has to fit the lowest cap in its interval. Its exact risk must also meet a lower bound on optimal risk at the highest cap, plus one cent. Since the optimum cannot rise as the cap increases, the whole interval is covered.
+
+For two disjoint intervals the smallest gap is at their inward endpoints. Checking all pairs with gap at most 10,000 ticks covers every allowed move. Jobs with the same pair of actions are ordered consistently throughout the path, so a change of $k$ in a group count changes exactly $|k|$ assignments.
+
+\source{ising-challenge2026-datacenter-qubo/transfers.md}{Construction, exact tariff bounds and command-line dispatch.}
+
+\topic{The cost of choosing the first schedule early}{fork}
+Take three caps in kW,
+\[
+ a=35.381855,\qquad b=35.381856,\qquad c=35.386272 .
+\]
+All four schedules below fit their caps. A and A$'$ differ in just three job actions. Each can serve a different destination in 99 edits. B and C are themselves nine edits apart.
+\begin{center}
+\begin{tabular}{@{}lcrrrrr@{}}
+\toprule
+Plan&Cap&Group 67&Group 76&To B&To C&Excess bound (cents)\\
+\midrule
+A&$a$&0&1&99&100&0.915\\
+A$'$&$a$&2&1&102&99&0.927\\
+B&$b$&0&1&0&9&0.685\\
+C&$c$&2&1&9&0&0.675\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subt{Ruling out every other starting plan}
+For $a,b$, the earlier paired dynamic program excludes any pair with 98 edits. This gives a lower bound for every positive step allowance. For the next bound, restrict the first schedule in three separate runs. Each run permits \emph{all} qualifying schedules at the second cap, including alternatives to B and C.
+
+\begin{center}\small
+\begin{tabular}{@{}lcrr@{}}
+\toprule
+First-schedule restriction & Destination & Pairs after hour 16 & After hour 17\\
+\midrule
+Group 67 positive & $b$ & 31 & 0\\
+Group 67 zero and group 76 zero & $b$ & 407 & 0\\
+Group 67 zero and group 76 one & $c$ & 64 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{Each entry counts pairs of surviving boundary states with at most 99 edits. Hour indices begin at zero. The lower tariff rounds down, so a qualifying schedule cannot be lost to rounding.}
+
+Group 76 contains one job. Thus any start that can reach $b$ in 99 edits must have counts $(0,1)$ in the two groups. No such start can reach $c$ in 99. Since $c-a$ is 4,417 ticks, a decision made before seeing the next cap requires a hundredth edit in the worst case.
+
+\subt{A separate objective for the full sweep}
+For one count $x$ with neighbours $u\le v$, the two distances sum to $v-u+2\,{\rm dist}(x,[u,v])$. An hourly search tracks this extra distance and accepts only moves that improve the total while preserving both step bounds. Six passes reduce the sweep from 17,345 to 9,795 edits. Merging four duplicate intervals leaves 472 offers. The total is an upper bound. The two worst-step figures are exact.
+
+\source{ising-challenge2026-datacenter-qubo/extension/e16_fork.py}{Conditional searches, count vectors and paired exclusion proof.}

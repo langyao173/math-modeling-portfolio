@@ -2,7 +2,7 @@
 
 **Competition:** 2nd National College Student Simulation Modeling Application Challenge, 2026, Problem A · entry ACSF2605371
 
-**[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [All fourteen studies](../reanalysis/collection.pdf)
+**[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [Construction delays, pp. 11–13](../reanalysis/decisions.pdf#page=11) · [All fourteen studies](../reanalysis/collection.pdf)
 
 **When should the transition begin?** A two-year opening rule uses one observation about construction time. It keeps cumulative emissions, electricity shortages, direct fuel shortages and investment within the reference at every year-end in 360,448 simulated scenarios. The minimum cumulative saving by 2060 in this sample is 13,493.17 Mt. [Evidence and model](timing.md) · [Timing decisions](extension/e20_opening.py) · [All 4,478,976 start policies](extension/e21_start_map.py)
 

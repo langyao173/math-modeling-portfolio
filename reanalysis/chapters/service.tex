@@ -1,0 +1,50 @@
+\topic{Service promises that survive a larger budget}{promises}
+A city expects the budget for supplier protection to rise. It can redesign its robot fleet before purchase, but a sector that has secured a guarantee will resist any reduction. In the original allocation, a rise from 150 to 153 units under two supplier losses improves the minimum from 27\% to 30\%. At the same time, the guarantee for hotels and retail falls from 52\% to 41\%. Each unit is CNY 10,000 of normal net present value forgone.
+
+\subt{A benchmark for every funding level}
+At limit $b$, sort the seven whole-percentage guarantees from smallest to largest. Choose the lexicographically largest sorted vector affordable at $b$. This gives the best minimum, then the best second-lowest guarantee and so forth. Denote the resulting rank by $r(b)$.
+
+We seek a path $x(b)$ whose seven \emph{named} components never decrease. It must reach at least $r(b)$ in sorted order. How much more loss must the city allow? The smallest uniform reserve is
+\[
+ D^*=\min_{x(\cdot)}\sup_{b\ge0}\{c(x(b))-b\},\qquad
+ c(x)=\sum_{j=1}^7 c_j(x_j).
+\]
+The previous sector analysis makes this sum exact. Even the sum of the largest sector uses of each shared procurement budget lies below its limit. Normal NPV is additive. The calculation permits a change of supplier or site configuration before purchase.
+
+\pic{stable_service}
+\captext{\textbf{Two supplier losses.} A. Costs at the 658 distinct benchmark records. The grey rule keeps every past sector maximum from the original allocations. B. Seven records at which the strict suboptimality test on the next page rules out a smaller reserve.}
+
+\subt{The value of choosing promises in advance}
+With two outages the minimum reserve is CNY 1.805171 million. Taking the highest earlier guarantee for each sector separately would require CNY 3.265998 million at its most expensive point. The planned path raises inspection earlier, leaving room to keep the remaining commitments as funding rises. With one outage the corresponding amounts are CNY 1.470333 million and CNY 2.500810 million.
+
+\source{math-weekly2026-robot-deployment/pledges.md}{Sector prices, stable allocations and offline calculator.}
+
+\topic{Seven budgets force the entire reserve}{seven}
+Write $(b_i,r_i)$ for the distinct benchmark records in increasing order. The benchmark is constant between records, so its first price is the hardest to meet. For an offer vector $x$ let $i(x)$ be the first record whose rank exceeds the sorted rank of $x$. Each edge advances one sector to the next level in its menu.
+
+\subt{Why one-sector steps suffice}
+Any affordable move that increases several promises can be refined into elementary steps. Each intermediate cost is no larger than the destination cost, and the next rank to be met can only rise. Conversely, on any chain stop at the first vector satisfying each benchmark. The entering edge prices the earliest newly covered record. Later records covered on the same edge have more funding. The least worst reserve therefore obeys
+\[
+ V(x)=\min_{y\text{ one step above }x}
+ \max\{c(y)-b_{i(x)},V(y)\},\qquad V(x_{\rm last})=0.
+\]
+After merging equal prices, the two-outage product has 82,978,560 states. Replacing the difference on each edge by a ratio gives the least proportional reserve of 55.913\% above the original positive limit. The zero-budget rank is available free.
+
+\subt{An obstruction small enough to inspect}
+For any strictly smaller cash reserve, round each total allowance down to the last admissible integer tick in the stored prices. At each record below, consider all affordable vectors reaching the requested rank. To carry forward an earlier promise vector $u$ and a new candidate $v$, price their componentwise maximum. Discard any unaffordable result and any vector that dominates another surviving vector component by component. The smaller vector allows every continuation of the larger one.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Record &564&565&568&570&573&575&581\\
+\midrule
+Limit (CNY million)&26.91&27.58&27.75&28.35&28.52&29.16&29.39\\
+Minimal vectors alone&1&3&6&3&5&7&1\\
+With earlier promises&1&2&5&1&4&6&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{Displayed limits are rounded. The computation uses integer multiples of $10^{-12}$ menu units.}
+
+The final record admits a plan in isolation and none after the earlier six. Removing any one of the seven records restores feasibility under the strict bound. All six-record subsets of this example therefore miss the conflict. At the exact reserve, the vector $(90,89,89,90,60,65,47)$ at record 565 covers the remaining five records as well.
+
+\source{math-weekly2026-robot-deployment/extension/obstruction.py}{A short calculation using integer prices and the Python standard library.}

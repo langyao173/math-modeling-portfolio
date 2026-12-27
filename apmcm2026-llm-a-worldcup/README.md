@@ -2,7 +2,7 @@
 
 **Competition:** 2026 APMCM Asia-Pacific University LLM Competition, Problem A
 
-**[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [All fourteen studies](../reanalysis/collection.pdf)
+**[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [One early result, pp. 16–18](../reanalysis/decisions.pdf#page=16) · [All fourteen studies](../reanalysis/collection.pdf)
 
 **Earlier editions.** [`paper/contest_program_notes_zh_extended.pdf`](paper/contest_program_notes_zh_extended.pdf) — the extended edition: the submitted document, unchanged (Part I, in Chinese), followed by the post-competition extensions written up in English as Part II (pages E-1 to E-3). The file as submitted, `paper/contest_program_notes_zh.pdf`, is kept as handed in.
 

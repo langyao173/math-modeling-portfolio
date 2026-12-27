@@ -1,0 +1,42 @@
+\topic{Who keeps a ride as the quota rises?}{admission}
+Increase the quota from zero to 1,407, one request at a time. A dispatcher can reassign a request freely, but withdrawing a place offered in the preceding plan counts as a loss. How far does an operator have to depart from the minimum driving time to keep those offers?
+
+\subt{Two different reasons why promises break}
+In one period, serving zero through three requests costs 0, 6, 11 and 15 minutes. The straight line joining the endpoints lies one minute below both interior counts. On these data the global minimum $F(q)$ is the ceiling of the pooled lower convex envelope $L(q)$ at every integer quota. Since rounding leaves strictly less than a minute, neither interior count can ever occur at minimum cost. The period must gain at least three requests at once. With only one new place overall, two earlier admissions have to go.
+
+Going to the opposite extreme is expensive. With no withdrawals, each period must follow a chain of nested sets visiting every cardinality. In one period the numbers of sets still reachable at counts one through six, allowing ten minutes above each local minimum, are $2,4,5,4,1,0$. Any local excess is also a lower bound on global excess, by replacement at equal count. So ten minutes cannot suffice.
+
+\pic{admission}
+\captext{Each mark represents a complete sequence of 1,408 allocations on the same 435 frozen menus. A allows one departure from the common price per plan. B limits excess driving at each quota to one minute. The horizontal axis in B sums costs across alternative decisions.}
+
+\subt{A one-minute compromise}
+We retained itineraries for 314,379 local request sets. Merging nested chains in slope order gives a path with no withdrawals and peak excess of eleven minutes. With one withdrawal permitted per step, the required peak falls to a single minute. Only six quotas need that minute. At exact cost, two withdrawals per step suffice.
+
+A unit is a request in a particular run and period. The pooling calculation holds previous fleet decisions fixed. A person can occur more than once in the archive.
+\source{qpool-quantum-ridepooling/commitments.md}{QPool, E8--E10. Each archived path specifies the actual itineraries.}
+
+\topic{Why the last withdrawal costs two minutes}{admissionproof}
+Let $W$ be total withdrawals and $E$ summed excess minutes. With one withdrawal per step and one extra minute per plan allowed in panel B, the least possible $E$ at a withdrawal budget $w$ is
+\[
+  \max\{6,\ 99-w,\ 175-2w\}\quad \text{for }w\ge75.
+\]
+No path works below 75. The optimum at $w=75$ uses two more minutes than the optimum at 76. The other seventeen reductions each cost just one.
+
+\subt{A bound small enough to compute}
+In period $i$ let $c_i(S)$ be the least cost of admitting set $S$ and $R_i$ the lower convex envelope of minimum cost against count. Charge a visit to $S$ the fee $\lfloor c_i(S)-R_i(|S|)\rfloor$. These integers sum to at most the global excess because $\sum_i R_i\ge L(q)$ and $F(q)=\lceil L(q)\rceil$.
+
+Charge a move if it adds two requests, or adds one and removes one. There are at most two additions and one withdrawal, so at most one period can pay and a withdrawal is necessary whenever it does. Relax the shared quota. In each period, keep sets with fee at most one, allow at most two additions and one removal, and find the cheapest path from the empty set to any maximum set. Summing local distances gives
+\[
+ E\ge6,\qquad W\ge74,\qquad W+E\ge99,\qquad 2W+E\ge175.
+\]
+
+\subt{Why the independent bound misses one}
+To attain 74, two particular periods must change at most one bit per step. Above a supporting price of 14, the first needs at least four requests. Its fourth marginal cost is 12 and the total gap above the supporting line is below two. Every reachable set of size four or more in this period costs a unit fee.
+
+The second period cannot reach seven at prices up to 14, since its seventh marginal cost is 17. It must later pass from seven to eight with zero fee available. The only such sets have masks 367 and 509. They differ in three bits. This excludes 74.
+
+\subt{An exchange at quota 519}
+Fifteen local choices each exchange one withdrawal for one minute. A sixteenth exchanges two for two. Together they attain every point from $(93,6)$ to $(76,23)$. For the last move one period accepts 6, 7, 8 and then 7 requests at quotas 516 through 519. Its withdrawal coincides with a two-request admission elsewhere. The extra minutes occur at 517 and 518. Optimising the two periods independently would miss this use of the same withdrawal.
+\subt{If driving time must stay minimal}
+For panel A, at each quota let each period spend the full slack between the supporting line and $F(q)$. Charge each local move its additions beyond the first. The summed path bound is 98. Restricting all periods to points on their own lower hull raises it to 109. Exactly eleven periods each save one unit when exempted. Designating $h$ periods therefore requires at least $\max(98,109-h)$ withdrawals. The ten plans in A meet the bound with only 47 departures from price in each sequence.
+\source{qpool-quantum-ridepooling/extension/e9_bounds.py}{Local distances and the two conflicting periods.}

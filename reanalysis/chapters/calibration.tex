@@ -1,0 +1,66 @@
+
+\topic{Where should the second bit go?}{calibration}
+The quantum compiler has generated routes with an old calibration. Gate errors stay fixed, while readout errors may have changed on every wire. An alarm answers whether one wire's current error is below a chosen threshold. Should a second alarm refine that reading or measure another wire?
+
+\subt{One accurate reading can have no value}
+Use 11 programs on 24 further simulated maps. For each of the 264 pools, minimise the worst loss in success probability relative to the best route in that pool at the actual readout vector. Allow every error in the range 0.44--6.00\% independently. Both thresholds may be chosen freely. With fixed locations the second threshold can still depend on the first answer.
+
+\pic{calibration}
+\captext{A. Each point compares the best precise reading with no reading, then two preselected locations with the precise reading. Gains are percentage points of worst loss avoided. B. Labels give the number of alarms. With two, the second location may depend on the first reply. The vertical axis uses every permutation of the 16 error labels, while the horizontal axis uses the full continuous box.}
+
+Two preselected locations beat the best precise single reading in 224 cases. In 38 cases no individual wire helps at all, even with perfect precision, but a pair does. Choosing the second location after the first answer improves worst loss in 101 cases.
+
+\subt{An example with complementary measurements}
+On HS4, map 1363, one precise reading leaves the worst loss at 13.4146 percentage points. Two preselected wires attain 12.1725. For an adaptive rule, test wire 9 at 2.170469\%. If it is below this threshold, test wire 5 at 4.095597\% and use rank 13 below or 15 at or above the cut. Otherwise test wire 7 at 4.369801\% and use rank 13 below or 4 at or above the cut. This gives 11.8200 points with unrounded thresholds. The rank is the original proxy order.
+
+\topic{The two cases that need a third interval}{wire-interval}
+A measured bit flips with probability $p$. The probability of an accepted output is affine in $p$ with all other parameters fixed. Each wire is measured once. Thus each difference in success probabilities is affine in each coordinate separately, and moving one coordinate at a time to an endpoint suffices to attain its maximum on a box.
+
+\subt{A single wire}
+If an alarm concerns one wire, let $t$ denote its error and $v$ a vertex of all other error ranges. For a fixed route $i$, write
+\[
+ g_i(t)=\max_{j,v}\{S_j(t,v)-S_i(t,v)\}.
+\]
+The upper envelope of these lines is convex. For any proposed loss bound $R$ the readings satisfying $g_i(t)\le R$ form an interval. Cover the range from the left by always taking the available interval reaching farthest. Each greedy choice extends at least as far as the choice it replaces. Two intervals need one alarm and four need at most two.
+
+\pic{third_route}
+\captext{Broken lines show conditional worst losses for three selected ranks. The solid curve gives the best attainable loss at each reading over all candidates. The horizontal line shows the guarantee with precise observation of the indicated wire.}
+
+On 3,115 active wire choices, only eight benefit from replacing one threshold by a precise reading. After optimising the location, only the two programs above benefit. In both cases two alarms on one wire recover the precise value.
+
+For Toffoli, use ranks 1, 10 and 6 on wire 6 with switches at 2.044688\% and 2.782793\%. For SAT the best binary wire is 7. With a precise reading, switch to wire 11 and use ranks 1, 2 and 3. The differences in worst loss are small, 0.0311 and 0.0229 percentage points respectively.
+
+\topic{How to optimise both alarms}{wire-pair}
+Fix a first wire $r$, second wire $s$ and target loss $R$. Normalise each reading to $[0,1]$. On a low first answer $t_r\le u$, the safe interval on the second wire must satisfy each bilinear loss inequality at both $t_r=0$ and $t_r=u$. One more threshold suffices if the farthest safe prefix meets the earliest safe suffix.
+
+\subt{Two widths decide feasibility}
+Expanding the first strip can only make the second decision harder. By bisection find the largest feasible low width $L_{rs}$ and its analogue $H_{rs}$ from the high end. For a repeat measurement use a two-interval cover on the strip itself. A first threshold exists if
+\[
+\begin{aligned}
+\max_{r,s}\{L_{rs}+H_{rs}\}&\ge1 &&\text{for preselected locations},\\
+\max_r\{\max_s L_{rs}+\max_s H_{rs}\}&\ge1 &&\text{for adaptive locations}.
+\end{aligned}
+\]
+The widths must meet at the first threshold. The second line permits the two branches to choose different wires. A second bisection finds the smallest feasible loss.
+
+\subt{What if only the locations have been forgotten?}
+Keep the original 16 error values and place them uniformly at random. Write each success probability as a sum of square-free monomials. After seeing two distinct labels, the mean of a product of $k$ other readings is the elementary symmetric polynomial of degree $k$ on the remaining labels divided by $\binom{14}{k}$. Each subset is equally likely. Conditional averages therefore account for all $16!$ labelled permutations. Sum them over rectangles of ordered readings to price every pair of thresholds.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Minimise worst loss} & \multicolumn{2}{c}{Maximise mean success}\\
+Information & Worst loss & Success & Worst loss & Success\\
+\midrule
+No reading & 11.086 & 79.069 & 11.671 & 79.321\\
+One alarm & 10.366 & 79.226 & 11.769 & 79.656\\
+Two fixed locations & 9.555 & 79.258 & 11.918 & 79.925\\
+Two adaptive locations & 9.510 & 79.317 & 11.935 & 79.943\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{Mean over 264 problems. Worst loss is in percentage points. Success is a percentage averaged over the permutation model. Thresholds between observed levels use midpoints for the mean objective.}
+
+The simulation uses 832,928 corner values for 5,819 frozen routes. All reported comparisons use tolerance $10^{-8}$ in probability. No hardware timing or fresh hardware measurements enter the experiment.
+
+\source{lxb-noise-adaptive-quantum-compiler/alarms.md}{Corner tensors, alarm thresholds and worst cases.}

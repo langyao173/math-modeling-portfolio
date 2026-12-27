@@ -1,0 +1,48 @@
+\topic{The four minutes before the hour}{grid}
+In six frequency records, 6,058 of 13,038 uncontrolled violations occur at minutes 00 through 04. A command first affects the observation two minutes later. The action that could prevent an excursion at the hour may need to be issued while the signal still appears unremarkable.
+
+\subt{Price the two tails together}
+Regress future readings on the last twelve observations, separately for each clock minute, with means by hour and weekday or weekend. Remove the estimated response to previous commands from the observed history, then add its projected effect to the forecast. A one-step regression updates the response estimate from the measured signal and the known command history.
+
+At a predicted centre $z$, the derivative of expected excursion is the upper-tail probability minus the lower-tail probability. Opposing tails can cancel. Sum these slopes across the next two to four affected readings, weighting by the decay of a unit impulse. A convex penalty discourages spending scarce effort. Ten bisections determine the input to within $0.0007$ units. Apply the storage, power, ramp and braking limits.
+
+\pic{dispatch_clock}
+\captext{A counts readings across 50,166 simulated hours, at response gain 14. B restricts commands to a repeating half-hour window. The dotted level uses a separately chosen start for each series and block. The dashed curve applies even if the future is known.}
+
+\subt{A shift in where effort is spent}
+With 4.5 units per hour, minutes 56 through 59 absorb 36.5\% of all input. Relative to the earlier policy, violations fall from 4,780 to 3,127 and absolute input from 196,220 to 158,581. Omitting the hour and weekend information raises the count to 4,029. Keeping only the first affected reading gives 4,774. Truncating all forecasts before the hour gives 6,517.
+\source{orsc-grid-frequency-response/availability.md}{Storage response, E12--E15.}
+
+\topic{A half hour that foresight cannot rescue}{gridfloor}
+Give a controller 30 consecutive minutes of access in every hour. Credit continues to accrue, the battery retains its charge, and old commands keep affecting the signal outside the window. Does the starting minute still matter if a controller knows the entire future?
+
+\subt{Bounding every possible response}
+Write $y_t=x_t+I_t$ for the measured frequency deviation, with $x_t$ the archived disturbance. An input $u_t$ enters through $I_{t+1}=aI_t+gu_{t-1}$, where $0<a<1$. With minutes measured modulo 60 relative to the start, an admissible command satisfies
+\[
+ |u_m|\le p_m=\max\{0,\min(1,0.35(m+1),0.35(30-m))\}.
+\]
+The ramp matters both as access begins and as it ends. For a reading at $t$, the latest relevant action is $u_{t-2}$. Looking backwards, the sum of the first $j+1$ magnitudes cannot exceed the initial balance limit $2B$ plus $j$ replenishments of $B/60$. Starting at $M_0=0$, bound their sum by
+\[
+ M_{j+1}=\min(M_j+p_{t-2-j},\,2B+jB/60).
+\]
+The weights $a^j$ decrease. Summation by parts and a geometric bound on the remote past give
+\[
+ |I_t|\le g\left(\sum_{j=0}^{179}a^j(M_{j+1}-M_j)+\frac{a^{180}}{1-a}\right).
+\]
+Whenever $|x_t|$ exceeds the threshold by more than this quantity, no schedule can prevent a violation. Ignoring the credit constraint altogether gives a second bound by summing the periodic power envelope to infinity.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Gain & 00 start, observed & 00 start, lower bound & Historical start, observed\\
+\midrule
+7 & 9,713 & 7,163 & 6,405\\
+14 & 8,375 & 5,473 & 4,399\\
+28 & 7,222 & 3,947 & 3,497\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{Violation minutes. For each series and block, the historical rule selected one of 60 starts on the previous validation window. All arms have the same allowance, but absolute input at gain 14 is 69,752 for the 00 start and 129,774 for the historical choice.}
+
+Even unlimited effort leaves at least 5,201 violations for the 00 start at gain 14. The historical choice beats that floor by 802. In the two German records and the French record it also beats the earlier all-hour policy. The other three records favour that earlier policy over the half-hour restriction.
+\source{orsc-grid-frequency-response/extension/duty.py}{Bound, half-hour choices and full sweep at gain 14.}

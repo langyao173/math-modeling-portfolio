@@ -1,0 +1,55 @@
+\topic{One question for the buyer}{cooling}
+How many microchannel geometries should a supplier offer? A buyer weights thermal resistance, pressure drop and temperature nonuniformity, giving each at least 10\%. A design qualifies if its weighted sum of normalised responses comes within 0.05 of the best of 891 candidates. The supplier wants a menu that always works, even if the buyer can describe only one weight.
+
+\subt{Ask for the thermal weight to the nearest five points}
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Reported weight & Row & Width ratio & Depth ratio & Pin rows\\
+\midrule
+10\% through 55\% & 312 & 0.2225 & 4.500 & 4\\
+60\%             & 91  & 0.2225 & 3.225 & 4\\
+65\% through 80\% & 558 & 0.2225 & 3.350 & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+Row 91 works at every true thermal weight between 57.5\% and 62.5\%, whatever the buyer thinks about the other two responses. All three designs share a width ratio. Even with full information, two designs would fail. At weights $(.8,.1,.1)$, $(.1,.8,.1)$ and $(.6,.1,.3)$ the original archive gives three pairwise disjoint sets of 190, 66 and 244 acceptable designs.
+
+\pic{chip_menu}
+\captext{A. With unrestricted widths, row 93 fills the gap between 312 and 558. Black segments allow arbitrary reporting error of two percentage points. B. Each line is the range represented by the tick nearest 60\%. Its centre is marked by a dot or a cross.}
+
+\subt{Why a finer scale can fail}
+With 12 equally spaced ticks including 10\% and 80\%, row 91 covers the cell containing 60\%. With 13 ticks the cell spans 59.583\% to 65.417\%. No single candidate works throughout. With 14 ticks row 100 suffices. Adding a tick moves the existing boundaries. Simply splitting an existing cell would preserve the guarantee.
+
+The minimum is 11 ticks. Every count of 14 or more works with free widths. Requiring a common width causes one more failure at 17 ticks. Three designs suffice in every feasible case.
+
+\topic{How much error can a menu absorb?}{chip-proof}
+An interval of possible reports differs from a rounding rule. Suppose the reported thermal weight can lie anywhere within $\rho$ of the true weight, with both in $[0.1,0.8]$. The maximum tolerable error depends on how many geometries and widths are available.
+
+\begin{center}
+\begin{tabular}{@{}lllr@{}}
+\toprule
+Width & Menu limit & One optimal sequence & Error (points)\\
+\midrule
+Free & Three & 312, 93, 558 & 2.077503\\
+Free & Unlimited & 312, 103, 85, 558 & 2.174214\\
+Common & Three & 312, 91, 558 & 1.938165\\
+Common & Unlimited & 312, 91, 82, 558 & 1.948278\\
+\bottomrule
+\end{tabular}
+\end{center}
+A common width cannot accommodate two points of arbitrary error. The five-point form can accommodate up to 2.5 points of rounding error because the supplier knows which true weights can produce each report. With unrestricted widths, a simple rule for two points of arbitrary error uses row 312 up to 57.8\%, row 93 through 62.7\% and row 558 above.
+
+\subt{From weighted decisions to intervals}
+At a given thermal weight $x$, the score gap to each competitor is linear in the remaining split. Its maximum occurs when either pressure or nonuniformity has weight $0.1$. For a candidate minus a competitor, denote the three differences by $d_R,d_P,d_T$. One boundary of the split requires
+\[
+ (d_R-d_T)x \le 0.05-0.1d_P-0.9d_T .
+\]
+The second exchanges $P$ and $T$. Intersect all such half-lines for a candidate to get its allowable interval. We include the original archive and all thermal cubics consistent with the 84 printed rounding intervals, normalising within each surface. The other two responses stay fixed. No additional flow simulations enter these bounds.
+
+\subt{A sharp limit}
+Shorten each interior end of each interval by $\rho$. The remaining intervals must cover every possible report. Drop contained intervals and order the rest by increasing left endpoint. Right endpoints now increase too. Each consecutive overlap before shortening must be at least $2\rho$. Skipping an interval can only reduce the overlap across that gap.
+
+With three designs, take the first and last intervals and choose the middle one to maximise its smaller overlap. With an unlimited menu, the tightest adjacent overlap fixes the limit. Taking the farthest reachable endpoint each time gives an attaining chain of just four designs. The calculation uses rational bounds for 73 thermal contrasts across 11 critical rows.
+
+\source{reanalysis/chip_menu.md}{Menus, rounding cells and sharp error bounds.}

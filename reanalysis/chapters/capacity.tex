@@ -1,0 +1,63 @@
+
+\topic{How much is a shared production line worth?}{capacity}
+A producer can commit three annual capacities now and wait until orders arrive to split each year's output between two products. The competing design fixes both lines separately today. Both must cover all six demands with probability at least 90\%. We minimise the sum of annual reserves above the point forecasts, with no inventory carried across years.
+
+\subt{The missing observation is a pairing}
+The cat and dog forecasts start from 2025. To estimate errors, match each to demographic series with similarly slowing trends. There are 277 rising and 128 falling three-year paths. Both sets have empirical frequencies. Nothing says which pairs of paths should occur together.
+
+\pic{capacity}
+\captext{A. Percentage saving over separate reserves for the same dependence assumption. One cat uses one unit. The three curves vary units per dog. B. Failure on at least one year for the optimised shared line with two units per dog, evaluated under two different pairing laws. Lines join calculated points.}
+
+\subt{The cost of assuming independence}
+Limit each pair's probability to $\kappa$ times its probability under independence. With two units per dog and $\kappa=1$, the shared line needs 88.648 million reserve units across three years, compared with 146.476 million for separate lines. At $\kappa=2$ it requires 98.425 million, still a saving of 33.72\%.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Pair cap & Year 1 & Year 2 & Year 3 & Shared total & Separate total\\
+\midrule
+1 & 26.423 & 28.919 & 33.307 & 88.648 & 146.476\\
+2 & 26.689 & 31.400 & 40.336 & 98.425 & 148.495\\
+5 & 28.906 & 35.868 & 46.512 & 111.286 & 148.495\\
+128 & 42.545 & 47.777 & 58.174 & 148.495 & 148.495\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{Annual shared reserves and three-year totals in millions. Increasing the cap from one to two adds about 9.78 million units. Year three absorbs 7.03 million of that increase.}
+
+The plan selected under independence can miss demand with probability 20.32\% under another pairing of exactly the same paths. Even an ideal shared line cannot save capacity if we allow every pairing. The magnitudes describe transferred forecast errors. The physical conversion factors are scenarios and the demographic series do not measure pet food sales.
+
+\topic{The last pairing bound that saves capacity}{capacity-cut}
+Fix a reserve vector $r$. Join a rising path $i$ to a falling path $j$ if their combined error exceeds $r$ in any year. Scale probability by $nm$, where $n=277$ and $m=128$. Each row supplies $m$, each column needs $n$ and a cell carries at most $\kappa$. For $\kappa\ge2$ the 90\% test is exactly
+\[
+ \min_{I,J}\{m|I|+n|J|+\kappa e(I,J)\}\ \le\ nm/10 ,
+\]
+where $e$ counts bad edges remaining after deleting rows $I$ and columns $J$.
+
+\subt{Why a partial flow suffices}
+The left side is the maximum flow through bad cells alone, by a minimum cut. Such a flow still needs to be completed to both marginal distributions. Return to probability units. A partial flow $x$ of mass at most $1/2$ can always be completed here. For row and column sets $A,B$ with fractions $a,b$, the residual network cuts require
+\[
+ x(A^c,B^c)\le 1-a-b+\kappa ab .
+\]
+If $a\ge1/\kappa$ the right side is at least $1-a$. The analogous bound holds for $b$. Otherwise the right side is at least $1-1/\kappa\ge1/2$. Hence any partial violation above 10\% can be trimmed to a still violating mass at most $1/2$ and completed.
+
+\subt{When the last saving disappears}
+Without a cell limit a feasible cut leaves an entirely good rectangle. The two annual maxima on this rectangle are positive at the retained sample sizes. They add to at most $r$ in every year. Thus separate lines match the optimum. Any strictly cheaper plan needs a cut leaving at least one bad cell. Its last admissible $\kappa$ is a ratio of remaining failure allowance to the count of such cells.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Units per dog & Rows & Columns & Cells & Last $\kappa$ & Saving there \\
+\midrule
+1 & 11 & 7 & 2 & $993/10$ & 0.921\%\\
+2 & 7 & 8 & 7 & $2168/35$ & 0.615\%\\
+4 & 2 & 11 & 2 & $1213/10$ & 0.329\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+With two units per dog, the remaining failure allowance is $3545.6-7(128)-8(277)=433.6$. Dividing it over seven cells gives $2168/35$. Each entry is feasible at equality. Any larger cap eliminates all savings for that conversion factor.
+
+\subt{Searching over all annual shapes}
+Only observed annual sums need be considered. Take any rectangle of first- and second-year thresholds. A cheaper plan must leave at most the incumbent total less the two lowest thresholds and one integer unit for the third year. Combine that third-year upper bound with the two highest thresholds. If even this optimistic triple fails, discard the rectangle. Otherwise subdivide it, or find the cheapest third year by bisection for a single pair. Running the search at the next possible cut ratio establishes that no cheaper plan remains.
+
+\source{reanalysis/capacity.md}{Error paths, integer search, cuts and annual decisions.}

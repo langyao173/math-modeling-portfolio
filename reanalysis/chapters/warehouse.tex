@@ -1,0 +1,37 @@
+\topic{When testing a losing rule is essential}{warehouse}
+Run FROZEN against RO-feat-learn on two distinct simulator seeds. In each round average the three cases per rule. If FROZEN wins twice, deploy FROZEN. If the results split, deploy RO-bma-static. If it loses twice, deploy RO-feat-static. The opponent can win both rounds without being deployed.
+
+\subt{Why this comparison?}
+FROZEN wins this contest on 25.3--42.0\% of the validation seeds across five duration mappings, and on 85.7--90.0\% of the test seeds. The contest helps identify which pool the warehouse resembles. The two comparisons cost 12 calls. Their worst average regret across the ten conditions is 0.010105. The earlier complete-round family gives 0.012065 even with a hard cap of 24.
+
+\pic{diagnostic_tests}
+\captext{A. Worst mean regret as the call limit increases. Static tests restrict the experimental menu to three rules. A fixed schedule cannot react to outcomes before the terminal decision. B. Each point averages five held seed blocks for one condition. Filled points mark the worst condition.}
+
+\subt{Spending the remaining calls}
+At a 24-call limit, a trial can include any two to five rules, with three calls per rule. It reports only their rank on a fresh common seed. The terminal choice can be any rule. Score its mean utility on the unused seeds and subtract it from the highest full-pool mean. Average over trial draws within each condition, then take the largest regret.
+
+An optimal strategy begins with the comparison above. If FROZEN wins, repeat it. Otherwise try four rules together. Allowing only prearranged schedules gives worst regret 0.006527. Adaptive pairs reach 0.006456 and flexible menus reach 0.005967. An optimal card uses only three rules for deployment. Removing any of the five from testing increases the optimum.
+
+\topic{Why the opening comparison is forced}{warehouse-proof}
+Suppose a trial history contains $t$ rankings. In each condition the 300 seeds are sampled without replacement. For each ranking $i$, let $C_i$ be its set of compatible seeds. We need the number of assignments of distinct seeds to the reports. It is
+\[
+ N=\sum_{\mathcal P}\prod_{B\in\mathcal P}
+ (-1)^{|B|-1}(|B|-1)!\left|\bigcap_{i\in B} C_i\right|,
+\]
+where $\mathcal P$ runs over set partitions of the report positions. To see the cancellation, sum the signs of permutations whose cycles require equal seed indices. Any repeated index admits a transposition reversing the sign. With distinct indices only the identity remains.
+
+\subt{A finite decision problem}
+Let $M$ be the highest full-pool mean. Let $T_j$ be the utility sum of rule $j$ and $S_j$ the sum of its sampled utilities over all compatible assignments. The contribution to expected regret if we deploy $j$ at this history is
+\[
+ L_j=\frac{N\{(300-t)M-T_j\}+S_j}{(300-t)(300)_t}.
+\]
+Here $(300)_t$ counts ordered draws of distinct seeds. The expression already includes the history probability. Reordering the same reports leaves it unchanged. There are 114,816 affordable multisets of reports.
+
+Fix condition weights. At each history compare the smallest weighted stopping contribution with the sum of child values for each affordable trial. The minimum at the root lower-bounds worst-condition regret for every policy.
+
+\subt{Matching bounds}
+Weights of approximately 0.129832, 0.521593 and 0.348575 on three conditions give a lower bound of 0.005967295. A mixture of three decision trees attains it. Under these weights the next best opening costs an extra 0.00003319. This strict gap forces the first comparison. The two possible second decisions also have strict gaps. Integer arithmetic on the archived decimal utilities verifies equality of the bounds.
+
+On five rotations of 60 held seed IDs, the worst fold-averaged regret is 0.008560 for the adaptive card and 0.008606 for pairs alone. Omitting a duration mapping instead gives worst omitted regret 0.013663 for the card and 0.012360 for fixed schedules. The choice of trial design depends on which change the warehouse expects.
+
+\source{shuwei2026-c-restocking/comparisons.md}{The 85-row decision card, integer solution and transfer results.}

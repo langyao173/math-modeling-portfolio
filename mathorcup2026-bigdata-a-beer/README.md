@@ -2,7 +2,7 @@
 
 **Competition:** 2026 MathorCup Mathematical Application Challenge — Big Data track, Problem A · entry MCB2600347
 
-**[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [All fourteen studies](../reanalysis/collection.pdf)
+**[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [Fair pairing, pp. 21–22](../reanalysis/decisions.pdf#page=21) · [All fourteen studies](../reanalysis/collection.pdf)
 
 **[Which two beers should a panel taste?](pairing.md)** · With equal inclusion probabilities, the learned pairing and 81 ratings reach 0.8308 on the remaining beers. A complete uniformly random pair uses 100 ratings and scores 0.8316. [Partner list](results/extension/pairing/partners_81.csv) · [Panel cards](results/extension/pairing/card_81.csv)
 

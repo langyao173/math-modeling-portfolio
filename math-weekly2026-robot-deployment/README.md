@@ -4,6 +4,8 @@
 
 [English research paper](paper/robot_deployment.pdf) · [Archived submission](paper/robot_deployment_zh.pdf) · [Model](extension/outage.py) · [Results](results/extension)
 
+[Preserving service, pp. 3–4](../reanalysis/decisions.pdf#page=3) · [All fourteen studies](../reanalysis/collection.pdf)
+
 What does it cost to retain at least 30% of each sector’s service target if any two suppliers stop supporting the installed fleet? **CNY 1.5248 million** in normal net present value. Public reception accounts for most of the cost of going from 20% to 30%. Emergency response drives the next increase to 40%. Each sector can also set its own guarantee.
 
 Download the [offline calculator](results/extension/procurement.html) and open it in a browser. Choose the outage count and seven service guarantees. The calculator prices the order, identifies the limiting suppliers, and exports site configurations to CSV. The outage lasts the full service life and all committed costs remain payable.

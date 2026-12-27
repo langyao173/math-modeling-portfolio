@@ -2,7 +2,7 @@
 
 **Competition:** 12th ShuWei Cup National College Student Mathematical Modeling Challenge, autumn 2026, Problem C · entry SWBMCM2639496
 
-**[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [All fourteen studies](../reanalysis/collection.pdf)
+**[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [Choosing the trial, pp. 27–28](../reanalysis/decisions.pdf#page=27) · [All fourteen studies](../reanalysis/collection.pdf)
 
 **[Which rules should a warehouse test?](comparisons.md)** · Under a hard cap of 24 calls, two useful trial rules can both be excluded from final deployment. The exact optimal first comparison cuts worst regret to 0.005967 with adaptive continuation. [Decision card](results/extension/comparisons/card.csv) · [Next comparison](extension/e15_next.py)
 

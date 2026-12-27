@@ -1,0 +1,171 @@
+
+\topic{Five questions when one answer may be wrong}{replies}
+A supplier asks a buyer about thermal preferences. A compiler asks whether a readout error exceeds a threshold. In both cases a second question can depend on the first reply. If one answer might be wrong, repeating each comparison three times costs up to six questions. Five suffice. When two questions are genuinely necessary with correct replies, five are necessary too.
+
+\subt{The precise claim}
+Fix a deterministic decision on a product of intervals, given by a finite tree of binary coordinate comparisons. Equality goes to the upper interval. Let $d\le 2$ be the minimum worst-case number of comparisons for correct replies. Keep the input fixed and allow an adversary to corrupt at most $e$ replies. The minimum worst-case question count to preserve the decision is
+\[
+ Q_e=\begin{cases}
+ 0 & d=0,\\
+ 2e+1 & d=1,\\
+ 3e+2 & d=2.
+ \end{cases}
+\]
+Ask the first question until one answer occurs $e+1$ times. It must be correct. If the minority occurred $m$ times, exactly $m$ errors have been spent. A second comparison needs at most $2(e-m)+1$ more. The total is at most $3e+2-m$.
+
+\subt{Why no other protocol can save another question}
+Two inputs requiring different decisions can agree on a transcript for $2e$ questions. When their true answers differ, charge an error to either input with allowance left. The two allowances cover all disagreements.
+
+For three different required decisions, answer by majority among three corresponding inputs. Charge at most one error each time. If nobody has exceeded the allowance after $3e+1$ questions, the answer is ambiguous. Otherwise let $t$ be the first time an input reaches $e+1$ errors. The other two have spent at most $t-e-1$ errors in total. Their remaining allowances sum to at least $3e+1-t$. They can agree through question $3e+1$.
+
+Even two possible outputs can force the same depth. If one comparison cannot separate the two classes, there are $x,z$ in one class and $y$ in the other, with $y$ coordinatewise between $x$ and $z$. Otherwise both classes contain every box spanned by two of their points. Recombining coordinates shows they are boxes, and two boxes partitioning the domain admit a single separating comparison. A coordinate comparison cannot single out the middle input $y$. Majority replies therefore keep $y$ and at least one endpoint possible by the same count.
+
+\topic{How many answers must be collected in advance?}{fixed-replies}
+Call a cut essential if crossing it, with all other coordinates fixed, can change the decision. If the questions are written in advance, each distinct essential coordinate and threshold must occur at least $2e+1$ times. Otherwise two points just across that boundary yield answer strings differing in at most $2e$ places. Both can lead to the same corrupted string. Taking a majority at each essential cut attains the bound.
+
+\subt{Two errors of different kinds}
+With a common width, the four-design cooling rule tolerates a report differing from the true thermal weight by up to 1.948278 percentage points. Once that number is reported, the comparison replies themselves may be corrupted. The rule uses three essential thresholds. Protecting against one wrong answer costs nine prewritten questions or five adaptive questions.
+
+For this application the lower bound even allows a different design if it meets the tolerance. Each design covers an interval of reports. Start at the left end and mark a point just beyond the farthest endpoint reachable from it. Repeat with steps small enough to cross no additional boundary. A minimum cover of four intervals gives four points, no two covered by any one design. Any three force the majority lower bound.
+
+\subt{Preserving the compiler's chosen route}
+On HS4, map 1345, use rank 1 only when wires 2 and 6 are both high, and rank 6 otherwise. The input with both readings high is coordinatewise between two inputs with just one high reading each. Two possible outputs still require five questions when one reply may be wrong.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Clean depth & Essential cuts & Programs and maps & Adaptive & Fixed \\
+\midrule
+0 & 0 & 28 & 0 & 0 \\
+1 & 1 & 12 & 3 & 3 \\
+2 & 2 & 87 & 5 & 6 \\
+2 & 3 & 137 & 5 & 9 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{Last two columns give worst-case questions with one error. Among the 224 depth-two rules, 107 use only two distinct output ranks. Ties in the original worst loss favour the shallower rule.}
+
+Across 264 separate problems the counts sum to 1,156 adaptive questions or 1,791 prewritten questions. Each problem receives its own error allowance. The requirement here is to preserve the chosen rank on every input. The next four pages allow any route meeting the same loss limit.
+
+\source{reanalysis/reliable_answers.md}{Interactive questions, proofs and all 268 policies.}
+
+\topic{What can one truthful answer buy?}{one-truth}
+A compiler can tolerate a change of route provided it still meets a loss target. It now has only two questions, and either answer may be wrong. The first reply may even send the compiler to the wrong wire for its next reading. Can asking both questions still help?
+
+\subt{A necessary number of actions}
+Consider any deterministic policy with $q$ binary questions and at most $q-1$ false replies. Complete early stops to length $q$ by asking questions whose answers are ignored. Fix an input and start at the root. At each node give the opposite of the truthful answer. This produces the only impossible transcript. Every other transcript contains at least one truthful answer and can occur.
+
+If two transcripts give the same action, every input can produce at least one of them. This action would work everywhere at the claimed loss. We could simply take it without asking any questions.
+
+\begin{center}
+\textbf{A strict improvement needs at least $2^q$ different actions.}
+\end{center}
+The argument gives a way to construct a policy. For each transcript, all inputs on which its action would fail must lie in the set producing that transcript when every answer is false. This condition is also sufficient.
+
+\subt{A family attaining the bound}
+An unknown point $x$ lies in $[0,1]^q$. Choose a corner $a\in\{0,1\}^q$ to minimise $\sum_j|x_j-a_j|$. Subtract the cost of the nearest corner to obtain regret. For any $e$ between zero and $q$, the smallest worst regret with $q$ binary questions and up to $e$ incorrect replies is exactly $e$.
+
+Ask once per coordinate whether it is below $1/2$. Choose the nearest endpoint indicated by each reply. Every wrong reply adds at most one. For a lower bound, restrict the inputs to the corners themselves. Each corner permits exactly
+\[
+ V(q,e)=\sum_{i=0}^e \binom{q}{i}
+\]
+transcripts. Even when the questions adapt, two error patterns differ in their answers at the first position where the flips differ. There are $2^q$ corners and just as many possible transcripts. At least one transcript must therefore be possible for $V(q,e)$ or more corners. For $e>0$, a ball of Hamming radius $e-1$ around the chosen corner contains too few of them.
+
+With $e=q-1$ the best constant loses $q$ while this rule loses $q-1$. It uses exactly the required number of actions.
+
+\subt{Why the cooling example behaves differently}
+Each cooling design is safe on an interval of a single report. A transcript accepting the low end in one question and the high end in the other needs a design safe at both extremes. Such a design would work without questions. This rules out any gain from two threshold comparisons of that report with one possible false reply.
+
+\source{reanalysis/one_truth.md}{Transcript argument and examples.}
+
+\topic{Two unreliable readings on a continuous box}{one-truth-price}
+Consider the same 264 simulated pools as on page~\pageref{calibration}. The two questions must use coordinate thresholds. The compiler is free to choose any route for each pair of replies. Only one reply is guaranteed to be true.
+
+\subt{Price a single cut without a grid}
+Let $C_w(i,j)$ be the best worst loss using route $i$ below a cut on wire $w$ and $j$ at or above. Normalise the axis to $[0,1]$. Fix a rival and an extreme setting of all other errors. The loss against that rival is a line. For a cut at $t$, take all left-route losses at zero and all right-route losses at one. The remaining constraints come from rising lines $a+ut$ for $i$ and falling lines $c-vt$ for $j$, with $u,v>0$.
+
+Each pair imposes $R\ge(av+cu)/(u+v)$ on the common loss limit. The falling line requires $t\ge(c-R)/v$ and the rising one requires $t\le(R-a)/u$. Thus the maximum of the endpoint and pair bounds is sufficient as well. The same argument for groups $L,H$ of routes on the two sides gives
+\[
+ C_w(L,H)=\max_{i\in L,\,j\in H} C_w(i,j).
+\]
+
+\subt{Why a later cut must cover a whole half of the box}
+A route at any leaf must work wherever \emph{one} comparison on its path is answered truthfully. The remaining replies can all be false. Therefore every descendant on the low side of a cut must work on the entire low half, and likewise for the high side. Conversely, every possible transcript has at least one such comparison.
+
+For four distinct leaves $a,b,c,d$ in order, split $\{a,b\}$ from $\{c,d\}$ at the root. Then separate $a,b$ and $c,d$ on their own wires. If both questions must be written in advance, use a common second cut separating $\{a,c\}$ from $\{b,d\}$. Take the largest node cost, then minimise over the four routes and wire choices.
+
+\subt{A policy on HS4, map 1352}
+Ask first whether the error of wire 0 is below 3.454671\%. The second comparison and the ranks depend on that reply.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+First answer & Next wire & Cut & Below & At or above\\
+\midrule
+Below & 5 & 2.942186\% & 6 & 11\\
+At or above & 2 & 4.237841\% & 4 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The worst loss falls from 16.2570 percentage points with a constant route to 15.9860 with prewritten questions and 15.4448 with the policy above. The table rounds the cuts. Every released policy also records the loss computed directly on each union of two half-boxes.
+
+\source{lxb-noise-adaptive-quantum-compiler/extension/e22_one_truth.py}{Continuous comparison costs and all four-route assignments.}
+
+\topic{More time or more errors?}{many-answers}
+With two questions and at most one error, four pools improve on a constant route using prewritten questions. Ten improve with adaptive questions. The mean gain for adaptive questions over all 264 pools is only 0.010668 percentage points. The largest individual gain is 0.812232.
+
+\subt{Increase the allowed errors}
+Across these ten pools there are 41 four-route sets giving a strict improvement. Within every pool, any two successful sets have a route in common. A third question with a second possible error would require two disjoint successful sets. Each child of the root must handle the whole box whenever at least one of the last two answers is correct. Thus no pool improves with three questions and only one guaranteed truth. The obstruction persists for every larger tree with just one guaranteed truth.
+
+\pic{one_truth}
+\captext{A. Continuous threshold choices. Each mark compares against the best constant for that pool. B. On a panel of available cuts, keep the error allowance at one. The target is the original worst loss with two truthful adaptive questions, to within $10^{-8}$ in probability. Any route meeting the target is acceptable.}
+
+\subt{Keep the error allowance at one}
+For B, take the cuts used by the one- and two-question truthful solutions. Add those of the adaptive pair allowing one error when that pair helps. These panels give 2,973 cells in total. A cell contains every input giving the same truthful answers to its panel.
+
+Let $A,B$ hold the cells still possible with zero and one error spent respectively. If $T$ is the set giving the received answer truthfully, the new state is
+\[
+ (A\cap T,\ (B\cap T)\cup(A\setminus T)).
+\]
+At the last step minimise worst loss on the union. Work backwards, choosing each test to minimise the worse continuation. Seven panels gain from a fourth question. None of those seven reaches its target before the fifth.
+
+\source{lxb-noise-adaptive-quantum-compiler/extension/use_panel.py}{Run a decision using the released thresholds and trees.}
+
+\topic{When repetition wastes a question}{multiplicities}
+The preceding panels allow a different route whenever it meets the same target. For any error allowance $e$, the minimum numbers of questions on these panels are
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Pools & Adaptive & Prewritten & Prewritten with one error\\
+\midrule
+28 & 0 & 0 & 0\\
+12 & $2e+1$ & $2e+1$ & 3\\
+88 & $3e+2$ & $4e+2$ & 6\\
+2 & $3e+2$ & $5e+3$ & 8\\
+134 & $3e+2$ & $6e+3$ & 9\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subt{The lower bounds survive overlapping choices}
+Two cells are incompatible if no retained route meets the target on both. On each of the last 224 panels there are three cells $x,y,z$ with $y$ incompatible with each endpoint. No test singles out $y$. Majority replies keep $y$ possible, so the argument on page~\pageref{replies} applies. The same policy for truthful answers can still be protected. The adaptive total with one error stays at 1,156.
+
+For Toffoli 1349 take the patterns 0000, 0011 and 1011 with zero for a reading below its cut. The available ranks are $\{1\},\{3\}$ and $\{1,10\}$ respectively. Every test agrees with at least one endpoint at the middle pattern.
+
+For prewritten questions let $m_j$ be the copies of test $j$. For every incompatible pair the copies on tests distinguishing that pair must sum to at least $2e+1$. Otherwise the two true strings could be changed to the same reply. On 262 panels we find $k$ disjoint sets of distinguishing tests and a matching clean list of $k$ questions. Repeating each $2e+1$ times is optimal there.
+
+\subt{Two exceptions}
+For Toffoli 1349 the following five distinguishing sets, with the first counted twice, give a stronger lower bound. The indices refer to the four tests in the published order.
+\[
+ \{1\},\quad \{1\},\quad \{2,3\},\quad \{2,4\},\quad \{3,4\}.
+\]
+No test occurs more than twice. Thus $\sum m_j\ge\lceil5(2e+1)/2\rceil=5e+3$. Take $(2e+1,e+1,e+1,e)$ copies. For Cat 1359 the five sets
+\[
+ \{1,2\},\quad\{1,3,7\},\quad\{3,4,5,6\},\quad\{4,5,7\},\quad\{2,6\}
+\]
+give the same bound. Take $(e+1,e+1,0,0,e+1,e,e)$.
+
+Write each list as $m=a+eb$. The three positions marked by $a$ suffice without errors. If two possible cells differ there, they differ in just one such position $j$ with $b_j=1$. A second difference on any positive $b$ would put the strings more than $2e$ apart. Comparing every cell to one of that pair fixes all other positive positions. For both panels these positions suffice to find a common route for every possible answer pattern.
+
+With one error, substitution saves three prewritten comparisons on Adder 1348 and one on each of the two exceptions. The total falls from 1,791 to 1,786.
+
+\source{reanalysis/one_truth.md}{All distinguishing sets, upper bounds and decoders for arbitrary error allowances.}

@@ -2,7 +2,7 @@
 
 **Competition:** 16th APMCM Asia-Pacific Mathematical Contest in Modeling (Chinese track), 2026, Problem B · entry apmcm26202913
 
-**[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [All fourteen studies](../reanalysis/collection.pdf)
+**[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [A three-design menu, pp. 19–20](../reanalysis/decisions.pdf#page=19) · [All fourteen studies](../reanalysis/collection.pdf)
 
 **[One question for thermal design](../reanalysis/chip_menu.md)** · Three geometries with a common width cover every admissible preference if the buyer reports the thermal weight to the nearest five percentage points. A form with 12 ticks works, 13 fails even with all 891 geometries and 14 works again.
 

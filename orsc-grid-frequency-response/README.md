@@ -4,6 +4,8 @@
 
 [Research paper](paper/grid_frequency.pdf) · [Archived submission](paper/grid_frequency_zh.pdf) · [Controller](extension/feedback.py) · [Periods](results/extension/by_period.csv) · [Totals](results/extension/overall.csv)
 
+[Actuator availability, pp. 14–15](../reanalysis/decisions.pdf#page=14) · [All fourteen studies](../reanalysis/collection.pdf)
+
 **[When must a storage controller be available?](availability.md)** A forecast across the clock hour reduces violations from 4,780 to 3,127 minutes. Even with access restricted to 30 minutes, a start chosen on history beats a physical lower bound for a window starting on the hour at all three simulated gains.
 
 How much of an hourly storage plan should survive the next minute’s frequency reading? In four successive 90-day periods, both German series and the French series always select 75% plan weight. The British series always selects 25%. The choice uses past performance. Forecast and physical constraints then modify the blend, so these weights differ from the realised shares of dispatch.

@@ -1,0 +1,43 @@
+\topic{A score chosen before the next list arrives}{corridor}
+Two consecutive score updates must preserve their respective review lists. Keep scores outside a stable-flow group fixed. Within the group, count every change of more than one percentage point from the preceding score as an exception. The first update can influence both counts, yet it has to be issued before the second group is known.
+
+\subt{Which options are worth preserving?}
+Fixed scores restrict the first cutoff to $[l,h]$. Temporarily give each account a separate cutoff. Its rank allows $[l+\delta,1]$ on the review list and $[0,h]$ elsewhere, with separation $\delta=10^{-9}$. Intersect with the preceding score plus or minus $r=0.01$. If the intersection is empty, pay one unavoidable exception and restore the rank interval. An immovable score is a singleton. Call the result $[L,H]$.
+
+At future cutoff $z$, a first score $x$ can keep a gated successor on the list within the radius if $x\ge z+\delta-r$. Off the list it needs $x\le z+r$. An additional first exception could save at most one second exception because each row has at most one successor.
+
+For a forecast band $[A,B]$ impose the hardest \emph{attainable} requirement on each side. For the top list this means $x\ge\min(H,B+\delta-r)$ whenever $H\ge A+\delta-r$. Off the list require $x\le\max(L,A+r)$ whenever $L\le B+r$. If the remaining intervals admit a common first cutoff, we have attained the individual lower bound for every future cutoff in the band. When the band contains the full range allowed by second fixed scores, minimising over that range therefore matches joint hindsight.
+
+\subt{An exploratory comparison on Strong S}
+To predict the drift of the cutoff in one development fold, take the midpoint of the range of shifts in the other two. For the historical group use all three development folds. A half-width of 0.50 percentage points covered the entire next range in all eight cases across both models. The histories were previously examined.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+First decision & Scores changed & Total movement (pp) & Exceptions\\
+\midrule
+Current batch only & 0 & 0 & 49\\
+Protect both sides & 347 & 295.66 & 40\\
+Learn the direction & 26 & 16.09 & 40\\
+See the next batch & 9 & 2.01 & 40\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{Three development folds, 6,411 first updates. Changes and absolute movement are relative to the first row. The last row holds the first cutoff and first minimum fixed. The historical Strong S count falls from 22 to 21 with ten directional changes. The reference model already achieves both minima.}
+\source{fintechathon2026-credit-score-stability/corridor.md}{E10--E12. Only aggregate outcomes are public.}
+
+\topic{What does protection on both sides buy?}{exposure}
+In completed calibration folds, compare lowering first scores alone and raising them alone. Retain directions that reduced the total number of exceptions. On Strong S this favours lowering. Applying that rule to the forecast band saved 321 changes in the three development folds, while leaving the same 40 exceptions. The agreement hides a difference in the kinds of future lists that would defeat the decision.
+
+\pic{score_intervals}
+\captext{Strong S development folds. A varies the forecast half-width up to one percentage point less half the separation. B fixes the half-width at 0.50 points and varies the total exposure cap. All decisions use the same current cutoff in each fold.}
+
+\subt{A promise can be at risk on only one interval}
+Suppose future assignments can independently put each account on either side or leave it out. At cutoff $z$, a lost opportunity for the top list occurs when
+$x+r-\delta<z\le H+r-\delta$. For the other side it occurs when $L-r\le z<x-r$. Intersect with the forecast band. A width at most $2r-\delta$ leaves at most one vulnerable interval per row. Their peak overlap equals the worst excess at a fixed cutoff in this stress experiment. It bounds excess on a real list whose cutoff may be chosen within the band.
+
+Moving a first score towards protection shortens its interval from one end. To allow $k$ exposures, send $k$ units of flow along ordered interval endpoints. A shortcut retains part of an interval, saving the corresponding movement. All choices for an account share one unit of capacity. Reward an untouched score separately if minimising the number of changes first. A sweep over flow values gives both curves in B.
+
+\subt{Two decisions under the same stress allowance}
+At a total cap of 20, minimising changed rows gives 278 changes and 250.85 percentage points of movement. Minimising movement gives 324 changes and 246.17 points. These decisions yield 40 and 42 exceptions on the observed histories. The directional rule leaves a much larger worst-case exposure of 239. These comparisons concern the stability of a score, with no outcomes used to assess predictive quality.
+\source{fintechathon2026-credit-score-stability/extension/e11_example.py}{Public example with 2,084 movement choices.}

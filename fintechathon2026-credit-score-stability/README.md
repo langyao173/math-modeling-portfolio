@@ -2,7 +2,7 @@
 
 **Competition:** 2026 FinTechathon — Shenzhen International Fintech Competition, data-analysis track, Task 1 · entry 043
 
-**[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [All fourteen studies](../reanalysis/collection.pdf)
+**[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [The next cutoff, pp. 9–10](../reanalysis/decisions.pdf#page=9) · [All fourteen studies](../reanalysis/collection.pdf)
 
 **Earlier editions.** [`paper/043_report_extended_zh.pdf`](paper/043_report_extended_zh.pdf) — the extended edition: the submitted document, unchanged (Part I, in Chinese), followed by the post-competition extensions written up in English as Part II (pages E-1 to E-3). The file as submitted, `package/043-赛题1.pdf`, is kept as handed in.
 

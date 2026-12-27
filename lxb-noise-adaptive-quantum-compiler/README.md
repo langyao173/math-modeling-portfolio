@@ -2,7 +2,7 @@
 
 **Competition:** Noise-adaptive quantum compilation challenge, 2026 — organisers' framework by SpinQ Technology (MIT)
 
-**[English research paper](report/study_en.pdf)** · [Source](report/study_en.tex) · [All fourteen studies](../reanalysis/collection.pdf)
+**[English research paper](report/study_en.pdf)** · [Source](report/study_en.tex) · [Two alarms, pp. 29–31](../reanalysis/decisions.pdf#page=29) · [Unreliable replies, pp. 37–42](../reanalysis/decisions.pdf#page=37) · [All fourteen studies](../reanalysis/collection.pdf)
 
 **Earlier editions.** [`report/report_extended.pdf`](report/report_extended.pdf) — the extended edition: the submitted document, unchanged (Part I), followed by the post-competition extensions written up as Part II (pages E-1 to E-5). The file as submitted, `report/report.pdf`, is kept as handed in.
 

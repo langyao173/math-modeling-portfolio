@@ -1,12 +1,14 @@
 # Mathematical modelling portfolio
 
-**[Complete English collection, 96 pages](reanalysis/collection.pdf)** · [Research overview, 23 pages](reanalysis/studies.pdf) · [Methods and calculations](reanalysis/README.md)
+**[Decisions under changing constraints, 42 pages](reanalysis/decisions.pdf)** · [Complete English collection, 138 pages](reanalysis/collection.pdf) · [Methods, data and code](reanalysis/README.md)
 
 Competition projects by **langyao173** and collaborators, University of Southampton / Jiangxi University of Finance and Economics. There are **14 studies in 13 project folders**. The two MathorCup rounds share a directory. Each folder distinguishes the competition submission from later work.
 
 ## Decisions under changing constraints
 
-A choice can be optimal at each budget and impossible to maintain across budgets. The studies below ask how much can be decided early and how much must wait for new information.
+A choice can be optimal at each budget and impossible to maintain across budgets. The follow-up studies ask what to decide early and what to leave open. In the [new volume](reanalysis/decisions.pdf), an introduction on complementary measurements leads to four questions. Which promises can last as resources change? When should a decision be made? What is worth measuring? How much flexibility should be kept until demand is known?
+
+The [chapter guide](reanalysis/README.md#decisions-under-changing-constraints) links each result to its underlying tables. The [full collection](reanalysis/collection.pdf) gives each project two page ranges, one for the earlier English paper and one for its follow-up.
 
 | Study | Decision | Result |
 |---|---|---|
@@ -17,7 +19,7 @@ A choice can be optimal at each budget and impossible to maintain across budgets
 | [Score stability](fintechathon2026-credit-score-stability/corridor.md) | Preserve the next review list before seeing it | A band for the future cutoff matches the Strong S hindsight minimum of 40 exceptions across three folds. Learning which side to protect changes 26 first scores instead of 347 on these histories. |
 | [Grid response](orsc-grid-frequency-response/availability.md) | Choose which half hour can use the actuator | At gain 14 the historical choice incurs 4,399 violations. A window starting on the hour forces at least 5,473 even with foresight. |
 | [Forecast timing](reanalysis/early_result.md) | Settle one match before the other forecasts on its date are due | On fixed expert boards, the best choices are Colombia vs Japan, Cameroon vs Serbia and Canada vs Qatar. A local covariance calculation explains why the other matches matter. |
-| [Chip cooling](reanalysis/chip_menu.md) | Ask only the thermal weight | Three geometries with one width ratio suffice on a scale of 12 or 14 ticks. With 13 ticks even 891 geometries fail. |
+| [Chip cooling](reanalysis/chip_menu.md) | Ask only the thermal weight | Three geometries with one width ratio suffice on a scale of 12 or 14 ticks. With 13 ticks, no single geometry among 891 works throughout the cell containing 60%. |
 | [Sensory panels](mathorcup2026-bigdata-a-beer/pairing.md) | Give every beer an equal chance of being tasted | With a learned partner and 81 ratings, average error on untouched beers is 0.8308. Two beers chosen uniformly with 100 ratings score 0.8316. |
 | [Laboratory screening](mathorcup2026-bigdata-a-beer/second_round/partitions.md) | Choose one assay before the styles are grouped | Across all 1,362,350 partitions, eugenol gives the highest mean. Six options are necessary to guarantee five expected detections, seven to maximise that floor. [Kit inventory](mathorcup2026-bigdata-a-beer/second_round/stock.md) |
 | [Warehouse pilots](shuwei2026-c-restocking/comparisons.md) | Select comparisons under a hard cap of 24 calls | An optimal card tests five rules and deploys only three. Worst regret drops from 0.012065 to 0.005967. [Next comparison](shuwei2026-c-restocking/extension/e15_next.py) |
@@ -45,7 +47,7 @@ The [three-page afterword](reanalysis/common_prices.pdf) derives a sharp bound f
 
 [Calculation](reanalysis/common_prices.py) · [Dispatch pairs](reanalysis/results/dispatch_pairs_any_price.csv) · [All 44 credit decisions](reanalysis/results/common_prices.csv)
 
-## Three new studies · December 2026
+## Three competition papers added in December 2026
 
 ### [Robot procurement after supplier failure](math-weekly2026-robot-deployment) · Math Weekly, undergraduate Second Prize
 
@@ -69,7 +71,7 @@ A separability argument reduces the citywide choice to 210 intervals across seve
 
 ![Absolute inputs, time outside the frequency band and paired reductions at the reference gain](orsc-grid-frequency-response/figures/extension/effort.png)
 
-## New results from eleven earlier studies
+## Eleven earlier studies and their English editions
 
 Each English paper explains the original competition model and presents the subsequent research. The [collection](reanalysis/collection.pdf) includes the three papers above and all eleven below. The archive links preserve the earlier editions in their original languages.
 
@@ -89,7 +91,16 @@ Each English paper explains the original competition model and presents the subs
 
 ## Run an experiment
 
-From the portfolio root, the first command computes the results in the afterword using only the Python standard library. The remaining commands estimate trend weights on held-out series and construct daily World Cup forecasts from archived probabilities.
+Try two decisions from the repository root with the Python standard library.
+
+~~~sh
+python shuwei2026-c-restocking/extension/e15_next.py 30
+python lxb-noise-adaptive-quantum-compiler/extension/use_panel.py 1352 qasmbench_hs4_n4 --questions 2
+~~~
+
+The warehouse result `30` means rule 3 beat rule 0 in the first trial. The next comparison uses rules 0, 1, 3 and 4. In the compiler example enter `0` then `1` to select route 11. The two questions may include one false reply.
+
+The following commands compute the common-price afterword, estimate trends on held-out series and construct daily World Cup forecasts. The [earlier overview](reanalysis/studies.pdf) covers those results.
 
 ```sh
 python reanalysis/common_prices.py

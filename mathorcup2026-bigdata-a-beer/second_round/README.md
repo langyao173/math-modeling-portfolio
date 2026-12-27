@@ -4,6 +4,8 @@
 
 [English research paper](paper/beer_warnings.pdf) · [Archived submission](paper/beer_warnings_zh.pdf) · [First round](../README.md) · [Review code](extension/review_budget.py) · [Original and rerun results](results/extension)
 
+[Stock and style partitions, pp. 23–26](../../reanalysis/decisions.pdf#page=23) · [All fourteen studies](../../reanalysis/collection.pdf)
+
 A laboratory can review ten beers in a batch of 50. After 23 routine measurements per beer it has 25 more individual tests to allocate. Which sample and which assay should come next? We estimate the expected change in detections across the entire review list. A likely outlier may keep its place regardless of the result, while one informative test near the cutoff can change who gets a review.
 
 **[Every whole-style partition](partitions.md)** · There are 1,362,350 ways to split 22 whole styles into five equal batches. Across this archive the highest mean comes from eugenol alone, with 13.97 detections versus 13.04 for sequential test selection. A lottery over six assay types is necessary and sufficient to guarantee five expected detections on every partition under the one-assay rule.

@@ -2,7 +2,7 @@
 
 **Competition:** 1st Quantum Computing Application Scenario Challenge, university track, 2026 · entry *Operations Research Center* (LZJS0013)
 
-**[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [All fourteen studies](../reanalysis/collection.pdf)
+**[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [Seat commitments, pp. 7–8](../reanalysis/decisions.pdf#page=7) · [All fourteen studies](../reanalysis/collection.pdf)
 
 **Earlier editions.** [`paper/QPool_report_zh_extended.pdf`](paper/QPool_report_zh_extended.pdf) — the extended edition: the submitted document, unchanged (Part I, in Chinese), followed by the post-competition extensions written up in English as Part II (pages E-1 to E-3). The file as submitted, `paper/QPool_report_zh.pdf`, is kept as handed in.
 

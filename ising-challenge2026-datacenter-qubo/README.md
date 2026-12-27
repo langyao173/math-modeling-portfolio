@@ -2,7 +2,7 @@
 
 **Competition:** Ising Intelligent Computing Future Challenge, 2026, energy-scheduling track · entry YX2600013
 
-**[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [All fourteen studies](../reanalysis/collection.pdf)
+**[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [Changes to the schedule, pp. 5–6](../reanalysis/decisions.pdf#page=5) · [All fourteen studies](../reanalysis/collection.pdf)
 
 **How much advance notice does rescheduling require?** Across the full feasible range, a change in the power cap of up to 4.416 W requires at most **99** revised job assignments within the one-cent tolerance. At 4.417 W the sharp guarantee becomes **100**, even though each of the two critical moves can be planned separately with 99. [Proof and schedules](transfers.md#9-the-exact-revision-limit-when-the-next-cap-is-unknown) · [Command-line dispatch](extension/e15_ramps.py) · [Reduced path](results/extension/e17_sweep.csv)
 

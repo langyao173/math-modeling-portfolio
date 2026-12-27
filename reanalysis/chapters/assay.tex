@@ -1,0 +1,86 @@
+\topic{A spare or a wider catalogue?}{assay}
+A laboratory has 23 routine measurements and 47 optional assays. A beer can receive at most three additional requests. Before any results come back, the laboratory has to choose which kits to keep. Suppose a kit covers the whole batch and any one kit can be lost before testing starts.
+
+\subt{Six kits can outperform forty-seven}
+Stock two kits each of cis-3-hexenol, E,E-2,4-decadienal and eugenol. After a loss, the laboratory still retains at least 74.34\% of the available information at each of the three stopping depths across 30 fitted binary models. With one kit of each of the 47 types, losing eugenol in one fit leaves just 39.21\%. These percentages measure separation of conditional response distributions.
+
+\pic{assay_stock}
+\captext{A. For each stock limit we maximise the smallest retained fraction over fits, stopping depths and, on the solid line, any one failed kit. B. Six most consequential losses with one copy of each type. The denominator always uses the intact full catalogue.}
+
+\subt{When does the extra unit help?}
+Four types can already attain the 39.21\% limit for stocks without spares. Adding gamma-nonalactone to the three above gives an intact ratio of 81.46\%, also optimal for four types. Each has a complete column in the historical data.
+
+At five units, an optimally placed spare for eugenol raises the worst ratio to 52.18\%. From six through eighteen units, an optimal plan always consists of two copies of every selected type, leaving one unit unused at odd budgets. Fourteen units suffice for 92.17\%. Eighteen reach the same 97.23\% limit as an intact, unrestricted catalogue.
+
+This pattern comes from a finite search. When a fit would fail after losing a type, either buy a spare or complete a qualifying triple that excludes it. Branching on these choices rules out any improvement at the next odd budget. Different kit prices or failures affecting every copy of a type would change the problem.
+
+\topic{An assay order for any stopping depth}{assay-law}
+Collapse the five sensory flags into a binary label $H$. Fit a Gaussian model to rank-transformed measurements with a common covariance for both classes. Condition on routine results and subtract the conditional mean under $H=0$. The extra measurements now have distribution $N(Hd,S)$. The contrast $d$ and residual covariance $S$ are the same for every beer in the batch.
+
+For a set $A$ define its squared separation $I(A)=d_A^\top S_{AA}^{-1}d_A$ and the best attainable value $M_r$ for $r$ measurements. For an order with successive prefixes $A_1,A_2,A_3$, the guarantee is
+\[
+ \rho=\min_{1\le r\le 3} I(A_r)/M_r.
+\]
+We choose the stock before learning the fit. We can reorder the available assays once the fit and any damage are known. If even the order must be frozen, the best common ratio falls to 51.78\%.
+
+\subt{What can the laboratory do with this fraction?}
+A laboratory using that order can simulate any adaptive sequence of up to three tests in an experiment with conditional contrast $\sqrt{\rho}\,d$ and the same covariance. It need not know when testing stops. This statement assumes complete returns and equal request costs.
+
+Regress each new measurement on its predecessors under the null. Let the resulting innovation have mean $H\delta$ and variance $v$. Multiplying by $\delta/v$ gives a Gaussian increment with variance $\delta^2/v$ and mean $H\delta^2/v$. Block elimination gives exactly this variance as the increase in $I$. At zero contrast draw the innovation independently.
+
+The order thus observes a Brownian motion with drift $H$ at times $I(A_r)$. At step $r$ the simulated policy needs a point at time at most $\rho M_r\le I(A_r)$. Sample it between the adjacent known points by a Brownian bridge. Conditional on the two endpoints its law is independent of $H$. Keep all sampled points for subsequent steps. The desired innovation follows by reversing the scaling.
+
+At a binding depth any larger factor would allow a fixed subset with strictly lower optimal binary testing error under equal prior probabilities. A random transformation of the actual prefix cannot attain that lower error. The bound is sharp.
+
+\subt{How often is there no loss at all?}
+Among 97,290 possible orders, a single order reaches all three maxima within 23 of 30 fits, or 20 of 27 distinct training sets. This modelling result leaves a separate question. How often does the laboratory actually find a flagged beer?
+
+\source{mathorcup2026-bigdata-a-beer/second_round/stock.md}{Conditional laws, inventory search and review records.}
+
+\topic{Every way to group 22 styles}{assay-partitions}
+Over three partitions of whole beer styles, updating the choice of both sample and assay after every result found 16.67 sensory flags on average. How representative are those groupings? We can answer exactly on the archived beers.
+
+\subt{A census of partitions}
+Of 2,805 subsets of styles with exactly 50 beers, only two cannot be part of a complete five-way partition. Pick a remaining style and enumerate the possible batches containing it. Removing that batch and repeating counts each partition once, since exactly one of its batches contains the chosen style.
+
+There are 1,362,350 partitions. For each of the 2,803 usable batches the other 200 training beers are always the same. We can fit once and add five batch scores for each partition. Multiplicities range from 33 to 87,264. Weighting each batch equally would change the experiment.
+
+\pic{partition_games}
+\captext{A. Detections among 50 reviews of the 250 beers. Each grouping keeps styles together. B. A distribution over assays is chosen before grouping. One assay is drawn after the grouping is fixed, then used throughout. The vertical axis averages partitions equally.}
+
+\subt{The ranking changes}
+At 25 requests per batch, the sequential method averages 13.041 detections. Selecting a single assay per plate of five averages 12.930. Using only eugenol on distinct beers averages 13.972, the largest mean among the 47 single-assay policies. At 15 requests eugenol already gives 13.755. All use the same descriptor model and ten review slots per batch.
+
+Eugenol at 25 beats the sequential policy on 805,939 partitions, ties on 254,059 and loses on 302,352. The assay emerged from screening the same 250 beers. Enumerating the partitions settles sensitivity to grouping. It does not provide an independent test on new beers.
+
+\topic{Six options for a five-hit floor}{assay-lottery}
+Suppose the laboratory will order only one assay type for the five batches. It can choose a lottery before learning the grouping. The grouping can take account of this lottery but must be fixed before the laboratory draws. How high can the expected number of detections be kept in every grouping?
+
+\subt{Mean performance and protection}
+Write $A_{sj}$ for the integer count under partition $s$ and assay $j$ and $m_j$ for the mean over partitions. For a desired floor $g$, maximise $m^\top x$ subject to $Ax\ge g\mathbf1$ and $x$ a probability vector. Every fixed assay uses exactly 25 requests per batch.
+
+\begin{center}
+\begin{tabular}{@{}rllr@{}}
+\toprule
+Floor & Field numbers & Relative weights & Mean\\
+\midrule
+4 & 145 & 1 & 13.9724\\
+$14/3$ & 138, 145 & 2, 1 & 13.8283\\
+$93/19$ & 20, 53, 138, 145 & 3, 1, 8, 7 & 13.6503\\
+5 & 20, 38, 53, 108, 138, 145 & 12, 9, 8, 11, 49, 37 & 13.5238\\
+$717/143$ & 17, 20, 38, 53, 108, 138, 145 & 7, 30, 25, 9, 29, 110, 76 & 13.4876\\
+\bottomrule
+\end{tabular}
+\end{center}
+The floor is an expectation over the laboratory's lottery for each partition. A single draw can fall below it. At a floor of five, six field types are indispensable. The highest possible floor, about 5.014, requires a seventh.
+
+\subt{Seven adverse groupings settle the limit}
+A distribution over seven partitions makes every assay outside the last row score strictly below $717/143$. The displayed lottery attains at least that value on every partition. Equality requires a tie on all seven supporting partitions. The remaining seven-by-seven matrix has determinant 15,774, so the optimal distribution is unique.
+
+Call the same seven rows with all columns $B$. To lower-bound the probability of choosing field $j$, find $u\ge0$ and $b$ with $B^\top u+b\mathbf1\le e_j$. A guarantee of five implies $x_j\ge 5\sum_i u_i+b$. In order of the six fields in the fourth row, these bounds are
+\[
+ 1/16,\quad4/89,\quad3/358,\quad11/203,\quad37/114,\quad40/171.
+\]
+All are positive, and the six-field draw is feasible. The bounds use rational arithmetic on integer hit counts. The sensory prediction model and the quadrature that selected each sample use floating point.
+
+\source{mathorcup2026-bigdata-a-beer/second_round/partitions.md}{Exact strategies, supporting partitions and scores.}

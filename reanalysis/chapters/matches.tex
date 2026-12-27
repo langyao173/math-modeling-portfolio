@@ -1,0 +1,65 @@
+\topic{The cost of announcing every match at once}{matches}
+What would it be worth to let one match finish before the other forecasts on its date are due? For each of three World Cups, fix the archived triples from the refitted contest model and the model with Elo. Even hypothetical results leave later expert forecasts and fixtures unchanged. The public forecaster sees these two boards but no future scores.
+
+\subt{One state summarises the score history}
+Write $P_j(y)$ for expert $j$'s product of the probabilities assigned to today's outcomes. The public action also has to be a product $Q(y)$ of separate triples. Track the cumulative log likelihood ratio $x$ of expert one to expert zero. After setting aside public regret against expert zero, the terminal value is $\max(0,x)$. Work backwards using
+\[
+ V_t(x)=\min_Q\max_y\{\log(P_0(y)/Q(y))
+ + V_{t+1}(x+\log(P_1(y)/P_0(y)))\}.
+\]
+The opening value bounds the worst cumulative log loss above the better expert, in nats. If results arrive one by one, conditional probabilities can represent any joint forecast. Its minimax value is the log of the sum of the larger of the two likelihoods on each outcome path. Daily batches impose a cost because the public distribution has to factor within a day.
+
+\pic{match_access}
+\captext{A minimises final regret over all outcome paths. Only the squares allow a single early result. B allows arbitrary future expert forecasts. Its upper curve conditions on the published triples of the current date, before any of that date's results.}
+
+\begin{center}
+\begin{tabular}{lrll}
+\toprule
+Cup & Daily value & Best early match & New value\\
+\midrule
+2018 & 0.7950 & Colombia vs Japan & 0.7637\\
+2022 & 0.9377 & Cameroon vs Serbia & 0.8692\\
+2026 & 1.3421 & Canada vs Qatar & 1.2735\\
+\bottomrule
+\end{tabular}
+\end{center}
+\source{reanalysis/early_result.md}{Interval midpoints. All 215 candidates and bounds.}
+
+\topic{What can be promised before tomorrow?}{boardproof}
+The fixed-board calculation gives the forecaster access to future forecasts. A real-time forecaster may know how many matches are left on each day, while the teams in later fixtures are still to be determined. How much does this change the worst case?
+
+\subt{A sharp price for unknown predictions}
+If the largest remaining batch has size $M>0$, the sharp continuation before seeing its expert forecasts, allowing all future positive triples, is
+\[
+ U_M(x)=M\log(1+\exp(x/M)).
+\]
+For the upper bound mix the experts with weights proportional to $(1,\exp(x/M))$. For each expert take the geometric mean of its likelihood ratios to the mixture over today's matches, padded to $M$ by ones. The arithmetic mean is at least as large. Averaging over experts gives an upper bound of one. Taking logs yields the promised continuation.
+
+For the reverse direction, make both experts identical on all days except a largest batch. On that day approach deterministic predictions of opposite results on every match. If $a,b$ are the geometric means of public probabilities on their two paths, then $a+b\le1$. Balancing the two losses $-M\log a$ and $x-M\log b$ proves the claim. Identical expert days cannot force a reduction in worst-case regret.
+
+Use today's actual forecasts in the backward step and apply $U_M$ only to future dates. Add regret already incurred against expert zero. In 2026 the remaining guarantee contracts from 3.273 after 26 June to 1.290 when the last six-match forecasts arrive on 27 June. The live rule scores 0.92139 mean log loss against 0.91984 for the earlier adaptive potential across the 232 matches.
+
+\subt{How tight is the fixed-board calculation?}
+Each current value is convex in $x$ by joint convexity before minimising over triples. An attainable upper bound checks all outcome vectors at each state. Between knots, interpolate the triples geometrically and normalise. The resulting loss is bounded by the corresponding chord.
+
+For the lower bound, order each match's three outcomes by the experts' likelihood ratio. Couple the proposed probabilities by the same uniform variate. Under this law the expected loss of \emph{any} forecast is at least the sum of its marginal entropies. Average supporting lines of the continuation to get a new lower line. Six matches require at most thirteen vectors for this witness. The upper calculation still checks all 729.
+
+The gaps at the three opening states are below $0.0002$ nats. No optimisation library is needed to reconstruct these bounds from the stored strategies.
+\source{reanalysis/batch_game.py}{Backward induction and independent evaluation of the saved strategies.}
+
+\topic{Which match should finish first?}{earlymatch}
+Canada vs Bosnia and Herzegovina has the largest distance between the two expert triples in the 2026 release experiment. Its total variation distance is 0.3981, compared with 0.3962 for Canada vs Qatar. Yet settling the first match early saves at most 0.00400 nats of worst-case regret. Settling the second saves at least 0.06841. To understand the difference, consider the other matches still awaiting forecasts on the same day.
+
+\subt{A score for the value of information}
+For each match let $m_i$ be the mean expert triple and $Z_i=(p_{i1}-p_{i0})/m_i$ the componentwise relative difference. Under $m_i$, $Z_i$ has mean zero. Let $Q_i$ be its quantile function. Comparing match $i$ to every other game on the date gives
+\[
+ C_i=\sum_{j\ne i}\int_0^1 Q_i(u)Q_j(u)\,du .
+\]
+If both experts move towards the midpoint until only a fraction $\epsilon$ of their difference remains, the value of settling $i$ first is $\epsilon^2 F''(x) C_i+o(\epsilon^2)$ for a smooth convex continuation $F$. The quadratic term in the simultaneous game couples the scores in the same order. Releasing one result breaks exactly the pair terms involving it.
+
+\pic{early_information}
+\captext{A uses a smooth continuation of curvature $1/4$ at zero. Errors are relative to the quadratic prediction. B shows the ten largest gaps to the optimal early choice for each rule, using midpoints of the computed value intervals.}
+
+\subt{A test on the original forecasts}
+Among 46 dates with at least three matches, the covariance rule selects the optimal match on 45, using only the current day's triples. Taking the largest individual disagreement succeeds on 40. On 21 November 2022 the covariance rule favours England vs Iran, while Senegal vs Netherlands has the smaller worst-case loss. Their difference is under $0.000006$ nats. The local expansion explains the ranking within a day. It does not generally select the best date of the tournament.
+\source{reanalysis/early_result.md}{Derivation, interval comparisons and controlled disagreement experiment.}

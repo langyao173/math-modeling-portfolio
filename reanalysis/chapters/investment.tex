@@ -1,0 +1,77 @@
+\topic{Timing the transition when capacity comes late}{investment}
+Construction orders can affect demand, fuel inventories and subsequent orders years after they are placed. Does an apparently successful investment policy owe its gains to the average mix of technologies or to the order in which it builds them?
+
+\subt{A matched experiment}
+Give eight technologies two possible priority levels each. A two-phase policy chooses one vector $a$ for 2025--2040 and another $b$ for 2041--2060. Pair each with a constant vector $(16a+20b)/36$. Each family contains 65,536 choices. Priorities multiply desired orders before the annual limits. Equal average priorities can therefore produce different actual orders and expenditure.
+
+The competition simulator gives eleven distinct construction regimes as lead times rise to twice their normal values. The design crosses these regimes with 17 wind expectations, 17 solar expectations and nine scarcity price mixtures. Each scenario uses its own unit-priority reference. Maximise the smallest cumulative net CO$_2$ saving, subject to no higher electricity shortfall, direct fuel shortfall or spending. Under delayed construction, require both shortfalls to fall by at least 1\%.
+
+\pic{energy_timing}
+\captext{\textbf{A new sample of 180,224 scenarios.} The separate fixed policy was tuned outside the matched menu. It satisfies the three original limits throughout the sample but misses the additional 1\% margin once. The bar chart counts violations of the original limits.}
+
+\subt{The order of construction matters}
+On the 28,611 design scenarios, the best fixed rule saves at least 3,338 Mt, against 13,723 Mt for the two-phase winner. A new scrambled Sobol sample gives minima of 3,349 and 13,716 Mt. The extra fixed comparator reaches 6,823 Mt, illustrating how the levels offered to each technology affect this comparison.
+
+Keeping the two-phase winner's time average constant raises shortfalls in 163,840 cases. Reversing its two blocks saves at least 23,548 Mt but fails a supply constraint in every case. The additional reduction comes with a loss of service. These are model outcomes under the specified priorities and inputs.
+
+\source{simulation-challenge2026-a-energy-transition/timing.md}{Technology levels, matched menus, scenario design and annual model.}
+
+\topic{One construction threshold controls the opening}{opening}
+A policy can meet every endpoint requirement after a temporary increase in emissions. Let $q$ stand for electricity shortfall, direct fuel shortfall, investment or net CO$_2$. Require, for each quantity and each year through 2060,
+\[
+ \sum_{h=2025}^t(q_h^{\rm policy}-q_h^{\rm reference})\le 0 .
+\]
+Earlier gains can offset a later loss. Future gains cannot excuse a present excess. The two-phase policy from the previous page increases cumulative emissions in 5,063 design cases at some point, with a maximum excess of 79.45 Mt.
+
+\subt{A two-year change to the opening orders}
+Use a special vector for two years, then return to the same calendar as the two-phase rule. If the construction multiplier exceeds 1.5, leave 2025 unchanged and begin in 2026. Otherwise begin in 2025. No future price or shortage enters the decision. Even when only the eight corner scenarios per construction class are considered, no opening can wait in class 5 and none can start immediately in class 6.
+
+\pic{energy_opening}
+\captext{\textbf{Timing and cumulative emissions.} A. The two dates are evaluated separately. The vertical line marks a construction multiplier of 1.5. B. Each point is the maximum across a new sample of 360,448 scenarios. Different scenarios can attain successive maxima.}
+
+\subt{How much information about the delay is enough?}
+There are $3^7$ opening vectors. Allow each vector any of $2^{11}$ start maps, one decision per construction class. Only 816 of the resulting 4,478,976 policies pass the corners. For each vector, identify one class and an adverse scenario for each of its two dates in that class. Either the constraints fail or the saving bounds the minimum from above. In this way 4,374 rows suffice to bound every map.
+
+The single threshold achieves the best design value, 13,515.06 Mt. The statement is conditional on the shared opening vector, the two candidate start years, the subsequent schedule and the finite model grid. It does not assume that construction delays can be predicted in practice.
+
+\source{simulation-challenge2026-a-energy-transition/extension/e21_start_map.py}{Corner exclusions and upper bounds for arbitrary start maps.}
+
+\topic{What changes before the first decade ends?}{account}
+To test the opening rule on new inputs, draw 32,768 scrambled Sobol triples of wind persistence, solar persistence and smooth pricing share. Use the same triples in all eleven construction classes, giving 360,448 scenarios. Evaluate every annual prefix and, separately, keep the final investment priorities for ten additional years.
+
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Policy & Through & Cases with an excess & Minimum saving (Mt)\\
+\midrule
+Two phases & 2060 & 58,269 & 13,702.08\\
+With opening & 2060 & 0 & 13,493.17\\
+Two phases & 2070 & 58,269 & 35,729.67\\
+With opening & 2070 & 0 & 36,946.30\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{An excess counts once per scenario if any cumulative constraint fails at a year-end. All recorded excesses concern emissions. The minimum saving is relative to each scenario's reference at the specified endpoint. These counts have no assigned population probability.}
+
+\subt{Where the mean reduction comes from}
+Industrial emissions and the sink are identical within each paired scenario. The change in net emissions equals the change in coal generation times the coal intensity, the corresponding gas term, and the change in direct use. These three quantities add within each scenario and therefore also in the mean.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Cumulative change (Mt) & Coal power & Gas power & Direct use & Net\\
+\midrule
+Two phases, 2032 &$-625.6$&$+29.2$&$+271.4$&$-325.0$\\
+With opening, 2032 &$-611.4$&$+10.7$&$+180.4$&$-420.4$\\
+\addlinespace
+Two phases, 2060 &$-25{,}168.4$&$+5{,}110.4$&$+2{,}981.9$&$-17{,}076.1$\\
+With opening, 2060 &$-24{,}912.7$&$+4{,}869.9$&$+2{,}667.6$&$-17{,}375.2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Through 2032 the new rule saves 14.2 Mt less from coal on average. Smaller increases in gas power and direct use more than compensate. By 2060 the mean saving improves by 299.1 Mt even though the minimum saving falls by 208.91 Mt. The minimum reverses direction when the horizon extends to 2070.
+
+\subt{What the experiment establishes}
+The decomposition is an accounting identity. Several priorities change jointly, so it cannot identify the isolated effect of any single order. The initial commissioning pipeline is anchored to observed 2025 capacities. Subsequent paths describe an annual competition model, including sharp merit-order switches. Finite stress tests cannot rule out a further change between sample points.
+
+\source{simulation-challenge2026-a-energy-transition/results/extension/e22_profiles.csv}{Class-by-year paths, components and maxima.}

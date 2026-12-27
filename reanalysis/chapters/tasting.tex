@@ -1,0 +1,45 @@
+\topic{Which two beers should a panel taste?}{tasting}
+A panel can taste two beers before predicting the sensory profiles of the remaining beers in an unfamiliar style. The usual design draws a random pair and collects 50 ratings on each. Suppose the laboratory can choose which beers go together but must give each beer the same chance of selection.
+
+\subt{An 81-rating card}
+Draw the first beer uniformly and look up its partner. In the low- and no-alcohol group, beer 10 leads to beer 83. Rate 40 attributes on both and bread aroma on beer 10 alone. Use the chemistry prediction unchanged for the other nine attributes. The partner list is a permutation within each style, so each beer has the same chance of coming second as well as first.
+
+\pic{panel_pairs}
+\captext{A. Both curves allocate the same number of ratings to each attribute. Only the choice of partner differs. B. Positive values favour the learned partner over a complete random pair. The shaded range deletes one style at a time from the average with all predictors held fixed.}
+
+Errors are mean squares on the untouched beers, standardised by training variance for each of the 50 attributes. The 22 styles receive weight proportional to their size, totalling 250 beers. At 77 ratings the mean first improves on a full random pair, by just 0.000008. From 81 through 100 the gain persists after any single style is removed from the final average.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Ratings & Random pair & Learned pair & Styles beating full random\\
+\midrule
+50  & 0.840706 & 0.837141 & 11\\
+75  & 0.836005 & 0.832010 & 11\\
+81  & 0.834906 & 0.830804 & 12\\
+100 & 0.831643 & 0.827238 & 16\\
+\bottomrule
+\end{tabular}
+\end{center}
+The gain at 81 is small. The trade is nineteen fewer recorded values for roughly the same average error, with both beers still opened. These comparisons use one workbook and do not measure time saved. The omission range describes sensitivity to the mix of styles.
+
+\topic{What can a fair pairing change?}{tasting-contrast}
+Write $r_i$ for the standardised residual of the chemistry model on beer $i$. Among $n$ beers of a style, let $J$ be uniform and let matrix $P$ give the conditional distribution of its partner $K$. Require zero diagonal and all row and column sums equal to one. Every beer then has inclusion probability $2/n$.
+
+\subt{One interaction survives}
+When both beers receive a rating on an attribute, add $\alpha(r_J+r_K)/2$ to all remaining forecasts. In the average squared error over $n-2$ beers, every term involving just $J$ or just $K$ has the same expectation for all such matrices. The coefficient of $r_Jr_K$ is $2\alpha/(n-2)+\alpha^2/2$. In comparison with uniform pairing $U$ the error reduction is
+\[
+ R(U)-R(P)=(\mathbb E_P-\mathbb E_U)
+ \left[\left(\frac{\alpha}{n-2}+\frac{\alpha^2}{4}\right)(r_J-r_K)^2\right].
+\]
+For an attribute rated on the first beer alone, drop the $\alpha^2/4$ term and use its one-rating coefficient. The partner still matters because it leaves the evaluation pool. The correction coefficients and rating counts come from the training styles. A dynamic program allocates a fixed number of ratings by estimated reductions under uniform pairing.
+
+\subt{Learning which differences matter}
+The residuals in the formula are unknown when choosing a pair. We estimate their weighted squared difference from chemistry and sensory predictions on other styles. In each training style, subtract the least-squares fit of $u_j+u_k$ from each pairwise feature and from the response. These terms cannot affect a fair assignment. The fitted score is then maximised by a permutation without fixed points.
+
+The inputs come from five inner folds grouped by style. A combination of 20 ridge models gives 0.827238 at 100 ratings. Retaining the single-beer terms in training gives 0.828599. Simply maximising squared chemical distance gives 0.831929. With the true residuals in hand, the best fair assignment would give 0.812831 and the worst 0.856347.
+
+\subt{When the partner must remain a choice}
+Give each first beer $d$ possible partners, each equally likely, and put each beer on exactly $d$ lists. This is a bipartite assignment with capacity one per edge. Requiring at least half the possible partners in each style expands 250 directed choices to 1,879. Error rises to 0.828428, retaining 73\% of the gain over uniform pairing.
+
+\source{mathorcup2026-bigdata-a-beer/pairing.md}{The assignments, panel cards and all 101 rating budgets.}
