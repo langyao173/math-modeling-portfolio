@@ -453,6 +453,76 @@ def mailing():
     finish(fig, HERE/"figures/mailing")
 
 
+def calibration():
+    folder = ROOT/"lxb-noise-adaptive-quantum-compiler/results/extension"
+    d = pd.read_csv(folder/"e19_alarms.csv")
+    m = pd.read_csv(folder/"e20_permutations.csv").groupby("method").mean(numeric_only=True)
+    fig, (a, b) = pair(height=3.6)
+    x, y = 100*(d["none"]-d.precise), 100*(d.precise-d.fixed)
+    a.axvline(0, lw=.8, color=GREY)
+    a.axhline(0, lw=.8, color=GREY)
+    a.scatter(x, y, s=14, facecolors="none", edgecolors="0.24", alpha=.63, linewidths=.85)
+    both = (abs(x) < 1e-6) & (y > 1e-6)
+    a.scatter(x[both], y[both], marker="o", s=13, color=INK)
+    a.annotate(f"{int(both.sum())} cases", (0, y[both].max()), (.26, 2.13),
+               arrowprops=dict(arrowstyle="-", color=GREY, lw=.9))
+    a.set(title="A   When the second wire matters", xlabel="Gain from one precise reading (pp)",
+          ylabel="Additional gain from two alarms (pp)", xlim=(-.11, 2.7), ylim=(-.11, 2.62),
+          xticks=np.arange(0, 2.6, .5), yticks=np.arange(0, 2.6, .5))
+    t = m.loc[["none", "one", "adaptive"]]
+    for pref, marker, style, c, label in [("robust_", "o", "-", INK, "Minimise worst loss"),
+                                         ("", "s", "--", GREY, "Maximise mean success")]:
+        p, q = 100*t[pref+"worst"], 100*t[pref+"mean"]
+        b.plot(p, q, marker=marker, ls=style, lw=1.3, ms=5, color=c, label=label)
+        for j, (px, py) in enumerate(zip(p, q)):
+            dx, dy = [(0., .075), (.08, .045), (.085, .04)][j] if pref else [(-.11, .006), (-.12, -.008), (-.09, .04)][j]
+            b.text(px+dx, py+dy, str(j), fontsize=9, va="center", ha="left" if pref else "right")
+    b.set(title="B   Two different calibration objectives", xlabel="Mean worst loss (percentage points)",
+          ylabel="Mean success over permutations (%)", xlim=(9.28, 12.2), ylim=(78.98, 80.08),
+          xticks=[9.5, 10, 10.5, 11, 11.5, 12], yticks=np.arange(79., 80.1, .2))
+    b.legend(loc="upper left", frameon=True, framealpha=1, edgecolor="none", borderaxespad=.1)
+    finish(fig, HERE/"figures/calibration")
+
+
+def third_route():
+    folder = ROOT/"lxb-noise-adaptive-quantum-compiler/results/extension"
+    leaves = pd.read_csv(folder/"e19_leaves.csv")
+    fig, (a, b) = pair(height=3.26)
+    for ax, seed, family, wire, title in [
+            (a, 1354, "toffoli_n3", 6, "A   Toffoli, map 1354"),
+            (b, 1363, "sat_n7", 11, "B   SAT, map 1363")]:
+        key = f"{seed}_qasmbench_{family}"
+        block = 1345+4*((seed-1345)//4)
+        with np.load(folder/f"e18_{block}.npz") as group:
+            wires, table = group[key+"_wires"], group[key+"_corners"]
+        axes = sorted(set(wires.ravel()))
+        z = np.empty((len(table),)+(2,)*len(axes))
+        for i, (w, f) in enumerate(zip(wires, table)):
+            z[i] = f.reshape(tuple(2 if q in w else 1 for q in axes))
+        stack = np.moveaxis(z, 1+axes.index(wire), 0).reshape(2, len(table), -1)
+        cells = leaves.loc[(leaves.seed == seed) & (leaves.family == "qasmbench_"+family)
+                           & (leaves.method == "precise")]
+        assert len(cells) == 3 and (cells.wire1 == wire).all()
+        x = np.unique(np.r_[np.linspace(0., 1., 161), cells.hi1.to_numpy()])
+        curves = []
+        for t in x:
+            values = (1-t)*stack[0]+t*stack[1]
+            curves.append((values.max(0)-values).max(1))
+        y = np.array(curves)*100
+        err = .44+5.56*x
+        for rank, style, c in zip(cells["rank"], ["--", ":", "-."], ["0.24", "0.4", "0.28"]):
+            ax.plot(err, y[:, rank-1], color=c, ls=style, lw=1.15, label=f"Rank {rank}")
+        ax.plot(err, y.min(1), color=INK, lw=2.1, label="Best")
+        ax.axhline(100*cells.worst.max(), lw=.8, color="0.53", zorder=0)
+        ax.set(title=title, xlabel=f"Readout error on wire {wire} (%)", xlim=(.44, 6),
+               ylabel="Worst loss (percentage points)", xticks=range(1, 7))
+        ax.legend(loc="upper center", ncol=2, frameon=True, framealpha=1, edgecolor="none",
+                  columnspacing=1., handlelength=2.5, borderaxespad=.12)
+        lo, hi = y[:, cells["rank"].to_numpy()-1].min(), y[:, cells["rank"].to_numpy()-1].max()
+        ax.set_ylim(lo-.08*(hi-lo), hi+.08*(hi-lo))
+    finish(fig, HERE/"figures/third_route")
+
+
 if __name__ == "__main__":
     stable_service()
     dispatch_steps()
@@ -470,3 +540,5 @@ if __name__ == "__main__":
     diagnostic_tests()
     capacity()
     mailing()
+    calibration()
+    third_route()

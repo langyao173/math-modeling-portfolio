@@ -23,6 +23,7 @@ A choice can be optimal at each budget and impossible to maintain across budgets
 | [Warehouse pilots](shuwei2026-c-restocking/comparisons.md) | Select comparisons under a hard cap of 24 calls | An optimal card tests five rules and deploys only three. Worst regret drops from 0.012065 to 0.005967. [Next comparison](shuwei2026-c-restocking/extension/e15_next.py) |
 | [Pet demand](reanalysis/capacity.md) | Share production after orders arrive | With two units per dog and one per cat, sharing saves 39.48% under independent reference errors. The last pair probability cap that allows any saving is 2168/35 times independence. |
 | [Email campaigns](meituan2026-coupon-uplift/commitment.md) | Lock the recipients before the two message quotas are known | A lottery for the last place attains the fitted minimax bound in all 150 cases. Under boosting, the estimated gain from waiting changes from −0.90 to +1.30 visits per thousand as contact rises from 30% to 50%. |
+| [Quantum compilation](lxb-noise-adaptive-quantum-compiler/alarms.md) | Spend the second bit on another readout location or a more precise reading | Two preselected locations beat the best precise single reading in 224 of 264 simulated cases. Letting the first bit choose the second location improves worst regret in 101. |
 
 ## When does a common price work?
 

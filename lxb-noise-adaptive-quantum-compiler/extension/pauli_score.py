@@ -1,7 +1,10 @@
 """Exact Track A scores with real Pauli coordinates and fused depolarisation."""
+import random
+
 import cirq
 import numpy as np
 import opt_einsum as oe
+from opt_einsum.path_random import RandomGreedy
 
 from channel_network import local_channel, output_factors
 
@@ -26,13 +29,32 @@ def transfer(op, probability, channels):
     return channels[key]
 
 
-def fused_score(circuit, backend, rule, channels, *, fuse=True):
+def contract_table(tensors, outputs):
+    """Choose a contraction order by the largest intermediate before allocating it."""
+    path, info = oe.contract_path(*tensors, outputs, optimize="greedy")
+    initial = int(info.largest_intermediate)
+    if initial > 2**22:
+        # The first trial is deterministic greedy. Subsequent trials use their
+        # trial numbers as seeds. Leave the compiler's random state unchanged.
+        state = random.getstate()
+        try:
+            search = RandomGreedy(max_repeats=12, minimize="size", parallel=False)
+            path, info = oe.contract_path(*tensors, outputs, optimize=search)
+        finally:
+            random.setstate(state)
+    peak = int(info.largest_intermediate)
+    if peak > 2**22:
+        raise MemoryError("No order within the intermediate size limit")
+    return oe.contract(*tensors, outputs, optimize=path), initial, peak
+
+
+def fused_score(circuit, backend, rule, channels, *, fuse=True, readout_bounds=None, bounded=False):
     """Contract only the measured past. Consecutive one-wire maps multiply locally."""
     measurement, = [op for op in circuit.all_operations() if isinstance(op.gate, cirq.MeasurementGate)]
     assert circuit.are_all_measurements_terminal() and not any(measurement.gate.invert_mask)
     facts = output_factors(rule, len(measurement.qubits), True)
     if not facts:
-        return 1.
+        return 1. if readout_bounds is None else ((), np.array(1.), 1, 1)
     outputs = {measurement.qubits[i] for pos, _ in facts for i in pos}
     live, retained = set(outputs), []
     for op in reversed(list(circuit.all_operations())):
@@ -83,18 +105,32 @@ def fused_score(circuit, backend, rule, channels, *, fuse=True):
     for q in sorted(live-outputs):
         t, i = pending[q]
         tensors.extend((np.sqrt(2)*t[0], i))
+    axes = {}
     for positions, accepted in facts:
         bits = []
         for pos in positions:
             q = measurement.qubits[pos]
             t, i = pending[q]
-            z = (1-2*backend.readout(q.x))*t[3]
+            if readout_bounds is None:
+                z = (1-2*backend.readout(q.x))*t[3]
+                indices = i
+            else:
+                # Keep a binary axis per physical wire for the two error endpoints.
+                axes[q.x] = label
+                label += 1
+                z = (1-2*np.asarray(readout_bounds)).reshape((2,)+(1,)*len(i))*t[3]
+                indices = [axes[q.x]]+i
             probabilities = np.stack((t[0]+z, t[0]-z))/np.sqrt(2)
-            tensors.extend((probabilities, [label]+i))
+            tensors.extend((probabilities, [label]+indices))
             bits.append(label)
             label += 1
         mask = np.zeros([2]*len(bits))
         for string in accepted:
             mask[tuple(map(int, string))] = 1.
         tensors.extend((mask, bits))
+    if readout_bounds is not None:
+        wires = tuple(sorted(axes))
+        return wires, *contract_table(tensors, [axes[q] for q in wires])
+    if bounded:
+        return float(contract_table(tensors, [])[0])
     return float(oe.contract(*tensors, [], optimize="greedy"))
