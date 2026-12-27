@@ -1,0 +1,79 @@
+\topic{Credit scores with a fixed review list}{scores}
+{\large How many stability promises can two consecutive updates keep?\par}
+FinTechathon 2026 \hfill English research edition
+
+\subt{Two reasons for a change in utilisation}
+For outstanding balance $B$ and credit limit $C$, a common utilisation feature is $B/C$. Raising the limit can lower this fraction even as borrowing grows. One can separate the movement into
+\[
+ \frac{B_1}{C_1}-\frac{B_0}{C_0}=
+ \frac{B_1-B_0}{C_0}+B_1\left(\frac{1}{C_1}-\frac{1}{C_0}\right).
+\]
+The first term measures the balance change on a fixed scale. The second records the change in denominator. The competition model recomputes historical features using a reference limit so that changes in account activity can still enter immediately.
+
+The study reconstructs account histories using about 3.84 million monthly records for 103,558 customers from the Home Credit Default Risk credit-card data. A separate gate identifies relatively stable account flows. For an update inside this gate, the provisional score clips the base prediction to within one percentage point of its predecessor. Outside the gate the provisional score equals the base prediction.
+
+\subt{Why a second constraint is needed}
+A team reviewing only the highest-scoring 10\% can lose a case when score movements are clipped. The capacity rule holds the identities of the selected accounts fixed at the base-model ranking, including an identifier-based tie rule. A threshold then separates final scores of selected and other accounts. The stability gate can contain members of both groups.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Previously examined historical panel & Count\\
+\midrule
+Account states / linked updates & 8,491 / 5,584\\
+First-period updates / gated & 2,907 / 576\\
+Second-period updates / gated & 2,677 / 438\\
+Review slots over both periods & 559\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The competition report gives an area under the ROC curve of 0.8171 for the increase month. Sixty-one distinct customers with subsequent early delinquency fall inside the two review lists. The optimisation below uses neither future delinquency nor lending outcomes.
+\source{fintechathon2026-credit-score-stability/README.md}{Score construction, aggregate results and data access.}
+
+\topic{Three costs of moving a boundary}{scoretrade}
+If $z_i$ is the provisional score, $S$ the selected set and $\delta$ the required separation, the closest score to $z_i$ for a fixed threshold $t$ is
+\[
+ f_i(t)=\begin{cases}
+ \max(z_i,t+\delta)& i\in S,\\
+ \min(z_i,t)&i\notin S .
+ \end{cases}
+\]
+The sum of squared changes is a convex function of $t$. Its derivative is a sum of increasing piecewise-linear functions, so one can locate a minimum by bisection. A rule minimising the number of broken promises instead has a stepwise objective. One score far outside the band and several scores just beyond it can reverse the order of the rules.
+
+\subt{Sequential decisions}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Threshold choice & Scores moved & Exceptions & Excess, pp & $L_2$ change\\
+\midrule
+Midpoint between base scores & 14 & 14 & 25.7 & .191\\
+Minimum squared change & 68 & 19 & 30.0 & .187\\
+Fewest exceptions first & 54 & 11 & 28.4 & .200\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{The comparison follows the same 5,584 updates in order. Excess sums the distance beyond the one-percentage-point promise over gated updates. Scores moved counts all changes from the provisional score.}
+
+The midpoint spreads the adjustment across the fewest scores of the three. Minimising squared change reduces the norm while moving 54 additional scores. Minimising exceptions saves three promises relative to the midpoint but increases total excess by 2.7 percentage points.
+
+\subt{When a promised score becomes a new reference}
+The first-period decision also changes the centre of the next stability band. A score that consumes an edit now may avoid a later violation. The next experiment first asks for the minimum common band given a chosen exception count. It then solves for two thresholds jointly, with fixed future memberships and gate indicators. This gives a hindsight benchmark. The last page removes the need to choose a price per exception.
+\source{fintechathon2026-credit-score-stability/extension/e1_optimal_guard.py}{One-period projections and the sequential rules.}
+
+\extensions
+\volumechapter{credit}
+\topic{The choices that no linear price will select}{editcaps}
+At a fixed pair of thresholds, let $U$ denote compulsory changes outside the gate and $E$ the exceptions before making any optional changes. A first-period score outside the gate may be adjustable to save a second-period promise. Each such change costs one edit and saves one exception. A gated parent that breaks its own promise to save its child cannot improve the total.
+
+Each first update here has at most one successor. If $C$ optional changes can save a promise, all pairs $(E-j,U+j)$ with $0\le j\le C$ are available. A budget of at most $b$ exceptions therefore requires $U+(E-b)_+$ changes whenever $E-C\le b$. Take the minimum over the same threshold events as in the weighted calculation.
+
+\pic{figures/exception_curves.pdf}
+\captext{\textbf{Figure 1.} Fewest attainable exceptions at each edit budget. Hollow markers indicate nondominated pairs that never minimise a nonnegative linear combination with a positive price per edit. Each panel uses separate data.}
+
+\subt{An explicit missing point}
+In the reference model the historical pairs include $(12,2)$, $(11,28)$ and $(10,40)$. For the middle pair to minimise $U+\lambda E$ against both neighbours would require $\lambda\ge26$ and $\lambda\le12$ simultaneously. With a hard limit of 28 edits, 11 is nevertheless the best attainable exception count.
+
+\subt{A separate development panel}
+Three scored folds contain 6,411 first updates and 6,308 second updates. Preserve the original largest-remainder allocation of 642 and 631 review slots. Add the three curves by combining counts and discarding dominated sums. Four of 13 reference points and 16 of 31 Strong S points are missed by all linear prices. In the historical panel the corresponding numbers are one of five and six of ten. This comparison concerns counts only. Neither the size of a change nor its consequences for a customer enter the objective.
+\source{fintechathon2026-credit-score-stability/thresholds.md}{Complete curves and a seven-account synthetic example.}

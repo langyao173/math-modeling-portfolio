@@ -1,0 +1,100 @@
+\topic{Forecasting matches announced on the same day}{tournaments}
+{\large Combining tournament histories, international ratings and daily evidence\par}
+2026 APMCM LLM competition, Problem A \hfill English research edition
+
+\subt{A tournament total and a probability for one match}
+The original project uses World Cup data from 1930 to 2014. For total goals it regresses the tournament count on teams, matches and attendance. The fitted equation explains 79.2\% of the historical variation and gives 160.10 goals for 2018, against 169 observed. Match and team counts move together as tournament formats change. This limits the interpretation of individual regression coefficients.
+
+In the match task each team has four summaries of its past World Cup performance. They count appearances and best finish and record goals scored and conceded per match. A multinomial logistic model turns the two teams' histories into probabilities for a home win, draw and away win. With feature vector $x$ and outcome-specific coefficients $b_k$, it issues
+\[
+ p_k(x)=\frac{\exp(b_k^\top x)}{\sum_{\ell=1}^3\exp(b_\ell^\top x)} .
+\]
+The submitted classifier trained through 2010 gets 37 of 64 results correct in 2014. A related joint-score study estimates goal counts before deriving win, draw and loss probabilities. Its calibrated specification scores 1.0227 in 2014 log loss, compared with 0.9851 for its Dixon--Coles reference.
+
+\subt{Which error should matter?}
+For an observed outcome $y$, log loss is $-\log p_y$ and the Brier score is $\sum_k(p_k-{\bf1}\{y=k\})^2$. The ranked probability score averages the two squared cumulative errors in the chosen outcome order. Accuracy depends only on the largest component. These measures can rank the same forecasts differently.
+
+The contest classifier uses balanced class weights. Over the later tournaments it assigns a mean probability of 0.332 to draws, against a realised frequency of 0.224. This motivates estimating probabilities with an unweighted likelihood before averaging different models. Match results follow the archived convention after extra time.
+\source{apmcm2026-llm-a-worldcup/README.md}{Original program, goal models, data sources and evaluation rules.}
+
+\topic{Which historical record deserves more weight?}{history}
+\subt{Information available in a retrospective test}
+The later evaluation covers 64 matches in 2018, 64 in 2022 and 104 in 2026. The original classifier uses World Cup histories frozen at the end of 2014. An Elo rating can instead update on other international results as they occur. A model with both sources can distinguish recent form from tournament experience. The match probabilities are retrospective reconstructions. There is no record of issuing them live.
+
+The refit selects regularisation on historical tournaments between 1982 and 2010. A separate pool estimates its weights on rolling-origin predictions for 2002--2014. The daily experiments below take the resulting six probability triples for each match as inputs. No base model is retrained on the later results.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Probability model & Log loss & Ranked score & Brier & Accuracy\\
+\midrule
+Submitted classifier & 1.0084 & .2100 & .6052 & .5776\\
+Elo, ordered logit & .9505 & .1912 & .5561 & .5776\\
+Equal-weight pool & .9464 & .1919 & .5586 & .6034\\
+Refitted history model & .9441 & .1908 & .5545 & .5862\\
+Learned pool & .9419 & .1900 & .5530 & .5776\\
+Combined history and Elo & .9361 & .1862 & .5443 & .5948\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{Each match has equal weight. The equal-weight pool in this table belongs to the base-model experiment. The next comparison mixes the refit and the combined model.}
+
+\subt{Why the evaluation unit matters}
+The 2026 tournament contributes 44.8\% of the matches. Weighting every match equally favours the combined model over the refit by 0.00806 log-loss units. Giving each tournament one third of the weight reverses the ranking. The combined model then scores 0.95813 against 0.95394 for the refit.
+
+This sensitivity makes a fixed retrospective choice less useful. A forecaster can let new outcomes change the weights, but matches on the same date cannot be placed in an artificial sequence for learning. The rest of the study treats each date as one batch and distinguishes carrying past evidence from starting again.
+\source{reanalysis/results/worldcup.csv}{Six probability models under alternative weighting schemes.}
+
+\extensions
+\volumechapter{football}
+\volumechapter{forecastbound}
+\topic{How much protection does a match day require?}{effective}
+The previous bound uses the largest batch size even on dates with little disagreement among models. We can choose a smaller multiplier using only the forecasts announced that morning. Let $T_0=1$ and define, for the vector $a$ of expert losses,
+\[
+ \Phi_T(a)=-T\log\left(K^{-1}\sum_j e^{-a_j/T}\right).
+\]
+On a day with $m$ matches, let $a(y)$ be the vector of cumulative expert losses after hypothetical outcome vector $y$. Choose the smallest $T\geq T_{\rm prev}$ for which some probability triples $q_i$ satisfy
+\[
+ L-\sum_{i=1}^m\log q_i(y_i)\leq\Phi_T(a(y))\quad\text{for every }y.
+\]
+This permits different mixtures across games and even triples outside the convex hull of the experts. The realised loss $L$ here includes all prior days since the last reset.
+
+\subt{Existence and a bound at every date}
+For weights $w_j\propto e^{-a_j/T}$, the derivative of $\Phi_T$ is $\log K-H(w)\geq0$, where $H(w)=-\sum_jw_j\log w_j$. Its second derivative is $-\operatorname{Var}_w(a_j)/T^3$. Increasing $T$ preserves the prior allowance. The previous proof with $T=\max(m,T_{\rm prev})$ works for real $T\geq m$ by giving the unused weight $1-m/T$ to a factor of one. This supplies a feasible upper value. Induction gives
+\[
+ T\leq\max_{s\leq t}m_s,\qquad L_t-\min_j L_{jt}\leq T\log K .
+\]
+The current bound depends on earlier results and all probability triples available before today's outcomes. It applies to the next result vector in full. Future dates can require larger multipliers.
+
+\subt{A lower bound from an adversarial distribution}
+Let $\pi$ be any probability distribution on the $3^m$ outcome vectors and $\pi_i$ its marginal for game $i$. Taking expectations in the constraints and using cross entropy gives a necessary condition
+\[
+ g_\pi(T)=L+\sum_i H(\pi_i)-\mathbb E_\pi[\Phi_T(a(y))]\leq0 .
+\]
+This function is convex and decreasing. A positive value at $s$ and a negative derivative imply $T\geq s-g_\pi(s)/g'_\pi(s)$. A witness distribution can therefore rule out smaller multipliers without knowing the actual results.
+\source{reanalysis/adaptive_bound.py}{Optimisation and daily forecasts.}
+
+\topic{Solving for the daily multiplier}{dayfit}
+At a fixed $T$, use two logits per game, with the third set to zero. The largest violation is the sum of log normalisers and the maximum of $3^m$ affine functions. A scalar epigraph variable leaves only linear constraints. After minimising the violation, choose a joint distribution with the proposed game marginals and minimal expected potential by linear programming. Its entropy bound raises the lower endpoint. Feasibility of the announced probabilities supplies the upper endpoint.
+
+At the accepted value, move from the feasible triples towards the fast forecast as far as all inequalities allow. This second step searches along one segment. The minimum multiplier is conditional on earlier announcements and the nondecreasing rule.
+
+\pic{figures/adaptive_bound.pdf}
+\captext{\textbf{Figure 1.} Cumulative loss in excess of the best fixed model to date. Regret can be negative. Each tournament restarts at $T_0=1$. The horizontal line is the bound from a six-match maximum.}
+
+\begin{center}\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Models & History & Fixed loss & Adaptive loss & Largest $T$ & Largest $T\log K$\\
+\midrule
+2 & Reset & .92037 & .91984 & 2.220 & 1.539\\
+2 & Carry & .93876 & .93851 & 1.856 & 1.286\\
+6 & Reset & .93027 & .92967 & 2.098 & 3.759\\
+6 & Carry & .94203 & .94205 & 2.058 & 3.688\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{Mean log loss per game for the fixed six-match bound with fast adaptation and the adaptive multiplier. The last column measures cumulative units since the last reset.}
+
+The largest numerical difference between the feasible and necessary multipliers is below $10^{-7}$ across four histories of 82 dates. The bound contracts considerably. The change in observed mean loss is small and reverses sign for six models with continuous history. Three tournaments provide limited evidence about future predictive rankings.
+\source{reanalysis/tournament.md}{Daily witnesses, outcomes and numerical tolerances.}

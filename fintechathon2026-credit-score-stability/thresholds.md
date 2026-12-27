@@ -8,7 +8,7 @@ For the reference model, even knowing the second period in advance cannot reduce
 
 ## 1. How wide must a stability band be?
 
-Use the development batches, original scores and the original stable-flow gate `seven_05`. A **protected** row belongs to the top $\lceil0.1N\rceil$ by the current base scores and immutable ID tie break. A **gated** row is subject to the stability promise. These sets can overlap in any way. Maintain a separation $\delta=10^{-9}$ between protected and other scores. For threshold $t$, protected scores must lie in $[t+\delta,1]$ and the others in $[0,t]$.
+Use the previously examined historical batches (`legacy_final_previously_examined`), original scores and the original stable-flow gate `seven_05`. A **protected** row belongs to the top $\lceil0.1N\rceil$ by the current base scores and immutable ID tie break. A **gated** row is subject to the stability promise. These sets can overlap in any way. Maintain a separation $\delta=10^{-9}$ between protected and other scores. For threshold $t$, protected scores must lie in $[t+\delta,1]$ and the others in $[0,t]$.
 
 Freeze ungated scores at their current base values. Their constraints restrict $t$ to $[L,H]$. In the absence of a lower or upper constraint use 0 or $1-\delta$, respectively. Sort previous scores for gated protected rows ascending in $A$ and for gated unprotected rows descending in $B$. Use zero-based indices and append sentinels 1 and 0.
 
@@ -62,12 +62,56 @@ The [implementation](extension/e7_two_periods.py) rounds base scores to integer 
 
 These are optima for the listed weights. An unsupported trade-off can be missed by weighting. The earlier [online comparison](README.md) found 11 exceptions for its sequential fewest-breaks rule. The joint value of ten uses future batch membership and the future gate. It is a benchmark for that objective only. Calibration, change magnitudes and the order inside the selected list are separate objectives.
 
+## 4. What if the number of changes is a hard limit?
+
+Pricing each exception can skip decisions that are necessary under an edit budget. The full two-period frontier for the historical reference model makes this explicit.
+
+| Gated exceptions | Minimum ungated changes | Prices per exception selecting this pair |
+|---:|---:|---|
+| 14 | 0 | 0 to 1 |
+| 13 | 1 | 1 only |
+| 12 | 2 | 1 to 19 |
+| 11 | 28 | None |
+| 10 | 40 | 19 and above |
+
+Minimise $U+\lambda E$ for edits $U$ and exceptions $E$. For $(E,U)=(11,28)$ to beat $(12,2)$ one needs $\lambda\ge26$. To beat $(10,40)$ one needs $\lambda\le12$. Yet with 28 edits, 11 is the smallest possible exception count. The historical curves contain seven such points across both models. [All historical budgets and prices](results/extension/e8_frontier.csv)
+
+**Derivation.** Fix both thresholds. Count forced ungated edits $U$ and all gated exceptions $E$ when no additional parent score is changed. If an ungated parent in period one can be changed to prevent a gated child exception in period two, it trades exactly one edit for one exception. A gated parent cannot improve the count by breaking its own promise to save a child's. A parent already forced to move can range over its entire permitted rank interval at no extra charge. Each parent has at most one child here. If $C$ further exchanges are possible, all pairs $(E-j,U+j)$ for $0\le j\le C$ are available and all other choices are weakly dominated. For an exception budget $b$ the required edits are
+
+$$
+U+(E-b)_+\quad\text{when }E-C\le b.
+$$
+
+The same threshold events as in the weighted problem suffice. For any set of promises and unchanged scores one decides to retain, feasibility is a closed intersection of half-planes in $(t_0,t_1)$. The boundaries are horizontal, vertical or of slope one, with integer intercepts in ticks. Every nonempty region within the bounded threshold square has an integer vertex. At an equality, retaining an additional promise can only improve a feasible pair. The sweep tests first coordinates of these vertices and all useful second-coordinate lower endpoints.
+
+**Development cohorts.** In a separate calculation, allocate the top-decile slots over the three scored folds by the same largest-remainder rule as the original guard. The first-period allocations are 214, 214 and 214. The second-period allocations are 210, 211 and 210. Combine the three frontiers by adding independent counts and retaining only nondominated sums. The development comparison uses 6,411 first-period and 6,308 second-period updates. Rows reserved for calibration have no model scores and do not enter these lists.
+
+| Model | Historical points | Missed by all prices | Development points | Missed by all prices |
+|---|---:|---:|---:|---:|
+| Reference | 5 | 1 | 13 | 4 |
+| Strong S | 10 | 6 | 31 | 16 |
+
+A point obtainable at a single tied price counts as supported. At a development budget of 30 edits, the minimum numbers of exceptions are 23 and 32 respectively. These are hindsight results at fixed ranks. A smaller number of exceptions says nothing about the magnitudes of changes, default risk or the effects of lending decisions.
+
+![Full historical and development edit frontiers. Hollow markers are unreachable by a linear price.](../reanalysis/figures/exception_curves.png)
+
+[Complete algorithm](extension/e8_frontier.py) · [Public seven-account example](extension/e8_example.py) · [Three-fold combination](extension/e9_development.py) · [Development results](results/extension/e9_development.csv)
+
+## Which price needs the fewest interventions?
+
+Consider the Strong S development point with 30 exceptions and 38 edits. Its unique split across the three folds is (8, 1), (6, 37) and (16, 0), where each pair gives exceptions and edits. At the price 38/9, the strongest lower bound on edits is 251/9. **All three** fold decisions require an override at this price. At 5/3 only the second decision requires one, although the lower bound falls to 46/3. The optimal split itself stays fixed. At targets 27, 28 and 29 the minimum number of overrides similarly falls from two to one when the price is allowed to change.
+
+An override here means a fold chooses a pair above its minimum priced cost. Exceptions count individual score updates. The [afterword](../reanalysis/common_prices.pdf#page=3) compares the two objectives. The [calculation](../reanalysis/common_prices.py) enumerates the splits of each nondominated total and tests all nonnegative intersections of local cost lines. It uses only the aggregate results, so no individual records are needed. The [output](../reanalysis/results/common_prices.csv) gives the strongest bound for each limit on the number of overrides.
+
 ## Inputs
 
-Each script takes a directory containing the original `predictions.parquet` and `edges.parquet`. The repository publishes aggregate counts and the [capacity guard](package/code/capacity_guard.py). Individual score histories are excluded. From this project, with NumPy, pandas and a Parquet reader, run
+The public example uses only synthetic scores. The historical analyses E5–E8 use a directory containing the original `predictions.parquet` and `edges.parquet`. The repository publishes aggregate counts and the [capacity guard](package/code/capacity_guard.py). Individual score histories are excluded. E9 accepts the separate paths to the development prediction and transition tables. From this project, with NumPy, pandas and a Parquet reader, run
 
 ```sh
+python extension/e8_example.py
 python extension/e5_exception_budget.py PATH_TO_TABLES
 python extension/e6_boundary_trade.py PATH_TO_TABLES
 python extension/e7_two_periods.py PATH_TO_TABLES
+python extension/e8_frontier.py PATH_TO_TABLES
+python extension/e9_development.py PATH_TO_PREDICTIONS PATH_TO_EDGES
 ```

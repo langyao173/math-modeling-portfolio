@@ -1,0 +1,51 @@
+\topic{Learning a sensory profile for an unfamiliar beer}{flavour}
+{\large Chemical predictors, style information and a small tasting panel\par}
+MathorCup 2026, Big Data A \hfill First round, English research edition
+
+\subt{How much information should be shared?}
+A chemistry panel gives 231 fields for 250 commercial beers. A trained sensory panel gives 50 descriptors per beer. The first modelling question concerns the output space. Estimating 50 separate predictors avoids forcing two unrelated descriptors to vary together. A low-dimensional representation can borrow strength when many descriptors respond to the same ingredients.
+
+Write $Y$ for the centred sensory matrix in a training split. For the leading 16 right singular vectors $V$, fit a predictor $f$ for $YV$ and reconstruct the profile as $f(x)V^\top$, adding the training mean. A second branch estimates the 50 outputs directly. To choose the balance, collect predictions from models that excluded each training beer in turn at the fold level. For each attribute group $G$, solve
+\[
+ \min_{a\in\Delta}\ \sum_{i}\sum_{t\in G}
+ \left(Y_{it}-\sum_b a_b\widehat Y^{(b)}_{it}\right)^2 ,
+ \qquad \Delta=\{a:a_b\ge0,\ \sum_ba_b=1\}.
+\]
+The same group can then rely more on one branch than another. The original competition comparison included ridge, rank-transformed ridge, kernel regression, partial least squares, extremely randomised trees and random forests. Its two TabICL representations used the grouped combination.
+
+\subt{Prediction, generation and controlled changes}
+The submission records a macro $R^2$ of 0.299 over 50 outputs and 0.253 over the 30 core attributes in its grouped holdout. For generation, a low-dimensional copula with truncated margins conditions the chemical profile on style and specified assay constraints. In a separate 29-beer comparison the energy score falls from 0.62529 to 0.61572. Lower scores reward a predictive distribution that puts plausible mass near observed profiles.
+
+For style transfer the goal is a sparse change in chemistry that crosses a classification margin, approaches a target style and respects limits on selected defect indicators. Such a mathematical edit describes a candidate chemical profile. It does not supply a physical brewing process for producing it.
+\source{mathorcup2026-bigdata-a-beer/README.md}{Competition method, grouped assessment and supporting files.}
+
+\topic{What does the style label contribute?}{styles}
+A style can be informative even if its mean profile makes a poor standalone forecast. The follow-up experiment uses a 70/30 split stratified by style, with one reference partition and ten additional partitions. This experiment standardises the 50 training targets and uses the same outer partitions for each branch. An inner fit determines the mixture weights.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & Reference split & Ten-split mean & SD\\
+\midrule
+Style averages & .100 & .116 & .046\\
+Kernel ridge, 16 components & .171 & .192 & .020\\
+Extra Trees, 16 components & .217 & .226 & .020\\
+Extra Trees, 50 outputs & .220 & .232 & .019\\
+Three chemistry branches & .219 & .232 & .019\\
+Chemistry plus style & .224 & .238 & .017\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{Macro $R^2$ averaged over 50 attributes. The standard deviations describe the ten additional partitions of the same collection. The competition holdout and the split here have different compositions.}
+
+\subt{Within a style, which associations persist?}
+A compound and a sensory note can both be common in one style but unrelated among beers of the same style. The analysis therefore also removes style differences when ranking compounds. For 4-vinylguaiacol, the within-style rank correlation with the trained panel's corresponding note is 0.43, with a resampling interval of 0.31 to 0.54.
+
+For consumer descriptions of clove, the correlations are 0.25 for aroma and 0.26 for taste. Their 95\% intervals are [0.09, 0.39] and [0.12, 0.40] across 2,000 bootstrap resamples. Independent assessors describe the same beer collection. These associations do not identify the effect of adding the compound.
+
+\subt{When there is no training mean for the style}
+If every beer of a style is held out, its mean cannot enter the predictor. Two pilot tastings offer an alternative. Their residuals after accounting for chemistry estimate a style-specific shift, with sampling error that depends on the available products and panel size. The following experiment estimates how much of that shift should be retained.
+\source{mathorcup2026-bigdata-a-beer/extension/e2_strong_fusion.py}{Grouped prediction and within-style compound estimates.}
+
+\extensions
+\volumechapter{tasting}

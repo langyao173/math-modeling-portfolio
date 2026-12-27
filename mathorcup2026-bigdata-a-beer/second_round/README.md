@@ -16,7 +16,7 @@ $$
 A_{ij}=\mathbb{E}[(p'_{ij}-c_i)_+\mid\text{observations}]-(p_i-c_i)_+.
 $$
 
-Removing the item leaves a fixed top-ten sum. Reinserting it adds only the positive excess over the last admitted score. This gives an immediate value for every possible request. The code uses a six-class Gaussian model with training-only rank transforms, partially pooled means and a shared covariance. Request the largest gain, update the posterior on that beer, recompute all cutoffs and repeat. Each beer allows at most three of the 47 additional fields. Unreturned measurements still count against the budget. Equations E2–E3 on PDF page 153 give the integral.
+Removing the item leaves a fixed top-ten sum. Reinserting it adds only the positive excess over the last admitted score. This gives an immediate value for every possible request. The code uses a six-class Gaussian model with training-only rank transforms, partially pooled means and a shared covariance. Request the largest gain, update the posterior on that beer, recompute all cutoffs and repeat. Each beer allows at most three of the 47 additional fields. Unreturned measurements still count against the budget. [Equations E2 and E3 on page E-4](paper/beer_warnings.pdf#page=10) give the integral.
 
 | Decision rule | Extra requests per 50 | Original folds | Styles kept together |
 |---|---:|---:|---:|
@@ -39,7 +39,7 @@ The adaptive list gains 6.67 flags and loses 2.00 relative to the routine list o
 
 Testing five samples at once reduces the number of waits for results from 25 to five. If a round must use one assay, propose five beers for each assay and compare the value of the proposed sets. This detects 20.33 flags on the original partitions and 15.33 on held-out styles. The sequential method gives 16.67 on the latter. Labour time and reagent prices were unavailable.
 
-[Derivation, pp. E-6 and E-7](paper/beer_warnings.pdf) · [Parallel requests](extension/plates.py) · [Action paths](results/extension/acquisition/plates.csv) · [Scoring](extension/plate_scores.py) · [Batch outcomes](results/extension/acquisition/plate_batches.csv) · [Repetition totals](results/extension/acquisition/plate_totals.csv)
+[Derivation, pp. E-6 and E-7](paper/beer_warnings.pdf#page=12) · [Parallel requests](extension/plates.py) · [Action paths](results/extension/acquisition/plates.csv) · [Scoring](extension/plate_scores.py) · [Batch outcomes](results/extension/acquisition/plate_batches.csv) · [Repetition totals](results/extension/acquisition/plate_totals.csv)
 
 All rules make 25 extra requests per batch and keep at most three per beer. A round commits all requests before observing any results, with at most one request per beer in that round. Thus the 25 simultaneous requests differ from the frozen queue, which may send several requests to one beer.
 

@@ -1,0 +1,16 @@
+model,exceptions,ungated_changes,status,price_from,price_to
+base_reference,10,40,interval,19,infinity
+base_reference,11,28,unsupported,,
+base_reference,12,2,interval,1,19
+base_reference,13,1,tie only,1,1
+base_reference,14,0,interval,0,1
+strong_S,12,83,interval,62/5,infinity
+strong_S,13,72,unsupported,,
+strong_S,14,66,unsupported,,
+strong_S,15,55,unsupported,,
+strong_S,16,54,unsupported,,
+strong_S,17,21,interval,17/3,62/5
+strong_S,18,20,unsupported,,
+strong_S,19,19,unsupported,,
+strong_S,20,4,interval,4,17/3
+strong_S,21,0,interval,0,4

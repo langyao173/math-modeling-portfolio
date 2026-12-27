@@ -1,0 +1,58 @@
+\topic{Who would visit because of a message?}{contact}
+{\large Incremental response under a contact budget and two message quotas\par}
+Meituan business competition \hfill English research edition
+
+\subt{The allocation problem}
+For customer characteristics $x$ and actions $a=0,1$, let $m_a(x)$ be the probability of the outcome under action $a$. A coupon policy has a reason to prefer a customer with moderate purchase probability and a substantial difference $m_1(x)-m_0(x)$. A customer already likely to buy may generate many redemptions with little additional demand.
+
+For a fixed campaign and expected unit cost $c_i$, a binary contact list $d$ solves
+\[
+ \max_d\ \sum_i d_i\{m_1(x_i)-m_0(x_i)\},
+ \qquad \sum_i c_i d_i\le B .
+\]
+The submitted proposal estimates response functions separately in the treatment and comparison groups, using inverse propensity weighting. It calibrates the estimated effect using isotonic regression and allocates spending across time windows and city tiers. A separate constraint protects a group of high-value existing customers.
+
+\subt{The role of the simulated market}
+The available records include 950 orders and 478 behavioural sequences. The proposal calibrates a population of 100,000 simulated users to summaries from 197 customers and imposes heterogeneous coupon responses. Under a daily budget of CNY 400,000, reallocating the simulated offers produces 26.0\% more incremental orders than uniform spending. The protection condition reduces simulated efficiency by 0.4\%.
+
+These figures depend on the assumed relationship between purchase propensity and responsiveness. The original simulator contains a segment with a particularly large response. Revising the ranking rule in that environment can therefore produce sizable gains. A randomised campaign allows a separate comparison without specifying that relationship in advance.
+
+\subt{A prediction that survives a change in units}
+A nondecreasing calibration map can change effect sizes and introduce ties. It cannot reverse the order of two unequal raw estimates. This matters for the distinction between selecting a fixed number of customers and deciding whether a benefit exceeds the price of another contact.
+\source{meituan2026-coupon-uplift/README.md}{Original proposal and simulated budget assumptions.}
+
+\topic{Does uplift ranking travel between campaigns?}{campaign}
+The follow-up uses three randomised experiments. Hillstrom assigned 64,000 customers to one of two emails or no contact. X5 assigned a retail message to about half of 200,039 customers. Lenta assigned a message to about three quarters of 687,029 customers. The recorded outcomes are a two-week website visit, a purchase and a store visit respectively.
+
+\subt{Comparing lists at multiple contact rates}
+For a proposed list $S$, a simple design-based estimate of its total incremental response is
+\[
+ \sum_{i\in S}\left(\frac{T_iY_i}{e_i}-\frac{(1-T_i)Y_i}{1-e_i}\right),
+\]
+where $e_i$ is the randomisation probability and the list uses information independent of these assignments and outcomes. The archived comparison uses the normalised Qini coefficient, which summarises incremental response along a ranking relative to random selection.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Ranking method & Hillstrom & X5 & Lenta\\
+\midrule
+Response probability & .0200 & $-.0072$ & .0051\\
+Single outcome model & .0188 & .0153 & .0013\\
+Separate treatment models & .0141 & .0128 & .0036\\
+Transformed outcome & .0147 & .0138 & .0047\\
+X-learner & .0192 & .0162 & .0039\\
+Doubly robust learner & .0169 & .0137 & .0017\\
+Causal forest & .0174 & .0138 & .0004\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{Mean normalised Qini coefficients on evaluation halves from 20, 10 and 5 splits. Repeated splits share customers. Numerical rankings within a column do not establish pairwise significance.}
+
+For X5 the highest-ranked 30\% under the response model captures about 15\% of the total increment. The strongest uplift ranking captures 61\%. For Hillstrom the analogous shares are both 35\%. Different campaigns can reward different lists.
+
+\subt{A second decision hiding inside the first}
+The Hillstrom experiment also lets us ask which message to send. Pooling the two treatments discards the distinction between a promising recipient and a good match for a particular message. The next experiment keeps the number of contacts and the message mix fixed while allowing the selected customers to change.
+\source{meituan2026-coupon-uplift/extension/e2_uplift_benchmark.py}{Campaign inputs, repeated partitions and estimators.}
+
+\extensions
+\volumechapter{messages}

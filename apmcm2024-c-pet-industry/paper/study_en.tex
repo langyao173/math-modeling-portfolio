@@ -1,0 +1,79 @@
+\topic{Forecasting demand from short population histories}{pets}
+{\large When a trend changes direction and shortages have a price\par}
+2024 APMCM, Problem C \hfill English research edition
+
+\subt{The first input to an industry forecast}
+A pet-food forecast starts with the number of animals. If $n_{st}$ is the urban population of species $s$, $f_{st}$ the fraction consuming commercial food and $a_{st}$ the average amount per participating animal, a simple accounting relation gives
+\[
+ Q_t=\sum_s n_{st}f_{st}a_{st}.
+\]
+Forecasting the population is only one step. If an error of one million animals enters the calculation for a species, its effect on projected tonnage is one million times that species' commercial participation and food consumption, holding both fixed. The competition paper connects population forecasts with Chinese, US and European demand, production, exports and tariff scenarios. This edition focuses on uncertainty in the first input.
+
+\subt{Two extrapolations from five observations}
+For annual levels $x_1,\ldots,x_5$, compare a least-squares line $\hat a+\hat b t$ with the compound-growth path $x_5(x_5/x_1)^{h/4}$. One uses all five levels to estimate a slope and intercept. The other matches the endpoints but compounds the change. The reported population path combines regression and growth information. The original programs were not preserved. We use the archived forecasts as reported and compare the two method families separately on a larger panel.
+
+\begin{center}\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Species & Year & Forecast, millions & Reported, millions & Signed error\\
+\midrule
+Cats & 2024 & 72.97 & 71.53 & $+2.0\%$\\
+Cats & 2025 & 78.23 & 72.89 & $+7.3\%$\\
+Dogs & 2024 & 51.10 & 52.58 & $-2.8\%$\\
+Dogs & 2025 & 50.85 & 53.43 & $-4.8\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{The source tables count animals in units of ten thousand. Figures in the comparison are converted to millions. Observations come from the subsequent editions of the industry white paper identified in the project.}
+
+In 2025 the two errors partly offset in the total. The projected total exceeds the reported total by 2.76 million, although the sum of absolute species errors is 7.92 million. A producer stocking separate products for cats and dogs would still face the larger mismatch.
+\source{apmcm2024-c-pet-industry/README.md}{Submission, source editions and forecast tables.}
+
+\topic{Choosing a reference class}{petref}
+A five-year history gives few opportunities to estimate the value of an additional trend parameter. The comparison therefore uses the last eight levels of 1,088 annual M4 demographic series. The first five give model inputs. The remaining three provide a common forecast path. This supplies evidence about short demographic histories. It gives no assurance that urban pet ownership shares their dynamics.
+
+\subt{The typical series and the typical improvement differ}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Method & Year 1 & Year 2 & Year 3 & Beats last value, year 3\\
+\midrule
+Last value & 2.5 & 4.6 & 6.4 & ---\\
+Drift from endpoints & 2.2 & 3.8 & 5.3 & 56\%\\
+Linear regression & 2.9 & 4.4 & 5.8 & 53\%\\
+Compound growth & 2.2 & 3.8 & 5.2 & 55\%\\
+Grey model GM(1,1) & 2.5 & 3.9 & 5.4 & 55\%\\
+ARIMA selected by AIC & 2.2 & 3.8 & 4.8 & 38\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{Columns 2--4 give median absolute percentage errors across series. A tie contributes no win in the last column. Each method uses five past levels here.}
+
+ARIMA has a smaller third-year median error than drift, yet it strictly improves on the last value in fewer series. Forecasting the last level is itself an available behaviour of an ARIMA model. The median error and the paired win count measure different properties. A planner concerned with the cost of large misses may also prefer the arithmetic mean of losses.
+
+\subt{Let the past decide how far to project}
+The next experiment provides seven prior levels for each of the same targets. This makes it possible to compare two earlier moves with four recent moves. It also changes the estimation problem. We can fit one drift fraction across many series and ask how much should survive after a reversal. To keep the comparison paired, all three forecast years for one series stay together in the same fold.
+
+Each of five rotations holds out one fold for scoring and one for calibration. The other three supply point-model coefficients. All references to held-out means in the extension follow this convention. The final application to pet populations refits on the complete reference class.
+\source{apmcm2024-c-pet-industry/extension/e3_reference_class.py}{Reference panel, model definitions and forecast origins.}
+
+\extensions
+\volumechapter{trend}
+\topic{When a shortage costs more than an excess}{petloss}
+\subt{A signed quantile determines the order}
+Let a planning level be $q_i=x_i+aD_i$, with one row per series and horizon. If the unit cost of a shortage is $u$ and that of excess supply is $v$, the normalised loss is
+\[
+ L_i=\frac{u(y_i-q_i)_++v(q_i-y_i)_+}{(u+v)y_i}.
+\]
+Place weight $w_i=|D_i|/y_i$ at $z_i=(y_i-x_i)/D_i$ for each nonzero offset. As $a$ increases past a root, the derivative of the sum increases by $w_i$. At the far left a positive offset means a shortage and a negative one means an excess. Choose the first root where cumulative weight reaches
+\[
+ \frac{u\sum_{D_i>0} w_i+v\sum_{D_i<0} w_i}{u+v}.
+\]
+For a trend fraction constrain $a$ to $[0,1]$. If the two signs carry equal weight, the threshold is exactly half the total for \emph{every} price ratio. A common slope can therefore be insensitive to a substantial change in price.
+
+\pic{figures/demand.pdf}
+\captext{\textbf{Figure 1.} Left, training-fold coefficients averaged over five rotations. Right, held-out loss reductions against the symmetric pattern fit. The shortage share is $u/(u+v)$.}
+
+\subt{Two ways to respond to the price}
+Fit separate coefficients to upward and downward changes, or add a reserve $b x\sqrt h$ to the symmetric forecast. Fit $b$ by the same rule on the calibration fold and floor final orders at zero. At $u/v=9$ the shared price fit scores 0.03898, the sign-specific fit 0.03086 and the reserve 0.02388. The symmetric fit scores 0.03988. The reserve reduces loss by 40.1\%. An ARIMA baseline with the same reserve procedure scores 0.02384. At $u/v=1/9$, a reserve around the last value scores 0.02801 and beats the trend reserve at 0.02863. The costs are scenarios and the observations are demographic levels.
+\source{reanalysis/demand.py}{Seven price ratios, fitted coefficients and individual losses.}

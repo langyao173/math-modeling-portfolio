@@ -58,6 +58,8 @@ An integer restriction sharpens the relaxation. From a slot's lowest attainable 
 
 The integer column gives the original [E1 optimum](results/extension/e1_full_exact.json) at the corresponding peak condition. The lower bounds keep the branch indicators integral while relaxing the 134 transfer counts. Under the peak constraint the [aggregate MILP](results/extension/e5_capped.csv) has 239 variables, 153 integers and 268 constraints, compared with 1,739 variables, 1,365 integers and 1,153 constraints in E1. It visits 1,233,630 nodes. Adding support cuts improves the bound but visits 1,777,000 nodes. The reduction in decision dimension did not produce a corresponding reduction in search effort. The dominance proofs are rational. The MILP optimality statements rely on numerical solver tolerances.
 
+The two runs that solved the capped MILPs and then attempted the uncapped integer problem were stopped after 280 minutes (E5) and 249 minutes (E6) of total elapsed time. Neither uncapped search supplied an integer optimum. The exact dynamic program below solves both cases. E7 prices the recovered assignments independently using rational arithmetic.
+
 ## 4. A sliding minimum solves the whole instance with exact prices
 
 The peak tie-break in [E1](results/extension/e1_full_exact.json) reached the 1,500-second time limit. This part asks for the smallest peak that still attains the minimum risk cost, allowing either no increase or the original USD $10^{-6}$ tolerance. We obtain **43.436832 kW** in both cases. If completion is the sole objective, the smallest feasible peak is **24.603648 kW**.
@@ -148,6 +150,97 @@ The guarantee continues to hold for any nondecreasing charge $H$ on attained pea
 The prices are decision examples. We have no measured demand charge for this site. The one-cent bound concerns the stated scheduling problem. Different jobs or tariffs require a new menu.
 
 [Interval endpoints, rational prices and lower bounds](results/extension/e10_intervals.csv) · [Class counts](results/extension/e10_plans.csv) · [Calculator source](extension/e11_calculator.py)
+
+## 7. How many job assignments have to change?
+
+Suppose the operator draws up a plan for each possible capacity before executing any jobs. Compare the assignments for two limits using Hamming distance, the number of jobs whose action changes. A job that changes at three transitions contributes three to the sum. For a sweep of the capacity range, count transitions between successive intervals once. These totals describe the schedule as a function of capacity. They are not observations of how often an operator would replan.
+
+![Changes over the entire power range and the largest single change](../reanalysis/figures/revisions.png)
+
+**E12. Equivalent assignments.** The 2,588 stored solutions contain 1,260 distinct load profiles. Different counts can give exactly the same 24 loads. For each hour, enumerate the counts on transfers whose earlier endpoint is that hour. Group these choices by their net outflow, using a negative sign for a reverse transfer. Match the required net flow, pass the remaining changes to later hours and continue. This finds 3,794 count vectors for the recorded profiles, including changes to the individual flows on links.
+
+There is a useful distinction between groups and jobs. If a group switches $a$ jobs at one limit and $b$ at another, at least $|a-b|$ jobs must change. Order jobs within each group once and switch the first $k$ whenever the count is $k$. The lower bound then holds with equality for **all** pairs of limits simultaneously. This works because the cost guard remains slack even with every retained alternative selected. The edit distance between count vectors is therefore their ordinary sum of absolute differences.
+
+For tolerance $\epsilon$, a plan with risk $C_i$ and peak $a_i$ covers $[a_i,b_i]$ where $b_i$ is the last E10 capacity whose lower bound is at least $C_i-\epsilon$. A plan covering the final capacity can continue forever. Minimise the number of plans first, or minimise changes first, breaking ties with the other quantity. In either case there is a solution with strictly increasing right endpoints. If a later interval ends no farther to the right, keep its predecessor through that interval instead. The triangle inequality prevents an increase in total changes. Consecutive intervals may touch at adjacent integer ticks. This gives an acyclic shortest-path problem.
+
+| Excess risk allowed (US cents) | Minimise number of plans, then edits | Minimise edits, then plans | Minimise largest single change, then edits |
+|---:|---:|---:|---:|
+| 1 | 457 plans, 17,043 edits | 17,035 edits, 458 plans | 149 at once, 17,141 edits |
+| 2 | 245 plans, 10,067 edits | 9,981 edits, 255 plans | 148 at once, 10,021 edits |
+| 3 | 176 plans, 7,590 edits | 7,398 edits, 183 plans | 148 at once, 7,444 edits |
+| 5 | 118 plans, 5,412 edits | 5,356 edits, 125 plans | 147 at once, 5,362 edits |
+| 10 | 70 plans, 3,463 edits | 3,408 edits, 77 plans | 145 at once, 3,502 edits |
+
+The original one-cent cover uses 457 plans and 17,934 edits under the same job ordering. Optimising the path with the original group counts brings the total down to 17,366. Equivalent counts save another 323. [All comparisons](results/extension/e12_changes.csv) · [Capacity paths](results/extension/e12_paths.csv) · [Implementation](extension/e12_reschedule.py).
+
+**E13. Smallest possible largest change.** An intermediate plan can split one large revision into two smaller revisions. Removing it by the triangle inequality can increase the largest change. Allow a move back to a shorter interval. If plan $i$ first becomes reachable at tick $t$, plan $j$ can follow at $u=\max(t+1,a_j)$ provided that $u\le\min(b_i+1,b_j)$ and their distance fits the edit limit. Earlier arrivals can always wait. A priority queue therefore finds the farthest tick reachable at a proposed limit. Binary search gives the smallest feasible limit. Among paths attaining it, keep a cheaper arrival and any more costly arrival reaching the same plan earlier. A label dominated on both counts can be discarded.
+
+Under the one-cent tolerance, 148 changes per step can cover through **33.252767 kW**. The next tick requires a larger move. A limit of 149 covers the whole range. This result uses the stored load profiles and the specified interval bounds. It concerns adjacent capacity ticks. Skipping intervals can require larger jumps, and changing a demand charge can select a different path. [Bottlenecks](results/extension/e13_bottleneck.csv) · [Schedules](results/extension/e13_paths.csv) · [Algorithm](extension/e13_bottleneck.py).
+
+## 8. A one-tick change that requires 99 revisions even outside the catalogue
+
+Take adjacent limits **35.381855 and 35.381856 kW**. The E13 path changes 148 jobs here. Allowing any feasible schedule at each limit changes the answer. Among pairs whose risk costs lie within one US cent of their respective optima, **99 changes are necessary and sufficient**.
+
+![Load differences for two schedules and the search ruling out a pair with at most 98 edits](../reanalysis/figures/revision_jump.png)
+
+| Capacity (kW) | Attained peak (kW) | Risk (USD) | Maximum excess over optimum (USD) |
+|---:|---:|---:|---:|
+| 35.381855 | 35.004288 | 81.535394316 | 0.009146092 |
+| 35.381856 | 35.381856 | 81.493791144 | 0.006842885 |
+
+The two loads differ by a net gain of 15.136 kW in slot 11, with reductions of 12.882 and 9.583 kW in slots 9 and 5. The one-milliwatt change is the resolution of the encoded capacity. The experiment locates a discrete threshold in the model. It does not measure the precision of a power meter. This pair alone does not replace the complete path in the preceding section.
+
+[Job-by-job assignments](results/extension/e14_jobs.csv) · [Exact costs](results/extension/e14_schedules.csv) · [Prices and count vectors](results/extension/e14_witness.json) · [Search by hour](results/extension/e14_search.csv) · [Proof calculation](extension/e14_revisions.py)
+
+### The upper bound uses the original tariff
+
+The two action lists differ on 99 jobs. The [calculation](extension/e14_revisions.py) reconstructs each load vector, evaluates the five scenarios with rational arithmetic and compares each cost to an E10 **lower** bound. Both costs are below that lower bound plus one cent. It suffices to find any such pair.
+
+### The lower bound searches a larger feasible set
+
+For side $s$ let $U_s$ be a feasible upper bound on optimal risk. Let $c_s$ be the integer lower tariff summed in E10, in units of $1/S$ dollars with $S=10^{15}$. Every qualifying schedule necessarily satisfies
+
+$$
+c_s\le M_s=\lfloor S(U_s+0.01)\rfloor.
+$$
+
+This direction allows slightly too many schedules. First compute minimum prefix and suffix costs at every crossing state. Reject a state only when their sum exceeds $M_s$. Reversing a transfer uses the same sweep because $(-y)-(-x)=x-y$. All class decompositions of a flow are retained at the hour where its link begins.
+
+Give increment $k$ in group $g$ an integer price $w_{gk}$ with $|w_{gk}|\le Q=10^6$. Write $\Phi(x)=\sum_g\sum_{k=1}^{x_g}w_{gk}$. The common ordering of jobs implies
+
+$$
+\Phi(x)-\Phi(y)\le Q\lVert x-y\rVert_1.
+$$
+
+Use opposite signs on the two sides. With positive integer multipliers $u_s$, the additive charge for the first side is $\lfloor S w_{gk}/u_0\rfloor$ per increment. On the second it is $\lfloor -S w_{gk}/u_1\rfloor$. Denote the sums by $A_0,A_1$. The two independent priced minima $v_s=\min(c_s+A_s)$ give a lower bound on edits
+
+$$
+B=\frac{\sum_s u_s(v_s-M_s)}{QS}.
+$$
+
+To see this, multiply the two inequalities $v_s\le c_s+A_s$ by $u_s$, use $c_s\le M_s$ and round the increments down before applying the bound on $\Phi$. The supplied prices give $B=94.58449\ldots$. The prices accelerate the search. They need not solve a dual problem exactly.
+
+For a proposed limit $D=98$, at most $(D-B)QS$ remains above these minima. A side whose priced prefix plus suffix exceeds its minimum by more than this amount divided by $u_s$ cannot occur in a qualifying pair. Apply the same test to an individual transition and to alternate count decompositions. On each paired step let $d$ be the fewest edits for the two chosen flows, $c_{s,h}$ the hourly integer tariff and $V_{s,h}$ the minimum priced suffix before that hour. The step contributes
+
+$$
+QSd+\sum_s u_s\big(c_{s,h}+V_{s,h+1}-V_{s,h}\big)\ge0.
+$$
+
+The suffix inequality and the increment-price inequality prove nonnegativity. Summing telescopes, so a qualifying pair cannot spend more than the remaining allowance. At a fixed pair of crossing states keep nondominated triples of the two cumulative lower tariffs and cumulative edits. They determine the accumulated priced contribution as well. The future depends only on the crossing states, and every group is charged exactly once. After processing slot 17 no triple survives. This rules out 98 or fewer edits even in the enlarged set.
+
+The optional [search for prices and schedules](extension/e14_find.py) begins with group prices, refines them into increment prices by adding violated schedules to a linear program, then alternates penalised schedule searches across sides. It uses seed 9203 for the last search. Any resulting candidate must still satisfy the integer and rational bounds above. The supplied proof uses the fixed integer witness, independently of how it was found.
+
+### Commands for the scheduling extensions
+
+From the project directory, E12 and E13 need only the standard library. E14 uses the E10 environment with NumPy and Numba. The optional price search additionally uses SciPy.
+
+~~~sh
+python extension/e12_reschedule.py
+python extension/e13_bottleneck.py
+python extension/e12_reschedule.py 32 --priority largest --cents 1 > jobs_at_32_kw.csv
+python extension/e14_revisions.py
+python extension/e14_find.py > candidate_pair.json
+~~~
 
 ## Run
 

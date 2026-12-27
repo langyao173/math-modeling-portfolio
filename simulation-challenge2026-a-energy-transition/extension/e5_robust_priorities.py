@@ -21,7 +21,7 @@ def samples():
         yield (s,w,v,d), split
 
 
-def simulate(data, params, bench, increments, case, rules, *, mechanisms=None):
+def trajectories(data, params, bench, increments, case, rules, *, mechanisms=None):
     s,w,v,delay = case
     # Match observed 2025 commissioning through the initial queue. Vary only the
     # extrapolation into the reference increments used to form future orders.
@@ -44,16 +44,21 @@ def simulate(data, params, bench, increments, case, rules, *, mechanisms=None):
             frame, actions = model.simulate(data, params, scenario, mechanisms=mechanisms, investor_ledger=False)
             f = enrich(frame, actions, data)
             assert (f.investment_spend_million_cny <= f.investment_budget_million_cny+1e-6).all()
-            yield dict(zip(KEYS+RULE+["fuel","coal","gas"], case+choice[:3]+(fuel,)+choice[4:]),
-                       wind_2025=f.iloc[0].wind_capacity_gw, solar_2025=f.iloc[0].solar_capacity_gw,
-                       unserved_twh=f.useful_service_unserved_twh.sum(),
-                       power_shortage=f.electricity_unserved_twh.sum(),
-                       fuel_shortage=f.direct_fuel_unserved_mtce.sum(),
-                       cumulative_net_mt=f.net_co2_mt.sum(), residual_mt=f.iloc[-1].net_co2_mt,
-                       spending_tn=f.investment_spend_million_cny.sum()/1e6,
-                       budget_tn=f.investment_budget_million_cny.sum()/1e6)
+            yield choice[:3]+(fuel,)+choice[4:], f
     finally:
         model.initialize_state = ORIGINAL_INIT
+
+
+def simulate(data, params, bench, increments, case, rules, *, mechanisms=None):
+    for choice, f in trajectories(data, params, bench, increments, case, rules, mechanisms=mechanisms):
+        yield dict(zip(KEYS+RULE+["fuel","coal","gas"], case+choice),
+                   wind_2025=f.iloc[0].wind_capacity_gw, solar_2025=f.iloc[0].solar_capacity_gw,
+                   unserved_twh=f.useful_service_unserved_twh.sum(),
+                   power_shortage=f.electricity_unserved_twh.sum(),
+                   fuel_shortage=f.direct_fuel_unserved_mtce.sum(),
+                   cumulative_net_mt=f.net_co2_mt.sum(), residual_mt=f.iloc[-1].net_co2_mt,
+                   spending_tn=f.investment_spend_million_cny.sum()/1e6,
+                   budget_tn=f.investment_budget_million_cny.sum()/1e6)
 
 
 def rank(panel):

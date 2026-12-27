@@ -1,0 +1,80 @@
+\topic{Restocking with intermittent observations}{stockmodel}
+{\large Predicting hand motion and deciding when to look again\par}
+ShuWei Cup 2026, autumn, Problem C \hfill English research edition
+
+\subt{What the camera can tell a scheduler}
+A hand reaches towards a shelf, leaves the field of view and reappears. Carrying its last observed position forward treats every disappearance as a pause. Predicting motion indefinitely creates a different problem. A controller may act on an estimate whose spatial error already exceeds the tolerance for its next task.
+
+The competition study used 69 first-person recordings from EgoDemo, EgoPro and EgoStandard, comprising 66,070 timestamps in 24 environments. Sixteen environments supplied training data. Four were used for model selection and four for testing. The split keeps observations of the same environment together.
+
+\subt{Two distinct states}
+The position variable is the palm centre in a head-centred coordinate system. A hidden Markov model describes four phases of movement. Separately, a two-state reliability process models the onset of missing or unreliable observations with a logistic hazard. The reported area under the receiver operating characteristic curve for the reliability task is 0.89.
+
+The motion model allows the target of a reach to drift. Writing $a$ for this moving anchor, the deterministic part of the damped motion has the form
+\[
+ \dot p=v,\qquad \dot v=-k(p-a)-c v .
+\]
+A seven-parameter state-space model and Kalman filtering incorporate observation error and process variation. Propagating the state while observations are unavailable gives the following prediction errors in millimetres.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Prediction horizon & 0.1 s & 0.5 s & 3 s\\\midrule
+Last observed position &16.2&58.4&112.8\\
+Dynamic prediction &9.0&50.7&83.5\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subt{When a new measurement becomes worth requesting}
+The study calibrates the radius of a prediction ball with held-out residuals. Coverage of a nominal 90\% ball rises from 0.78 to 0.90 in the reported exercise. A 50 mm tolerance permits about 0.20 seconds between observations in this setting. A trigger based on the uncertainty of the prediction uses 12 requests per three-second window against 22 for the reference policy. These rates depend on the motion and visibility patterns in the recordings.
+
+\source{shuwei2026-c-restocking/README.md}{State estimation, observation policy and task definitions.}
+
+\topic{Choosing a duration model before scheduling}{stockschedule}
+\subt{A reservation commits resources in advance}
+Each job has a deadline and uncertain duration. A late job can delay others that share its resources. The scheduler fits a hierarchical log-normal model for durations and reserves time at the predictive median. It ranks candidate actions by simulating what would follow if a priority rule took over after each action. An extra review consumes resources and is valuable only when the expected improvement in subsequent choices covers that cost.
+
+The submitted rule, labelled FROZEN, uses a prior at the task-family level. It was selected among six configurations using a one-standard-error rule with variation estimated across 60 emulated training pools. In the original 30-seed test its weighted on-time rates were 0.93, 0.85 and 0.80 in the three scenarios, above the common floor of 0.50. Its objective was 0.684 against 0.632 for earliest due date.
+
+\subt{The preferred rule can change with the environment}
+The following comparison averages the simulator utility over 300 matched seeds per pool at the nominal duration setting. A higher number is better. The two pools are the historical validation and test environments. Both have since been used for exploratory work.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Rule & Validation & Test\\\midrule
+Family prior (FROZEN)&0.701&\textbf{0.731}\\
+Static model averaging &0.725&0.724\\
+Static feature model &\textbf{0.731}&0.681\\
+Feature model with learning &0.724&0.670\\
+Earliest due date, median duration &0.527&0.698\\\bottomrule
+\end{tabular}
+\end{center}
+
+A static feature model gains 0.030 over FROZEN in one pool and gives up 0.051 in the other. Averaging models narrows the variation across the two pools. Comparing a few rules locally is another way to adapt to the operating environment.
+
+\subt{A small experiment before deployment}
+Suppose that three rules can be run on exactly the same simulated work. Common seeds make the comparison paired. Each trial round costs nine simulations, from three rules on three scenarios. The rules available to deploy also include two that are never entered in the pilot. This creates a choice between spending nothing and buying evidence. The next two pages examine which observations justify paying for one more round.
+
+\source{shuwei2026-c-restocking/results/extension/e1_policy_levels.csv}{Policy means, intervals and original scores.}
+
+\extensions
+\volumechapter{stock}
+\topic{A budget that survives a change in the winners}{stockbudget}
+Index the static rules by 0 (family prior), 1 (model averaging) and 2 (features). After two rounds, the unordered pair of winning labels has six possible values. Each binary decision to stop or continue gives one of $2^6$ policies. Add the five choices without trials and draw from these 69 plans before observing results.
+
+\subt{Separate performance from the cost of learning}
+For a population of 300 seeds let $n_i$ count the wins of rule $i$. Sampling without replacement gives the pair probabilities
+\[
+ p_{ii}=\frac{n_i(n_i-1)}{300\cdot299},\qquad
+ p_{ij}=\frac{2n_i n_j}{300\cdot299}\quad (i<j).
+\]
+A trial plan with continuation bits $d$ costs $18+9p^\top d$ in expectation. Minimise the largest mean regret over ten historical conditions, imposing the budget for all $\binom{302}{2}=45{,}451$ possible count triples. Only spending has this population guarantee. The regret estimates depend on the observed utilities.
+
+\pic{figures/stopping.pdf}
+\captext{\textbf{Figure 1.} Left, minimum worst regret under two budget definitions. Right, omit each duration setting from both pools before fitting. A point above zero means that at least one omitted condition costs more than the expected allowance.}
+
+\subt{What to do with 24 calls}
+With the population constraint, use the family prior immediately with probability 0.02149. Otherwise compare all three rules twice. Continue on every disagreement. If model averaging wins twice, continue with probability 0.38080. Stop on either other agreement. Select the highest mean utility across all rounds run.
+
+The worst mean regret is 0.009776 against 0.009749 when only the ten observed spending constraints are imposed. The latter procedure spends up to 25.05 calls when a duration setting is omitted, against 23.83 for the population procedure. An individual trial can still cost 27. With a hard cap of 24, the best mixture uses at most two rounds and the worst mean regret rises to 0.012065.
+
+\source{reanalysis/pilots.md}{Optimal mixtures, bounds, omitted settings and a policy calculator.}

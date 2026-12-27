@@ -61,3 +61,34 @@ The entries are mean log losses across 232 matches in 2018, 2022 and 2026. With 
 [Other scoring rules](results/daily_scores.csv) · [Unconstrained weights](results/daily_weights.csv) · [Fixed mixtures](results/cup_regret.csv) · [Original study](../apmcm2026-llm-a-worldcup)
 
 Run `python reanalysis/tournament.py` and `python reanalysis/guarded_forecast.py` from the portfolio root. Both use only NumPy, pandas and the archived probabilities and calendar. The history uses the recorded date as its time unit. Newly scheduled matches with more than six on a date require a larger bound or a different batching convention.
+
+## Can the forecasts set their own bound?
+
+The largest number of simultaneous matches gives a bound in advance. The new rule asks how small that bound can be **today**, after earlier results and all today's predictions have been observed but before any of today's results arrive.
+
+Let $T$ replace $M$ in $\Phi$. Begin at $T=1$ and never decrease it within a run. For expert losses $a(y)$ after hypothetical result vector $y$, choose the smallest $T\ge T_{\mathrm{prev}}$ for which triples $q_i$ exist satisfying
+
+$$L-\sum_i\log q_i(y_i)\le \Phi_T(a(y))\qquad\text{for all }y.$$
+
+This enlarges the search from one mixing line to all positive triples. With $w_j\propto e^{-a_j/T}$, the derivative of $\Phi_T$ is $\log K-H(w)$, and its second derivative is $-\mathrm{Var}_w(a_j)/T^3$. Increasing $T$ preserves earlier feasibility. The arithmetic–geometric mean argument above still applies to $T=\max(T_{\mathrm{prev}},m)$ for $m$ games by giving the unused weight $1-m/T$ to a factor of one. Induction proves that excess cumulative log loss is at most $T\log K$ and $T$ cannot exceed the largest batch so far.
+
+**How close is today's choice to the minimum?** For any probability law $\pi$ on joint outcomes, let $H(\pi_i)$ denote the entropy of its marginal on game $i$. Expected log loss under $\pi$ is at least the sum of marginal entropies. Thus
+
+$$g_\pi(T)=L+\sum_i H(\pi_i)-\mathbb{E}_\pi\Phi_T(a(y))\le0$$
+
+is necessary. The function is convex. A positive value at $s$ with negative derivative rules out all $T<s-g_\pi(s)/g'_\pi(s)$. A linear program minimises expected potential at fixed game marginals to find a useful law. Repeating this calculation raises the lower bound. The upper bound comes from checking all outcome combinations for the triples actually announced. A final move towards the fast forecast uses only slack in those inequalities.
+
+![Cumulative bound and realised regret with a reset at each tournament](figures/adaptive_bound.png)
+
+| Models | History | Fixed bound, fast adaptation, mean loss | Adaptive bound, mean loss | Largest multiplier | Largest cumulative bound |
+|---:|---|---:|---:|---:|---:|
+| 2 | Restart | 0.92037 | 0.91984 | 2.220 | 1.539 |
+| 2 | Carry | 0.93876 | 0.93851 | 1.856 | 1.286 |
+| 6 | Restart | 0.93027 | 0.92967 | 2.098 | 3.759 |
+| 6 | Carry | 0.94203 | 0.94205 | 2.058 | 3.688 |
+
+With two experts and tournament restarts the cumulative bound is at most 1.539 on the observed paths, compared with $6\log 2=4.159$. The smaller number depends on earlier results and cannot be promised before the tournament. The loss ranking changes slightly in either direction. The bounds apply separately after each restart. Optimisation concerns one date conditional on its history, with no claim of joint optimality across dates.
+
+Run `python reanalysis/adaptive_bound.py` with SciPy 1.15.3 in addition to NumPy and pandas. The code uses a convex epigraph problem with linear constraints in the game logits at fixed temperature. `python reanalysis/verify.py` checks all four saved histories without an optimisation package. It evaluates 5,730 possible result vectors per history, checks violation at tolerance $10^{-9}$ and compares the feasible multiplier with its necessary lower bound at tolerance $10^{-7}$. The sparse laws index outcomes in lexicographic order, using home, draw and away as 0, 1 and 2.
+
+[Model](adaptive_bound.py) · [Out-of-sample scores](results/adaptive_scores.csv) · [Daily bounds](results/adaptive_paths.csv) · [Forecast triples](results/adaptive_predictions.csv) · [Outcome laws](results/adaptive_witnesses.json)

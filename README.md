@@ -1,8 +1,16 @@
 # Mathematical modelling portfolio
 
-[Research volume, 23 pages](reanalysis/studies.pdf) · [Methods and calculations](reanalysis/README.md)
+**[Complete English collection, 96 pages](reanalysis/collection.pdf)** · [Research overview, 23 pages](reanalysis/studies.pdf) · [Methods and calculations](reanalysis/README.md)
 
 Competition projects by **langyao173** and collaborators, University of Southampton / Jiangxi University of Finance and Economics. There are **14 studies in 13 project folders**. The two MathorCup rounds share a directory. Each folder distinguishes the competition submission from later work.
+
+## When does a common price work?
+
+A price per request can give the exact total driving cost after rounding. Can the dispatcher also use that price to assign every route? Across 435 recorded periods, 47 of 1,408 pooled quotas require an exception. **Two periods designated in advance suffice for every quota**, with at most one used per plan. No single period suffices, even if the price changes with the quota.
+
+The [three-page afterword](reanalysis/common_prices.pdf) derives a sharp bound for integer costs and applies it to ride pooling and credit scores. In the score study, the price giving the strongest cost bound requires overriding all three folds at a budget of 30 exceptions in the Strong S model. A different price implements the same allocation of 38 edits with one override.
+
+[Calculation](reanalysis/common_prices.py) · [Dispatch pairs](reanalysis/results/dispatch_pairs_any_price.csv) · [All 44 credit decisions](reanalysis/results/common_prices.csv)
 
 ## Three new studies · December 2026
 
@@ -30,29 +38,31 @@ A separability argument reduces the citywide choice to 210 intervals across seve
 
 ## New results from eleven earlier studies
 
-The English volume covers all eleven studies below. Project titles lead to the source collections. The paper column links to the earlier editions in their original languages. The research column leads to the new English methods and findings.
+Each English paper explains the original competition model and presents the subsequent research. The [collection](reanalysis/collection.pdf) includes the three papers above and all eleven below. The archive links preserve the earlier editions in their original languages.
 
-| Project | Paper | Research question or result |
+| Project | Papers | Research question or result |
 |---|---|---|
-| [APMCM 2024 C · Pet population (Third Prize)](apmcm2024-c-pet-industry) | [PDF](apmcm2024-c-pet-industry/paper/Capmcm24201771_paper_en_extended.pdf) | [Learn how much of a short trend to retain. On 1,088 demographic series the fitted weight drops to 0.115 when the direction changes or either slope is flat.](reanalysis/small_samples.md#when-a-trend-turns) |
-| [APMCM 2026 B · Microchannels](apmcm2026-b-chip-microchannel) | [PDF](apmcm2026-b-chip-microchannel/paper/Bapmcm26202913_paper_zh_extended.pdf) | [All compatible cubic thermal surfaces leave two designs tied at 2,406 of 2,556 preferences on the fixed shortlist.](reanalysis/microchannel.md) |
-| [APMCM LLM 2026 A · World Cup](apmcm2026-llm-a-worldcup) | [PDF](apmcm2026-llm-a-worldcup/paper/contest_program_notes_zh_extended.pdf) | [Compute the largest fast update that preserves a cumulative log-loss bound before any match on the date is played.](reanalysis/tournament.md) |
-| [MathorCup 2026 A · Beer chemistry, first round](mathorcup2026-bigdata-a-beer) | [PDF](mathorcup2026-bigdata-a-beer/paper/MCB2600347_paper_zh_extended.pdf) | [With two tastings of a held-out style, learning an adjustment by attribute lowers standardised MSE from 0.861 to 0.832.](reanalysis/small_samples.md#two-tastings-for-a-new-beer-style) |
-| [Meituan 2026 · Coupon targeting](meituan2026-coupon-uplift) | [PDF](meituan2026-coupon-uplift/paper/who_buys_because_of_the_coupon_proposal_zh_extended.pdf) | [Allocate two message quotas in O(N log N) time. Compare changing the list with changing only the message on a randomised trial.](reanalysis/pilots.md#two-messages) |
-| [FinTechathon 2026 · Credit scores](fintechathon2026-credit-score-stability) | [PDF](fintechathon2026-credit-score-stability/paper/043_report_extended_zh.pdf) | [For fixed top-decile membership, price the trade between breaking a stability promise and changing another score across two periods.](fintechathon2026-credit-score-stability/thresholds.md) |
-| [ShuWei 2026 C · Restocking](shuwei2026-c-restocking) | [PDF](shuwei2026-c-restocking/paper/CSWBMCM2639496_extended.pdf) | [Stop pilot simulations if the first two winners agree. Across ten conditions the three-rule trial saves 15.5% of calls.](reanalysis/pilots.md#restocking) |
-| [QPool · Quantum ride pooling](qpool-quantum-ridepooling) | [PDF](qpool-quantum-ridepooling/paper/QPool_report_zh_extended.pdf) | [Compute the entire dispatch curve. At 32 vehicle minutes per request every one of 435 snapshots reaches its maximum count.](qpool-quantum-ridepooling/pricing.md) |
-| [Ising Challenge 2026 · Data-centre scheduling](ising-challenge2026-datacenter-qubo) | [PDF](ising-challenge2026-datacenter-qubo/paper/TAILOR_DC_SAFE_paper_zh_extended.pdf) | [A sweep over hourly transfers resolves the peak tie-break for 588 jobs. A menu of 457 schedules covers every feasible peak limit and nondecreasing demand charge to within one US cent.](ising-challenge2026-datacenter-qubo/transfers.md) · [Offline peak calculator](ising-challenge2026-datacenter-qubo/results/extension/peak.html) |
-| [SpinQ 2026 · Noise-adaptive compilation](lxb-noise-adaptive-quantum-compiler) | [PDF](lxb-noise-adaptive-quantum-compiler/report/report_extended.pdf) | [Local channel contraction scores all 65 inputs. Sharing the saved arithmetic cuts misses from 23 to 2 in 264 pools. A separate experiment allocates measured time using proxy gaps.](lxb-noise-adaptive-quantum-compiler/evaluation.md) |
-| [Simulation Challenge 2026 A · Energy transition](simulation-challenge2026-a-energy-transition) | [PDF](simulation-challenge2026-a-energy-transition/paper/ACSF2605371_paper_zh_extended.pdf) | [Under two scarcity pricing rules and construction delays of up to 50%, a gas priority of 1.0625 raises the minimum simulated CO₂ saving from 149.80 to 212.60 Mt on the search grid.](simulation-challenge2026-a-energy-transition/priorities.md) |
+| [APMCM 2024 C · Pet population (Third Prize)](apmcm2024-c-pet-industry) | [English](apmcm2024-c-pet-industry/paper/study_en.pdf) · [Archive](apmcm2024-c-pet-industry/paper/Capmcm24201771_paper_en_extended.pdf) | [When a shortage costs nine times as much as excess, a reserve reduces held-out loss by 40.1% on 1,088 demographic series. A reserve around ARIMA performs similarly.](reanalysis/small_samples.md#a-price-for-undersupply) |
+| [APMCM 2026 B · Microchannels](apmcm2026-b-chip-microchannel) | [English](apmcm2026-b-chip-microchannel/paper/study_en.pdf) · [Archive](apmcm2026-b-chip-microchannel/paper/Bapmcm26202913_paper_zh_extended.pdf) | [Two widths tie on a grid of 2,556 preferences. Over continuous weights, the width ratio 0.2225 covers more area for every compatible thermal cubic on the fixed shortlist.](reanalysis/microchannel.md) |
+| [APMCM LLM 2026 A · World Cup](apmcm2026-llm-a-worldcup) | [English](apmcm2026-llm-a-worldcup/paper/study_en.pdf) · [Archive](apmcm2026-llm-a-worldcup/paper/contest_program_notes_zh_extended.pdf) | [Across 232 matches, updating the temperature before each match day cuts the largest observed two-model bound per tournament from 4.159 to 1.539 log-loss units.](reanalysis/tournament.md) |
+| [MathorCup 2026 A · Beer chemistry, first round](mathorcup2026-bigdata-a-beer) | [English](mathorcup2026-bigdata-a-beer/paper/study_en.pdf) · [Archive](mathorcup2026-bigdata-a-beer/paper/MCB2600347_paper_zh_extended.pdf) | [With two tastings of an unfamiliar style, learning an adjustment by attribute lowers standardised mean squared error from 0.861 to 0.832.](reanalysis/small_samples.md#two-tastings-for-a-new-beer-style) |
+| [Meituan 2026 · Coupon targeting](meituan2026-coupon-uplift) | [English](meituan2026-coupon-uplift/paper/study_en.pdf) · [Archive](meituan2026-coupon-uplift/paper/who_buys_because_of_the_coupon_proposal_zh_extended.pdf) | [Allocate two message quotas in O(N log N) time. On randomised email data, matching offers to a fixed list can outperform jointly optimising the list and the offers.](reanalysis/pilots.md#two-messages) |
+| [FinTechathon 2026 · Credit scores](fintechathon2026-credit-score-stability) | [English](fintechathon2026-credit-score-stability/paper/study_en.pdf) · [Archive](fintechathon2026-credit-score-stability/paper/043_report_extended_zh.pdf) | [Across two models, linear penalties miss 20 of 44 nondominated choices on the development folds. A direct budget recovers the entire trade-off between edits and exceptions.](fintechathon2026-credit-score-stability/thresholds.md) |
+| [ShuWei 2026 C · Restocking](shuwei2026-c-restocking) | [English](shuwei2026-c-restocking/paper/study_en.pdf) · [Archive](shuwei2026-c-restocking/paper/CSWBMCM2639496_extended.pdf) | [A stopping rule keeps expected spending within 24 calls for all 45,451 possible mixtures of winners in a 300-seed pool. A hard cap changes the rule.](reanalysis/pilots.md#restocking) |
+| [QPool · Quantum ride pooling](qpool-quantum-ridepooling) | [English](qpool-quantum-ridepooling/paper/study_en.pdf) · [Archive](qpool-quantum-ridepooling/paper/QPool_report_zh_extended.pdf) | [A direct service quota saves up to 14 vehicle minutes in the 435 recorded periods. A common price and at most one exception attain all 1,408 pooled quotas.](qpool-quantum-ridepooling/pricing.md) |
+| [Ising Challenge 2026 · Data-centre scheduling](ising-challenge2026-datacenter-qubo) | [English](ising-challenge2026-datacenter-qubo/paper/study_en.pdf) · [Archive](ising-challenge2026-datacenter-qubo/paper/TAILOR_DC_SAFE_paper_zh_extended.pdf) | [At a capacity threshold of 35.381856 kW, exactly 99 of 588 jobs must change to keep both schedules within one US cent of their respective optima.](ising-challenge2026-datacenter-qubo/transfers.md) · [Offline peak calculator](ising-challenge2026-datacenter-qubo/results/extension/peak.html) |
+| [SpinQ 2026 · Noise-adaptive compilation](lxb-noise-adaptive-quantum-compiler) | [English](lxb-noise-adaptive-quantum-compiler/report/study_en.pdf) · [Archive](lxb-noise-adaptive-quantum-compiler/report/report_extended.pdf) | [On 24 new simulated error maps, fused channels score eight candidates per input in 0.295 seconds per library at the median. The original two take 0.500 seconds and miss 23 of 264 maxima.](lxb-noise-adaptive-quantum-compiler/evaluation.md) |
+| [Simulation Challenge 2026 A · Energy transition](simulation-challenge2026-a-energy-transition) | [English](simulation-challenge2026-a-energy-transition/paper/study_en.pdf) · [Archive](simulation-challenge2026-a-energy-transition/paper/ACSF2605371_paper_zh_extended.pdf) | [Across 15,606 simulated cases, mixing two price rules reveals a shortage missed at the endpoints. The 2053 switch between coal and gas explains why emissions savings change abruptly.](simulation-challenge2026-a-energy-transition/priorities.md) |
 
 ## Run an experiment
 
-From the portfolio root, the following commands fit drift weights on held-out series and construct daily World Cup forecasts from the archived model probabilities.
+From the portfolio root, the first command computes the results in the afterword using only the Python standard library. The remaining commands estimate trend weights on held-out series and construct daily World Cup forecasts from archived probabilities.
 
 ```sh
+python reanalysis/common_prices.py
 python -m pip install numpy pandas
 python reanalysis/trend.py
+python reanalysis/demand.py
 python reanalysis/tournament.py
 python reanalysis/guarded_forecast.py
 ```

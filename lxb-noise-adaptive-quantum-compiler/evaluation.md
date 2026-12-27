@@ -104,6 +104,43 @@ The left panel uses E13. The right uses E15 and omits two circuits with zero los
 
 [Calibration](results/extension/e15_calibration.csv) · [Timed code](extension/e15_clock.py) · [Allocator](../reanalysis/clock_budget.py) · [Decisions](results/extension/e15_decisions.csv) · [Paired clocks](../reanalysis/results/timed_scores.csv) · [Totals](../reanalysis/results/timed_summary.csv)
 
+## 6. Score eight candidates in less time than two
+
+The E15 study allocates time assuming a particular scoring algorithm. We next changed the cost of scoring itself. In 24 fresh maps (seeds 1321–1344) the new method evaluated eight candidates per input in less time than the original method took for two on **23 maps**. It reached the best score in all 264 pools. The comparison includes shortlist allocation, contraction planning and evaluation. It excludes generating and sorting the same candidates for all methods.
+
+![Paired times for the same eleven programs and number of missed maxima at each depth](../reanalysis/figures/fused.png)
+
+### Absorb the channel in the gate
+
+Use the Hilbert–Schmidt orthonormal basis $(I,X,Y,Z)/\sqrt{2}$ on each wire. Density operators and Hermiticity-preserving maps have real coefficients in this basis. For a unitary $U$ on $n$ wires, put $d=2^n$. The error model mixes the output with a uniformly chosen nonidentity Pauli conjugation with total probability $p$. Summing all $d^2$ Pauli conjugations maps $A$ to $d\operatorname{tr}(A)I$. Subtract the identity action and divide by $d^2-1$. The identity coordinate is unchanged and every traceless component is multiplied by
+
+$$
+1-\frac{4^n}{4^n-1}p .
+$$
+
+Scale those rows of the unitary transfer matrix once. Cache the matrix by gate and error probability within a single circuit's candidate list. Multiply successive one-wire maps into the next two-wire input, starting from $(1,0,0,1)/\sqrt2$. For a readout flip probability $r$ and outcome bit $b$, the final row is $(1,0,0,(-1)^b(1-2r))/\sqrt2$. This leaves binary indices at the acceptance mask. The [implementation](extension/pauli_score.py) also drops channels outside the measured past and factors the accepted strings as in E12. It assumes the Track A terminal measurement convention and the specified depolarising and independent bit-flip channels.
+
+### A paired time comparison
+
+For each map the eleven input programs, circuit pools, outputs and proxy ranking are identical across methods. Each of the 24 permutations of the four methods occurs once, shuffled with seed 1321. Only after all timed decisions are complete is the complete pool scored by the original channel implementation. A miss means loss greater than $10^{-10}$. Times are medians over the 24 maps for one library of eleven inputs.
+
+| Decision rule | Calls | Misses | Mean loss | Worst loss | Seconds | Median paired time ratio |
+|---|---:|---:|---:|---:|---:|---:|
+| Original, first two | 528 | 23 | 0.000344 | 0.025836 | 0.500 | 1.000 |
+| E15 conditional allocation | 460 | 40 | 0.000159 | 0.009953 | 0.478 | 0.986 |
+| Fused, first two | 528 | 23 | 0.000344 | 0.025836 | 0.073 | 0.151 |
+| Fused, first eight | 2,112 | 0 | 0 | 0 | 0.295 | 0.593 |
+
+The largest absolute score difference against the original contraction among the first eight was $3.61\times10^{-14}$ or less. The speed gain at depth two buys a larger search. Of the 264 pools, 189 first reach the maximum at rank one and 52 more at rank two. Four require rank five or six. The depth-six observation is retrospective. The timed policy always scores eight.
+
+Common candidate preparation has a median of 5.277 seconds. Including that cost, medians for the original two and fused eight are 5.766 and 5.552 seconds, and the median paired reduction is **3.08%**. The scores concern a simulated success event. The times are measurements on one local machine with other workloads running. There were no quantum processor calls.
+
+[E16 experiment](extension/e16_fused.py) · [Timings](results/extension/e16_timings.csv) · [Decisions](results/extension/e16_decisions.csv) · [All 5,724 candidates](results/extension/e16_pools.csv) · [Summary](results/extension/e16_summary.csv)
+
+### What does wire fusion contribute?
+
+A separate [ablation](extension/e17_fusion.py) uses the 12 earlier timing-calibration maps and fixes the same two candidates per program. All six execution orders occur twice. Moving from the original calculation to real coordinates with absorbed noise, simplified outputs and explicit gate tensors changes the median from 0.450 to 0.103 seconds. Fusing the one-wire segments reduces it further to 0.071 seconds. This last comparison changes only the fusion step. It is faster on 11 of 12 maps, with a median paired ratio of 0.681. Maximum score discrepancy is below $3.59\times10^{-14}$. [All 36 timings](results/extension/e17_ablation.csv).
+
 ## Commands and scope
 
 The tests concern classical simulation of the competition channels. The perturbations are synthetic relabellings of a single calibration. The final stages ask about recurring programs on altered maps. They provide no evidence of performance on unseen devices. Exact candidate scoring uses the benchmark's acceptance predicate. The timing experiments measure a library selection stage, with no comparison against the full contest deadline. Re-running E15 fits prices to the new machine and can change decisions.
@@ -123,6 +160,8 @@ python extension/e9_calibrations.py ../generated_suites factor
 python extension/e9_calibrations.py ../generated_suites frontier
 python extension/e14_library.py ../generated_suites
 python extension/e15_clock.py ../generated_suites
+python extension/e16_fused.py ../generated_suites
+python extension/e17_fusion.py ../generated_suites
 ```
 
 The following shorter path starts from the checked-in score tables. Run it at the portfolio root with NumPy and pandas.

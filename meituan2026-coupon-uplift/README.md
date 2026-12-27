@@ -2,9 +2,11 @@
 
 **Competition:** 6th Meituan Business Analytics Elite Contest, business topic 14 · entry 1514
 
-**Read first:** [`paper/who_buys_because_of_the_coupon_proposal_zh_extended.pdf`](paper/who_buys_because_of_the_coupon_proposal_zh_extended.pdf) — the extended edition: the submitted document, unchanged (Part I, in Chinese), followed by the post-competition extensions written up in English as Part II (pages E-1 to E-4). The file as submitted, `paper/who_buys_because_of_the_coupon_proposal_zh.pdf`, is kept as handed in.
+**[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [All fourteen studies](../reanalysis/collection.pdf)
 
-**December 2026.** Allocate two message quotas in O(N log N) time. Compare changing the list with changing only the message on a randomised trial. [Method and results](../reanalysis/pilots.md#two-messages) · [Research volume, p. 12](../reanalysis/studies.pdf#page=12)
+**Earlier editions.** [`paper/who_buys_because_of_the_coupon_proposal_zh_extended.pdf`](paper/who_buys_because_of_the_coupon_proposal_zh_extended.pdf) — the extended edition: the submitted document, unchanged (Part I, in Chinese), followed by the post-competition extensions written up in English as Part II (pages E-1 to E-4). The file as submitted, `paper/who_buys_because_of_the_coupon_proposal_zh.pdf`, is kept as handed in.
+
+**December 2026.** Allocate two message quotas in O(N log N) time. On randomised email data, matching offers to a fixed list can outperform jointly optimising the list and the offers. [Method and results](../reanalysis/pilots.md#two-messages) · [Research volume, p. 12](../reanalysis/studies.pdf#page=12)
 
 The proposal reframes coupon-budget allocation from conversion prediction ("who will buy") to causal
 increment estimation ("who buys *because of* the coupon"). Its framework combines an IPTW-weighted

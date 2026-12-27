@@ -1,0 +1,68 @@
+\topic{Assigning a fleet to new passengers}{qpoolbase}
+{\large Feasible itineraries, conflicts and finite precision\par}
+Quantum Computing Application Scenario Challenge 2026 \hfill English edition
+
+\subt{A decision every one or five minutes}
+Passengers may already be on board or have a promised pickup when new requests arrive. An assignment must leave all these commitments feasible. The competition model begins by inserting a new pickup and drop-off into a vehicle's existing route. A width-limited search then constructs trips with two or three new requests. It checks capacity, maximum waiting time and detour limits before the trip enters the optimisation.
+
+Let $A_f$ be the new requests on itinerary $f$ and $t_f$ its additional driving seconds. It has weight $w_f=|A_f|-0.08t_f/600$. Two itineraries conflict when they use the same vehicle or share a request. A set of pairwise compatible itineraries preserves the checked routes and defines the actions to execute. All claims of optimality are conditional on the generated itineraries.
+
+\subt{How large a penalty is necessary?}
+Remove nonpositive weights when maximising utility alone. For a positive margin $\eta$, introduce a bit $x_f$ for each remaining itinerary and minimise the quadratic energy
+\[
+ H(x)=-\sum_f w_f x_f+
+ \sum_{fg\in E} \bigl[\min(w_f,w_g)+\eta\bigr]x_fx_g .
+\]
+If two selected itineraries conflict, switch off the lighter endpoint. The lost reward is at most the smaller weight, while the saved penalty on this edge exceeds that weight. All other incident penalties can only fall. Every infeasible assignment therefore admits an improving move, and every energy minimum is feasible.
+
+\subt{Reducing the conflict graph}
+A positive isolated vertex belongs to every optimum. Write $N[u]$ for $u$ and its neighbours. When $N[u]\subseteq N[v]$ and $w_u\ge w_v$, a solution using $v$ can exchange it for $u$ without creating a conflict or losing value. Deleting $v$ retains at least one optimum. These reductions apply to the current objective. A different service price can change the dominance relation, and a direct quota can make a previously discarded itinerary useful.
+
+\source{qpool-quantum-ridepooling/README.md}{Route generation, packing, reductions and device interface.}
+
+\topic{When two device answers have the same energy}{qpooldevice}
+\subt{A tie can conceal additional driving}
+The SPQC-550 accepts a finite range of signed eight-bit coefficients. The competition code rounds the weights to a resolution $\rho$, rebuilds the Ising model and checks that its fields and couplings fit. Distinct itinerary costs can round to the same number.
+
+The first processing step chooses among returned assignments by their original utility. Local exchanges of one or two itineraries then seek further improvements while keeping the rounded reward unchanged. Each accepted move can preserve the optimum of the rounded problem and still change the dispatch plan.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}\toprule
+Archived hardware tasks & Result\\\midrule
+Tasks with a reported minimum equal to the rounded optimum &6 of 6\\
+Spin range &11--82\\
+Extra planned driving in first answers &561 vehicle min\\
+Extra planned driving after resolving ties &505 vehicle min\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subt{What changes across a full replay?}
+A separate closed-loop simulation on the Sioux Falls network used 240 requests and 24 conditions. The reported completion rate was 73.229\%, compared with 73.281\% for a mixed-integer solver. The replay recorded no capacity, waiting or detour violations. The six device runs describe selected dispatch decisions within the wider study. They do not measure end-to-end hardware throughput.
+
+The follow-up study examined 435 saved periods. Exact graph reductions settle 295 of them. Of 178 nontrivial components, all have at most 257 free binaries, yet nine fit only below unit resolution. About 40\% of the hardware-ready components have a tie with unequal original costs. Starting at the worst admissible tie, the exchange step reduces the total loss from 1,554 to 15 vehicle minutes in this study.
+
+\subt{Two decisions for the operator}
+The next question is how much additional driving is justified by each request. A second operator might specify a required number of requests directly. The distinction matters even with unlimited coefficient precision, because one price can make several itineraries enter together.
+
+\source{qpool-quantum-ridepooling/pricing.md}{Price intervals, minimum-time plans and quota calculations.}
+
+\extensions
+\volumechapter{dispatch}
+\topic{Service quotas that no price can select}{qpoolquota}
+For each vehicle in turn, keep the least added time for every subset of requests already covered. Copy the previous states, then extend each previous state by one compatible itinerary of this vehicle. Conflicts in the recorded periods are exactly shared vehicles or requests. The subset therefore contains all information required by later vehicles. The largest snapshot has 16 distinct candidate requests.
+
+Minimise over subsets of size $k$ to obtain $T_i(k)$ for period $i$. Prices select points on the lower convex hull of this curve, including ties. Of 1,842 period and count pairs, 94 lie strictly above the hull. In 92 cases a direct minimum quota saves driving relative to the cheapest price-optimal plan meeting that floor.
+
+\pic{figures/dispatch_quotas.pdf}
+\captext{\textbf{Figure 1.} Left, four requests take 21 minutes, one minute above the supporting line. The cheapest price-optimal plan meeting the floor takes five requests in 27 minutes. Right, savings compared with the cheapest common price meeting each pooled quota, allowing any tied selection.}
+
+\subt{A price with one exception}
+Treat the snapshots as independent decisions. A common price $p\ge0$ gives a lower bound on the time in seconds to serve at least $q$ request opportunities. As the recorded itineraries use whole minutes, the bound can be rounded up:
+\[
+ T(q)\ \ge\ 60\left\lceil \frac{pq+\sum_i\min_k[T_i(k)-pk]}{60}\right\rceil.
+\]
+For each price breakpoint, combine tied choices and allow one period to deviate from its preferred choice by less than a minute in reduced cost. This construction attains the rounded bound at every pooled count. Coordinated ties suffice at 1,361 counts. The other 47 require one exception. At $q=1{,}080$ a single exception saves 14 minutes.
+
+The single-period example shows why rounding need not suffice in general. The pooled result is for independent decisions across the recorded snapshots. They can share histories and passengers, so the count is not a count of unique people on a continuous route.
+
+\source{qpool-quantum-ridepooling/pricing.md}{Derivation, integer lower bounds and selected routes for any quota.}

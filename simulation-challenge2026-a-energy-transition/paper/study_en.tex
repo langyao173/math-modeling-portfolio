@@ -1,0 +1,103 @@
+\topic{Investment before capacity becomes available}{energybase}
+{\large Construction queues and the timing of a multi-energy transition\par}
+Simulation Modeling Application Challenge 2026, Problem A \hfill English edition
+
+\subt{Orders, commissioning and operation}
+An investment order commits capital. A plant can generate only after commissioning. During construction, demand can change, another plant can retire and fuel deliveries can fall short. The competition model links annual investment decisions from 2025 to 2060 to a separate hourly study of operation under repeated shocks.
+
+Four groups of agents interact. Government policy changes the incentives for energy supply. Sectors request useful energy services. Generation and storage investors compete for a common capital budget. Fuel suppliers and inventories determine what the installed fleet can actually deliver. The model keeps 217 state variables, including queues for assets under construction and balances for three fuels.
+
+If $K_{jt}$ is installed capacity of technology $j$, $A_{jt}$ the capacity arriving from the construction queue and $R_{jt}$ retirements, the stock accounting identity is
+\[
+ K_{j,t+1}=K_{jt}+A_{jt}-R_{jt}.
+\]
+Today's orders enter a future queue position. Failure to separate the stock from the flow of new orders can make two investment policies appear different before either could have changed available supply.
+
+\subt{Emissions and unmet demand}
+The baseline scenario in the competition paper gives energy-related carbon dioxide emissions of 11.351 Gt in 2030. Net emissions remaining in 2060 are 12.639 Gt in the baseline and 9.325 Gt under the strengthened policy. Within the paper's feedback comparison, switching on the three responses lowers end-point emissions by 0.283 Gt while adding 3.011 PWh of unmet useful service. Less energy delivered is one possible source of lower emissions.
+
+\subt{A shortfall can outlast a power peak}
+In the hourly experiment, coordination reduces unserved energy by 109.455 GWh relative to the all-source reserve rule. Increasing storage power by half reduces the peak in 29 of 32 settings but reduces cumulative unmet demand in only five. A high discharge rate cannot by itself supply the energy needed for a prolonged interruption. The annual model and this hourly comparison answer different questions about capacity.
+
+\source{simulation-challenge2026-a-energy-transition/README.md}{Annual agents, hourly simulation and reported comparisons.}
+
+\topic{What the first observed year identifies}{energyqueue}
+\subt{The first queue position}
+The competition model uses data through 2024. For the first simulated year all investment plans inherit the same queued projects. The short-run supply therefore gives information about the initial queue. It cannot identify how quickly an order placed in the first simulation year will be built. The following comparison uses the observations archived with the project.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+2025 quantity & Original model & Observed & Relative error\\\midrule
+Primary energy (Mt of coal equivalent) &6,122&6,170&$-0.8\%$\\
+Nuclear capacity (GW)&63.4&62.5&$+1.4\%$\\
+Wind capacity (GW)&585&640&$-8.5\%$\\
+Solar capacity (GW)&1,080&1,202&$-10.1\%$\\\bottomrule
+\end{tabular}
+\end{center}
+
+The original queue approximates throughput by mean annual net additions over 2022--2024. Annual additions in that window averaged about 64 GW of wind and 193 GW of solar. The corresponding 2025 additions were about 119 and 315 GW. The investment model also uses assumed throughput when projecting future orders. Updating the initial queue and changing investor expectations are separate interventions.
+
+\subt{A common decision under different expectations}
+An earlier search screened 2,460 investment controls using a one-percent annual shortfall limit in five services. The nominal compromise met the constraints in three of 48 development perturbations. A revised plan met them in 20 and passed 21 of 48 independently designed settings. These results motivated a question with a different comparator.
+
+Take the same queue, expectations and market mechanism for both the proposed investment rule and the unit-weight reference. Over the entire simulated period, require no increase in unmet electricity, direct fuel shortage or investment. Among decisions satisfying all three conditions in every scenario, maximise the smallest cumulative reduction in net emissions.
+
+The following pages first vary construction times and expectations. They then allow the price response to shortages to change. All figures describe the specified simulation, with no estimate of an observed policy effect.
+
+\source{simulation-challenge2026-a-energy-transition/priorities.md}{Calibration choices, constraints and decision variables.}
+
+\extensions
+\volumechapter{energy}
+\volumechapter{horizon}
+\volumechapter{scarcity}
+\topic{One shortage between the two price rules}{energyblend}
+At the beginning of each run fix a smooth share $\alpha$. Every year, given that run's current state, let
+\[
+ p_\alpha=(1-\alpha)p_{\rm step}+\alpha p_{\rm smooth}.
+\]
+Both the investment rule and its reference use this formula, each on its own trajectory. The price alters revenue and subsequent orders. Blending two final emissions estimates would bypass this feedback.
+
+\subt{An interior price changes the decision}
+Take nine values of $\alpha$ in eighths from zero to one, six construction regimes and $17\times17$ pairs of wind and solar persistence. The earlier two-price choice violates a supply constraint in one of 15,606 cases. At a delay multiplier of 1.5, persistence $(10/16,14/16)$ and $\alpha=7/8$, the cumulative electricity shortage increases by 3.122 TWh. Direct-fuel shortage and emissions both fall in this case. Neither saving meets the separate electricity requirement.
+
+Hold five of the six priorities fixed and examine the neighbourhood of the earlier gas weight. The response at the failing case changes sign within one grid interval.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Gas priority & Extra electricity shortage (TWh) & Passes this case\\\midrule
+$269/256$&$-0.879$&Yes\\
+$270/256$&$+0.470$&No\\
+$271/256$&$+1.810$&No\\
+$272/256$ (previous choice)&$+3.122$&No\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subt{A finite decision with a worst case}
+Add 15 intermediate gas weights to the previous 2,835 decisions. The strongest minimum reduction among the resulting 2,850 choices is \textbf{124.45 Mt} of carbon dioxide, at
+\[
+ (1.125,\;2,\;1,\;1.25,\;1.5,\;269/256).
+\]
+It passes all three constraints on the nine-price grid. For each rival it suffices to exhibit one case that violates a constraint or gives a smaller carbon saving. Old counterexamples at the endpoints still apply. Reuse them, then compare the remaining decisions on the newly binding cases.
+
+The smallest grid saving occurs at $\alpha=1/8$, with persistence $(14/16,7/16)$ in the last construction regime. This motivates a closer look at how the order of generation changes near that price.
+
+\source{simulation-challenge2026-a-energy-transition/priorities.md}{Full panel, priority refinement and one witness per rival.}
+
+\topic{Why the emissions comparison jumps in 2053}{energyswitch}
+The strongest signal appears in the reference trajectory. In the annual dispatch, the costs of coal and gas generation in CNY per MWh are $300+0.82c$ and $600+0.37c$, respectively. Their order reverses at a carbon price of
+\[
+ c^*=\frac{600-300}{0.82-0.37}=666.\overline{6}\ \text{CNY per tonne}.
+\]
+The investment weights affect the trajectory of $c$. Two otherwise matched policies can therefore switch the order at different values of the smooth share.
+
+\pic{figures/merit_order.pdf}
+\captext{\textbf{Figure 1.} Left, the reference starts using gas ahead of coal at a smaller smooth share. Right, cumulative savings fall when the reference switches and recover when the investment policy switches. The dot is the lowest saving found on the nine-price grid.}
+
+\subt{The comparison changes on both sides}
+Fix the delay multiplier at 1.5 and persistence at $(14/16,7/16)$. Evaluate 65 shares between zero and one quarter. Locate each 2053 change of order by bisecting its grid interval twenty times. The resulting brackets are less than $4\times10^{-9}$ wide in the share.
+
+At a smooth share near 10.5712\%, the reference changes from zero gas generation in 2053 to 1,143.28 TWh. Coal generation falls by almost the same amount. Its net emissions for that year fall by 531.76 Mt. Cumulative savings attributed to the proposed policy fall from 637.18 to 84.63 Mt across the bracket. The proposed policy's own emissions barely change.
+
+At 18.0224\% the policy switches too, increasing 2053 gas generation by 977.78 TWh. Its cumulative savings rise from 233.69 to 692.43 Mt across that bracket. The low point of 84.63 Mt is a direct example below the finite-grid minimum. The observed switches apply to this slice of the simulator and the specified dispatch rule.
+
+\source{simulation-challenge2026-a-energy-transition/priorities.md}{Carbon prices, annual dispatch and paired trajectories.}

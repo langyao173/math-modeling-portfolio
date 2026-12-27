@@ -1,6 +1,14 @@
 # Models and decisions after the competitions
 
-[Research volume, 23 pages](studies.pdf) · [Portfolio](../README.md) · [TeX source](studies.tex)
+**[English collection, 96 pages](collection.pdf)** · [Research overview, 23 pages](studies.pdf) · [Portfolio](../README.md) · [Overview source](studies.tex)
+
+The collection opens with an interactive contents page. Select a title to read the study or use the adjacent code link to open the project. Each study develops the competition model before turning to a new question. The shorter overview concentrates on the subsequent research.
+
+## Common prices and local decisions
+
+The [afterword](common_prices.pdf) on pages 94–96 connects two discrete allocation problems. It gives a sharp bound on the number of departures from a common price when the rounded lower bound is exact. For a quota of 471 request opportunities, 83 optimal count vectors require one departure and another 578 require two at the stated price. In the credit model a change of price can reduce the number of departures even when the optimal decisions stay fixed.
+
+[TeX](common_prices.tex) · [Calculation](common_prices.py) · [Dispatch counts](results/dispatch_overrides.csv) · [Fixed prices](results/dispatch_pairs.csv) · [Other valid prices](results/dispatch_alternatives.csv) · [All covering pairs](results/dispatch_pairs_any_price.csv) · [Score decisions](results/common_prices.csv)
 
 ## Choose a question
 
@@ -11,17 +19,17 @@ The new work starts from the choice a modeller has to make. Some results hold fo
 | [How much service can a purchase guarantee?](../math-weekly2026-robot-deployment) | Sector optima, common budgets and lexicographic protection of the lowest guarantees | [Offline calculator](../math-weekly2026-robot-deployment/results/extension/procurement.html) |
 | [Which assay is worth requesting next?](../mathorcup2026-bigdata-a-beer/second_round) | Expected change in top-ten detections and stopping at a price | [Sequential](../mathorcup2026-bigdata-a-beer/second_round/results/extension/acquisition/original_summary.csv) · [Five rounds](../mathorcup2026-bigdata-a-beer/second_round/results/extension/acquisition/plate_totals.csv) |
 | [How much action should storage reserve?](../orsc-grid-frequency-response) | Soft threshold, forecast interval and a braking reserve under cumulative budgets | [Simulated periods](../orsc-grid-frequency-response/results/extension/effort_periods.csv) · [Pending commands and errors](../orsc-grid-frequency-response/results/extension/innovation_summary.csv) |
-| [Can weights adapt before the day's results arrive?](tournament.md) | An outcome-wise constraint on each daily forecast | [Daily decisions](results/guarded_paths.csv) |
-| [How much trend survives a reversal?](small_samples.md#when-a-trend-turns) | Weighted median for absolute percentage loss | [Weights by pattern](results/trend_weights.csv) |
+| [Can weights adapt before the day's results arrive?](tournament.md) | Daily constraints and an adaptive log-loss bound | [Daily decisions](results/guarded_paths.csv) · [Adaptive forecasts](results/adaptive_predictions.csv) · [Season totals](results/adaptive_scores.csv) |
+| [How does the price of a shortage change demand forecasts?](small_samples.md#a-price-for-undersupply) | Estimate a trend and a reserve from other series under asymmetric loss | [Weights by pattern](results/trend_weights.csv) · [Losses by cost ratio](results/demand_scores.csv) |
 | [How much should two tastings move a forecast?](small_samples.md#two-tastings-for-a-new-beer-style) | Finite-population variance and cross-fitted shrinkage | [Attribute errors](../mathorcup2026-bigdata-a-beer/results/extension/e4_attributes.csv) |
-| [How many pilots should precede an inventory decision?](pilots.md#restocking) | Early stopping averaged over every pilot order | [Trials and cost](../shuwei2026-c-restocking/results/extension/e7_summary.csv) |
+| [How many pilots should precede an inventory decision?](pilots.md#restocking) | Optimise when to stop under a mean budget or a hard limit | [Expected cost](../shuwei2026-c-restocking/results/extension/e9_frontier.csv) · [Hard limit](../shuwei2026-c-restocking/results/extension/e9_hard.csv) |
 | [Who should get which message?](pilots.md#two-messages) | Exact two-quota assignment and randomised-trial scores | [All allocation policies](../meituan2026-coupon-uplift/results/extension/e5_summary.csv) |
-| [How costly is one fewer score exception?](../fintechathon2026-credit-score-stability/thresholds.md) | Order statistics and a two-period threshold sweep | [Weighted optima](../fintechathon2026-credit-score-stability/results/extension/e7_two_periods.csv) |
-| [Can six printed decimals separate the designs?](microchannel.md) | Rational bounds over a set of thermal surfaces | [Candidate counts](results/chip_decision.csv) |
-| [What time value saturates dispatch?](../qpool-quantum-ridepooling/pricing.md) | Integer packing certificates over all prices | [Price intervals](../qpool-quantum-ridepooling/results/extension/e5_frontier.csv) |
-| [What peak preserves minimum risk cost?](../ising-challenge2026-datacenter-qubo/transfers.md) | A dual bound from energy conservation and a sweep across open transfer links | [Scenario margins](../ising-challenge2026-datacenter-qubo/results/extension/e7_certificate.csv) · [Peak limits](../ising-challenge2026-datacenter-qubo/results/extension/e9_prices.csv) · [Offline peak calculator](../ising-challenge2026-datacenter-qubo/results/extension/peak.html) |
-| [Where should exact circuit simulation be spent?](../lxb-noise-adaptive-quantum-compiler/evaluation.md) | Local channel contraction and joint resource allocation | [Shared work](results/reinvest.csv) · [Time](results/timed_summary.csv) |
-| [When should investment priorities change?](../simulation-challenge2026-a-energy-transition/priorities.md) | Integer lead times and separate supply floors | [Long delays](../simulation-challenge2026-a-energy-transition/results/extension/e11_priorities.csv) · [Price rules](../simulation-challenge2026-a-energy-transition/results/extension/e12_common.csv) · [Finer search](../simulation-challenge2026-a-energy-transition/results/extension/e13_panel.csv) |
+| [How costly is one fewer score exception?](../fintechathon2026-credit-score-stability/thresholds.md) | Compare hard exception budgets with linear penalties | [Two periods](../fintechathon2026-credit-score-stability/results/extension/e8_frontier.csv) · [Development folds](../fintechathon2026-credit-score-stability/results/extension/e9_development.csv) |
+| [Can six printed decimals separate the designs?](microchannel.md) | Rational bounds on thermal responses and preference areas | [Grid counts](results/chip_decision.csv) · [Continuous areas](results/chip_area.csv) |
+| [When can a service quota save driving time?](../qpool-quantum-ridepooling/pricing.md) | Compare a common price with quotas by period and for the whole sample | [By period](../qpool-quantum-ridepooling/results/extension/e6_quotas.csv) · [Pooled quotas](../qpool-quantum-ridepooling/results/extension/e7_quotas.csv) |
+| [How many assignments must change when the peak limit moves?](../ising-challenge2026-datacenter-qubo/transfers.md) | Optimise two schedules jointly under a one-cent tolerance | [Paired schedules](../ising-challenge2026-datacenter-qubo/results/extension/e14_jobs.csv) · [Lower bound](../ising-challenge2026-datacenter-qubo/results/extension/e14_search.csv) · [Offline peak calculator](../ising-challenge2026-datacenter-qubo/results/extension/peak.html) |
+| [Where should exact circuit simulation be spent?](../lxb-noise-adaptive-quantum-compiler/evaluation.md) | Compare shortlists at measured scoring times after channel fusion | [Paired times](../lxb-noise-adaptive-quantum-compiler/results/extension/e16_timings.csv) · [Selection errors](../lxb-noise-adaptive-quantum-compiler/results/extension/e16_summary.csv) · [Ablation](../lxb-noise-adaptive-quantum-compiler/results/extension/e17_ablation.csv) |
+| [When should investment priorities change?](../simulation-challenge2026-a-energy-transition/priorities.md) | Vary commissioning delays and the price response to shortages | [Price mixtures](../simulation-challenge2026-a-energy-transition/results/extension/e14_blend_summary.csv) · [Revised allocation](../simulation-challenge2026-a-energy-transition/results/extension/e15_panel.csv) · [Fuel switching](../simulation-challenge2026-a-energy-transition/results/extension/e16_thresholds.csv) |
 
 ## Starting evidence from the earlier archive
 
@@ -66,6 +74,8 @@ Run from the portfolio root. The first group uses only Python, NumPy and pandas.
 ```sh
 python -m pip install numpy pandas
 python reanalysis/trend.py
+python reanalysis/demand.py
+python reanalysis/chip_area.py
 python reanalysis/tournament.py
 python reanalysis/guarded_forecast.py
 python reanalysis/shortlist.py
@@ -80,8 +90,25 @@ python mathorcup2026-bigdata-a-beer/second_round/extension/stop.py
 python orsc-grid-frequency-response/extension/review.py
 python qpool-quantum-ridepooling/extension/e5_price.py 17 20 32 125
 python ising-challenge2026-datacenter-qubo/extension/e7_energy_certificate.py
+python fintechathon2026-credit-score-stability/extension/e8_example.py
+python qpool-quantum-ridepooling/extension/e6_quotas.py
+python qpool-quantum-ridepooling/extension/e7_quota_pricing.py
+python qpool-quantum-ridepooling/extension/e7_quota_pricing.py 1080
+python reanalysis/common_prices.py
+python qpool-quantum-ridepooling/extension/e7_quota_pricing.py --fixed-pair
+python shuwei2026-c-restocking/extension/e10_trial.py 24
+python shuwei2026-c-restocking/extension/e10_trial.py 24 --hard
 python reanalysis/replay.py
 python reanalysis/verify.py
+```
+
+The credit example uses synthetic records. The argument `1080` prints the selected routes for a pooled quota of 1,080 requests. The afterword calculation uses every reported quota and the three development folds. The `--fixed-pair` run restricts overrides to the first pair in [the ordered table](results/dispatch_pairs.csv). The two inventory commands compare the same numerical budget under different spending constraints. To recompute the stopping policies and the adaptive World Cup bounds, add SciPy.
+
+```sh
+python -m pip install scipy
+python reanalysis/adaptive_bound.py
+python shuwei2026-c-restocking/extension/e8_stopping_budget.py
+python shuwei2026-c-restocking/extension/e9_population_budget.py
 ```
 
 The peak calculation uses the Python standard library. The second command solves several complete schedules and can take several minutes.
@@ -91,9 +118,18 @@ python ising-challenge2026-datacenter-qubo/extension/e8_cut_sweep.py
 python ising-challenge2026-datacenter-qubo/extension/e9_peak.py
 python ising-challenge2026-datacenter-qubo/extension/e11_quote.py 32 --price 0.10
 python ising-challenge2026-datacenter-qubo/extension/e11_calculator.py
+python ising-challenge2026-datacenter-qubo/extension/e12_reschedule.py
+python ising-challenge2026-datacenter-qubo/extension/e13_bottleneck.py
 ~~~
 
-For the first group the development environment used Python 3.13.5, NumPy 2.3.2 and pandas 2.3.1. The [microchannel certificates](microchannel.md#reproduce), [pilot comparisons](pilots.md#commands), [beer model](small_samples.md#two-tastings-for-a-new-beer-style), [credit batches](../fintechathon2026-credit-score-stability/thresholds.md#inputs) and [circuit pools](../lxb-noise-adaptive-quantum-compiler/evaluation.md#commands-and-scope) have separate regeneration commands. The heavier studies specify their own environments. The original competition papers and all earlier models remain in the corresponding project folders.
+The two commands at the end optimise over a catalogue of plans. The next calculation establishes the minimum number of revisions at the most demanding threshold over **all** feasible schedules. It reads the supplied price and assignment data. The [derivation and optional price search](../ising-challenge2026-datacenter-qubo/transfers.md#8-a-one-tick-change-that-requires-99-revisions-even-outside-the-catalogue) explain how to construct those inputs.
+
+```sh
+python -m pip install numba
+python ising-challenge2026-datacenter-qubo/extension/e14_revisions.py
+```
+
+For the first group the development environment used Python 3.13.5, NumPy 2.3.2 and pandas 2.3.1. The [microchannel certificates](microchannel.md#reproduce), [pilot comparisons](pilots.md#commands), [beer model](small_samples.md#two-tastings-for-a-new-beer-style), [credit batches](../fintechathon2026-credit-score-stability/thresholds.md#inputs), [circuit timing experiments](../lxb-noise-adaptive-quantum-compiler/evaluation.md#commands-and-scope) and [energy simulations](../simulation-challenge2026-a-energy-transition/priorities.md#commands) have separate regeneration commands. The heavier studies specify their own environments. The original competition papers and all earlier models remain in the corresponding project folders.
 
 For the graphics and English papers, install Matplotlib, PyMuPDF and pdfLaTeX with Latin Modern. The figures were drawn with Matplotlib 3.10.5. Build the figures before compiling the papers.
 
@@ -104,9 +140,11 @@ python reanalysis/decision_figures.py
 python reanalysis/build_edition.py math-weekly2026-robot-deployment/paper/robot_deployment.pdf
 python reanalysis/build_edition.py mathorcup2026-bigdata-a-beer/second_round/paper/beer_warnings.pdf
 python reanalysis/build_edition.py orsc-grid-frequency-response/paper/grid_frequency.pdf
+python reanalysis/build_studies.py
+python reanalysis/collection.py
 cd reanalysis
 pdflatex -halt-on-error studies.tex
 pdflatex -halt-on-error studies.tex
 ```
 
-Each English research paper gives the competition model and evidence in Part I and the later decision study in Part II. The original submissions remain separate archival documents. The cross-project volume links directly to the methods. Rebuilding can change PDF metadata. New analysis code is [MIT licensed](LICENSE). New text and figures follow CC BY 4.0. Source data retain their original terms.
+The three `build_edition.py` commands compile the new projects. `build_studies.py` combines the project-specific TeX files with sections of `studies.tex` for the other eleven papers and also builds the afterword. `collection.py` assembles the fourteen papers and the afterword with a contents page, bookmarks and links to the projects. The original submissions remain separate archival documents. The cross-project volume links directly to the methods. Rebuilding can change PDF metadata. New analysis code is [MIT licensed](LICENSE). New text and figures follow CC BY 4.0. Source data retain their original terms.

@@ -61,7 +61,7 @@ def score_bounds(low, high, pressure, phi, weights):
     return s, t
 
 
-def analyse():
+def designs_and_responses():
     points, targets = load()
     y = np.array(targets["R"], dtype=object)
     with FRONT.open(encoding="utf-8-sig", newline="") as f:
@@ -69,18 +69,22 @@ def analyse():
         assert next(reader) == ["beta", "gamma", "N", "R", "dP", "phi"]
         designs = [tuple(map(F, row)) for row in reader]
     assert len(designs) == 891
-    weights = np.array([(i, j, 100-i-j) for i in range(10, 81) for j in range(10, 91-i)])
-    assert weights.shape == (2556, 3) and weights.min() == 10
     R, P, T = [normalise([row[j] for row in designs]) for j in (3, 4, 5)]
-    s, t = score_bounds(R, R, P, T, weights)
-    original = (t - s.min(0) <= 5*SCALE).sum(1)
-    np.testing.assert_array_equal(original, (s - t.min(0) <= 5*SCALE).sum(1))
-
     rows, low, high = project(designs, points, y)
     a, b = low.index(min(low)), high.index(max(high))
     assert high[a] < min(low[:a] + low[a+1:]) and low[b] > max(high[:b] + high[b+1:])
     zlo = [max(0, (v-high[a])/(high[b]-low[a])) for v in low]
     zhi = [min(1, (v-low[a])/(low[b]-high[a])) for v in high]
+    return designs, (R, P, T), (zlo, zhi), (rows, y, a, b)
+
+
+def analyse():
+    designs, (R, P, T), (zlo, zhi), (rows, y, a, b) = designs_and_responses()
+    weights = np.array([(i, j, 100-i-j) for i in range(10, 81) for j in range(10, 91-i)])
+    assert weights.shape == (2556, 3) and weights.min() == 10
+    s, t = score_bounds(R, R, P, T, weights)
+    original = (t - s.min(0) <= 5*SCALE).sum(1)
+    np.testing.assert_array_equal(original, (s - t.min(0) <= 5*SCALE).sum(1))
     s, t = score_bounds(zlo, zhi, P, T, weights)
     guaranteed = t - s.min(0) <= 5*SCALE
     possible = s - t.min(0) <= 5*SCALE

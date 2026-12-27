@@ -25,13 +25,11 @@ def sweep(upper, lower, up_cost, down_cost):
     return int(charges[k]),int(cut[k])
 
 
-def solve(old, p0, p1, g0, g1, top0, top1, parent, radius, inside, outside):
-    """Exact weighted count on the 10^-12 score grid. Each first update has at most one child."""
+def first_thresholds(old, p0, p1, g0, g1, top0, top1, parent, radius):
+    """First-period coordinates of the vertices of feasible threshold regions."""
     assert len(np.unique(parent)) == len(parent)
     lo = np.where(g0,old-radius,p0).clip(0,ONE)
     hi = np.where(g0,old+radius,p0).clip(0,ONE)
-    w0 = np.where(g0,inside,outside)
-    w1 = np.where(g1,inside,outside)
     high = ONE-GAP
     # Second-period endpoints are constants or t0 +/- (radius-GAP).
     constants = np.r_[0,high,np.where(top1,p1-GAP,p1)[~g1],
@@ -39,19 +37,33 @@ def solve(old, p0, p1, g0, g1, top0, top1, parent, radius, inside, outside):
     shift = radius-GAP
     trials = np.unique(np.clip(np.r_[0,high,hi[top0]-GAP,lo[~top0],
                                       constants-shift,constants+shift],0,high))
+    return lo, hi, trials
+
+
+def child_limits(t, lo, hi, top0, top1, g1, parent, p1, radius):
+    """Second-period boundaries with and without each feasible parent constraint."""
+    left = np.where(top0,t+GAP,0)
+    right = np.where(top0,ONE,t)
+    l,h = np.maximum(left,lo),np.minimum(right,hi)
+    forced = h<l
+    l[forced],h[forced] = left[forced],right[forced]
+    natural = np.where(top1,h[parent]+radius-GAP,l[parent]-radius)
+    free = np.where(top1,right[parent]+radius-GAP,left[parent]-radius)
+    natural = np.where(g1,natural,np.where(top1,p1-GAP,p1))
+    return forced, natural, free
+
+
+def solve(old, p0, p1, g0, g1, top0, top1, parent, radius, inside, outside):
+    """Exact weighted count on the 10^-12 score grid. Each first update has at most one child."""
+    lo, hi, trials = first_thresholds(old, p0, p1, g0, g1, top0, top1, parent, radius)
+    w0 = np.where(g0,inside,outside)
+    w1 = np.where(g1,inside,outside)
     best = None
     for t in trials:
-        left = np.where(top0,t+GAP,0)
-        right = np.where(top0,ONE,t)
-        l,h = np.maximum(left,lo),np.minimum(right,hi)
-        forced = h<l
+        forced, natural, free = child_limits(t, lo, hi, top0, top1, g1, parent, p1, radius)
         first = w0[forced].sum()
         if best is not None and first >= best[0]:
             continue
-        l[forced],h[forced] = left[forced],right[forced]
-        natural = np.where(top1,h[parent]+radius-GAP,l[parent]-radius)
-        free = np.where(top1,right[parent]+radius-GAP,left[parent]-radius)
-        natural = np.where(g1,natural,np.where(top1,p1-GAP,p1))
         # If changing the parent costs less than breaking the child's promise,
         # split the charge into a first crossing and an incremental second crossing.
         cheap = g1 & ~forced[parent] & (w0[parent]<w1)
@@ -76,20 +88,27 @@ def solve(old, p0, p1, g0, g1, top0, top1, parent, radius, inside, outside):
     return best
 
 
-def batches(meta,edges,model):
+def batches(meta,edges,model,quotas=None):
     first,second = [edges[edges.phase_after==j].sort_values("row_after") for j in [0,1]]
     raw = meta[model].to_numpy()
-    ticks = np.rint(raw*ONE).astype(np.int64)
-    def top(ids):
+    def ticks(ids):
+        assert np.isfinite(raw[ids]).all()
+        return np.rint(raw[ids]*ONE).astype(np.int64)
+    def top(ids,k):
         order = cg.order(raw[ids],meta.iloc[ids].row_id.to_numpy())
         mask = np.zeros(len(ids),bool)
-        mask[order[:int(np.ceil(.1*len(ids)))]] = True
+        mask[order[:k]] = True
         return mask
     i,j = first.row_after.to_numpy(int),second.row_after.to_numpy(int)
     parent = pd.Index(i).get_indexer(second.row_before)
-    assert (parent>=0).all() and meta.fold.eq(0).all()
-    return (ticks[first.row_before.to_numpy(int)],ticks[i],ticks[j],first.seven_05.to_numpy(bool),
-            second.seven_05.to_numpy(bool),top(i),top(j),parent)
+    assert (parent>=0).all()
+    if quotas is None:
+        assert meta.fold.eq(0).all()
+        quotas = [int(np.ceil(.1*len(ids))) for ids in (i,j)]
+    else:
+        assert meta.fold.iloc[np.r_[i,j,first.row_before.to_numpy(int)]].nunique()==1
+    return (ticks(first.row_before.to_numpy(int)),ticks(i),ticks(j),first.seven_05.to_numpy(bool),
+            second.seven_05.to_numpy(bool),top(i,quotas[0]),top(j,quotas[1]),parent)
 
 
 def main(folder):

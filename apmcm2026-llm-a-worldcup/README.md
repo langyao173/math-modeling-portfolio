@@ -2,9 +2,11 @@
 
 **Competition:** 2026 APMCM Asia-Pacific University LLM Competition, Problem A
 
-**Read first:** [`paper/contest_program_notes_zh_extended.pdf`](paper/contest_program_notes_zh_extended.pdf) — the extended edition: the submitted document, unchanged (Part I, in Chinese), followed by the post-competition extensions written up in English as Part II (pages E-1 to E-3). The file as submitted, `paper/contest_program_notes_zh.pdf`, is kept as handed in.
+**[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [All fourteen studies](../reanalysis/collection.pdf)
 
-**December 2026.** Compute the largest fast update that preserves a cumulative log-loss bound before any match on the date is played. [Method and results](../reanalysis/tournament.md) · [Research volume, p. 7](../reanalysis/studies.pdf#page=7)
+**Earlier editions.** [`paper/contest_program_notes_zh_extended.pdf`](paper/contest_program_notes_zh_extended.pdf) — the extended edition: the submitted document, unchanged (Part I, in Chinese), followed by the post-competition extensions written up in English as Part II (pages E-1 to E-3). The file as submitted, `paper/contest_program_notes_zh.pdf`, is kept as handed in.
+
+**December 2026.** Across 232 matches, updating the temperature before each match day cuts the largest observed two-model bound per tournament from 4.159 to 1.539 log-loss units. [Method and results](../reanalysis/tournament.md) · [Research volume, p. 7](../reanalysis/studies.pdf#page=7)
 
 The problem asks for a fully automated Python pipeline on the 1930–2014 World Cup tables: descriptive
 statistics and trends of tournament goals, a linear regression for total goals (scored against the

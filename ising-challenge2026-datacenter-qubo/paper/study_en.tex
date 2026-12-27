@@ -1,0 +1,94 @@
+\topic{Scheduling computing jobs under a peak limit}{jobsbase}
+{\large Action selection, recourse and changes to an operating plan\par}
+Ising Intelligent Computing Future Challenge 2026 \hfill English research edition
+
+\subt{What is chosen before prices are known?}
+A data centre has 588 jobs. Each admits a list of actions that specify how and when the work is done. Options include normal execution, delay and lower service quality. The scheduler selects one action per job before observing the energy scenario. Once prices, renewable supply and flexibility requirements are known, the operator pays for the energy balance and any shortfall in flexibility.
+
+For job $j$ let $x_{ja}$ indicate action $a$. The hourly information-technology load is $L_h=\sum_{j,a}p_{jah}x_{ja}$. Each job must have exactly one real action. An optional capacity $P$ imposes $L_h\le P$ for every hour. The total action cost can exceed the sum of the individual minimum costs by at most one US dollar.
+
+\subt{Pricing a shortfall}
+In one scenario and hour let $z$ be load in MW, $r$ renewable supply, $\pi$ the energy price, $b$ the reference load, $d$ a requested reduction and $\kappa$ the penalty rate. With $[u]_+=\max(0,u)$, the hourly cost used by the evaluator is
+\[
+ \pi[z-r]_+ +5[r-z]_+ + \kappa\big[d-[b-z]_+\big]_+ .
+\]
+A load below the reference supplies flexibility. As the load reaches $b$, the shortfall penalty saturates. Moving work between two hours can therefore have different marginal effects even at identical electricity prices.
+
+Let $C_s(x)$ denote the sum across 24 hours under scenario $s$, with probability $w_s$. The risk objective in US dollars is
+\[
+ \sum_s w_s C_s(x)+
+ \min_{\tau}\left\{\tau+20\sum_s w_s[C_s(x)-\tau]_+\right\}.
+\]
+The second term is the mean cost in the worst five percent of the distribution, allowing partial inclusion of an atom at the threshold. The action-cost limit applies separately.
+
+\subt{Why capacity matters}
+A schedule that concentrates work into a few hours can use the saturated part of the shortfall penalty. Doing so may raise the site's peak power. A capacity limit therefore changes which transfers are attractive, even if it leaves the amount of work unchanged.
+
+\source{ising-challenge2026-datacenter-qubo/README.md}{Problem data, evaluator and competition study.}
+
+\topic{What does the search energy reward?}{jobssearch}
+\subt{A quadratic search problem}
+The submitted implementation uses 1,929 binary action variables, including auxiliary choices. A one-hot penalty adds $\rho\sum_j(1-\sum_a x_{ja})^2$ to a quadratic objective. Neighbourhoods can be searched on an Ising machine or classically. The pipeline decodes a proposed assignment, repairs it where possible, enforces the cost limit and prices it under the five scenarios. The released schedule has one real action per job and no dummy actions.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Schedule & Mean & Tail mean & Sum & Peak (kW)\\\midrule
+Submitted &35.395&47.718&83.113&31.646\\
+Optimal at submitted peak &34.796&47.023&81.820&31.646\\
+Optimal without a peak cap &34.460&46.414&80.874&43.437\\\bottomrule
+\end{tabular}
+\end{center}
+\captext{Costs are US dollars, rounded separately. The comparison uses the same one-dollar limit on additional action cost. The optimal rows come from a subsequent full-instance calculation.}
+
+\subt{Changing only the search objective}
+A follow-up experiment holds the single-job move set and computational budget fixed. It uses eight random seeds and twelve million proposed moves per run. For the uncapped problem the median gap falls from 23.5\% for an action-cost energy to 6.1\% for a linear recourse approximation and 4.7\% for a quadratic one. Using the exact objective during search reduces it to 1.83\%. Some of the difference is thus attributable to the energy guiding the search.
+
+There is still a barrier to single-job improvement. On a recorded path from the submitted assignment towards an optimum, the risk cost falls to USD 81.74 and then rises by USD 0.68 as one slot passes its reference load. The path eventually reaches USD 80.87. This is one route through the feasible assignments. It gives a mechanism for a local minimum without proving that every route incurs the same increase.
+
+\subt{The questions that remain}
+How much installed power is necessary to preserve the minimum cost? How many schedules should be prepared if the capacity is uncertain? Once the operator receives a revised limit, how many individual job assignments actually have to change?
+
+\source{ising-challenge2026-datacenter-qubo/transfers.md}{Transfer model, exact schedules and capacity bounds.}
+
+\extensions
+\volumechapter{power}
+\volumechapter{cut}
+\volumechapter{menu}
+\topic{Changing capacity without rewriting the schedule}{jobchanges}
+The 2,588 solutions contain 1,260 distinct hourly load profiles. Reconstructing all group counts with these loads gives 3,794 vectors. If a group switches $a$ jobs under one capacity and $b$ under another, at least $|a-b|$ assignments change. Use a common job order and switch the first $k$ members under each limit. This attains the lower bound for every pair of counts simultaneously. The distance between count vectors is therefore $\lVert x-y\rVert_1$.
+
+\subt{Two different planning costs}
+Each vector covers an interval of integer power limits. It becomes feasible at its peak and stays within the permitted cost difference until the lower bound falls too far. For the fewest changes over a complete sweep of limits, one can insist that the right endpoints increase. Removing an interval that ends earlier saves a plan and cannot increase total distance by the triangle inequality.
+
+To minimise the largest single change, an intermediate plan may be essential. Permit a move from interval $i$ to $j$ at the earliest next tick covered by $j$, provided that $i$ can cover up to the preceding tick. An earlier arrival can wait. This gives a reachability test at any proposed limit on edits.
+
+\pic{figures/revisions.pdf}
+\captext{\textbf{Figure 1.} Compare two ways to use the recorded load profiles. The curves nearly coincide in panel A. Panel B shows why similar totals can conceal very different demands at one transition. A sweep visits every interval in order, with one action change counted each time a job is reassigned.}
+
+\subt{A smaller revision with the same cost allowance}
+The 457-plan menu in the preceding section incurs 17,934 changes over the range. A different 457-plan cover needs 17,043. Allowing one additional plan brings this to 17,035. At one cent of permitted excess risk cost, the smallest possible largest revision in this catalogue is 149 jobs. Reaching that limit uses 461 plans and 17,141 changes. These figures refer to adjacent ticks and the recorded load profiles.
+
+\source{ising-challenge2026-datacenter-qubo/transfers.md}{Interval paths, policy alternatives and job assignments.}
+
+\topic{A power threshold that requires 99 changes}{jobthreshold}
+Consider just two limits, 35.381855 and 35.381856 kW. The difference is one milliwatt, the resolution of the encoded limit. In the preceding catalogue the path minimising the largest revision changes 148 jobs here. Now allow \emph{all} feasible schedules at both limits. Require risk cost within one US cent of the respective minimum. The smallest revision is exactly \textbf{99 jobs}.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Limit (kW) & Attained peak (kW) & Risk (USD) & Excess bound (cents)\\\midrule
+35.381855 &35.004288&81.535394&0.915\\
+35.381856 &35.381856&81.493791&0.685\\\bottomrule
+\end{tabular}
+\end{center}
+
+\pic{figures/revision_jump.pdf}
+\captext{\textbf{Figure 1.} Left, hourly load differences for an attaining pair. The new slot 11 load reaches the higher limit. Right, the search allowing at most 98 changes. The cross denotes an empty set after slot 17. Positive counts use a logarithmic scale.}
+
+\subt{Ruling out 98}
+For each capacity retain all crossing states whose cheapest prefix and suffix under a lower tariff together cost at most one cent above a feasible upper bound. This admits every qualifying assignment. Attach opposite prices to the two copies of each group increment, with magnitude at most one edit. Their difference lower-bounds the distance between the two count vectors. Two independently priced sweeps give a combined lower bound of 94.58449 edits.
+
+A paired search spends the remaining allowance on transitions between crossing states. At fixed states, a prefix costing no more under either tariff and using no more edits can replace the other. After hour 17 no prefix can still meet all three limits. The linked calculation gives the integer pricing inequalities and the two complete job lists.
+
+This result locates a threshold in a discrete scheduling model. The pair establishes the minimum at this particular transition. It does not give a path with 99 changes or fewer at every possible threshold.
+
+\source{ising-challenge2026-datacenter-qubo/transfers.md}{Full argument, partial costs by hour and an attaining pair.}

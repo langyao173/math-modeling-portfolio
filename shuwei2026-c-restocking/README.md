@@ -2,9 +2,11 @@
 
 **Competition:** 12th ShuWei Cup National College Student Mathematical Modeling Challenge, autumn 2026, Problem C · entry SWBMCM2639496
 
-**Read first:** [`paper/CSWBMCM2639496_extended.pdf`](paper/CSWBMCM2639496_extended.pdf) — the extended edition: the submitted document, unchanged (Part I), followed by the post-competition extensions written up as Part II (pages E-1 to E-6). The file as submitted, `paper/CSWBMCM2639496.pdf`, is kept as handed in.
+**[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [All fourteen studies](../reanalysis/collection.pdf)
 
-**December 2026.** Stop pilot simulations if the first two winners agree. Across ten conditions the three-rule trial saves 15.5% of calls. [Method and results](../reanalysis/pilots.md#restocking) · [Research volume, p. 11](../reanalysis/studies.pdf#page=11)
+**Earlier editions.** [`paper/CSWBMCM2639496_extended.pdf`](paper/CSWBMCM2639496_extended.pdf) — the extended edition: the submitted document, unchanged (Part I), followed by the post-competition extensions written up as Part II (pages E-1 to E-6). The file as submitted, `paper/CSWBMCM2639496.pdf`, is kept as handed in.
+
+**December 2026.** A stopping rule keeps expected spending within 24 calls for all 45,451 possible mixtures of winners in a 300-seed pool. A hard cap changes the rule. [Method and results](../reanalysis/pilots.md#restocking) · [Research volume, p. 11](../reanalysis/studies.pdf#page=11)
 
 Restocking in an unmanned store has to be planned from observations that are intermittently unreliable.
 Starting from 69 raw egocentric demonstration records (66 070 timestamps, 24 environments in the EgoDemo,

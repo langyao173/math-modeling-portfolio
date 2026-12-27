@@ -1,0 +1,72 @@
+\topic{Choosing a pin width for a microchannel cooler}{cooling}
+{\large How precision and preference weights affect the design\par}
+2026 APMCM, Problem B \hfill English research edition
+
+\subt{Three responses compete}
+A manifold distributes coolant across channels containing rows of pin fins. Let $\beta$ be the width ratio of a fin, $\gamma$ the manifold depth ratio and $N$ the number of pin rows per unit. The design seeks small dimensionless thermal resistance $R^*$, pressure drop $\Delta P^*$ and temperature nonuniformity $\phi$. Reducing the available flow area can improve heat transfer and simultaneously increase the pressure needed to drive the coolant.
+
+The competition model writes effective thermal resistance as a sum of conduction, convection and heat-capacity terms. Corrections account for entrance length, impingement and wakes. Pressure losses enter separately. On the 84 computational fluid dynamics (CFD) samples, rank correlations of the mechanism-based predictions with the three responses are 0.865, 0.990 and 0.877. The width ratios favoured by the thermal and uniformity models differ, at 0.247 and 0.196 respectively.
+
+\subt{Estimating the responses between observations}
+A cubic response surface fits all monomials of total degree at most three to the three coordinates. This gives 20 coefficients per response. A Gaussian process with a Matérn kernel also produces an interval at a proposed point. Nested leave-one-out estimates in the competition study were as follows.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Predictive $R^2$ & Thermal resistance & Pressure drop & Nonuniformity\\
+\midrule
+Cubic response surface & 1.0000 & 0.9996 & 0.9998\\
+Matérn Gaussian process & 0.9986 & 0.9991 & 0.9966\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The search evaluated 24,705 grid points, then combined row-count-specific evolutionary search with local refinement. The submitted compromise, $(0.22,4.5,4)$, has reported responses $(0.7413,0.0848,0.7722)$. It lies at the depth boundary and between sampled width levels. The next question concerns the evidence available at precisely such locations.
+\source{apmcm2026-b-chip-microchannel/README.md}{Competition model, search and engineering sensitivity analysis.}
+
+\topic{From predictive error to a choice of geometry}{geometry}
+\subt{A missing level changes the extrapolation distance}
+Omitting one point leaves other observations at its width, depth and row count. Omit an entire coordinate level instead. This creates 13 tasks with 240 predictions in total, including 112 predictions across six boundary tasks. The same geometry can be tested on different axes. The four pin-free reference cases remain available in training.
+
+\begin{center}\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Held-out levels & Model & $R^*$ & $\Delta P^*$ & $\phi$\\
+\midrule
+Interior & Gaussian process & 59.4 & 75.8 & 39.8\\
+Interior & Universal kriging & 80.5 & 85.9 & 96.1\\
+Boundary & Gaussian process & 39.3 & 45.5 & 27.7\\
+Boundary & Universal kriging & 88.4 & 64.3 & 98.2\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{Empirical coverage of nominal 95\% intervals, in percent of predictions. Level averages give different numbers because holdout sizes vary. Universal kriging adds a cubic trend to the Matérn covariance.}
+
+\subt{A surrogate provides responses, a preference selects a design}
+In a separate experiment, 1,000 joint posterior draws on 3,255 designs produce a new Pareto set on each draw. With equal weights and distance to an ideal point, the universal-kriging model selects $(0.22,4.5,4)$ in every draw. Under the original Gaussian process, the same point wins in 82.9\% of draws. Changing the decision rule can instead change the row count. The entropy-weighted TOPSIS rule favours two rows and the Chebyshev rule favours six in the archived experiment.
+
+\subt{An alternative to specifying one ideal point}
+Take the 891 archived candidates and normalise each response to its range over that list. For a three-component weight vector $w$, write $c_i(w)=w^\top z_i$ for the cost of design $i$. It covers a preference when
+\[
+ c_i(w)-\min_j c_j(w)\leq 0.05 .
+\]
+The next two pages consider each weight at least 0.10. The first asks what follows from six-decimal precision. The second replaces a grid of preferences by all points in the permitted triangle. Both hold pressure and nonuniformity predictions fixed.
+\source{reanalysis/results/chip.csv}{Point-weighted coverage and error by location.}
+
+\extensions
+\volumechapter{chip}
+\topic{A continuous preference resolves the tie}{chiparea}
+Use uniform area on $W=\{w:\sum_k w_k=1,\ w_k\geq0.10\}$. For each design the entire set of covered preferences is
+\[
+ A_i=W\cap\bigcap_j\{w:w^\top(z_i-z_j)\leq0.05\}.
+\]
+This is a convex polygon in thermal and pressure weights. Its area divided by $0.7^2/2$ gives the share of preferences covered. No distribution of actual engineering preferences is inferred.
+
+\subt{Bounding an area for every compatible surface}
+Write the projected resistance as $R_i=l_i^\top(y+e)$ in last-digit units with $|e_k|\leq1/2$. The difference $R_i-R_j$ lies within $\|l_i-l_j\|_1/2$ of $(l_i-l_j)^\top y$. This uses the same 84 errors at both designs. Bound the common positive normalising range in the same way. An upper bound on each cost difference gives an inner polygon and a lower bound gives an outer one because every weight is nonnegative. Intersections and areas use rational arithmetic after outward rounding.
+
+\pic{figures/chip_area.pdf}
+\captext{\textbf{Figure 1.} Widths are rounded for display. Each line spans an enclosure of the possible area, with a common, fixed candidate list. Circles use the archived response columns.}
+
+The archived predictions select 0.2200 with 94.5982\% coverage, just ahead of 0.2225 with 94.5914\%. Under every compatible thermal cubic, width \textbf{0.2225} at depth 4.5 and four rows covers at least 94.5750\%. Every other design covers at most 94.5609\% after rounding the upper bound outwards. This establishes a unique choice for continuous uniform preferences on this shortlist. The margin is small. Additional CFD samples or another preference distribution could change the engineering decision.
+\source{reanalysis/chip_area.py}{All 891 bounds and the vertices of the decisive polygons.}

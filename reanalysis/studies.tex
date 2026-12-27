@@ -291,7 +291,7 @@ Let $r_i$ be the target residual. Sample $k$ of the other $N$ beers of its style
 The second term is the cost of estimating a style effect from a small panel. Sum the quadratics over training targets, minimise and clip to $[0,1]$. At evaluation the same identity averages over every equally likely set of pilot beers. Neither step uses the target as its own pilot.
 
 \pic{figures/small_samples.pdf}
-\captext{\textbf{Figure 7.} Left, three-horizon mean absolute percentage error for the forecasts on the previous page. Right, the change in standardised mean square error after two tastings relative to chemistry alone. Negative values indicate an improvement.}
+\captext{\textbf{Figure 7.} Left, mean absolute percentage error over three horizons in the companion study of demographic trends. Right, the change in standardised mean square error after two tastings relative to chemistry alone. Negative values indicate an improvement.}
 
 \begin{center}\small
 \begin{tabular}{@{}lrrr@{}}
@@ -356,7 +356,7 @@ Sort by decreasing $a_i-b_i$. If an earlier recipient gets B and a later one get
 Scanning from each end with a min-heap takes $O(N\log N)$ time including the initial sort. For a fixed contact list, sorting only that list suffices. The common control prediction cancels when the two incremental effects are subtracted.
 
 \pic{figures/policy_choice.pdf}
-\captext{\textbf{Figure 8.} Left, the previous page's pilots under the original duration mapping. Right, incremental visits at 30\% contact with equal message quotas. Lines span the five estimates from different fold assignments.}
+\captext{\textbf{Figure 8.} Left, pilot selection in the companion restocking experiment under the original duration mapping. Right, incremental visits at 30\% contact with equal message quotas. Lines span the five estimates from different fold assignments.}
 
 \subt{Estimating visits from randomised assignments}
 The Hillstrom experiment assigns 64,000 people to two emails or no contact. Fit visit probabilities by arm for the two-week outcome using five-fold predictions and five random splits. Define
@@ -369,34 +369,34 @@ With logistic regression, random messages on a fixed uplift list yield 23.83 ext
 \source{meituan2026-coupon-uplift/extension/e5_message_mix.py}{Results at different contact rates and quotas.}
 
 \topic{The price of one fewer credit score exception}{credit}
-Keep each period's original top decile under a fixed tie rule. Require its scores to exceed the rest by at least $\delta=10^{-9}$. For accounts with little change in status, aim to keep scores within radius $r$ of the previous period. Call these accounts protected. Membership in the protected group is independent of the definition of the top decile. An account can belong to either, both or neither.
+Keep each period's original top decile under a fixed tie rule. Require its scores to exceed the rest by at least $\delta=10^{-9}$. For accounts with little change in status, aim to keep scores within radius $r$ of the previous period. Call these accounts gated. The stability gate and the top decile use separate criteria. An account can belong to either, both or neither.
 
 \subt{Recovering the smallest radius for a given exception count}
-First freeze all scores outside the protected group. Split at $t$, with selected scores at least $t+\delta$ and all others at most $t$. The frozen scores constrain $t$ to $[L,H]$. List previous scores of protected selected accounts in increasing order as $A$. List those of protected unselected accounts in decreasing order as $B$. Index from zero and append sentinels 1 and 0.
+First freeze all scores outside the gated group. Split at $t$, with selected scores at least $t+\delta$ and all others at most $t$. The frozen scores constrain $t$ to $[L,H]$. List previous scores of gated selected accounts in increasing order as $A$. List those of gated unselected accounts in decreasing order as $B$. Index from zero and append sentinels 1 and 0.
 
 Allow $m$ exceptions. If $i$ go to selected accounts, exempt the first $i$ entries of $A$. Removing a smaller past score weakens the constraints on the remaining accounts. By the same argument exempt the first $m-i$ entries of $B$. The smallest radius permitting a common threshold is
 \[
  r^*(m)=\min_i\max\{0,L+\delta-A_i,\ B_{m-i}-H,\ (B_{m-i}+\delta-A_i)/2\}.
 \]
-With a radius of one percentage point and the recorded history fixed, the reference model needs at least 12 exceptions among 576 protected updates in the first period and two among 438 in the second. In the first period alone, reducing 12 to 11 requires changing at least 26 unprotected scores.
+With a radius of one percentage point and the recorded history fixed, the reference model needs at least 12 exceptions among 576 gated updates in the first period and two among 438 in the second. In the first period alone, reducing 12 to 11 requires changing at least 26 ungated scores.
 
 \subt{What changes if both periods are known?}
-In the observed panel each first-period update links to at most one later update. Fix the first threshold. If a previous score can range over $[l,h]$, a protected selected account in the second period needs $t_1\le h+r-\delta$. An unselected one needs $t_1\ge l-r$. If relaxing an earlier constraint avoids a later exception more cheaply, assign its cost and the remaining difference to the two corresponding endpoints.
+In the observed panel each first-period update links to at most one later update. Fix the first threshold. If a previous score can range over $[l,h]$, a gated selected account in the second period needs $t_1\le h+r-\delta$. An unselected one needs $t_1\ge l-r$. If relaxing an earlier constraint avoids a later exception more cheaply, assign its cost and the remaining difference to the two corresponding endpoints.
 
 Endpoints are constant or take the form $t_0\pm(r-\delta)$. Enumerate first-period boundaries and endpoint crossings, then sweep weighted events in the second period. Scores are integerised at precision $10^{-12}$.
 
 \begin{center}\small
 \begin{tabular}{@{}lrr@{}}
 \toprule
-Two-period objective & Exceptions & Unprotected edits\\
+Two-period objective & Exceptions & Ungated edits\\
 \midrule
-Freeze every unprotected score &14&0\\
+Freeze every ungated score &14&0\\
 Price one exception at five edits &12&2\\
 Minimise exceptions, then edits &10&40\\
 \bottomrule
 \end{tabular}
 \end{center}
-These are hindsight bounds. An online policy lacks the next batch's membership and protection labels. Counting edits also leaves their magnitude unpriced.
+These are hindsight bounds. An online policy lacks the next batch's membership and gate labels. Counting edits also leaves their magnitude unpriced.
 \source{fintechathon2026-credit-score-stability/thresholds.md}{Aggregate results and algorithms. Account records stay private.}
 
 \topic{Can six decimal places separate two cooling designs?}{chip}

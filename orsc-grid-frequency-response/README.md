@@ -16,7 +16,7 @@ At reference gain, the fixed penalty reduces violation minutes from **8,192 to 5
 
 ![Effort budgets and paired reductions for 24 periods](figures/extension/effort.png)
 
-[Derivation, pp. E-5 and E-6](paper/grid_frequency.pdf) · [Control code](extension/feedback.py) · [Experiment](extension/effort_budget.py) · [History used to choose the settings](results/extension/effort_training.csv) · [All test blocks](results/extension/effort_periods.csv) · [Totals](results/extension/effort_summary.csv)
+[Derivation, pp. E-5 and E-6](paper/grid_frequency.pdf#page=11) · [Control code](extension/feedback.py) · [Experiment](extension/effort_budget.py) · [History used to choose the settings](results/extension/effort_training.csv) · [All test blocks](results/extension/effort_periods.csv) · [Totals](results/extension/effort_summary.csv)
 
 For hourly allowance $B$, earn $B/60$ per minute up to a balance of $2B$. Every connected stretch starts at zero. Reserve the effort to ramp the new action back to zero even without another credit. A proposed input of magnitude $v$ needs at least $\sum_{j\ge 0}(v-jr)_+$ units including this minute, where $r$ is the ramp limit. This gives an admissible interval by inverting a piecewise linear function. The resulting bound holds for every prefix of the input sequence.
 

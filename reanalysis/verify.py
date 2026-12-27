@@ -283,10 +283,56 @@ def check_chip():
     assert winners.lower.eq(2406).all() and winners.upper.eq(2406).all()
 
 
+def check_daily_bound():
+    """Check the saved announcements and the entropy witnesses without fitting."""
+    from tournament import inputs, OUT, PROB
+
+    calendar, _, p = inputs()
+    logs = read(OUT, "adaptive_paths")
+    forecasts = read(OUT, "adaptive_predictions")
+    laws = json.loads((OUT/"adaptive_witnesses.json").read_text(encoding="utf-8"))
+    assert len(logs) == 4*82 and len(forecasts) == 4*232
+    for name, rows in logs.groupby("method"):
+        k = int(name.split("_")[0])
+        issued = forecasts[forecasts.method == name].reset_index(drop=True)
+        pd.testing.assert_frame_equal(issued[["year", "match", "date", "y"]], calendar)
+        q = issued[PROB].to_numpy()
+        np.testing.assert_allclose(q.sum(1), 1, rtol=0, atol=1e-12)
+        year = None
+        for day, (date, g) in zip(rows.itertuples(), calendar.groupby("date"), strict=True):
+            if year is None or (name.endswith("reset") and day.year != year):
+                history, spent, temp = np.zeros(k), 0., 1.
+            assert day.date == date and day.previous == temp <= day.temperature <= 6
+            year, temp = day.year, day.temperature
+            ix, outcome = g.index.to_numpy(), g.y.to_numpy()
+            products = np.array(list(product(range(3), repeat=len(g))))
+            new = history - np.log(p[ix, :k, products]).sum(1)
+            value = lambda t: t*(np.log(k)-np.logaddexp.reduce(-new/t, axis=1))
+            excess = spent - np.log(q[ix, products]).sum(1) - value(temp)
+            assert excess.max() < 1e-9
+            lower = day.previous
+            if date in laws[name]:
+                law = laws[name][date]
+                ids, prob, t = law["support"], np.array(law["probability"]), law["at"]
+                assert (prob >= 0).all() and abs(prob.sum()-1) < 1e-12
+                marginal = np.tensordot(prob, np.eye(3)[products[ids]], axes=1)
+                entropy = -np.sum(marginal * np.log(marginal))
+                v = value(t)[ids]
+                weights = np.exp((v[:, None]-new[ids])/t)/k
+                slope = (v-(weights*new[ids]).sum(1))/t
+                lower = max(lower, t+(spent+entropy-prob@v)/(prob@slope))
+            assert abs(temp-lower) < 1e-7
+            spent -= np.log(q[ix, outcome]).sum()
+            history -= np.log(p[ix, :k, outcome]).sum(0)
+            assert abs(spent-history.min()-day.regret) < 1e-9
+            assert day.regret <= temp*np.log(k)+1e-9
+
+
 if __name__ == "__main__":
     check_previous()
+    check_daily_bound()
     check_chip()
     check_robot()
     check_beer()
     check_panels()
-    print("Archive calculations, service prices, joint decisions and assay summaries agree.")
+    print("Checked archive calculations, daily bounds, service prices, joint decisions and assay summaries.")

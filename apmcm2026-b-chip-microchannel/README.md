@@ -2,13 +2,17 @@
 
 **Competition:** 16th APMCM Asia-Pacific Mathematical Contest in Modeling (Chinese track), 2026, Problem B · entry apmcm26202913
 
-**Read first:** [`paper/Bapmcm26202913_paper_zh_extended.pdf`](paper/Bapmcm26202913_paper_zh_extended.pdf) — the extended edition: the submitted document, unchanged (Part I, in Chinese), followed by the post-competition extensions written up in English as Part II (pages E-1 to E-4). The file as submitted, `paper/Bapmcm26202913_paper_zh.pdf`, is kept as handed in.
+**[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [All fourteen studies](../reanalysis/collection.pdf)
 
-**December 2026.** All compatible cubic thermal surfaces leave two designs tied at 2,406 of 2,556 preferences on the fixed shortlist. [Method and results](../reanalysis/microchannel.md) · [Research volume, p. 14](../reanalysis/studies.pdf#page=14)
+**Earlier editions.** [`paper/Bapmcm26202913_paper_zh_extended.pdf`](paper/Bapmcm26202913_paper_zh_extended.pdf) — the extended edition: the submitted document, unchanged (Part I, in Chinese), followed by the post-competition extensions written up in English as Part II (pages E-1 to E-4). The file as submitted, `paper/Bapmcm26202913_paper_zh.pdf`, is kept as handed in.
+
+**December 2026.** Two widths tie on a grid of 2,556 preferences. Over continuous weights, the width ratio 0.2225 covers more area for every compatible thermal cubic on the fixed shortlist. [Method and results](../reanalysis/microchannel.md) · [Research volume, p. 14](../reanalysis/studies.pdf#page=14)
 
 The recommended width ratio 0.2200 and its neighbour 0.2225 both cover exactly 2,406 of 2,556 preferences
 for every rounding-compatible thermal cubic, holding the other two predictions and 891 archived candidates fixed.
 [All candidate bounds](../reanalysis/results/chip_decision.csv)
+
+The 2,556 equally spaced weight vectors leave the two leading widths tied. The **continuous** version separates them. For uniform area on the admissible triangle, 0.2225 is the unique winner for every compatible thermal cubic. The archived thermal predictions would select 0.2200. Both results concern the same 891 candidates. [Continuous preference areas](../reanalysis/results/chip_area.csv)
 
 Do GPR intervals cover unseen edge levels? [Results](../reanalysis/results/chip.csv) · [Methods and limits](../reanalysis/README.md)
 

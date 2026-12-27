@@ -75,14 +75,39 @@ $$
 
 Substitute the shared error vector once for this entire expression. Its upper bounds are strictly negative for both rows, as recorded in the [two rational comparisons](results/chip_contrasts.csv). Each row therefore covers that weight. Other intervals in the table may be conservative. This calculation does not regenerate the Pareto set, perturb the other two response models or establish an optimum over continuous designs.
 
+## What happens between the 2,556 preference vectors?
+
+Restrict every weight to at least 0.10 and integrate over all such preferences using ordinary area. This is a specific decision rule. The finite grid gives positive mass to its boundary points, while the continuous triangle gives them zero mass. Both use the same regret allowance of 0.05. For normalised response vector $z_i$, the region accepting design $i$ is the intersection
+
+$$
+A_i=\left\{w:\mathbf{1}^\top w=1,\ w\ge0.10,\quad w^\top(z_i-z_j)\le0.05\ \text{for every }j\right\}.
+$$
+
+Substitute $w_\phi=1-w_R-w_P$ and clip the triangle by one half-plane per rival. Divide the resulting polygon area by $0.7^2/2$. For a pair of cubic projections $l_i,l_j$ the thermal contrast has centre $(l_i-l_j)^\top y$ and radius at most $\lVert l_i-l_j\rVert_1/2$ in last-digit units. Bound the positive normalisation range with the same argument. This shared-error bound tightens the candidates whose outer area can reach the largest inner area in the initial calculation.
+
+Rounding every difference upward to an integer multiple of $10^{-10}$ gives a sufficient inequality for every nonnegative weight. Rounding down gives a necessary one. The code computes all intersections with integer homogeneous coordinates and compares rational areas exactly. Individual inner and outer polygons can be conservative. A strict separation nevertheless proves a unique maximiser.
+
+| Design on the archived list | Width | Original predictions, area (%) | Compatible cubic, enclosing area range (%) |
+|---|---:|---:|---:|
+| 311 | 0.220000 | 94.59816 | 94.55031–94.55807 |
+| 312 | 0.222500 | 94.59139 | 94.57505–94.58279 |
+| 779 | 0.224680 | 94.53810 | 94.55308–94.56090 |
+
+The lower area for 312 exceeds the largest upper area of any rival, belonging to 779, by more than **0.014 percentage points**. The winner has depth ratio 4.5 and four pin rows. The result concerns the continuous distribution of weights. The design list is still discrete, and the pressure and uniformity columns are unchanged. There is no new CFD observation.
+
+![Preference polygon and the area comparison across four leading widths](figures/chip_area.png)
+
+[Integer clipping and area calculation](chip_area.py) · [All 891 bounds](results/chip_area.csv) · [Exact fractions and vertices](results/chip_polygons.json)
+
 ## Reproduce
 
-From the repository root, Python 3.13 with NumPy and pandas suffices to verify all eight rational certificates and repeat the preference calculation. Run `python reanalysis/verify.py`. To regenerate the certificates from the raw table and overwrite the two decision tables, use
+From the repository root, Python 3.13 with NumPy and pandas suffices to verify all eight rational certificates and repeat the preference calculation. Run `python reanalysis/verify.py`. To build the certificates, decision tables and area polygons from the raw table, use
 
 ```sh
 python -m pip install scipy sympy
 python reanalysis/chip_rounding.py
 python reanalysis/chip_decision.py
+python reanalysis/chip_area.py
 ```
 
 The JSON stores coefficients in increasing total degree and then lexicographic order of variable-index combinations with repetition. Weight keys use one-based row numbers from the input table. The decision CSV uses zero-based candidate indices to match the archived program. The LP solutions can have different valid certificates on different solver versions. Exact checks depend on feasibility and matching bounds.

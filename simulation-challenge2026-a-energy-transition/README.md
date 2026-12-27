@@ -2,9 +2,11 @@
 
 **Competition:** 2nd National College Student Simulation Modeling Application Challenge, 2026, Problem A · entry ACSF2605371
 
-**Read first:** [`paper/ACSF2605371_paper_zh_extended.pdf`](paper/ACSF2605371_paper_zh_extended.pdf) — the extended edition: the submitted document, unchanged (Part I, in Chinese), followed by the post-competition extensions written up in English as Part II (pages E-1 to E-3). The file as submitted, `paper/ACSF2605371_paper_zh.pdf`, is kept as handed in.
+**[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [All fourteen studies](../reanalysis/collection.pdf)
 
-**December 2026.** Under two scarcity pricing rules and construction delays of up to 50%, a gas priority of 1.0625 raises the minimum simulated CO₂ saving from 149.80 to 212.60 Mt on the search grid. [Method and results](priorities.md) · [Research volume, p. 21](../reanalysis/studies.pdf#page=21)
+**Earlier editions.** [`paper/ACSF2605371_paper_zh_extended.pdf`](paper/ACSF2605371_paper_zh_extended.pdf) — the extended edition: the submitted document, unchanged (Part I, in Chinese), followed by the post-competition extensions written up in English as Part II (pages E-1 to E-3). The file as submitted, `paper/ACSF2605371_paper_zh.pdf`, is kept as handed in.
+
+**December 2026.** Across 15,606 simulated cases, mixing two price rules reveals a shortage missed at the endpoints. The 2053 switch between coal and gas explains why emissions savings change abruptly. [Method and results](priorities.md) · [Research volume, p. 21](../reanalysis/studies.pdf#page=21)
 
 The question is when investment turns into deliverable energy, and how storage and coordination absorb
 consecutive shocks during China's multi-energy transition. The model couples four agent classes —

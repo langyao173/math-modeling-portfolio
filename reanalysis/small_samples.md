@@ -73,3 +73,23 @@ The variance term explains why a noisy two-beer offset should be attenuated even
 Cells average squared errors divided by each attribute's training variance, with equal weight per eligible target. At two tastings, using only the tastings gives 1.1994. With equal style weights, the learned correction yields 0.8739 versus 0.9145 for chemistry alone. Four tastings require at least five beers in a style, so compare rules within each column. The [style](../mathorcup2026-bigdata-a-beer/results/extension/e4_styles.csv) and [attribute](../mathorcup2026-bigdata-a-beer/results/extension/e4_attributes.csv) tables preserve the heterogeneity.
 
 Run `python reanalysis/trend.py` and `python mathorcup2026-bigdata-a-beer/extension/e4_new_style.py` from the portfolio root. The second command needs the [supplementary workbook](../mathorcup2026-bigdata-a-beer/README.md), scikit-learn and openpyxl in addition to NumPy and pandas. The [second round](../mathorcup2026-bigdata-a-beer/second_round) asks a different question about which chemical measurement to request next.
+
+## A price for undersupply
+
+Forecast accuracy is symmetric in the previous experiment. If undersupply costs $u$ and excess costs $v$, score an order $q_i=x_i+aD_i$ by
+
+$$L_i=\frac{u(y_i-q_i)_++v(q_i-y_i)_+}{(u+v)y_i}.$$
+
+Each nonzero offset gives a root $z_i=(y_i-x_i)/D_i$ and a derivative increase $w_i=|D_i|/y_i$. At the far left, an order with a negative offset is already too large. The first root at which accumulated weight reaches
+
+$$\frac{u\sum_{D_i>0}w_i+v\sum_{D_i<0}w_i}{u+v}$$
+
+minimises the sum. Clip to $[0,1]$ for a trend share. If the positive and negative offsets each carry half the weight, this share is insensitive to **any** positive price ratio. The sign-specific estimate separates the two directions within each historical pattern.
+
+A second policy uses the symmetric trend forecast as its centre and adds $b x\sqrt{h}$. Fit $b$ on the calibration fold by the same weighted rule with positive offsets, then floor the order at zero. The level and ARIMA comparators use the same reserve procedure. Every model uses the original five folds. Trend coefficients use three folds and reserve coefficients use a fourth. Losses use the fifth.
+
+![Estimated trend fractions and change in held-out asymmetric loss](figures/demand.png)
+
+When a shortage costs nine times as much as excess, the shared price fit scores 0.03898, the separate directions score 0.03086 and the trend with a reserve scores 0.02388. This last score is 40.1% below the symmetric fit at 0.03988. The ARIMA reserve scores 0.02384. When prices are reversed, a reserve around the latest level has smaller loss than the trend reserve (0.02801 versus 0.02863). The seven scenarios apply hypothetical unit costs to the same demographic series. There is no inventory or financial outcome from a pet-food company in these data.
+
+Run `python reanalysis/demand.py` to obtain the [cost comparison](results/demand_scores.csv), [coefficient estimates](results/demand_coefficients.csv) and [losses for each series](results/demand_paths.csv).

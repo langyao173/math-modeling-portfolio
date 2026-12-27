@@ -2,9 +2,11 @@
 
 **Competition:** Noise-adaptive quantum compilation challenge, 2026 — organisers' framework by SpinQ Technology (MIT)
 
-**Read first:** [`report/report_extended.pdf`](report/report_extended.pdf) — the extended edition: the submitted document, unchanged (Part I), followed by the post-competition extensions written up as Part II (pages E-1 to E-5). The file as submitted, `report/report.pdf`, is kept as handed in.
+**[English research paper](report/study_en.pdf)** · [Source](report/study_en.tex) · [All fourteen studies](../reanalysis/collection.pdf)
 
-**December 2026.** Local channel contraction scores all 65 inputs. Sharing the saved arithmetic cuts misses from 23 to 2 in 264 pools. A separate experiment allocates measured time using proxy gaps. [Method and results](evaluation.md) · [Research volume, p. 19](../reanalysis/studies.pdf#page=19)
+**Earlier editions.** [`report/report_extended.pdf`](report/report_extended.pdf) — the extended edition: the submitted document, unchanged (Part I), followed by the post-competition extensions written up as Part II (pages E-1 to E-5). The file as submitted, `report/report.pdf`, is kept as handed in.
+
+**December 2026.** On 24 new simulated error maps, fused channels score eight candidates per input in 0.295 seconds per library at the median. The original two take 0.500 seconds and miss 23 of 264 maxima. [Method and results](evaluation.md) · [Research volume, p. 19](../reanalysis/studies.pdf#page=19)
 
 A black-box compiler maps input circuits onto noisy hardware snapshots (coupling map, per-edge two-qubit
 error, per-qubit readout error) and is scored by the noisy success probability of the evaluator's

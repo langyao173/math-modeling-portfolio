@@ -1,0 +1,79 @@
+\topic{How much can a common price achieve?}{prices}
+A dispatch operator can set a price per request and let each period choose its own routes. An analyst can put a price on breaking a score guarantee and optimise each batch separately. In both cases there are two questions. How well does the price bound the total cost? How many local decisions must someone override to attain the optimum?
+
+\subt{Integer costs limit the number of overrides}
+Let each group $i$ choose an integer quantity $k_i$ from a finite menu at integer cost $T_i(k_i)$. Fix a feasible total $\sum_i k_i=q$ and minimise total cost, with optimum $C(q)$. At a common price $p=a/b\ge0$ in lowest terms, $b>0$, define
+\[
+ m_i=\min_k\{bT_i(k)-ak\}, \qquad L_p(q)=\frac{aq+\sum_i m_i}{b}.
+\]
+A group follows the price if its choice attains $m_i$. Any tie may be coordinated. An \emph{override} selects a strictly more expensive choice after accounting for the price. For every optimal plan,
+\[
+ b\{C(q)-L_p(q)\}=\sum_i \underbrace{\big[bT_i(k_i)-ak_i-m_i\big]}_{d_i}.
+\]
+Each $d_i$ is a nonnegative integer, positive exactly at an override. The right side therefore bounds the number of overrides in \emph{every} optimum at this price. If the rounded bound $\lceil L_p(q)\rceil$ equals $C(q)$, the number is at most $b-1$. A price in half units allows at most one. The unit of cost matters. Use whole minutes in dispatch and individual edits in the score problem.
+
+\subt{The bound is sharp even with strictly increasing costs}
+For any $b\ge2$ take $b-1$ identical groups and a total of $q=b-1$. Each offers every integer quantity from zero to $b$, with costs
+\[
+ T(0)=0,\qquad T(1)=b,\qquad T(k)=b(b-1)+k-1 \quad (2\le k\le b).
+\]
+Buying one unit from each group costs $b(b-1)$. Any other feasible plan buys at least two units in one group. That group alone would cost more than the whole first plan. The optimum is unique.
+
+At $p=b-1/b$, the two endpoints tie and every interior quantity lies strictly above their chord. Thus $m_i=0$ and $L_p(q)=b(b-1)-(b-1)/b$. Rounding gives the exact objective. Each group contributes $d_i=1$, so all $b-1$ groups require an override. In fact the one-unit choice lies above the chord at quantity one and cannot minimise the local objective at \emph{any} price.
+
+For example, take two groups with costs $(0,3,7,8)$ and request two units. The optimum costs six. At $p=8/3$ the bound is $16/3$ and both groups would independently choose zero or three. Neither group will choose the required quantity of one.
+
+\subt{How to test a proposed location}
+Fix one group $j$ at a proposed count $k$. The other groups must attain $q-k$ using only local minimisers. Their tied counts determine a finite set of possible sums. If $q-k$ belongs to that set, the resulting cost is
+\[
+ T_j(k)+p(q-k)+b^{-1}\sum_{i\ne j}m_i .
+\]
+Equality with $C(q)$ then certifies that this single intervention suffices. To vary the price, test zero and all nonnegative intersections of local cost lines. Any fixed set of compatible local choices remains compatible at a finite endpoint of its supporting price interval.
+\source{reanalysis/common_prices.py}{Computations for the two applications on the following pages.}
+
+\topic{Two designated periods cover every dispatch quota}{fixedpair}
+In the ride-pooling study, 435 recorded dispatch periods are combined as independent menus. The target is the exact number of request opportunities served. Each menu gives the minimum vehicle minutes at each count. Among 1,408 totals, a common price suffices at 1,361, allowing coordinated ties. For the remaining 47, can the operator choose in advance where to permit an override?
+
+\pic{figures/dispatch_cover.pdf}
+\captext{\textbf{Figure 1.} A. The number of periods that can supply the sole override in an optimal plan at each of the 47 quotas. B. The same incidences counted by period. A period qualifies if at least one such plan exists. Prices are fixed at the values reported for each quota in the ride-pooling study.}
+
+\subt{Count every optimal allocation of requests}
+At each price, process the periods in order. Retain the total requests so far, the sum of $d_i$ and the number of positive $d_i$. Add counts of paths that meet at a state and take the union of the possible override locations. The rounded bound is attained at every quota, so discard a state as soon as the sum reaches $b$. An allocation records requests per period. Routes tied at one count do not multiply the number of allocations.
+
+At 45 of the 47 quotas the price is in half minutes. At quota 470 it is $20/3$ minutes and the scaled gap is one. Every optimum for these 46 quotas uses exactly one override. At 471 the same price gives a bound of $4534/3$ minutes against an optimum of 1,512. There are 661 optimal count vectors. Of these, 83 need one override and 578 need two. All have the same cost.
+
+\subt{Choose the locations before the quota is known}
+The best single period can handle 44 of the 47 quotas. Checking the union of every pair of coverage sets gives 271 pairs that handle all 47. Thus \textbf{two locations are necessary and sufficient} at the stated prices when each plan may use at most one override.
+
+One such pair consists of period 10 in the 16-vehicle run and period 16 in the 48-vehicle run, both at 300 seconds with seed 11 and zero-based period indices. The periods cover 44 and 43 quotas, with 40 in common. Restricting overrides to this pair preserves every one of the 1,408 optimal costs. These totals apply to frozen snapshots.
+
+\subt{Could another price make a single location sufficient?}
+Across 443 candidate prices, the preceding test adds 30 feasible quota--period combinations at 19 quotas. It identifies 276 covering pairs. The best single period still covers only 44 quotas. Thus the two-location minimum also holds if the price can be chosen separately for each total.
+\source{reanalysis/results/dispatch_pairs_any_price.csv}{All 276 pairs. \href{https://github.com/langyao173/math-modeling-portfolio/blob/main/qpool-quantum-ridepooling/extension/e7_quota_pricing.py}{\underline{Generate the routes}} with \texttt{--fixed-pair}.}
+
+\topic{The best price for a bound can be costly to implement}{pricecredit}
+In the credit study, each of three development folds trades exceptions to a score stability promise, $E_i$, against edits to scores outside the stability gate, $U_i$. An exception concerns a score. An override concerns an entire fold's choice of $(E_i,U_i)$. At a price $p\ge0$ the fold minimises $U_i+pE_i$. This is the preceding model with $k_i=-E_i$ and $T_i=U_i$.
+
+\pic{figures/price_tradeoff.pdf}
+\captext{\textbf{Figure 2.} Strong S with a limit of 30 score exceptions. A. The best lower bound uses $p=38/9$. B. Each solid interval supports that fold's contribution to the unique optimal allocation. In the shaded interval, $[1,5/3]$, only fold 1 requires an override.}
+
+\subt{Hold the allocation fixed and change the price}
+The minimum of 38 edits at 30 exceptions comes from $(8,1)$, $(6,37)$ and $(16,0)$ in folds 0, 1 and 2. Their supporting prices are $[1,4]$, the empty set and $[0,5/3]$. The price maximising the lower bound falls outside all three sets. Lowering it to four allows fold 0 to follow its own price. Lowering it further to $5/3$ brings fold 2 into agreement as well.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Overrides allowed & Best price & Lower bound on edits & Actual edits\\
+\midrule
+One & $5/3$ & $46/3$ & 38\\
+Two & $4$ & $27$ & 38\\
+Three & $38/9$ & $251/9$ & 38\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subt{Which points admit a common price?}
+Enumerate every optimal split of each nondominated total. For a fixed split, each local choice is supported on a closed interval, possibly empty. Between consecutive price intersections the set of supported choices is constant and the bound is affine. At either endpoint all interior ties survive. Testing zero and the nonnegative intersections therefore suffices. Beyond the final intersection the bound cannot increase indefinitely because the target is feasible.
+
+Of the 44 joint points across the two models, 24 require no override and 20 require one at a suitable price. Holding the price at a maximiser of the bound increases the minimum number of overrides at four Strong S targets, 27 through 30 exceptions. These results concern the allocation of edits across recorded folds. The calculation uses only the aggregate trade-offs for each fold.
+\source{reanalysis/results/common_prices.csv}{All 44 points, exact bounds and one optimal allocation per point.}

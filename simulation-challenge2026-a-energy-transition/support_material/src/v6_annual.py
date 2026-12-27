@@ -181,20 +181,24 @@ def resolve_mechanisms(mechanisms=None):
         if not isinstance(rules[key],bool):raise ValueError(key+" must be Boolean")
     if rules["coal_import_channel"] not in ("gross_trade","zero_channel","zero_matched_supply"):
         raise ValueError("Unknown coal import channel intervention")
-    if rules["market_price_rule"] not in ("step","smooth"):
-        raise ValueError("Unknown market price rule")
+    rule=rules["market_price_rule"]
+    if rule not in ("step","smooth") and not (isinstance(rule,float) and 0. <= rule <= 1.):
+        raise ValueError("Expected step, smooth or a smooth price share in [0,1]")
     return rules
 
 
 def scarcity_market_price(marginal_cost, unserved, demand, tier, rule):
-    """The legacy step and a continuous shortage-fraction response.
+    """The step and smooth rules, or a fixed smooth share in the annual price.
 
     The smooth intervention reaches half its nonnegative scarcity premium at
     a 1% annual electricity shortage; the 1% scale is fixed before execution.
     """
     if rule=="step":return float(tier if unserved>1e-6 else marginal_cost)
     fraction=unserved/max(demand,1e-12)
-    return float(marginal_cost+max(tier-marginal_cost,0.)*fraction/(fraction+.01))
+    smooth=float(marginal_cost+max(tier-marginal_cost,0.)*fraction/(fraction+.01))
+    if rule=="smooth":return smooth
+    step=tier if unserved>1e-6 else marginal_cost
+    return float((1.-rule)*step + rule*smooth)
 
 
 def _decision_scenario(data,scenario):

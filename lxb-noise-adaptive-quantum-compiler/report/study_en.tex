@@ -1,0 +1,80 @@
+\topic{Choosing a circuit for a noisy processor}{compilerbase}
+{\large From routing and equivalence to the cost of evaluating a candidate\par}
+SpinQ compilation challenge 2026 \hfill English research edition
+
+\subt{What the compiler knows}
+Each hardware snapshot specifies which pairs of qubits can interact, the errors of those interactions and the readout error at each site. The compiler receives a program and must return an equivalent circuit on that graph. The evaluation measures the probability of a correct output under a specified noise model. Track A uses general circuits and Cirq. Track B uses large Clifford circuits and Stim. Their weights in the final score are 0.75 and 0.25.
+
+The competition pipeline constructs several initial layouts. Assigning edge cost $-\log(1-\varepsilon)$ turns a product of gate survival probabilities into a sum along a possible route. An analogous term prices readout error. These costs help compare layouts before the final output distribution is available.
+
+\subt{Preserve the observable}
+A logical interaction can be routed by moving a qubit, by a bridge through an intermediate site or by changing the initial assignment. The compiler also rearranges terminal measurements, cancels adjacent gates and synthesises selected blocks again. It uses family-specific constructions for fan-out and Clifford circuits.
+
+One rewrite can replace a six-controlled-X implementation of a Toffoli gate with a three-controlled-X relative-phase version. The condition concerns the \emph{whole} ideal circuit. Suppose the original and rewritten unitaries satisfy $U'=DU$ for a diagonal unitary $D$ at the final computational-basis measurement. For any input state $\rho$,
+\[
+ \langle z|U'\rho U'^\dagger|z\rangle =
+ D_{zz}\langle z|U\rho U^\dagger|z\rangle\overline{D_{zz}}
+ =\langle z|U\rho U^\dagger|z\rangle .
+\]
+Every ideal output probability is preserved. A phase introduced inside a circuit can affect a later interference pattern. A local gate-count saving alone cannot justify the rewrite. The noisy output probability can also change when the ideal one is preserved.
+
+\subt{Which candidate should be returned?}
+The pipeline compares depth, two-qubit count, estimated survival, readout loss and sensitivity to Clifford faults. The chosen layout must still pass the challenge's structural and semantic tests. Estimating the success of several valid candidates creates a separate computation budget.
+
+\source{lxb-noise-adaptive-quantum-compiler/README.md}{Compilation passes, public evaluation and suites.}
+
+\topic{The cost of ranking valid circuits}{compilerbench}
+\subt{Competition evidence}
+The public evaluation averaged seven seeds. Each system passed the validity checks on these inputs. Both scores below use the organisers' weighted combination.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Public inputs & Track A & Track B & Combined & Invalid\\\midrule
+Organisers' reference &0.750&0.400&0.663&0\\
+Submitted pipeline &0.894&0.650&0.833&0\\\bottomrule
+\end{tabular}
+\end{center}
+
+A later study introduced unseen program sizes and independently written programs. It used two seeds and 256 shots per evaluation. These are simulation results. A controlled-X gate is abbreviated CX.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Additional Track A suite & Inputs & Reference & Submitted & Mean CX, ref. / submitted\\\midrule
+New sizes &46&0.723&0.831&14.8 / 9.6\\
+QASMBench &11&0.753&0.818&28.9 / 18.6\\\bottomrule
+\end{tabular}
+\end{center}
+
+The largest programs sometimes ran out of time. A version that reserves six seconds from a thirty-second allowance and returns a reference route when necessary removed one invalid result per suite in the seed-7 comparison. This tests the value of a deadline policy on those particular runs.
+
+\subt{Generating candidates and spending shots}
+The submitted selection procedure can score its proxy choice and up to eight leading alternatives using 512 noisy samples with common random numbers. The sample proportion for a binary event with probability $p$ has standard error $\sqrt{p(1-p)/512}$, about 0.018 at $p=0.8$. A proposed improvement of 0.006 can be small relative to sampling error. Paired samples may reduce uncertainty in the difference.
+
+The later studies compute the success probability directly under the evaluator's channel model. For a candidate pool $C$, let $p(c)$ be the score and $A\subseteq C$ a shortlist. The best score lost to screening is
+\[
+ \ell(A)=\max_{c\in C}p(c)-\max_{c\in A}p(c).
+\]
+A missed maximum and a large loss need not occur together. The next pages report how many maxima are missed and how far the selected circuits fall short.
+
+\source{lxb-noise-adaptive-quantum-compiler/evaluation.md}{Data, event probabilities and allocation policies.}
+
+\extensions
+\volumechapter{compiler}
+\volumechapter{alloc}
+\topic{Evaluating eight candidates in less time than two}{compilerreal}
+\subt{Absorb depolarisation into the gate}
+Use the orthonormal basis $(I,X,Y,Z)/\sqrt{2}$ on each wire. The coordinates of a Hermitian operator are real. The error model applies a uniformly chosen nonidentity Pauli operation with total probability $p$ after an $n$-wire gate. The identity coordinate is unchanged. Each traceless row of the gate's transfer matrix is scaled by
+\[
+ 1-\frac{4^n p}{4^n-1}.
+\]
+This follows by summing over all Pauli conjugations, which annihilate the traceless part, and removing the identity action. Multiply consecutive one-wire channels before contracting the next two-wire gate. A final readout flip at rate $r$ gives the binary measurement row $(1,0,0,(-1)^b(1-2r))/\sqrt2$ for bit $b$.
+
+\pic{figures/fused.pdf}
+\captext{\textbf{Figure 1.} Left, each point compares scoring times for the same map. Below the diagonal the new method is faster. Right, how many pools would lose the maximum at each depth, calculated after the timed decisions. All eleven programs recur on each of 24 new error maps.}
+
+\subt{A matched experiment}
+At depth two, median scoring time falls from 0.500 to 0.073 seconds. Both methods miss 23 maxima in 264 pools. Scoring eight with the fused representation reaches all 264 maxima and takes 0.295 seconds at the median. It is faster than the original two on 23 of the 24 maps. The full comparison scores 5,724 candidates after the timed decisions.
+
+Candidate preparation takes a median 5.277 seconds. Including it, the median paired time reduction for eight against two is 3.08\%. A separate comparison on twelve earlier maps isolates fusion at depth two. With the real basis and absorbed noise held fixed, the median falls from 0.103 to 0.071 seconds. The timing results concern this implementation and processor. The numerical agreement concerns the specified simulator.
+
+\source{lxb-noise-adaptive-quantum-compiler/evaluation.md}{Transfer matrices, paired timings and all scores.}

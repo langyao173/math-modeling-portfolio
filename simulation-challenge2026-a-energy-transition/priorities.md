@@ -100,9 +100,55 @@ The best common decision is **(1.125, 2, 1, 1.25, 1.5, 1.0625)**. The change in 
 
 [Search](extension/e13_two_prices.py) · [One case per choice](results/extension/e13_witnesses.csv) · [Five challengers](results/extension/e13_bounds.csv) · [Winning decision](results/extension/e13_panel.csv) · [Midpoints](results/extension/e13_midpoints.csv)
 
+## 5. Can an intermediate price be harder than both endpoints?
+
+**E14.** For every simulated year and each plan's own state, form a market price
+
+$$
+p_\alpha=(1-\alpha)p_{\rm step}+\alpha p_{\rm smooth}.
+$$
+
+Keep $\alpha$ constant through the trajectory. The two prices are computed **within the annual update**, so this intervention changes revenues, orders, later supply and carbon feedback. Interpolating the final outputs of two experiments would miss these responses. Evaluate the E13 policy at nine shares from 0 to 1 in steps of 1/8. Each share has six delay regimes and 289 pairs of wind and solar persistence. The E13 endpoint results are reused.
+
+The policy fails in **one of the 15,606 cells**. At the 50% delay limit, with persistence $(10/16,14/16)$ and a smooth share of 7/8, the electricity shortfall rises by 3.1223 TWh. This is a violation even though the paired model also lowers direct-fuel shortfall by 97.09 Mtce and cuts cumulative net emissions by 2,177.58 Mt. A saving in one service cannot offset a breach in the other.
+
+[E14 model](extension/e14_blend.py) · [All cases](results/extension/e14_blend_panel.csv) · [Nine price rules](results/extension/e14_blend_summary.csv)
+
+**E15.** Add fifteen gas priorities $257/256,\ldots,271/256$ with the other five coordinates at the E13 choice. Keep all 2,835 previous actions. This exploratory refinement was motivated by the newly identified constraint. The strongest minimum saving among the 2,850 choices is **124.4512 Mt** at $(1.125,2,1,1.25,1.5,269/256)$. All 15,606 simulated cases pass the supply and spending limits, using the E9 tolerances of $10^{-6}$ in each shortfall and $10^{-8}$ trillion CNY in expenditure. The limiting emissions case uses a smooth share of 1/8 and persistence $(14/16,7/16)$ in delay regime 5.
+
+| Gas priority | Change in electricity shortage at the E14 failure (TWh) |
+|---:|---:|
+| 269/256 | −0.87882 |
+| 270/256 | +0.46967 |
+| 271/256 | +1.80961 |
+| 272/256 (E13) | +3.12226 |
+
+For each rival, a single case where it breaks a constraint or reduces emissions by less than 124.4512 Mt proves that it cannot improve the minimum. Existing adverse cases remain valid because the new grid includes both endpoints. For the remaining choices evaluate the newly binding electricity or carbon cases and a smooth-price case at $(12/16,15/16)$. The winning action alone needs a complete grid for this comparison.
+
+[Search and full-grid evaluation](extension/e15_repair.py) · [New comparison rows](results/extension/e15_cuts.csv) · [One witness per choice](results/extension/e15_witnesses.csv) · [Winning action](results/extension/e15_panel.csv)
+
+## 6. A change in the order of coal and gas generation
+
+![Coal and gas switch order at different smooth shares, changing paired cumulative savings](../reanalysis/figures/merit_order.png)
+
+**E16.** Why does the smallest carbon saving occur between the price endpoints? The dispatch costs in CNY per MWh for coal and gas are respectively $300+0.82c$ and $600+0.37c$, where $c$ is the model's carbon price in CNY per tonne. Their order switches at
+
+$$
+c^*=\frac{600-300}{0.82-0.37}=666.\overline{6}.
+$$
+
+At delay 1.5 and persistence $(14/16,7/16)$, inspect the 2053 dispatch for 65 shares from zero to 1/4. Bisect the adjacent grid intervals that straddle the threshold 20 times. The reference reaches the switch at approximately 10.5712% smooth pricing. The E13 and E15 policies reach it at 16.6496% and 18.0224%, respectively. Within a bracket the two sides differ in share by less than $4\times10^{-9}$.
+
+* The **reference** switches first. Its gas generation in 2053 rises from zero to 1,143.28 TWh, while coal generation falls by almost the same amount. Net emissions that year fall by 531.76 Mt. Relative cumulative savings from E15 consequently fall from 637.18 to **84.63 Mt**, despite almost no change in the E15 trajectory itself.
+* The **E15 policy** switches later. Its gas generation rises from zero to 977.78 TWh, and cumulative savings recover from 233.69 to 692.43 Mt across that bracket.
+
+The interval in which the reference has switched and the new policy has not is particularly unfavourable to the policy. This is a mechanism in the competition simulator. The 84.63 Mt observation lies outside the nine-price grid and is below the grid minimum. The finite-grid optimum does not bound the whole continuum of scarcity rules. The slice was chosen after inspecting the grid.
+
+[Annual calculation](extension/e16_merit_order.py) · [65 weights and three policies](results/extension/e16_slice.csv) · [Threshold brackets and paired outcomes](results/extension/e16_thresholds.csv)
+
 ## Commands
 
-From this directory use Python 3.13.5 and the scientific packages in [requirements.txt](support_material/requirements.txt). No new data are required. Keep the order below because later stages reuse earlier tables. E7–E13 perform many annual simulations.
+From this directory use Python 3.13.5 and the scientific packages in [requirements.txt](support_material/requirements.txt). No new data are required. Keep the order below because later stages reuse earlier tables. E7–E16 perform many annual simulations.
 
 ```sh
 python -m pip install -r support_material/requirements.txt
@@ -115,4 +161,7 @@ python extension/e10_breakpoint.py
 python extension/e11_longer_horizon.py
 python extension/e12_price_rule.py
 python extension/e13_two_prices.py
+python extension/e14_blend.py
+python extension/e15_repair.py
+python extension/e16_merit_order.py
 ```

@@ -347,7 +347,352 @@ def grid_original():
     finish(fig, folder / "figures/extension/capacity")
 
 
+def demand():
+    scores = pd.read_csv(HERE / "results/demand_scores.csv")
+    pars = pd.read_csv(HERE / "results/demand_coefficients.csv")
+    fig, (a, b) = paired()
+    ratio = scores.under / (scores.under + scores.over)
+    turn = pars[pars.pattern == "turn"].copy()
+    turn["ratio"] = turn.under / (turn.under + turn.over)
+    for rule, label, marker, ls in [
+        ("both", "One coefficient", "s", "--"), ("rising", "Rising", "^", "-"),
+        ("falling", "Falling", "v", ":")
+    ]:
+        avg = turn[turn.rule == rule].groupby("ratio").estimate.mean()
+        a.plot(avg.index, avg, marker=marker, label=label, color=INK, lw=1.3, ls=ls, ms=5, mfc="white")
+    a.set(ylabel="Retained slope fraction", ylim=(-.06, 1.06))
+    a.set_title("a   After a turn or a flat segment", loc="left")
+    a.legend(loc="center left", fontsize=8.2)
+    for name, label, marker, ls in [
+        ("priced", "Shared", "s", "--"), ("by_sign", "By sign", "o", "-"),
+        ("level_reserve", "Level + reserve", "^", "-."), ("trend_reserve", "Trend + reserve", "D", ":")
+    ]:
+        b.plot(ratio, 100*(1-scores[name]/scores.symmetric), label=label, marker=marker,
+               color=INK, mfc="white", lw=1.35, ls=ls, ms=4.5)
+    b.set(ylabel="Loss reduction (%)", ylim=(-10, 45))
+    b.set_title("b   Relative to a symmetric trend fit", loc="left")
+    b.legend(loc="upper center", ncol=2, fontsize=7.6, columnspacing=.8, handlelength=1.9)
+    for ax in [a, b]:
+        ax.set(xticks=[.1, .25, .5, .75, .9], xlabel="Shortage share of unit costs")
+    finish(fig, HERE / "figures/demand")
+
+
+def chip_area():
+    import json
+
+    folder = HERE / "results"
+    scores = pd.read_csv(folder/"chip_area.csv").set_index("candidate")
+    winner = json.loads((folder/"chip_polygons.json").read_text(encoding="utf-8"))["cubic"]["winner"]
+    fig, (a, b) = paired()
+    a.plot([.1,.8,.1,.1], [.1,.1,.8,.1], color=INK, lw=1)
+    x, y = np.array([(u/w, v/w) for u, v, w in winner["inner"]]).T
+    a.fill(x, y, color=".85", ec=INK, lw=.8)
+    a.set(xlabel="Thermal resistance weight", ylabel="Pressure weight", aspect="equal",
+          xticks=[.1, .3, .5, .7], yticks=[.1, .3, .5, .7])
+    a.text(.29, .32, "At least\n94.575%", ha="center", va="center", fontsize=9)
+    a.set_title("a   Covered weights at width 0.2225", loc="center")
+    ids = [779, 312, 311, 310]
+    q = scores.loc[ids]
+    levels = np.arange(len(q))
+    b.hlines(levels-.11, 100*q.cubic_lower, 100*q.cubic_upper, lw=3, color=INK)
+    b.plot([], [], lw=3, color=INK, label="All compatible cubics")
+    b.plot(50*(q.archive_lower+q.archive_upper), levels+.11, "o", mfc="white",
+           mec=INK, ms=5, label="Archived predictions")
+    b.set_yticks(levels, labels=[f"{v:.5f}" for v in q.beta])
+    b.set(xlabel="Preference area (%)", ylabel="Width ratio", ylim=(-.46, 4.25),
+          xticks=[94.46, 94.50, 94.54, 94.58, 94.62])
+    b.set_title("b   Who covers the largest area?", loc="left")
+    b.legend(ncol=2, loc="upper center", fontsize=7.7, columnspacing=1.1)
+    finish(fig, HERE/"figures/chip_area")
+
+
+def temperature():
+    paths = pd.read_csv(HERE/"results/adaptive_paths.csv")
+    fig, axes = paired()
+    for j, (k, a) in enumerate(zip([2, 6], axes)):
+        g = paths[paths.method == f"{k}_adaptive_reset"].reset_index(drop=True)
+        x = np.arange(1, len(g)+1)
+        a.axhline(6*np.log(k), c=GREY, ls="--", lw=1.2, label="Fixed bound")
+        a.step(x, g.bound, where="post", c=INK, lw=1.5, label="Adaptive bound")
+        a.plot(x, g.regret, c=INK, lw=1, ls=":", label="Realised regret")
+        eras = g.groupby("year", sort=True).size()
+        for i in eras.cumsum().values[:-1]:
+            a.axvline(i+.5, color=".7", lw=.6)
+        a.set(xticks=eras.cumsum()-eras/2+.5, xticklabels=eras.index,
+              ylim=(min(-.25, g.regret.min()-.18), 6.95*np.log(k)), xlim=(0,83),
+              ylabel="Cumulative log-loss units")
+        a.set_title(f"{'ab'[j]}   {k} models, reset at each tournament", loc="left")
+        a.legend(ncol=3, frameon=False, loc="upper center", fontsize=7.2,
+                 columnspacing=.85, handlelength=1.6, borderaxespad=.15)
+    finish(fig, HERE/"figures/adaptive_bound")
+
+
+def exceptions():
+    folder = "fintechathon2026-credit-score-stability"
+    historic = study(folder, "e8_frontier.csv")
+    development = study(folder, "e9_development.csv").query("fold=='joint'")
+    fig, axes = paired()
+    for i, (a, frame) in enumerate(zip(axes, [historic, development])):
+        for model, label, marker, ls in [("base_reference", "Reference", "s", "-"),
+                                         ("strong_S", "Strong S", "o", "--")]:
+            part = frame[frame.model == model].sort_values("ungated_changes")
+            a.step([*part.ungated_changes, frame.ungated_changes.max()],
+                   [*part.exceptions, part.exceptions.iat[-1]], where="post", color=INK, lw=1.1,
+                   label=label, ls=ls)
+            for status, group in part.groupby("status"):
+                a.plot(group.ungated_changes, group.exceptions, marker=marker, color=INK,
+                       ls="none", ms=4, mfc="white" if status == "unsupported" else INK)
+        a.set(xlabel="Changes outside the gate", ylabel="Stability exceptions")
+        a.legend(loc="upper right", fontsize=8)
+        a.set_title(["a   Historical panel", "b   Three development folds"][i], loc="left")
+    axes[0].annotate("28 changes, 11 exceptions", (28, 11), (4, 10.35), fontsize=8.4,
+                     arrowprops=dict(arrowstyle="-", color=GREY, lw=.7))
+    axes[0].set(ylim=(9.5, 22.5))
+    finish(fig, HERE/"figures/exception_curves")
+
+
+def stopping():
+    folder = "shuwei2026-c-restocking"
+    expected = study(folder, "e9_frontier.csv")
+    hard = study(folder, "e9_hard.csv").drop_duplicates("budget")
+    fig, (a, b) = paired()
+    a.step(hard.budget, hard.regret*1000, where="post", ls="--", color=GREY,
+           label="Cap on each trial", lw=1.55)
+    a.plot(expected.budget, expected.regret*1000, lw=1.9, color=INK, label="Cap on the expectation")
+    a.scatter(hard.budget, hard.regret*1000, s=18, color=GREY, zorder=4)
+    a.set(xlabel="Simulation budget (calls)", xticks=[0, 6, 12, 18, 24, 27],
+          ylabel="Worst mean regret (× 1,000)", ylim=(8.9, 20.5))
+    a.set_title("A    A hard cap gives only three choices")
+    a.legend(loc="lower left")
+    b.axhline(0, color=GREY, lw=1)
+    for key, lab, m, colour in [("e8", "Ten conditions", "o", GREY),
+                                ("e9", "Every composition", "s", INK)]:
+        y = study(folder, f"{key}_transfer.csv")
+        if key == "e8":
+            y = y[y.omit == "alpha+beta"]
+        g = y.groupby("budget").calls.max()
+        b.scatter(g.index, g - g.index, marker=m, color=colour, label=lab, s=27,
+                  facecolors="none" if key == "e8" else colour)
+    b.set(xlabel="Expected budget (calls)", ylabel="Largest excess over budget (calls)",
+          xticks=[0, 6, 12, 18, 21, 24, 27], ylim=(-.60, 1.23))
+    b.legend(loc="upper left", title="Spending constrained on", title_fontsize=8)
+    b.set_title("B    Predicting an omitted duration setting")
+    finish(fig, HERE / "figures/stopping")
+
+
+def quotas():
+    folder = "qpool-quantum-ridepooling"
+    single = study(folder, "e6_quotas.csv")
+    pooled = study(folder, "e6_pooled.csv")
+    fig, (a, b) = paired()
+    g = single[(single.run == "f8_e300_s11") & (single.period == 1) & single.quota.between(2, 6)]
+    a.plot(g.quota, 6+7*(g.quota-2), color=GREY, ls="--", lw=1.4)
+    a.plot(g.quota, g.exact/60, marker="o", lw=1.35, color=INK, markersize=4)
+    a.annotate("4 requests take 21 min", (4, 21), (2.04, 28.5), fontsize=8.7,
+               arrowprops=dict(arrowstyle="->", color=GREY))
+    a.annotate("7 min per request", (5.25, 28.75), (4.05, 12), fontsize=8.7,
+               arrowprops=dict(arrowstyle="-", color=GREY))
+    a.set(xlabel="Requests served in the period", ylabel="Added driving (vehicle minutes)",
+          xticks=[2, 3, 4, 5, 6], xlim=(1.9, 6.1), ylim=(4, 36))
+    a.set_title("A    Which counts can a price reach?")
+    z = pooled[(pooled.run == "all") & (pooled.supported == 0)]
+    b.scatter(z.quota, (z.quoted-z.floor)/60, color=INK, s=15)
+    b.annotate("14 min saved", (1080, 14), (520, 14.1), fontsize=8.7,
+               arrowprops=dict(arrowstyle="->", color=GREY))
+    b.set(xlim=(0, 1420), ylim=(0, 15.5), xlabel="Pooled request quota",
+          ylabel="Driving saved (vehicle minutes)", xticks=[0, 350, 700, 1050, 1400])
+    b.set_title("B    One exception at 47 pooled quotas")
+    finish(fig, HERE / "figures/dispatch_quotas")
+
+
+def revisions():
+    folder = "ising-challenge2026-datacenter-qubo"
+    scores = study(folder, "e12_changes.csv")
+    single = study(folder, "e13_bottleneck.csv")
+    edits = scores[(scores.priority == "edits") & (scores.expanded == 1)]
+    fig, (a, b) = paired()
+    for ax, metric, label in [(a, "edits", "Sum of changed job assignments"),
+                              (b, "largest", "Most jobs changed at one step")]:
+        for data, name, ls, mark, col in [(edits, "Minimise total changes", "-", "o", INK),
+                                         (single, "Minimise largest change", "--", "s", GREY)]:
+            ax.plot(data.cents, data[metric], linestyle=ls, marker=mark, color=col,
+                    markersize=4, lw=1.5, label=name, markerfacecolor="white")
+        ax.set(xlabel="Maximum excess risk cost (US cents)", xticks=edits.cents, ylabel=label)
+    a.set_title("A    Following the full range of caps")
+    a.set_ylim(0, 18500)
+    a.legend(loc="upper right")
+    b.set_title("B    The most demanding transition")
+    b.set_ylim(140, 180)
+    finish(fig, HERE / "figures/revisions")
+
+
+def jump():
+    folder = "ising-challenge2026-datacenter-qubo"
+    groups = study(folder, "e5_groups.csv")
+    job = study(folder, "e5_jobs.csv").merge(study(folder, "e14_jobs.csv"), on="job", validate="1:1")
+    delta = np.zeros(24)
+    for row in job[job.before != job.after].itertuples():
+        g = groups.loc[int(row.group)]
+        v = g.power_ticks/1e6*(1 if row.after == row.alternative else -1)
+        delta[g.origin] -= v
+        delta[g.destination] += v
+    assert abs(delta.sum()) < 1e-9
+    search = study(folder, "e14_search.csv")
+    fig, (a, b) = paired()
+    a.axhline(0, color=GREY, lw=.8)
+    a.bar(range(24), delta, color=INK, width=.7)
+    a.set(xlabel="Hourly slot", ylabel="New load minus previous load (kW)",
+          xticks=[0, 3, 5, 7, 9, 11, 13, 15, 18, 21, 23], ylim=(-15.8, 18.4))
+    for t in [5, 9, 11]:
+        a.text(t, delta[t]+(.9 if t == 11 else -2.5), f"{delta[t]:+.2f}", ha="center", fontsize=8)
+    a.set_title("A    Moving 99 jobs")
+    b.semilogy(search.hour[:-1], search.labels[:-1], marker="o", ms=3.7, lw=1.4, color=INK)
+    b.text(17, 2, "×", fontsize=16, ha="center")
+    b.annotate("No prefix survives", (17, 4.5), (9, 28), fontsize=8.5,
+               arrowprops=dict(arrowstyle="->", color=GREY))
+    b.set(xlabel="Last processed slot", ylabel="Nondominated prefixes (log scale)",
+          xticks=[0, 3, 6, 9, 12, 15, 17], xlim=(-.5, 18), ylim=(1, 1e6))
+    b.set_title("B    Searching for a pair with at most 98")
+    finish(fig, HERE / "figures/revision_jump")
+
+
+def fused():
+    folder = "lxb-noise-adaptive-quantum-compiler"
+    timing = study(folder, "e16_timings.csv").pivot(index="seed", columns="method", values="seconds")
+    pools = study(folder, "e16_pools.csv")
+    best = pools.groupby(["seed", "family"]).exact.transform("max")
+    first = pools[pools.exact >= best-1e-10].groupby(["seed", "family"])["rank"].min()
+    fig, (a, b) = paired()
+    a.plot([0, .85], [0, .85], ls="--", color=GREY, lw=.9)
+    for name, mark, color in [("fused2", "o", GREY), ("fused8", "^", INK)]:
+        a.scatter(timing.original, timing[name], color=color, marker=mark, s=18,
+                  label=f"Fused, {name[-1]} per input")
+    a.set(xlabel="Time for two original scores per input (s)", ylabel="Time with fused channels (s)",
+          xlim=(0, .85), ylim=(0, .85), xticks=[0, .2, .4, .6, .8], yticks=[0, .2, .4, .6, .8])
+    a.set_title("A    Paired times for eleven decisions")
+    a.legend(loc="upper left")
+    loss = np.array([(first > k).sum() for k in range(1, 9)])
+    b.bar(np.arange(1, 9), loss, color=INK, width=.6)
+    for k, count in enumerate(loss, 1):
+        b.text(k, count+loss.max()*.025, str(count), ha="center", fontsize=8.7)
+    b.set(xlabel="Number of candidates scored per input", ylabel="Missed maxima in 264 pools",
+          xticks=range(1, 9), ylim=(0, loss.max()*1.15))
+    b.set_title("B    The same ranking at eight depths")
+    finish(fig, HERE / "figures/fused")
+
+
+def merit_order():
+    folder = "simulation-challenge2026-a-energy-transition"
+    coarse = study(folder, "e16_slice.csv")
+    boundaries = study(folder, "e16_thresholds.csv")
+    data = pd.concat([coarse, boundaries], ignore_index=True)
+    fig, (a, b) = paired()
+    for key, label, colour, style in [("reference", "Unit priorities", GREY, "--"),
+                                      ("repaired", "Gas priority 269 / 256", INK, "-")]:
+        g = data[data.policy == key].sort_values("weight")
+        a.plot(g.weight*100, g.gas_twh, label=label, color=colour, ls=style, lw=1.65)
+    a.set_title("A    Gas dispatch in 2053")
+    a.set(ylabel="Gas generation (TWh)", ylim=(-60, 1470), yticks=[0, 300, 600, 900, 1200])
+    a.legend(loc="upper left")
+    g = data[data.policy == "repaired"].sort_values("weight")
+    b.plot(g.weight*100, g.saving_mt, color=INK, lw=1.55)
+    b.scatter([12.5], [g[g.weight == .125].saving_mt.iloc[0]], color=INK, s=22)
+    b.annotate("Nine-price grid", (12.5, 124.451), (14, 26), fontsize=8.3,
+               arrowprops=dict(arrowstyle="-", color=GREY))
+    b.annotate("Reference switches", (10.57119, 500), (0.7, 802), fontsize=8.2,
+               arrowprops=dict(arrowstyle="->", color=GREY))
+    b.annotate("Policy switches", (18.0224, 388), (12, 924), fontsize=8.2,
+               arrowprops=dict(arrowstyle="->", color=GREY))
+    b.set(ylabel="CO₂ reduction, 2025–2060 (Mt)", ylim=(-45, 1020))
+    b.set_title("B    Savings relative to unit priorities")
+    for ax in (a, b):
+        ax.set(xlabel="Smooth share of the price rule (%)", xlim=(0, 25), xticks=range(0, 26, 5))
+    finish(fig, HERE / "figures/merit_order")
+
+
+def dispatch_cover():
+    from collections import Counter
+
+    all_rows = pd.read_csv(HERE/"results/dispatch_overrides.csv")
+    rows = all_rows[all_rows.overrides == 1].reset_index(drop=True)
+    table = study("qpool-quantum-ridepooling", "e6_quotas.csv")
+    size = table.groupby(["run", "period"]).ngroups
+    tally = Counter(key for s in rows.periods for key in s.split())
+    coverage = sorted([*tally.values(), *([0]*(size-len(tally)))], reverse=True)
+    fig, (a, b) = paired()
+    a.scatter(np.arange(len(rows)), rows.possible_periods, s=14, color=INK)
+    for q, x, y in [(470, 5, 18), (471, 19, 69), (1080, 31, 145)]:
+        k = rows.index[rows.quota.eq(q)][0]
+        a.annotate(f"q = {q}", (k, rows.possible_periods[k]), (x, y),
+                   arrowprops=dict(arrowstyle="-", color=GREY), fontsize=8.5)
+    a.set(xlabel="Quota (ordered, equal spacing)", ylabel="Eligible periods",
+          xticks=[0, 7, 15, 22, 28, 35, 46],
+          xticklabels=rows.quota.iloc[[0, 7, 15, 22, 28, 35, 46]], ylim=(0, 158))
+    a.set_title("A    Where can the single override occur?")
+    b.step(np.arange(1, size+1), coverage, where="post", color=INK, lw=1.6)
+    b.axhline(len(rows), color=GREY, ls="--", lw=.9)
+    b.text(431, 48, "All 47 quotas", ha="right", va="bottom", fontsize=8.5)
+    b.annotate(f"Best period covers {coverage[0]}", (1, coverage[0]), (60, 39),
+               arrowprops=dict(arrowstyle="-", color=GREY), fontsize=8.5)
+    b.set(xlim=(0, size), ylim=(-1, 55), xticks=[1, 100, 200, 300, size],
+          xlabel="Period rank by coverage", ylabel="Quotas covered")
+    b.set_title("B    How much can one period cover?")
+    finish(fig, HERE/"figures/dispatch_cover")
+
+
+def price_tradeoff():
+    from fractions import Fraction
+
+    table = study("fintechathon2026-credit-score-stability", "e9_development.csv")
+    data = table[table.model == "strong_S"]
+    joint = data[data.fold == "joint"]
+    record = pd.read_csv(HERE/"results/common_prices.csv")
+    row = record[(record.model == "strong_S") & (record.exceptions == 30)].iloc[0]
+    p = np.unique(np.r_[np.linspace(0, 6, 181), 38/9])
+    bounds = np.min(joint.ungated_changes.to_numpy()[:, None]
+                    + (joint.exceptions.to_numpy()[:, None]-30)*p, axis=0)
+    fig, (a, b) = paired()
+    a.plot(p, bounds, color=INK, lw=1.6)
+    a.axhline(row.edits, color=GREY, ls="--", lw=.9)
+    a.text(.2, row.edits+1, "Minimum feasible cost = 38", fontsize=8.5)
+    for field, label, xy in [("dual_price", "38/9", (4.75, 31)), ("price", "5/3", (.45, 21))]:
+        price = float(Fraction(row[field]))
+        y = np.interp(price, p, bounds)
+        a.plot(price, y, marker="o", ms=4, color=INK)
+        a.annotate(f"p = {label}", (price, y), xy, fontsize=8.5,
+                   arrowprops=dict(arrowstyle="-", color=GREY))
+    a.set(ylabel="Lower bound on edits", ylim=(0, 44))
+    a.set_title("A    Best lower bound at p = 38/9")
+    for i in range(3):
+        f = data[(data.fold == str(i)) & (data.exceptions == row[f"exceptions_{i}"])].iloc[0]
+        if f.status == "unsupported":
+            b.text(.3, 2-i+.07, "No supporting price", fontsize=8.5)
+            continue
+        start, stop = [float(Fraction(x)) for x in (f.price_from, f.price_to)]
+        b.plot([start, stop], [2-i]*2, "-o", lw=2.5, ms=5, color=INK)
+    b.axvspan(1, 5/3, color=".90", zorder=-1)
+    b.axvline(38/9, color=GREY, ls="--", lw=1)
+    b.text(38/9+.12, 1.03, "38/9", va="bottom", fontsize=8.5)
+    b.set(yticks=[2, 1, 0], yticklabels=["Fold 0", "Fold 1", "Fold 2"], ylim=(-.55, 2.55))
+    b.set_title("B    Prices supporting each local choice")
+    for ax in (a, b):
+        ax.set(xlabel="Price per exception (edits)", xlim=(-.08, 6), xticks=range(7))
+    finish(fig, HERE/"figures/price_tradeoff")
+
+
 if __name__ == "__main__":
+    dispatch_cover()
+    price_tradeoff()
+    merit_order()
+    fused()
+    revisions()
+    jump()
+    quotas()
+    stopping()
+    exceptions()
+    temperature()
+    chip_area()
+    demand()
     grid_original()
     beer_original()
     robot_sharing()

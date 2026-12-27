@@ -2,9 +2,11 @@
 
 **Competition:** Ising Intelligent Computing Future Challenge, 2026, energy-scheduling track · entry YX2600013
 
-**Read first:** [The extended edition](paper/TAILOR_DC_SAFE_paper_zh_extended.pdf) pairs the [Chinese competition paper](paper/TAILOR_DC_SAFE_paper_zh.pdf) with the English research extension (pp. E-1 to E-3). The public copies credit the author as `langyao173`. The analysis is unchanged.
+**[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [All fourteen studies](../reanalysis/collection.pdf)
 
-**December 2026.** A sweep over hourly transfers resolves the peak tie-break for 588 jobs. Completing all jobs takes at least 24.603648 kW. Attaining the minimum risk cost requires 43.436832 kW. A menu of 457 schedules covers all feasible peak limits and nondecreasing demand charges to within one US cent. [Offline peak calculator](results/extension/peak.html) · [Method and results](transfers.md) · [Research volume, p. 16](../reanalysis/studies.pdf#page=16)
+**Earlier editions.** [The extended edition](paper/TAILOR_DC_SAFE_paper_zh_extended.pdf) pairs the [Chinese competition paper](paper/TAILOR_DC_SAFE_paper_zh.pdf) with the English research extension (pp. E-1 to E-3). The public copies credit the author as `langyao173`. The analysis is unchanged.
+
+**December 2026.** At a capacity threshold of 35.381856 kW, exactly 99 of 588 jobs must change to keep both schedules within one US cent of their respective optima. [Offline peak calculator](results/extension/peak.html) · [Method and results](transfers.md) · [Research volume, p. 16](../reanalysis/studies.pdf#page=16)
 
 A data-centre operator must place 588 AI jobs on a time grid with five power-price / renewable /
 demand scenarios, trading action cost against the expected and tail (CVaR₉₅) cost of real-time recourse

@@ -52,6 +52,44 @@ We can average the sequential decision exactly by visiting each of the 4,455,100
 
 The agreement rule saves 15.5% of simulations relative to always using three seeds. Its small numerical advantage in regret is descriptive. These are [exploratory menu comparisons](../shuwei2026-c-restocking/results/extension/e7_summary.csv) in a simulator. The repeated duration mappings share seeds. The rule needs access to a representative simulator before deployment, and the utility values do not deduct the trial cost.
 
+### How much can we spend after the mix of winners changes?
+
+![A hard cap on each deployment and a constraint on expected calls have different regret curves](figures/stopping.png)
+
+The value of an extra simulation depends on **which** two winners have appeared. Write 0 for `FROZEN`, 1 for `RO-bma-static` and 2 for `RO-feat-static`. The first two winners give an unordered pair, with ties awarded to the lower index. There are 64 ways to continue or stop after each of 00, 01, 02, 11, 12 and 22. The plan `011010` continues on disagreement. The five direct choices require no simulations. The [plan table](../shuwei2026-c-restocking/results/extension/e8_plans.csv) gives each of these 69 choices a cost and a regret under each condition. Regret compares the best full-pool mean to the chosen rule on all seeds left after the pilot. No evaluation seed appears in its own pilot.
+
+[The first calculation](../shuwei2026-c-restocking/extension/e8_stopping_budget.py) averages utility over every pair and triple, retaining each of the three possible initial pairs of a triple. Its [six contributions per condition](../shuwei2026-c-restocking/results/extension/e8_signals.csv) let us score any stopping plan without rerunning a simulator. For a lottery $x$ over plans and budget $B$ solve
+
+$$
+\min_{x\in\Delta_{69}} \max_e (Rx)_e
+\quad\text{subject to}\quad Cx\le B\mathbf 1 .
+$$
+
+Here $R$ contains regrets in ten conditions. In the first design $C$ measures expected calls on those same conditions. Holding out the two pools at one duration mapping at a time yields a maximum of **25.0454** calls when the allowance is 24. Omitting a whole environment pool is a stronger change. The fitted lottery then uses no simulations and reaches a worst [omitted regret](../shuwei2026-c-restocking/results/extension/e8_transfer.csv) of 0.07127.
+
+[The second design](../shuwei2026-c-restocking/extension/e9_population_budget.py) exploits the fact that only the counts of winners determine expected spending. For counts $n_0+n_1+n_2=300$ the pair probabilities are $n_i(n_i-1)/89700$ for a repeat and $2n_i n_j/89700$ for two different labels. A pilot with continuation bits $d$ therefore costs $18+9p^T d$ in expectation. Generate the 45,451 possible cost rows, begin with the pure compositions and a balanced one, then add the worst violating composition until all rows fit. The utility matrix still describes the ten observed conditions.
+
+| Budget | Worst regret, ten cost rows | Maximum calls over all compositions for that fit | Worst regret, all cost rows | Worst regret, individual cap |
+|---:|---:|---:|---:|---:|
+| 0 | 0.019637 | 0.000 | 0.019637 | 0.019637 |
+| 12 | 0.013924 | 12.000 | 0.013924 | 0.019637 |
+| 18 | 0.011281 | 18.788 | 0.011407 | 0.012065 |
+| 21 | 0.010333 | 22.316 | 0.010466 | 0.012065 |
+| 24 | 0.009749 | 24.215 | 0.009776 | 0.012065 |
+| 27 | 0.009495 | 27.000 | 0.009495 | 0.009495 |
+
+The 24.215 and 25.0454 figures refer to different lotteries. The first uses all ten conditions at fitting time. The second comes from omitting one mapping before fitting. Under the population constraint the corresponding figures are 24.000 and 23.8283. [Budget comparison](../shuwei2026-c-restocking/results/extension/e9_scores.csv) · [Omitted mappings](../shuwei2026-c-restocking/results/extension/e9_transfer.csv) · [Individual caps](../shuwei2026-c-restocking/results/extension/e9_hard.csv).
+
+**How to use a budget of 24.** With probability 0.021487 use `FROZEN` immediately. Otherwise run two rounds. Continue for any disagreement and with probability 0.380798 for 11. Stop on 00 and 22. In each pilot choose the rule with the largest mean over the rounds sampled. This plan can use 27 individual calls. With a hard ceiling of 24, take `FROZEN` immediately with probability 0.116327 and otherwise stop after two rounds. Only budgets 0, 18 and 27 can change the set of individually feasible plans. This statement is specific to the three-rule pilot family.
+
+**Why the full curve is available.** For any probability vector $w$ over environments and nonnegative spending multipliers $v$, the function
+
+$$
+\ell(B)=\min_j (w^T R+v^T C)_j -B\sum_i v_i
+$$
+
+lower-bounds the optimum. Each feasible lottery gives an upper bound. Mixtures interpolate budgets linearly. At the intersection of two bounding lines, solve again. If the new upper bound touches the lines, the neighbouring intervals close by interpolation. Otherwise repeat on each side. The numerical tolerance is $10^{-9}$. The [frontier](../shuwei2026-c-restocking/results/extension/e9_frontier.csv), [primal lotteries](../shuwei2026-c-restocking/results/extension/e9_choices.csv) and [dual weights](../shuwei2026-c-restocking/results/extension/e9_dual.csv) record these calculations. The [policy calculator](../shuwei2026-c-restocking/extension/e10_trial.py) uses just the Python standard library and the stored lotteries. It marginalises the decision bits because only one pair is ever observed.
+
 ## Two messages
 
 Who receives an email, and which one? With a fixed contact list and equal quotas, rank each recipient by the difference between the two response predictions. The common control prediction cancels. For both estimators at contact rates of 10%, 30% and 50%, retaining the uplift model’s list and matching messages gives higher estimated incremental response than letting that model make both decisions jointly. A joint allocation based directly on logistic response predictions does better still at 30% coverage.
@@ -94,5 +132,9 @@ From the portfolio root use NumPy, pandas and SciPy for the restocking calculati
 ```sh
 python shuwei2026-c-restocking/extension/e6_policy_pilot.py
 python shuwei2026-c-restocking/extension/e7_stop_on_agreement.py
+python shuwei2026-c-restocking/extension/e8_stopping_budget.py
+python shuwei2026-c-restocking/extension/e9_population_budget.py
+python shuwei2026-c-restocking/extension/e10_trial.py 24
+python shuwei2026-c-restocking/extension/e10_trial.py 24 --hard
 python meituan2026-coupon-uplift/extension/e5_message_mix.py path/to/hillstrom.csv
 ```
