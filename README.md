@@ -22,6 +22,7 @@ A choice can be optimal at each budget and impossible to maintain across budgets
 | [Laboratory screening](mathorcup2026-bigdata-a-beer/second_round/partitions.md) | Choose one assay before the styles are grouped | Across all 1,362,350 partitions, eugenol gives the highest mean. Six options are necessary to guarantee five expected detections, seven to maximise that floor. [Kit inventory](mathorcup2026-bigdata-a-beer/second_round/stock.md) |
 | [Warehouse pilots](shuwei2026-c-restocking/comparisons.md) | Select comparisons under a hard cap of 24 calls | An optimal card tests five rules and deploys only three. Worst regret drops from 0.012065 to 0.005967. [Next comparison](shuwei2026-c-restocking/extension/e15_next.py) |
 | [Pet demand](reanalysis/capacity.md) | Share production after orders arrive | With two units per dog and one per cat, sharing saves 39.48% under independent reference errors. The last pair probability cap that allows any saving is 2168/35 times independence. |
+| [Email campaigns](meituan2026-coupon-uplift/commitment.md) | Lock the recipients before the two message quotas are known | A lottery for the last place attains the fitted minimax bound in all 150 cases. Under boosting, the estimated gain from waiting changes from −0.90 to +1.30 visits per thousand as contact rises from 30% to 50%. |
 
 ## When does a common price work?
 

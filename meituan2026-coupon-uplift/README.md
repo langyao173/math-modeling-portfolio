@@ -6,6 +6,8 @@
 
 **Earlier editions.** [`paper/who_buys_because_of_the_coupon_proposal_zh_extended.pdf`](paper/who_buys_because_of_the_coupon_proposal_zh_extended.pdf) — the extended edition: the submitted document, unchanged (Part I, in Chinese), followed by the post-competition extensions written up in English as Part II (pages E-1 to E-4). The file as submitted, `paper/who_buys_because_of_the_coupon_proposal_zh.pdf`, is kept as handed in.
 
+**Locking the contact list.** Before the message quotas are known, one random exchange attains the smallest worst expected loss in the fitted scores on 150 instances. The held-out value of waiting changes sign with the contact rate. [Quota game, sharp visibility bound and email trial](commitment.md)
+
 **December 2026.** Allocate two message quotas in O(N log N) time. On randomised email data, matching offers to a fixed list can outperform jointly optimising the list and the offers. [Method and results](../reanalysis/pilots.md#two-messages) · [Research volume, p. 12](../reanalysis/studies.pdf#page=12)
 
 The proposal reframes coupon-budget allocation from conversion prediction ("who will buy") to causal

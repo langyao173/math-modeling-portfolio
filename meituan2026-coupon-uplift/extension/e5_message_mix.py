@@ -103,7 +103,7 @@ def score(mu,t,y,total):
                    turnover=np.nan if name in ("random","response") else 1.-chosen@plan.sum(1)/total)
 
 
-def run(source):
+def fitted(source):
     if sha256(source.read_bytes()).hexdigest() != SHA:
         raise ValueError("Expected the original Hillstrom CSV (see project README).")
     data = pd.read_csv(source)
@@ -111,7 +111,6 @@ def run(source):
                        columns=["zip_code","channel"],dtype=float).to_numpy()
     t = data.segment.map({"No E-Mail":0,"Mens E-Mail":1,"Womens E-Mail":2}).to_numpy()
     y = data.visit.to_numpy()
-    rows = []
     for repeat in range(5):
         folds = KFold(5,shuffle=True,random_state=20261227+repeat)
         for fold,(tr,te) in enumerate(folds.split(x)):
@@ -129,13 +128,20 @@ def run(source):
                     fit = estimator.fit(scaled[ids],y[ids])
                     forecasts.append(fit.predict_proba(scaled[te])[:,1])
                 mu = np.column_stack(forecasts)
-                for fraction in [.10,.30,.50]:
-                    scores = list(score(mu,t[te],y[te],round(fraction*len(te))))
-                    pred = {r["rule"]:r["model"] for r in scores}
-                    assert pred["unrestricted"]+1e-8 >= max(pred.values())
-                    assert pred["joint_50"]+1e-8 >= pred["match_only"] >= pred["pooled"]-1e-8
-                    rows.extend(dict(repeat=repeat,fold=fold,learner=model,**row) for row in scores)
-        print("repeat",repeat,flush=True)
+                yield repeat, fold, model, mu, t[te], y[te]
+
+
+def run(source):
+    rows = []
+    for repeat, fold, model, mu, t, y in fitted(source):
+        for fraction in [.10,.30,.50]:
+            scores = list(score(mu,t,y,round(fraction*len(y))))
+            pred = {r["rule"]:r["model"] for r in scores}
+            assert pred["unrestricted"]+1e-8 >= max(pred.values())
+            assert pred["joint_50"]+1e-8 >= pred["match_only"] >= pred["pooled"]-1e-8
+            rows.extend(dict(repeat=repeat,fold=fold,learner=model,**row) for row in scores)
+        if fold == 4 and model == 'boosting':
+            print('repeat',repeat,flush=True)
     by_fold = pd.DataFrame(rows)
     by_repeat = by_fold.groupby(["learner","capacity","rule","repeat"],as_index=False)[
         ["share_A","model","ipw","dr","turnover"]].mean()

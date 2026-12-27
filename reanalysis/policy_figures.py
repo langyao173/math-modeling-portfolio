@@ -422,6 +422,37 @@ def capacity():
     finish(fig, HERE/"figures/capacity")
 
 
+def mailing():
+    folder = ROOT/"meituan2026-coupon-uplift/results/extension"
+    q = pd.read_csv(folder/"e6_summary.csv")
+    q = q.query("learner=='boosting' and rate==30 and pct_A>=0").pivot(
+        index="pct_A", columns="policy", values="model")
+    d = pd.read_csv(folder/"e6_folds.csv").query("pct_A==-1")
+    d = d.groupby(["learner", "rate", "repeat", "policy"])[["model", "dr"]].mean().unstack()
+    gain = d.xs("free", axis=1, level=1)-d.xs("protected", axis=1, level=1)
+    fig, (a, b) = pair(height=3.48, widths=(1, 1.12))
+    for label, column, ls, c in [("Equal weights", "equal", "--", GREY),
+                                  ("Protected list", "protected", "-", INK)]:
+        a.plot(q.index, q.free-q[column], color=c, lw=1.55, ls=ls, label=label)
+    a.set(title="A   Locking 3,840 names", xlabel="Share of message A (%)",
+          ylabel="Predicted visits forgone per 1,000", xlim=(0, 100), ylim=(0, 2.7), xticks=range(0, 101, 25))
+    a.legend(loc="upper center")
+    b.axvline(0., color=GREY, lw=.9)
+    for j, (model, rate) in enumerate([("logit", 10), ("logit", 30), ("logit", 50),
+                                       ("boosting", 10), ("boosting", 30), ("boosting", 50)]):
+        series = gain.loc[(model, rate)]
+        b.hlines(-j+.115, series.dr.min(), series.dr.max(), color=GREY, lw=1.25)
+        b.scatter(series.dr.mean(), -j+.115, marker="o", color=INK, s=27, zorder=3,
+                  label="Held-out" if not j else None)
+        b.scatter(series.model.mean(), -j-.115, marker="s", edgecolor=INK, facecolor="white", s=26,
+                  zorder=4, label="Predicted" if not j else None)
+    b.set(title="B   Gain from waiting for the quota", xlabel="Additional visits per 1,000",
+          yticks=-np.arange(6), yticklabels=[f"{m} {r}%" for m in ("Logit", "Boosting") for r in (10, 30, 50)],
+          xticks=range(-2, 3), xlim=(-2.45, 2.5), ylim=(-5.43, 1.41))
+    b.legend(ncol=2, loc="upper center", handletextpad=.3)
+    finish(fig, HERE/"figures/mailing")
+
+
 if __name__ == "__main__":
     stable_service()
     dispatch_steps()
@@ -438,3 +469,4 @@ if __name__ == "__main__":
     partition_games()
     diagnostic_tests()
     capacity()
+    mailing()
