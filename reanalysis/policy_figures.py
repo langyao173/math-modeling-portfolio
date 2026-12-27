@@ -370,6 +370,32 @@ def partition_games():
     finish(fig, HERE/"figures/partition_games")
 
 
+def diagnostic_tests():
+    path = ROOT/"shuwei2026-c-restocking/results/extension/comparisons"
+    t = pd.read_csv(path/"summary.csv")
+    g = pd.read_csv(path/"seed_means.csv")
+    fig, (a, b) = pair(height=3.25, widths=(1.06, 1))
+    for label, key, ls, color in [("Static tests only", "static_tests", ":", GREY),
+                                   ("Fixed schedule", "fixed", "--", GREY),
+                                   ("Adaptive", "adaptive", "-", INK)]:
+        u = t[t.rule == key]
+        a.plot(u.cap, 1000*u.regret, marker="o", markersize=2.8, color=color, ls=ls, lw=1.1, label=label)
+    a.set(title="A   Hard budget in the simulator", ylabel="Worst regret (thousandths)",
+          xlim=(-.3, 24.3), xticks=[0, 6, 9, 12, 15, 18, 21, 24], ylim=(4.5, 21),
+          xlabel="Maximum calls per decision")
+    a.legend(loc="upper right", borderaxespad=0)
+    labels = ["Earlier menu", "Two duels", "Static tests", "Fixed schedule", "Pairs only", "Adaptive"]
+    order = ["old_menu", "two_duels", "static_tests", "fixed", "pairs", "adaptive"]
+    for pos, key in enumerate(order):
+        values = g[g.rule == key].regret.to_numpy()*1000
+        b.plot(values, np.full(len(values), pos), "o", ms=4, mfc="white", mec=GREY, mew=.7)
+        b.plot(values.max(), pos, "o", ms=4.4, color=INK)
+        b.text(values.max()+.55, pos, f"{values.max():.2f}", va="center", fontsize=8)
+    b.set(title="B   Unseen seed blocks", yticks=np.arange(len(labels)), yticklabels=labels,
+          xlabel="Regret by condition (thousandths)", xlim=(0, 17), ylim=(5.6, -.6))
+    finish(fig, HERE/"figures/diagnostic_tests")
+
+
 if __name__ == "__main__":
     stable_service()
     dispatch_steps()
@@ -384,3 +410,4 @@ if __name__ == "__main__":
     panel_pairs()
     assay_stock()
     partition_games()
+    diagnostic_tests()
