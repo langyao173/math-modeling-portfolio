@@ -6,6 +6,8 @@
 
 **Earlier editions.** [`paper/043_report_extended_zh.pdf`](paper/043_report_extended_zh.pdf) — the extended edition: the submitted document, unchanged (Part I, in Chinese), followed by the post-competition extensions written up in English as Part II (pages E-1 to E-3). The file as submitted, `package/043-赛题1.pdf`, is kept as handed in.
 
+**[How much of the next score update needs to be known?](corridor.md)** On Strong S development folds, a forecast band brings exceptions from 49 to the hindsight minimum of 40. Learning which side to protect cuts the number of first scores changed from 347 to 26 on the same histories.
+
 **December 2026.** Across two models, linear penalties miss 20 of 44 nondominated choices on the development folds. A direct budget recovers the entire trade-off between edits and exceptions. [Method and results](thresholds.md) · [Research volume, p. 13](../reanalysis/studies.pdf#page=13)
 
 When a bank raises a customer's credit limit, utilisation falls mechanically even if the customer borrows

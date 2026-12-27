@@ -1,5 +1,7 @@
 # Keeping the same list over two score updates
 
+[Next study](corridor.md) · How much of this frontier can be attained before the next batch is visible?
+
 Keep each period’s top decile unchanged and aim to limit movements for accounts with stable status to one percentage point. If scores outside this stability group must stay fixed at their current values, the reference model incurs at least **14 exceptions** across the two periods. Relaxing that restriction puts a price on avoiding each exception. Membership in the stability group and membership in the top decile are separate conditions.
 
 For the reference model, even knowing the second period in advance cannot reduce the 14 exceptions while keeping every ungated update fixed. Permitting changes to ungated scores changes the answer. An offline optimum can achieve 12 exceptions with two such changes, or ten exceptions with 40. Ten is the minimum over the two periods with unrestricted changes outside the gate. Counts alone do not measure how large those changes are.

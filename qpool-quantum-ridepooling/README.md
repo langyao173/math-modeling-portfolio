@@ -6,6 +6,8 @@
 
 **Earlier editions.** [`paper/QPool_report_zh_extended.pdf`](paper/QPool_report_zh_extended.pdf) — the extended edition: the submitted document, unchanged (Part I, in Chinese), followed by the post-competition extensions written up in English as Part II (pages E-1 to E-3). The file as submitted, `paper/QPool_report_zh.pdf`, is kept as handed in.
 
+**[Who keeps a ride as the quota rises?](commitments.md)** With at most one withdrawal per step, just six quotas need one extra minute. A second optimum trades two minutes for the last avoidable withdrawal.
+
 **December 2026.** A direct service quota saves up to 14 vehicle minutes in the 435 recorded periods. A common price and at most one exception attain all 1,408 pooled quotas. [Method and results](pricing.md) · [Research volume, p. 15](../reanalysis/studies.pdf#page=15)
 **Hardware:** QBoson SPQC-550 coherent Ising machine (550 spins, signed 8-bit couplings)
 

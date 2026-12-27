@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results/extension"
 
 
-def solve(snapshot):
+def subsets(snapshot):
     """Keep one least-time witness for each subset covered by the vehicles so far."""
     labels = snapshot["labels"]
     requests = sorted({r for trip in labels for r in trip["requests"]})
@@ -38,6 +38,11 @@ def solve(snapshot):
                 if q not in new or total < new[q][0]:
                     new[q] = total, path+(j,)
         states = new
+    return requests, states
+
+
+def solve(snapshot):
+    _, states = subsets(snapshot)
     best = {}
     for mask, result in states.items():
         k = mask.bit_count()

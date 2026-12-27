@@ -1,0 +1,1179 @@
+cohort,model,priority,cap,changed,displacement_ticks,allocation,exceptions
+development,base_reference,count,0,243,2714797725650,0 0 0,29
+development,base_reference,count,1,238,2647786413299,1 0 0,29
+development,base_reference,count,2,234,2549225221634,1 0 1,29
+development,base_reference,count,3,230,2484948389096,1 0 2,29
+development,base_reference,count,4,227,2379022684013,1 1 2,29
+development,base_reference,count,5,224,2277268597142,1 2 2,29
+development,base_reference,count,6,221,2235198658676,1 2 3,29
+development,base_reference,count,7,218,2201728315448,2 2 3,29
+development,base_reference,count,8,216,2156779039318,3 2 3,29
+development,base_reference,count,9,214,2112346282617,3 3 3,29
+development,base_reference,count,10,212,2069544949137,4 3 3,29
+development,base_reference,count,11,210,2027878885956,4 3 4,29
+development,base_reference,count,12,208,1986704553022,4 4 4,29
+development,base_reference,count,13,206,1946194012523,4 5 4,29
+development,base_reference,count,14,204,1907002005745,4 6 4,29
+development,base_reference,count,15,202,1870603017070,5 6 4,29
+development,base_reference,count,16,200,1835723753357,6 6 4,29
+development,base_reference,count,17,198,1801751895621,6 6 5,29
+development,base_reference,count,18,196,1769477576593,7 6 5,29
+development,base_reference,count,19,194,1737734679083,7 6 6,29
+development,base_reference,count,20,192,1706739392626,7 7 6,29
+development,base_reference,count,21,190,1676876765845,7 7 7,29
+development,base_reference,count,22,188,1648533317334,7 7 8,29
+development,base_reference,count,23,186,1621239835029,8 7 8,29
+development,base_reference,count,24,184,1594353842875,8 8 8,29
+development,base_reference,count,25,182,1567754416562,8 8 9,29
+development,base_reference,count,26,180,1541421372635,9 8 9,29
+development,base_reference,count,27,178,1515969543971,9 8 10,29
+development,base_reference,count,28,176,1491340690990,9 8 11,29
+development,base_reference,count,29,174,1467013425532,10 8 11,29
+development,base_reference,count,30,172,1443379579819,11 8 11,29
+development,base_reference,count,31,170,1420327784913,11 9 11,29
+development,base_reference,count,32,168,1397640128713,12 9 11,29
+development,base_reference,count,33,166,1375543332277,13 9 11,29
+development,base_reference,count,34,164,1353447439846,13 10 11,29
+development,base_reference,count,35,162,1331432632511,13 11 11,29
+development,base_reference,count,36,160,1309500221508,13 12 11,29
+development,base_reference,count,37,158,1287936688611,13 13 11,29
+development,base_reference,count,38,156,1266511123973,13 13 12,29
+development,base_reference,count,39,154,1245262501607,13 14 12,29
+development,base_reference,count,40,152,1224558674466,14 14 12,29
+development,base_reference,count,41,150,1203887666916,15 14 12,29
+development,base_reference,count,42,148,1183646334110,15 15 12,29
+development,base_reference,count,43,146,1163887349873,16 15 12,29
+development,base_reference,count,44,144,1144306094820,16 15 13,29
+development,base_reference,count,45,142,1124998874437,17 15 13,29
+development,base_reference,count,46,140,1105692790866,17 15 14,29
+development,base_reference,count,47,138,1086724937745,17 16 14,29
+development,base_reference,count,48,136,1067872549036,18 16 14,29
+development,base_reference,count,49,134,1049185682321,19 16 14,29
+development,base_reference,count,50,132,1030581198320,19 16 15,29
+development,base_reference,count,51,130,1012537119649,19 16 16,29
+development,base_reference,count,52,128,994554407270,19 16 17,29
+development,base_reference,count,53,126,976852153407,19 16 18,29
+development,base_reference,count,54,124,959382336540,19 17 18,29
+development,base_reference,count,55,122,941962658072,19 17 19,29
+development,base_reference,count,56,120,924962896681,19 17 20,29
+development,base_reference,count,57,118,908040261814,20 17 20,29
+development,base_reference,count,58,116,891633422027,20 18 20,29
+development,base_reference,count,59,114,876520170136,20 19 20,29
+development,base_reference,count,60,112,862027424498,20 19 21,29
+development,base_reference,count,61,110,847728804194,20 19 22,29
+development,base_reference,count,62,108,833797148615,21 19 22,29
+development,base_reference,count,63,106,820602608099,21 19 23,29
+development,base_reference,count,64,104,807950986596,21 19 24,29
+development,base_reference,count,65,102,796233516896,21 19 25,29
+development,base_reference,count,66,101,775315969962,21 19 26,29
+development,base_reference,count,67,100,754744838617,21 20 26,29
+development,base_reference,count,68,99,735115037114,21 21 26,29
+development,base_reference,count,69,98,715668428649,21 22 26,29
+development,base_reference,count,70,97,696574558623,21 23 26,29
+development,base_reference,count,71,96,678334872250,22 23 26,29
+development,base_reference,count,72,95,660583225243,22 24 26,29
+development,base_reference,count,73,94,642922723936,22 25 26,29
+development,base_reference,count,74,93,625353544072,23 25 26,29
+development,base_reference,count,75,92,607793050932,24 25 26,29
+development,base_reference,count,76,91,590396663981,25 25 26,29
+development,base_reference,count,77,90,573304045172,26 25 26,29
+development,base_reference,count,78,89,556350888053,26 26 26,29
+development,base_reference,count,79,88,540293333379,26 26 27,29
+development,base_reference,count,80,87,524334066548,26 26 28,29
+development,base_reference,count,81,86,508402698195,26 26 29,29
+development,base_reference,count,82,85,492501729941,26 26 30,29
+development,base_reference,count,83,84,476618820137,26 27 30,29
+development,base_reference,count,84,83,460775554915,26 27 31,29
+development,base_reference,count,85,82,444971231575,26 27 32,29
+development,base_reference,count,86,81,429320175113,26 27 33,29
+development,base_reference,count,87,80,413809612133,27 27 33,29
+development,base_reference,count,88,79,398430665409,27 27 34,29
+development,base_reference,count,89,78,383282934632,27 27 35,29
+development,base_reference,count,90,77,368687613286,28 27 35,29
+development,base_reference,count,91,76,354098600470,28 28 35,29
+development,base_reference,count,92,75,339571990206,29 28 35,29
+development,base_reference,count,93,74,325155542661,30 28 35,29
+development,base_reference,count,94,73,314796003668,30 28 36,29
+development,base_reference,count,95,72,304861067879,30 28 37,29
+development,base_reference,count,96,71,295662966569,30 28 38,29
+development,base_reference,count,97,70,286804801641,31 28 38,29
+development,base_reference,count,98,69,278167234228,31 29 38,29
+development,base_reference,count,99,68,269535881611,31 29 39,29
+development,base_reference,count,100,67,261095943042,31 29 40,29
+development,base_reference,count,101,66,252770738479,32 29 40,29
+development,base_reference,count,102,65,245000977116,32 29 41,29
+development,base_reference,count,103,64,237251671590,33 29 41,29
+development,base_reference,count,104,63,229523909563,33 30 41,29
+development,base_reference,count,105,62,221972791221,34 30 41,29
+development,base_reference,count,106,61,214508065385,34 30 42,29
+development,base_reference,count,107,60,207495908560,34 30 43,29
+development,base_reference,count,108,59,200609687929,34 30 44,29
+development,base_reference,count,109,58,193737812591,34 30 45,29
+development,base_reference,count,110,57,186916169137,35 30 45,29
+development,base_reference,count,111,56,180278867933,36 30 45,29
+development,base_reference,count,112,55,173667724502,36 31 45,29
+development,base_reference,count,113,54,167283353787,37 31 45,29
+development,base_reference,count,114,53,161099776965,38 31 45,29
+development,base_reference,count,115,52,154921499108,38 31 46,29
+development,base_reference,count,116,51,148781908416,38 31 47,29
+development,base_reference,count,117,50,142647555132,38 32 47,29
+development,base_reference,count,118,49,136840777590,39 32 47,29
+development,base_reference,count,119,48,131215899970,39 32 48,29
+development,base_reference,count,120,47,125785440116,39 33 48,29
+development,base_reference,count,121,46,120417228770,40 33 48,29
+development,base_reference,count,122,45,115212046448,40 34 48,29
+development,base_reference,count,123,44,110140004550,40 34 49,29
+development,base_reference,count,124,43,105079000683,40 35 49,29
+development,base_reference,count,125,42,100021273751,40 36 49,29
+development,base_reference,count,126,41,95166101684,40 36 50,29
+development,base_reference,count,127,40,90403026504,41 36 50,29
+development,base_reference,count,128,39,85928475092,42 36 50,29
+development,base_reference,count,129,38,81560491205,42 37 50,29
+development,base_reference,count,130,37,77284919157,42 38 50,29
+development,base_reference,count,131,36,73130168202,43 38 50,29
+development,base_reference,count,132,35,69025501761,43 38 51,29
+development,base_reference,count,133,34,64988054034,43 39 51,29
+development,base_reference,count,134,33,61024828145,43 40 51,29
+development,base_reference,count,135,32,57167993954,43 40 52,29
+development,base_reference,count,136,31,53609070783,43 40 53,29
+development,base_reference,count,137,30,50073745268,43 41 53,29
+development,base_reference,count,138,29,46582225904,44 41 53,29
+development,base_reference,count,139,28,43170146070,44 41 54,29
+development,base_reference,count,140,27,39786581931,44 41 55,29
+development,base_reference,count,141,26,36449763501,44 42 55,29
+development,base_reference,count,142,25,33814518613,44 42 56,29
+development,base_reference,count,143,24,31207461795,45 42 56,29
+development,base_reference,count,144,23,28632946412,45 42 57,29
+development,base_reference,count,145,22,26210006860,46 42 57,29
+development,base_reference,count,146,21,24023772911,47 42 57,29
+development,base_reference,count,147,20,22013776426,47 42 58,29
+development,base_reference,count,148,19,20163750867,47 42 59,29
+development,base_reference,count,149,18,18418697791,48 42 59,29
+development,base_reference,count,150,17,16725581647,48 43 59,29
+development,base_reference,count,151,16,15124343236,48 44 59,29
+development,base_reference,count,152,15,13548405128,49 44 59,29
+development,base_reference,count,153,14,12056165346,49 45 59,29
+development,base_reference,count,154,13,10588780095,49 46 59,29
+development,base_reference,count,155,12,9137955329,49 47 59,29
+development,base_reference,count,156,11,7744874102,49 47 60,29
+development,base_reference,count,157,10,6494197627,50 47 60,29
+development,base_reference,count,158,9,5274127884,50 47 61,29
+development,base_reference,count,159,8,4135832560,51 47 61,29
+development,base_reference,count,160,7,3129854849,52 47 61,29
+development,base_reference,count,161,6,2129157808,52 48 61,29
+development,base_reference,count,162,5,1326373413,52 48 62,29
+development,base_reference,count,163,4,646374982,52 49 62,29
+development,base_reference,count,164,3,289069408,52 50 62,29
+development,base_reference,count,165,2,40374358,52 50 63,29
+development,base_reference,count,166,1,7875100,52 50 64,29
+development,base_reference,count,167,0,0,52 51 64,29
+development,base_reference,distance,0,243,2714797725650,0 0 0,29
+development,base_reference,distance,1,241,2608852664589,0 1 0,29
+development,base_reference,distance,2,239,2507023752061,0 2 0,29
+development,base_reference,distance,3,237,2408049332502,0 2 1,29
+development,base_reference,distance,4,235,2334157489880,1 2 1,29
+development,base_reference,distance,5,233,2266702583908,1 2 2,29
+development,base_reference,distance,6,231,2221753307778,2 2 2,29
+development,base_reference,distance,7,229,2177320551077,2 3 2,29
+development,base_reference,distance,8,227,2132898568492,2 3 3,29
+development,base_reference,distance,9,225,2090097235012,3 3 3,29
+development,base_reference,distance,10,223,2048922902078,3 4 3,29
+development,base_reference,distance,11,221,2008412361579,3 5 3,29
+development,base_reference,distance,12,219,1969125790630,3 5 4,29
+development,base_reference,distance,13,217,1929933783852,3 6 4,29
+development,base_reference,distance,14,215,1893534795177,4 6 4,29
+development,base_reference,distance,15,213,1858655531464,5 6 4,29
+development,base_reference,distance,16,211,1824869939746,5 6 5,29
+development,base_reference,distance,17,209,1792595620718,6 6 5,29
+development,base_reference,distance,18,207,1760572900884,7 6 5,29
+development,base_reference,distance,19,205,1729322719143,7 6 6,29
+development,base_reference,distance,20,203,1698327432686,7 7 6,29
+development,base_reference,distance,21,201,1668827734411,7 7 7,29
+development,base_reference,distance,22,199,1640603765849,7 7 8,29
+development,base_reference,distance,23,197,1613409224386,8 7 8,29
+development,base_reference,distance,24,195,1586523232232,8 8 8,29
+development,base_reference,distance,25,193,1560075884992,8 8 9,29
+development,base_reference,distance,26,191,1534407854219,9 8 9,29
+development,base_reference,distance,27,189,1509244737181,9 8 10,29
+development,base_reference,distance,28,187,1484731118748,9 8 11,29
+development,base_reference,distance,29,186,1461007743589,10 8 11,29
+development,base_reference,distance,30,184,1437955948683,10 9 11,29
+development,base_reference,distance,31,183,1415166787126,11 9 11,29
+development,base_reference,distance,32,182,1392962392631,12 9 11,29
+development,base_reference,distance,33,181,1370831478801,12 10 11,29
+development,base_reference,distance,34,180,1348730494487,12 11 11,29
+development,base_reference,distance,35,179,1326691132807,12 12 11,29
+development,base_reference,distance,36,178,1304668309827,12 13 11,29
+development,base_reference,distance,37,177,1282716652864,12 14 11,29
+development,base_reference,distance,38,176,1260980827365,12 15 11,29
+development,base_reference,distance,39,175,1239405381545,13 15 11,29
+development,base_reference,distance,40,174,1218118845304,13 16 11,29
+development,base_reference,distance,41,172,1196921701493,13 16 12,29
+development,base_reference,distance,42,171,1176004154559,13 16 13,29
+development,base_reference,distance,43,170,1155104844277,14 16 13,29
+development,base_reference,distance,44,169,1134533712932,14 17 13,29
+development,base_reference,distance,45,168,1114039189975,15 17 13,29
+development,base_reference,distance,46,167,1093840228645,15 18 13,29
+development,base_reference,distance,47,166,1073678829945,16 18 13,29
+development,base_reference,distance,48,165,1053761692906,16 19 13,29
+development,base_reference,distance,49,164,1033889836064,16 20 13,29
+development,base_reference,distance,50,163,1014097959956,17 20 13,29
+development,base_reference,distance,51,161,994516704903,17 20 14,29
+development,base_reference,distance,52,160,975124064257,18 20 14,29
+development,base_reference,distance,53,159,955781482265,19 20 14,29
+development,base_reference,distance,54,157,936455214858,19 21 14,29
+development,base_reference,distance,55,155,917149131287,19 21 15,29
+development,base_reference,distance,56,154,897864685816,20 21 15,29
+development,base_reference,distance,57,152,879227255549,20 22 15,29
+development,base_reference,distance,58,151,860622609341,20 22 16,29
+development,base_reference,distance,59,150,842352692724,21 22 16,29
+development,base_reference,distance,60,149,824113006351,22 22 16,29
+development,base_reference,distance,61,147,805907124398,22 23 16,29
+development,base_reference,distance,62,146,787800940707,22 23 17,29
+development,base_reference,distance,63,145,769711861353,22 23 18,29
+development,base_reference,distance,64,144,751623732438,22 23 19,29
+development,base_reference,distance,65,143,733794987099,22 23 20,29
+development,base_reference,distance,66,142,716225807235,23 23 20,29
+development,base_reference,distance,67,141,698679879958,23 23 21,29
+development,base_reference,distance,68,140,681186988837,23 23 22,29
+development,base_reference,distance,69,139,663761335354,23 23 23,29
+development,base_reference,distance,70,137,646603256677,24 23 23,29
+development,base_reference,distance,71,136,629655646728,24 23 24,29
+development,base_reference,distance,72,135,612713102283,24 23 25,29
+development,base_reference,distance,73,133,595856967269,25 23 25,29
+development,base_reference,distance,74,132,579536418735,25 23 26,29
+development,base_reference,distance,75,129,563401396071,26 23 26,29
+development,base_reference,distance,76,128,547343841397,26 23 27,29
+development,base_reference,distance,77,126,531303540125,26 24 27,29
+development,base_reference,distance,78,125,515344273294,26 24 28,29
+development,base_reference,distance,79,124,499412904941,26 24 29,29
+development,base_reference,distance,80,122,483693940047,26 25 29,29
+development,base_reference,distance,81,119,468528697457,26 25 30,29
+development,base_reference,distance,82,116,453509528038,27 25 30,29
+development,base_reference,distance,83,114,438714384037,27 26 30,29
+development,base_reference,distance,84,110,425271798530,28 26 30,29
+development,base_reference,distance,85,108,412432686187,28 26 31,29
+development,base_reference,distance,86,106,399909797554,28 26 32,29
+development,base_reference,distance,87,103,388074179256,28 26 33,29
+development,base_reference,distance,88,100,376354444233,28 27 33,29
+development,base_reference,distance,89,96,364734976451,29 27 33,29
+development,base_reference,distance,90,94,353646952669,29 27 34,29
+development,base_reference,distance,91,91,343208667701,29 27 35,29
+development,base_reference,distance,92,88,332830915264,29 28 35,29
+development,base_reference,distance,93,87,322471376271,29 28 36,29
+development,base_reference,distance,94,85,312393189764,30 28 36,29
+development,base_reference,distance,95,83,302523249456,30 28 37,29
+development,base_reference,distance,96,82,293325148146,30 28 38,29
+development,base_reference,distance,97,80,284556512664,31 28 38,29
+development,base_reference,distance,98,79,275918945251,31 29 38,29
+development,base_reference,distance,99,78,267287592634,31 29 39,29
+development,base_reference,distance,100,77,258847654065,31 29 40,29
+development,base_reference,distance,101,76,250522449502,32 29 40,29
+development,base_reference,distance,102,75,242752688139,32 29 41,29
+development,base_reference,distance,103,74,235003382613,33 29 41,29
+development,base_reference,distance,104,73,227275620586,33 30 41,29
+development,base_reference,distance,105,72,219724502244,34 30 41,29
+development,base_reference,distance,106,70,212259938615,34 30 42,29
+development,base_reference,distance,107,69,205247781790,34 30 43,29
+development,base_reference,distance,108,68,198426138336,35 30 43,29
+development,base_reference,distance,109,67,191788837132,36 30 43,29
+development,base_reference,distance,110,66,185177693701,36 31 43,29
+development,base_reference,distance,111,64,178595727336,36 31 44,29
+development,base_reference,distance,112,62,172153619301,36 31 45,29
+development,base_reference,distance,113,61,165769248586,37 31 45,29
+development,base_reference,distance,114,60,159585671764,38 31 45,29
+development,base_reference,distance,115,59,153407393907,38 31 46,29
+development,base_reference,distance,116,58,147267803215,38 31 47,29
+development,base_reference,distance,117,55,141243296987,38 32 47,29
+development,base_reference,distance,118,54,135436519445,39 32 47,29
+development,base_reference,distance,119,53,129811641825,39 32 48,29
+development,base_reference,distance,120,52,124381181971,39 33 48,29
+development,base_reference,distance,121,51,119012970625,40 33 48,29
+development,base_reference,distance,122,50,113807788303,40 34 48,29
+development,base_reference,distance,123,49,108735746405,40 34 49,29
+development,base_reference,distance,124,48,103674742538,40 35 49,29
+development,base_reference,distance,125,47,98617015606,40 36 49,29
+development,base_reference,distance,126,46,93761843539,40 36 50,29
+development,base_reference,distance,127,45,88998768359,41 36 50,29
+development,base_reference,distance,128,44,84524216947,42 36 50,29
+development,base_reference,distance,129,43,80156233060,42 37 50,29
+development,base_reference,distance,130,42,75880661012,42 38 50,29
+development,base_reference,distance,131,41,71725910057,43 38 50,29
+development,base_reference,distance,132,40,67621243616,43 38 51,29
+development,base_reference,distance,133,39,63583795889,43 39 51,29
+development,base_reference,distance,134,38,59620570000,43 40 51,29
+development,base_reference,distance,135,37,55763735809,43 40 52,29
+development,base_reference,distance,136,36,52204812638,43 40 53,29
+development,base_reference,distance,137,35,48669487123,43 41 53,29
+development,base_reference,distance,138,34,45257407289,43 41 54,29
+development,base_reference,distance,139,32,41872206620,44 41 54,29
+development,base_reference,distance,140,31,38535388190,44 42 54,29
+development,base_reference,distance,141,29,35560890922,44 42 55,29
+development,base_reference,distance,142,28,32925646034,44 42 56,29
+development,base_reference,distance,143,27,30318589216,45 42 56,29
+development,base_reference,distance,144,26,27744073833,45 42 57,29
+development,base_reference,distance,145,25,25321134281,46 42 57,29
+development,base_reference,distance,146,24,23134900332,47 42 57,29
+development,base_reference,distance,147,23,21124903847,47 42 58,29
+development,base_reference,distance,148,22,19274878288,47 42 59,29
+development,base_reference,distance,149,21,17529825212,48 42 59,29
+development,base_reference,distance,150,20,15836709068,48 43 59,29
+development,base_reference,distance,151,19,14235470657,48 44 59,29
+development,base_reference,distance,152,18,12659532549,49 44 59,29
+development,base_reference,distance,153,17,11167292767,49 45 59,29
+development,base_reference,distance,154,16,9699907516,49 46 59,29
+development,base_reference,distance,155,15,8249082750,49 47 59,29
+development,base_reference,distance,156,14,6868371001,49 47 60,29
+development,base_reference,distance,157,12,5649924617,50 47 60,29
+development,base_reference,distance,158,11,4511629293,51 47 60,29
+development,base_reference,distance,159,10,3505651582,52 47 60,29
+development,base_reference,distance,160,9,2504954541,52 48 60,29
+development,base_reference,distance,161,7,1689521799,52 48 61,29
+development,base_reference,distance,162,6,1009523368,52 49 61,29
+development,base_reference,distance,163,4,646374982,52 49 62,29
+development,base_reference,distance,164,3,289069408,52 50 62,29
+development,base_reference,distance,165,2,40374358,52 50 63,29
+development,base_reference,distance,166,1,7875100,52 50 64,29
+development,base_reference,distance,167,0,0,52 51 64,29
+development,strong_S,count,0,347,2956622686463,0 0 0,40
+development,strong_S,count,1,342,2927735896436,1 0 0,40
+development,strong_S,count,2,337,2905818631955,1 0 1,40
+development,strong_S,count,3,333,2877906706454,1 1 1,40
+development,strong_S,count,4,329,2850517528664,1 2 1,40
+development,strong_S,count,5,325,2827112260310,1 2 2,40
+development,strong_S,count,6,321,2804620982481,1 2 3,40
+development,strong_S,count,7,317,2784671925665,1 2 4,40
+development,strong_S,count,8,314,2757028601610,2 2 4,40
+development,strong_S,count,9,311,2734326646350,3 2 4,40
+development,strong_S,count,10,308,2711905281465,4 2 4,40
+development,strong_S,count,11,305,2690423894179,5 2 4,40
+development,strong_S,count,12,302,2669027993083,5 2 5,40
+development,strong_S,count,13,299,2647746790693,5 2 6,40
+development,strong_S,count,14,296,2626923657458,5 2 7,40
+development,strong_S,count,15,293,2606134663597,6 2 7,40
+development,strong_S,count,16,290,2585553217670,7 2 7,40
+development,strong_S,count,17,287,2565035279444,7 2 8,40
+development,strong_S,count,18,284,2545251058927,7 2 9,40
+development,strong_S,count,19,281,2525923220085,8 2 9,40
+development,strong_S,count,20,278,2508454226242,8 2 10,40
+development,strong_S,count,21,276,2480913422395,8 3 10,40
+development,strong_S,count,22,274,2453463941514,8 4 10,40
+development,strong_S,count,23,272,2427297894080,8 5 10,40
+development,strong_S,count,24,270,2402565418825,8 5 11,40
+development,strong_S,count,25,268,2381945608045,9 5 11,40
+development,strong_S,count,26,266,2361335709439,9 5 12,40
+development,strong_S,count,27,264,2340737002066,9 5 13,40
+development,strong_S,count,28,262,2320194011320,9 6 13,40
+development,strong_S,count,29,260,2299768743379,9 6 14,40
+development,strong_S,count,30,258,2279373950285,9 7 14,40
+development,strong_S,count,31,256,2259228289340,9 7 15,40
+development,strong_S,count,32,254,2239292583986,9 7 16,40
+development,strong_S,count,33,252,2219468376866,9 7 17,40
+development,strong_S,count,34,250,2199669541672,9 7 18,40
+development,strong_S,count,35,248,2179898245460,9 7 19,40
+development,strong_S,count,36,246,2160252645518,9 7 20,40
+development,strong_S,count,37,244,2140625423725,9 7 21,40
+development,strong_S,count,38,242,2121013507972,9 7 22,40
+development,strong_S,count,39,240,2101663643798,9 7 23,40
+development,strong_S,count,40,238,2082444154939,10 7 23,40
+development,strong_S,count,41,236,2063224783590,10 7 24,40
+development,strong_S,count,42,234,2044105541334,10 8 24,40
+development,strong_S,count,43,232,2025016682608,10 8 25,40
+development,strong_S,count,44,230,2006016112393,10 8 26,40
+development,strong_S,count,45,228,1987030621953,10 8 27,40
+development,strong_S,count,46,226,1968073706831,10 8 28,40
+development,strong_S,count,47,224,1949239947180,11 8 28,40
+development,strong_S,count,48,222,1930438772536,11 8 29,40
+development,strong_S,count,49,220,1911652816266,11 8 30,40
+development,strong_S,count,50,218,1892947663898,11 8 31,40
+development,strong_S,count,51,216,1874347837368,11 8 32,40
+development,strong_S,count,52,214,1856105206385,12 8 32,40
+development,strong_S,count,53,212,1838595023414,13 8 32,40
+development,strong_S,count,54,210,1822004586419,13 8 33,40
+development,strong_S,count,55,209,1796843467081,14 8 33,40
+development,strong_S,count,56,208,1773844724237,15 8 33,40
+development,strong_S,count,57,207,1752425347370,15 8 34,41
+development,strong_S,count,58,206,1732293255599,15 8 35,42
+development,strong_S,count,59,205,1712293255599,16 8 35,42
+development,strong_S,count,60,204,1693217762602,17 8 35,42
+development,strong_S,count,61,203,1674299890658,17 9 35,42
+development,strong_S,count,62,202,1655564814300,17 9 36,42
+development,strong_S,count,63,201,1637256796918,18 9 36,42
+development,strong_S,count,64,200,1618991077130,18 9 37,42
+development,strong_S,count,65,199,1600874872522,18 9 38,42
+development,strong_S,count,66,198,1582855785360,18 9 39,42
+development,strong_S,count,67,197,1565064830212,18 9 40,42
+development,strong_S,count,68,196,1547314651811,18 10 40,42
+development,strong_S,count,69,195,1529727473829,18 10 41,42
+development,strong_S,count,70,194,1512629587871,19 10 41,42
+development,strong_S,count,71,193,1495535613578,19 10 42,42
+development,strong_S,count,72,192,1478507298839,19 11 42,42
+development,strong_S,count,73,191,1461792007395,20 11 42,42
+development,strong_S,count,74,190,1445082255459,20 11 43,42
+development,strong_S,count,75,189,1428439002089,20 11 44,42
+development,strong_S,count,76,188,1411972234856,20 12 44,42
+development,strong_S,count,77,187,1395628051797,20 12 45,42
+development,strong_S,count,78,186,1379620918580,20 13 45,42
+development,strong_S,count,79,185,1363801371273,20 13 46,42
+development,strong_S,count,80,184,1347998121504,20 13 47,42
+development,strong_S,count,81,183,1332225634456,21 13 47,42
+development,strong_S,count,82,182,1316504319151,21 13 48,42
+development,strong_S,count,83,181,1300875486982,21 13 49,42
+development,strong_S,count,84,180,1285393511827,21 13 50,42
+development,strong_S,count,85,179,1270133937008,22 13 50,42
+development,strong_S,count,86,178,1254903582891,22 13 51,42
+development,strong_S,count,87,177,1239995145541,22 13 52,42
+development,strong_S,count,88,176,1225227522050,22 13 53,42
+development,strong_S,count,89,175,1210589357950,22 13 54,42
+development,strong_S,count,90,174,1196016398971,23 13 54,42
+development,strong_S,count,91,173,1181562364819,23 13 55,42
+development,strong_S,count,92,172,1167368597046,23 14 55,42
+development,strong_S,count,93,171,1153192320761,23 14 56,42
+development,strong_S,count,94,170,1139122863429,23 14 57,42
+development,strong_S,count,95,169,1125460884060,24 14 57,42
+development,strong_S,count,96,168,1111884142320,24 14 58,42
+development,strong_S,count,97,167,1098339467229,24 15 58,42
+development,strong_S,count,98,166,1084900485215,25 15 58,42
+development,strong_S,count,99,165,1071467024705,25 16 58,42
+development,strong_S,count,100,164,1058078907002,25 16 59,42
+development,strong_S,count,101,163,1044985045794,25 16 60,42
+development,strong_S,count,102,162,1032093791587,25 16 61,42
+development,strong_S,count,103,161,1019265812738,25 16 62,42
+development,strong_S,count,104,160,1006503739862,25 16 63,42
+development,strong_S,count,105,159,993837909241,25 16 64,42
+development,strong_S,count,106,158,981235096705,25 16 65,42
+development,strong_S,count,107,157,968669743365,25 16 66,42
+development,strong_S,count,108,156,956222300818,25 16 67,42
+development,strong_S,count,109,155,943793393220,26 16 67,42
+development,strong_S,count,110,154,931365772462,26 16 68,42
+development,strong_S,count,111,153,918952746705,26 16 69,42
+development,strong_S,count,112,152,906741502365,26 16 70,42
+development,strong_S,count,113,151,894589881490,26 16 71,42
+development,strong_S,count,114,150,882474847264,26 16 72,42
+development,strong_S,count,115,149,870404414025,27 16 72,42
+development,strong_S,count,116,148,858413783994,27 16 73,42
+development,strong_S,count,117,147,846596983860,27 16 74,42
+development,strong_S,count,118,146,834866695019,27 16 75,42
+development,strong_S,count,119,145,823247768783,27 16 76,42
+development,strong_S,count,120,144,811638002818,27 17 76,42
+development,strong_S,count,121,143,800183926697,27 17 77,42
+development,strong_S,count,122,142,788751016815,28 17 77,42
+development,strong_S,count,123,141,777426275364,28 17 78,42
+development,strong_S,count,124,140,766247710943,29 17 78,43
+development,strong_S,count,125,139,755121178895,29 18 78,43
+development,strong_S,count,126,138,744138874696,29 18 79,43
+development,strong_S,count,127,137,733196120369,29 18 80,43
+development,strong_S,count,128,136,722256572489,30 18 80,43
+development,strong_S,count,129,135,711423861157,30 18 81,43
+development,strong_S,count,130,134,700660675862,31 18 81,43
+development,strong_S,count,131,133,689931071830,31 18 82,43
+development,strong_S,count,132,132,679214381682,31 18 83,43
+development,strong_S,count,133,131,668556693136,31 18 84,43
+development,strong_S,count,134,130,657978935036,31 19 84,43
+development,strong_S,count,135,129,647508431569,31 20 84,43
+development,strong_S,count,136,128,637122634981,31 20 85,43
+development,strong_S,count,137,127,626867140092,32 20 85,43
+development,strong_S,count,138,126,616690280423,33 20 85,43
+development,strong_S,count,139,125,606531033633,33 21 85,43
+development,strong_S,count,140,124,596596215109,33 22 85,43
+development,strong_S,count,141,123,586766378534,34 22 85,43
+development,strong_S,count,142,122,576996214184,35 22 85,43
+development,strong_S,count,143,121,567271508023,35 22 86,43
+development,strong_S,count,144,120,557629082066,35 22 87,43
+development,strong_S,count,145,119,548055296557,35 22 88,43
+development,strong_S,count,146,118,538692010811,35 22 89,43
+development,strong_S,count,147,117,529411540990,35 22 90,43
+development,strong_S,count,148,116,520188534168,36 22 90,43
+development,strong_S,count,149,115,511026910660,37 22 90,44
+development,strong_S,count,150,114,501899186267,37 22 91,44
+development,strong_S,count,151,113,492980846835,38 22 91,44
+development,strong_S,count,152,112,484064722155,38 23 91,44
+development,strong_S,count,153,111,475297522373,38 23 92,44
+development,strong_S,count,154,110,466630184632,38 23 93,44
+development,strong_S,count,155,109,458014483403,39 23 93,44
+development,strong_S,count,156,108,449474525725,39 23 94,44
+development,strong_S,count,157,107,441030284673,39 23 95,44
+development,strong_S,count,158,106,432648854510,39 24 95,44
+development,strong_S,count,159,105,424277882926,40 24 95,44
+development,strong_S,count,160,104,416055930323,40 25 95,44
+development,strong_S,count,161,103,407848703105,40 25 96,44
+development,strong_S,count,162,102,399656198050,40 25 97,44
+development,strong_S,count,163,101,391635507630,40 25 98,44
+development,strong_S,count,164,100,383778824141,41 25 98,44
+development,strong_S,count,165,99,375943470493,41 25 99,44
+development,strong_S,count,166,98,368236233449,41 26 99,44
+development,strong_S,count,167,97,360573775310,42 26 99,44
+development,strong_S,count,168,96,352926280131,42 26 100,44
+development,strong_S,count,169,95,345398858514,42 26 101,44
+development,strong_S,count,170,94,338299485464,43 26 101,44
+development,strong_S,count,171,93,331358897725,44 26 101,44
+development,strong_S,count,172,92,324562793166,44 26 102,44
+development,strong_S,count,173,91,317792012573,45 26 102,44
+development,strong_S,count,174,90,311077579789,45 26 103,44
+development,strong_S,count,175,89,304530401224,46 26 103,44
+development,strong_S,count,176,88,298075085869,46 26 104,44
+development,strong_S,count,177,87,291701820639,46 26 105,44
+development,strong_S,count,178,86,285356900829,47 26 105,44
+development,strong_S,count,179,85,279012550703,47 26 106,44
+development,strong_S,count,180,84,272679152000,48 26 106,45
+development,strong_S,count,181,83,266462911375,48 26 107,45
+development,strong_S,count,182,82,260389354843,49 26 107,45
+development,strong_S,count,183,81,254346275904,49 26 108,45
+development,strong_S,count,184,80,248403454834,49 26 109,45
+development,strong_S,count,185,79,242462721806,49 27 109,45
+development,strong_S,count,186,78,236604499067,49 27 110,45
+development,strong_S,count,187,77,230768939637,50 27 110,45
+development,strong_S,count,188,76,225036682975,50 27 111,45
+development,strong_S,count,189,75,219319520731,51 27 111,46
+development,strong_S,count,190,74,213624799173,51 27 112,46
+development,strong_S,count,191,73,207949989659,52 27 112,46
+development,strong_S,count,192,72,202297196338,53 27 112,46
+development,strong_S,count,193,71,196668593855,53 28 112,46
+development,strong_S,count,194,70,191111537588,53 28 113,46
+development,strong_S,count,195,69,185583446094,54 28 113,46
+development,strong_S,count,196,68,180056926233,54 28 114,46
+development,strong_S,count,197,67,174601303496,54 28 115,46
+development,strong_S,count,198,66,169238552515,55 28 115,47
+development,strong_S,count,199,65,163980003478,56 28 115,47
+development,strong_S,count,200,64,158756914838,56 28 116,47
+development,strong_S,count,201,63,153713446978,56 29 116,47
+development,strong_S,count,202,62,148674358301,56 29 117,47
+development,strong_S,count,203,61,143786048207,56 29 118,47
+development,strong_S,count,204,60,138909101658,56 30 118,47
+development,strong_S,count,205,59,134039876273,57 30 118,47
+development,strong_S,count,206,58,129176472302,57 30 119,47
+development,strong_S,count,207,57,124669238747,57 30 120,47
+development,strong_S,count,208,56,120250359664,57 30 121,47
+development,strong_S,count,209,55,116036911011,57 31 121,47
+development,strong_S,count,210,54,111845698878,57 31 122,47
+development,strong_S,count,211,53,107661309368,58 31 122,47
+development,strong_S,count,212,52,103776689067,59 31 122,47
+development,strong_S,count,213,51,99893581255,59 32 122,47
+development,strong_S,count,214,50,96025326360,59 32 123,47
+development,strong_S,count,215,49,92216679661,59 32 124,47
+development,strong_S,count,216,48,88486465114,59 32 125,47
+development,strong_S,count,217,47,84791430594,59 33 125,47
+development,strong_S,count,218,46,81159455837,59 33 126,47
+development,strong_S,count,219,45,77707490422,59 33 127,47
+development,strong_S,count,220,44,74334910593,59 34 127,47
+development,strong_S,count,221,43,71205684760,59 34 128,47
+development,strong_S,count,222,42,68133479389,59 34 129,47
+development,strong_S,count,223,41,65116307848,60 34 129,47
+development,strong_S,count,224,40,62127139061,60 34 130,47
+development,strong_S,count,225,39,59146527989,60 34 131,47
+development,strong_S,count,226,38,56207972943,60 35 131,47
+development,strong_S,count,227,37,53280509987,60 35 132,47
+development,strong_S,count,228,36,50443038529,61 35 132,47
+development,strong_S,count,229,35,47655082085,62 35 132,47
+development,strong_S,count,230,34,44872973142,62 35 133,47
+development,strong_S,count,231,33,42215801276,62 35 134,47
+development,strong_S,count,232,32,39704344253,63 35 134,47
+development,strong_S,count,233,31,37282379784,63 35 135,47
+development,strong_S,count,234,30,34906785331,64 35 135,47
+development,strong_S,count,235,29,32541782741,64 36 135,47
+development,strong_S,count,236,28,30209111044,64 36 136,47
+development,strong_S,count,237,27,28027793276,65 36 136,47
+development,strong_S,count,238,26,26014552425,65 36 137,47
+development,strong_S,count,239,25,24016770968,65 37 137,47
+development,strong_S,count,240,24,22099827564,65 37 138,47
+development,strong_S,count,241,23,20303905552,65 37 139,47
+development,strong_S,count,242,22,18569024784,66 37 139,47
+development,strong_S,count,243,21,16870383923,66 38 139,48
+development,strong_S,count,244,20,15396188114,67 38 139,48
+development,strong_S,count,245,19,13943748795,67 38 140,48
+development,strong_S,count,246,18,12728583086,67 39 140,48
+development,strong_S,count,247,17,11520641500,67 39 141,48
+development,strong_S,count,248,16,10319315564,68 39 141,48
+development,strong_S,count,249,15,9129276372,68 39 142,48
+development,strong_S,count,250,14,7942338179,68 40 142,48
+development,strong_S,count,251,13,6807216803,69 40 142,48
+development,strong_S,count,252,12,5693090121,69 41 142,49
+development,strong_S,count,253,11,4739208476,69 42 142,49
+development,strong_S,count,254,10,3811314356,70 42 142,49
+development,strong_S,count,255,9,2932288842,70 42 143,49
+development,strong_S,count,256,8,2213274979,70 43 143,49
+development,strong_S,count,257,7,1662022923,70 43 144,49
+development,strong_S,count,258,6,1133181455,70 44 144,49
+development,strong_S,count,259,5,682600540,70 44 145,49
+development,strong_S,count,260,4,382617665,70 44 146,49
+development,strong_S,count,261,3,104012603,71 44 146,49
+development,strong_S,count,262,2,30325940,72 44 146,49
+development,strong_S,count,263,1,2409978,73 44 146,49
+development,strong_S,count,264,0,0,73 44 147,49
+development,strong_S,distance,0,347,2956622686463,0 0 0,40
+development,strong_S,distance,1,345,2923381337598,1 0 0,40
+development,strong_S,distance,2,344,2895303180649,1 1 0,40
+development,strong_S,distance,3,343,2867435759475,1 2 0,40
+development,strong_S,distance,4,342,2839877257407,1 3 0,40
+development,strong_S,distance,5,341,2812322397809,1 4 0,40
+development,strong_S,distance,6,340,2786038220887,1 5 0,40
+development,strong_S,distance,7,339,2760051379875,2 5 0,40
+development,strong_S,distance,8,338,2735216074287,3 5 0,40
+development,strong_S,distance,9,337,2710473412192,3 5 1,40
+development,strong_S,distance,10,335,2686016382294,3 5 2,41
+development,strong_S,distance,11,334,2662085262286,4 5 2,41
+development,strong_S,distance,12,333,2638637721259,4 5 3,41
+development,strong_S,distance,13,332,2615866998695,5 5 3,41
+development,strong_S,distance,14,331,2593194619534,5 5 4,41
+development,strong_S,distance,15,330,2570622006639,6 5 4,41
+development,strong_S,distance,16,329,2548359538862,7 5 4,41
+development,strong_S,distance,17,328,2526165987476,8 5 4,41
+development,strong_S,distance,18,327,2504680211524,8 5 5,41
+development,strong_S,distance,19,325,2483196474827,8 5 6,42
+development,strong_S,distance,20,324,2461735374773,9 5 6,42
+development,strong_S,distance,21,323,2440303007293,9 5 7,42
+development,strong_S,distance,22,322,2419244578734,9 5 8,42
+development,strong_S,distance,23,321,2398195439440,10 5 8,42
+development,strong_S,distance,24,320,2377222094637,11 5 8,42
+development,strong_S,distance,25,319,2356396372963,12 5 8,42
+development,strong_S,distance,26,318,2335671131684,12 6 8,42
+development,strong_S,distance,27,317,2314999551560,12 6 9,42
+development,strong_S,distance,28,316,2294387434854,12 7 9,42
+development,strong_S,distance,29,315,2273837739043,12 7 10,42
+development,strong_S,distance,30,314,2253311610743,12 7 11,42
+development,strong_S,distance,31,313,2232885764654,12 7 12,42
+development,strong_S,distance,32,311,2212600580102,13 7 12,42
+development,strong_S,distance,33,310,2192451600137,13 7 13,42
+development,strong_S,distance,34,309,2172506175368,13 7 14,42
+development,strong_S,distance,35,308,2152670308255,13 7 15,42
+development,strong_S,distance,36,307,2132840962674,13 7 16,42
+development,strong_S,distance,37,306,2113022488612,13 7 17,42
+development,strong_S,distance,38,305,2093223420629,13 7 18,42
+development,strong_S,distance,39,304,2073458584108,13 8 18,42
+development,strong_S,distance,40,303,2053738982815,13 8 19,42
+development,strong_S,distance,41,302,2034060260498,13 8 20,42
+development,strong_S,distance,42,301,2014408771371,13 8 21,42
+development,strong_S,distance,43,300,1995017266965,13 8 22,42
+development,strong_S,distance,44,299,1975741335442,13 8 23,42
+development,strong_S,distance,45,298,1956590677970,13 8 24,42
+development,strong_S,distance,46,297,1937509734276,13 8 25,42
+development,strong_S,distance,47,296,1918432016308,13 8 26,42
+development,strong_S,distance,48,295,1899372357998,13 8 27,42
+development,strong_S,distance,49,294,1880410103424,13 8 28,42
+development,strong_S,distance,50,293,1861461754784,13 8 29,42
+development,strong_S,distance,51,292,1842543882840,13 9 29,42
+development,strong_S,distance,52,291,1823634629581,13 9 30,42
+development,strong_S,distance,53,290,1804772810782,13 9 31,42
+development,strong_S,distance,54,289,1785937602658,13 9 32,42
+development,strong_S,distance,55,288,1767135476650,13 9 33,42
+development,strong_S,distance,56,287,1748400400292,13 9 34,42
+development,strong_S,distance,57,285,1730049929052,14 9 34,42
+development,strong_S,distance,58,284,1711784209264,14 9 35,42
+development,strong_S,distance,59,283,1693551933622,14 9 36,42
+development,strong_S,distance,60,282,1675385352867,14 9 37,42
+development,strong_S,distance,61,281,1657414398275,14 9 38,42
+development,strong_S,distance,62,280,1639465068320,15 9 38,42
+development,strong_S,distance,63,279,1621556971580,15 9 39,42
+development,strong_S,distance,64,278,1603806793179,15 10 39,42
+development,strong_S,distance,65,276,1586102933369,15 10 40,42
+development,strong_S,distance,66,273,1568858247784,15 10 41,42
+development,strong_S,distance,67,272,1551646510877,16 10 41,42
+development,strong_S,distance,68,270,1534665566910,16 11 41,42
+development,strong_S,distance,69,269,1517685394735,17 11 41,42
+development,strong_S,distance,70,267,1500878663985,17 11 42,42
+development,strong_S,distance,71,266,1484299497128,17 11 43,42
+development,strong_S,distance,72,265,1467957065964,18 11 43,42
+development,strong_S,distance,73,262,1451617101904,18 11 44,42
+development,strong_S,distance,74,260,1435332585204,18 12 44,42
+development,strong_S,distance,75,259,1419182569940,18 12 45,42
+development,strong_S,distance,76,258,1403289821346,19 12 45,42
+development,strong_S,distance,77,257,1387466607781,20 12 45,42
+development,strong_S,distance,78,256,1371647060474,20 12 46,42
+development,strong_S,distance,79,255,1355878021711,20 12 47,42
+development,strong_S,distance,80,254,1340244206437,20 12 48,42
+development,strong_S,distance,81,253,1324744252627,20 12 49,42
+development,strong_S,distance,82,251,1309265486748,20 12 50,42
+development,strong_S,distance,83,250,1293837591581,21 12 50,42
+development,strong_S,distance,84,247,1278612169817,21 13 50,42
+development,strong_S,distance,85,246,1263504089850,21 13 51,42
+development,strong_S,distance,86,244,1248606230967,21 13 52,42
+development,strong_S,distance,87,241,1233873267429,22 13 52,42
+development,strong_S,distance,88,240,1219176959416,22 13 53,42
+development,strong_S,distance,89,238,1204655204146,22 13 54,42
+development,strong_S,distance,90,236,1190315809825,22 13 55,42
+development,strong_S,distance,91,235,1176122042052,22 14 55,42
+development,strong_S,distance,92,233,1162000695598,22 14 56,42
+development,strong_S,distance,93,232,1147962938484,23 14 56,42
+development,strong_S,distance,94,230,1134160811302,23 14 57,42
+development,strong_S,distance,95,229,1120616136211,23 15 57,42
+development,strong_S,distance,96,226,1107103261997,24 15 57,42
+development,strong_S,distance,97,224,1093666864756,24 15 58,42
+development,strong_S,distance,98,222,1080315721242,24 16 58,42
+development,strong_S,distance,99,220,1066966396953,24 16 59,42
+development,strong_S,distance,100,219,1054030237487,24 16 60,42
+development,strong_S,distance,101,218,1041157872822,24 16 61,42
+development,strong_S,distance,102,217,1028329893973,24 16 62,42
+development,strong_S,distance,103,215,1015521777965,25 16 62,42
+development,strong_S,distance,104,214,1002759705089,25 16 63,42
+development,strong_S,distance,105,213,990093874468,25 16 64,42
+development,strong_S,distance,106,212,977491061932,25 16 65,42
+development,strong_S,distance,107,211,964925708592,25 16 66,42
+development,strong_S,distance,108,210,952478266045,25 16 67,42
+development,strong_S,distance,109,209,940049358447,26 16 67,42
+development,strong_S,distance,110,208,927621737689,26 16 68,42
+development,strong_S,distance,111,206,915281584683,26 16 69,42
+development,strong_S,distance,112,205,903070340343,26 16 70,42
+development,strong_S,distance,113,204,890918719468,26 16 71,42
+development,strong_S,distance,114,203,878803685242,26 16 72,42
+development,strong_S,distance,115,202,866733252003,27 16 72,42
+development,strong_S,distance,116,201,854742621972,27 16 73,42
+development,strong_S,distance,117,200,842925821838,27 16 74,42
+development,strong_S,distance,118,199,831195532997,27 16 75,42
+development,strong_S,distance,119,198,819585767032,27 17 75,42
+development,strong_S,distance,120,196,808069583984,27 17 76,42
+development,strong_S,distance,121,195,796636674102,28 17 76,42
+development,strong_S,distance,122,194,785311932651,28 17 77,42
+development,strong_S,distance,123,191,774082716042,28 17 78,42
+development,strong_S,distance,124,190,762904151621,29 17 78,43
+development,strong_S,distance,125,188,751795317794,29 18 78,43
+development,strong_S,distance,126,187,740813013595,29 18 79,43
+development,strong_S,distance,127,186,729870259268,29 18 80,43
+development,strong_S,distance,128,185,718930711388,30 18 80,43
+development,strong_S,distance,129,184,708098000056,30 18 81,43
+development,strong_S,distance,130,183,697334814761,31 18 81,43
+development,strong_S,distance,131,182,686605210729,31 18 82,43
+development,strong_S,distance,132,181,675888520581,31 18 83,43
+development,strong_S,distance,133,179,665303556753,31 18 84,43
+development,strong_S,distance,134,178,654725798653,31 19 84,43
+development,strong_S,distance,135,177,644255295186,31 20 84,43
+development,strong_S,distance,136,176,633999800297,32 20 84,43
+development,strong_S,distance,137,175,623822940628,33 20 84,43
+development,strong_S,distance,138,174,613663693838,33 21 84,43
+development,strong_S,distance,139,169,603526236014,33 21 85,43
+development,strong_S,distance,140,168,593696399439,34 21 85,43
+development,strong_S,distance,141,165,583893775799,34 22 85,43
+development,strong_S,distance,142,164,574123611449,35 22 85,43
+development,strong_S,distance,143,163,564398905288,35 22 86,43
+development,strong_S,distance,144,162,554756479331,35 22 87,43
+development,strong_S,distance,145,161,545182693822,35 22 88,43
+development,strong_S,distance,146,159,535822727096,35 22 89,43
+development,strong_S,distance,147,158,526542257275,35 22 90,43
+development,strong_S,distance,148,157,517319250453,36 22 90,43
+development,strong_S,distance,149,156,508157626945,37 22 90,44
+development,strong_S,distance,150,155,499029902552,37 22 91,44
+development,strong_S,distance,151,154,490111563120,38 22 91,44
+development,strong_S,distance,152,153,481344363338,38 22 92,44
+development,strong_S,distance,153,152,472677025597,38 22 93,44
+development,strong_S,distance,154,151,464061324368,39 22 93,44
+development,strong_S,distance,155,148,455480652788,39 23 93,44
+development,strong_S,distance,156,147,446940695110,39 23 94,44
+development,strong_S,distance,157,146,438559264947,39 24 94,44
+development,strong_S,distance,158,143,430218790548,39 24 95,44
+development,strong_S,distance,159,142,421996837945,39 25 95,44
+development,strong_S,distance,160,141,413789610727,39 25 96,44
+development,strong_S,distance,161,139,405647773112,40 25 96,44
+development,strong_S,distance,162,137,397547495585,40 25 97,44
+development,strong_S,distance,163,136,389526805165,40 25 98,44
+development,strong_S,distance,164,135,381670121676,41 25 98,44
+development,strong_S,distance,165,134,373834768028,41 25 99,44
+development,strong_S,distance,166,132,366164074664,41 26 99,44
+development,strong_S,distance,167,131,358501616525,42 26 99,44
+development,strong_S,distance,168,130,350854121346,42 26 100,44
+development,strong_S,distance,169,128,343359822104,42 26 101,44
+development,strong_S,distance,170,127,336260449054,43 26 101,44
+development,strong_S,distance,171,126,329319861315,44 26 101,44
+development,strong_S,distance,172,125,322523756756,44 26 102,44
+development,strong_S,distance,173,124,315752976163,45 26 102,44
+development,strong_S,distance,174,122,309050203372,45 26 103,44
+development,strong_S,distance,175,121,302503024807,46 26 103,44
+development,strong_S,distance,176,120,296047709452,46 26 104,44
+development,strong_S,distance,177,119,289674444222,46 26 105,44
+development,strong_S,distance,178,118,283329524412,47 26 105,44
+development,strong_S,distance,179,117,276985174286,47 26 106,44
+development,strong_S,distance,180,116,270651775583,48 26 106,45
+development,strong_S,distance,181,115,264435534958,48 26 107,45
+development,strong_S,distance,182,113,258363029487,49 26 107,45
+development,strong_S,distance,183,111,252400324027,49 26 108,45
+development,strong_S,distance,184,110,246457502957,49 26 109,45
+development,strong_S,distance,185,109,240516769929,49 27 109,45
+development,strong_S,distance,186,108,234658547190,49 27 110,45
+development,strong_S,distance,187,107,228822987760,50 27 110,45
+development,strong_S,distance,188,106,223090731098,50 27 111,45
+development,strong_S,distance,189,105,217373568854,51 27 111,46
+development,strong_S,distance,190,104,211698759340,52 27 111,46
+development,strong_S,distance,191,102,206026519440,52 27 112,46
+development,strong_S,distance,192,100,200427622764,53 27 112,46
+development,strong_S,distance,193,99,194870566497,53 27 113,46
+development,strong_S,distance,194,98,189342475003,54 27 113,46
+development,strong_S,distance,195,96,183823524627,54 27 114,46
+development,strong_S,distance,196,95,178460773646,55 27 114,47
+development,strong_S,distance,197,93,173147481192,55 28 114,47
+development,strong_S,distance,198,89,167847163324,55 28 115,47
+development,strong_S,distance,199,88,162588614287,56 28 115,47
+development,strong_S,distance,200,87,157365525647,56 28 116,47
+development,strong_S,distance,201,86,152322057787,56 29 116,47
+development,strong_S,distance,202,85,147282969110,56 29 117,47
+development,strong_S,distance,203,84,142394659016,56 29 118,47
+development,strong_S,distance,204,83,137517712467,56 30 118,47
+development,strong_S,distance,205,82,132654308496,56 30 119,47
+development,strong_S,distance,206,80,127854657053,57 30 119,47
+development,strong_S,distance,207,79,123347423498,57 30 120,47
+development,strong_S,distance,208,77,118972784381,57 30 121,47
+development,strong_S,distance,209,76,114759335728,57 31 121,47
+development,strong_S,distance,210,75,110574946218,58 31 121,47
+development,strong_S,distance,211,72,106545392163,58 31 122,47
+development,strong_S,distance,212,71,102662284351,58 32 122,47
+development,strong_S,distance,213,70,98794029456,58 32 123,47
+development,strong_S,distance,214,67,94953687974,59 32 123,47
+development,strong_S,distance,215,66,91145041275,59 32 124,47
+development,strong_S,distance,216,65,87414826728,59 32 125,47
+development,strong_S,distance,217,64,83719792208,59 33 125,47
+development,strong_S,distance,218,63,80087817451,59 33 126,47
+development,strong_S,distance,219,61,76653669941,59 33 127,47
+development,strong_S,distance,220,60,73281090112,59 34 127,47
+development,strong_S,distance,221,58,70161583694,59 34 128,47
+development,strong_S,distance,222,57,67089378323,59 34 129,47
+development,strong_S,distance,223,56,64072206782,60 34 129,47
+development,strong_S,distance,224,55,61083037995,60 34 130,47
+development,strong_S,distance,225,54,58102426923,60 34 131,47
+development,strong_S,distance,226,53,55163871877,60 35 131,47
+development,strong_S,distance,227,52,52236408921,60 35 132,47
+development,strong_S,distance,228,51,49398937463,61 35 132,47
+development,strong_S,distance,229,50,46616828520,61 35 133,47
+development,strong_S,distance,230,46,43955623103,62 35 133,47
+development,strong_S,distance,231,44,41340091469,62 35 134,47
+development,strong_S,distance,232,42,38833286878,63 35 134,47
+development,strong_S,distance,233,41,36411322409,63 35 135,47
+development,strong_S,distance,234,40,34035727956,64 35 135,47
+development,strong_S,distance,235,39,31670725366,64 36 135,47
+development,strong_S,distance,236,38,29338053669,64 36 136,47
+development,strong_S,distance,237,37,27156735901,65 36 136,47
+development,strong_S,distance,238,36,25143495050,65 36 137,47
+development,strong_S,distance,239,35,23145713593,65 37 137,47
+development,strong_S,distance,240,34,21228770189,65 37 138,47
+development,strong_S,distance,241,33,19432848177,65 37 139,47
+development,strong_S,distance,242,32,17697967409,66 37 139,47
+development,strong_S,distance,243,31,15999326548,66 38 139,48
+development,strong_S,distance,244,30,14525130739,67 38 139,48
+development,strong_S,distance,245,29,13072691420,67 38 140,48
+development,strong_S,distance,246,28,11857525711,67 39 140,48
+development,strong_S,distance,247,27,10649584125,67 39 141,48
+development,strong_S,distance,248,26,9448258189,68 39 141,48
+development,strong_S,distance,249,25,8261319996,68 40 141,48
+development,strong_S,distance,250,23,7077178150,68 40 142,48
+development,strong_S,distance,251,22,5963051468,68 41 142,49
+development,strong_S,distance,252,21,5009169823,68 42 142,49
+development,strong_S,distance,253,17,4076283207,69 42 142,49
+development,strong_S,distance,254,15,3246077977,69 42 143,49
+development,strong_S,distance,255,14,2527064114,69 43 143,49
+development,strong_S,distance,256,13,1975812058,69 43 144,49
+development,strong_S,distance,257,12,1446970590,69 44 144,49
+development,strong_S,distance,258,9,924168349,70 44 144,49
+development,strong_S,distance,259,7,535386180,70 44 145,49
+development,strong_S,distance,260,6,256781118,71 44 145,49
+development,strong_S,distance,261,3,104012603,71 44 146,49
+development,strong_S,distance,262,2,30325940,72 44 146,49
+development,strong_S,distance,263,1,2409978,73 44 146,49
+development,strong_S,distance,264,0,0,73 44 147,49
+historical,base_reference,count,0,103,1107352497469,0,14
+historical,base_reference,count,1,98,1078012793373,1,14
+historical,base_reference,count,2,94,1050014239045,2,14
+historical,base_reference,count,3,91,963584824849,3,14
+historical,base_reference,count,4,89,902751396593,4,14
+historical,base_reference,count,5,87,853664634022,5,14
+historical,base_reference,count,6,85,817870463145,6,14
+historical,base_reference,count,7,83,783258820975,7,14
+historical,base_reference,count,8,81,750810153113,8,14
+historical,base_reference,count,9,79,719481892074,9,14
+historical,base_reference,count,10,77,689548288682,10,14
+historical,base_reference,count,11,75,661485895603,11,14
+historical,base_reference,count,12,73,634157230606,12,14
+historical,base_reference,count,13,71,610495614843,13,14
+historical,base_reference,count,14,69,587760961054,14,14
+historical,base_reference,count,15,67,567739338087,15,14
+historical,base_reference,count,16,65,548449023810,16,14
+historical,base_reference,count,17,63,529548389014,17,14
+historical,base_reference,count,18,61,510801822727,18,14
+historical,base_reference,count,19,59,492404976861,19,14
+historical,base_reference,count,20,57,474185891380,20,14
+historical,base_reference,count,21,55,456372678932,21,14
+historical,base_reference,count,22,53,438611887101,22,14
+historical,base_reference,count,23,51,421055157460,23,14
+historical,base_reference,count,24,49,403696071848,24,14
+historical,base_reference,count,25,47,387793200053,25,14
+historical,base_reference,count,26,45,372910814456,26,14
+historical,base_reference,count,27,43,358365819142,27,14
+historical,base_reference,count,28,41,345193957809,28,14
+historical,base_reference,count,29,39,332417045781,29,14
+historical,base_reference,count,30,38,310472245403,30,14
+historical,base_reference,count,31,37,289897582258,31,14
+historical,base_reference,count,32,36,270382438254,32,14
+historical,base_reference,count,33,35,251828165610,33,14
+historical,base_reference,count,34,34,234752136592,34,14
+historical,base_reference,count,35,33,218270139329,35,14
+historical,base_reference,count,36,32,202045858227,36,14
+historical,base_reference,count,37,31,185916859731,37,14
+historical,base_reference,count,38,30,170010483067,38,14
+historical,base_reference,count,39,29,154864821097,39,14
+historical,base_reference,count,40,28,140728107818,40,14
+historical,base_reference,count,41,27,126947757427,41,14
+historical,base_reference,count,42,26,113321841927,42,14
+historical,base_reference,count,43,25,99889860266,43,14
+historical,base_reference,count,44,24,87401744022,44,14
+historical,base_reference,count,45,23,75067721625,45,14
+historical,base_reference,count,46,22,67689354433,46,14
+historical,base_reference,count,47,21,61067220189,47,14
+historical,base_reference,count,48,20,54714890787,48,14
+historical,base_reference,count,49,19,48545686695,49,14
+historical,base_reference,count,50,18,43145316236,50,14
+historical,base_reference,count,51,17,38070009542,51,14
+historical,base_reference,count,52,16,33056108431,52,14
+historical,base_reference,count,53,15,28363214279,53,14
+historical,base_reference,count,54,14,24268337770,54,14
+historical,base_reference,count,55,13,20311065843,55,14
+historical,base_reference,count,56,12,16667624768,56,14
+historical,base_reference,count,57,11,13612320840,57,14
+historical,base_reference,count,58,10,11300387908,58,14
+historical,base_reference,count,59,9,9001065617,59,14
+historical,base_reference,count,60,8,7027644153,60,14
+historical,base_reference,count,61,7,5431948600,61,14
+historical,base_reference,count,62,6,3948261507,62,14
+historical,base_reference,count,63,5,2693165658,63,14
+historical,base_reference,count,64,4,1524981872,64,14
+historical,base_reference,count,65,3,963165643,65,14
+historical,base_reference,count,66,2,483046140,66,14
+historical,base_reference,count,67,1,86302190,67,14
+historical,base_reference,count,68,0,0,68,14
+historical,base_reference,distance,0,103,1107352497469,0,14
+historical,base_reference,distance,1,101,1019335250288,1,14
+historical,base_reference,distance,2,99,956173914218,2,14
+historical,base_reference,distance,3,97,906551782397,3,14
+historical,base_reference,distance,4,95,869181529661,4,14
+historical,base_reference,distance,5,93,834312222376,5,14
+historical,base_reference,distance,6,91,800146018800,6,14
+historical,base_reference,distance,7,89,768199866451,7,14
+historical,base_reference,distance,8,87,737380809516,8,14
+historical,base_reference,distance,9,85,707124452557,9,14
+historical,base_reference,distance,10,83,678034804037,10,14
+historical,base_reference,distance,11,81,650804219781,11,14
+historical,base_reference,distance,12,79,625841391192,12,14
+historical,base_reference,distance,13,77,602530327045,13,14
+historical,base_reference,distance,14,76,580585526667,14,14
+historical,base_reference,distance,15,75,560010863522,15,14
+historical,base_reference,distance,16,73,539599580479,16,14
+historical,base_reference,distance,17,72,520084436475,17,14
+historical,base_reference,distance,18,71,500747741362,18,14
+historical,base_reference,distance,19,70,481435472571,19,14
+historical,base_reference,distance,20,69,462510741006,20,14
+historical,base_reference,distance,21,68,443722679407,21,14
+historical,base_reference,distance,22,67,425168406763,22,14
+historical,base_reference,distance,23,66,406654822308,23,14
+historical,base_reference,distance,24,65,388258230711,24,14
+historical,base_reference,distance,25,64,370172866223,25,14
+historical,base_reference,distance,26,63,352095287053,26,14
+historical,base_reference,distance,27,62,334017707883,27,14
+historical,base_reference,distance,28,61,316134180743,28,14
+historical,base_reference,distance,29,60,298365859857,29,14
+historical,base_reference,distance,30,59,280771952253,30,14
+historical,base_reference,distance,31,58,263448548797,31,14
+historical,base_reference,distance,32,57,246145986899,32,14
+historical,base_reference,distance,33,56,228937387211,33,14
+historical,base_reference,distance,34,55,211861358193,34,14
+historical,base_reference,distance,35,53,195389449723,35,14
+historical,base_reference,distance,36,52,179383203451,36,14
+historical,base_reference,distance,37,50,164033995341,37,14
+historical,base_reference,distance,38,48,148794400599,38,14
+historical,base_reference,distance,39,45,134176452245,39,14
+historical,base_reference,distance,40,41,121207666347,40,14
+historical,base_reference,distance,41,38,110125906106,41,14
+historical,base_reference,distance,42,36,100161260954,42,14
+historical,base_reference,distance,43,32,90797287103,43,14
+historical,base_reference,distance,44,30,82544163685,44,14
+historical,base_reference,distance,45,27,74654275276,45,14
+historical,base_reference,distance,46,24,67634190735,46,14
+historical,base_reference,distance,47,23,61012056491,47,14
+historical,base_reference,distance,48,22,54659727089,48,14
+historical,base_reference,distance,49,21,48490522997,49,14
+historical,base_reference,distance,50,20,43090152538,50,14
+historical,base_reference,distance,51,19,38014845844,51,14
+historical,base_reference,distance,52,18,33000944733,52,14
+historical,base_reference,distance,53,17,28308050581,53,14
+historical,base_reference,distance,54,16,24213174072,54,14
+historical,base_reference,distance,55,15,20255902145,55,14
+historical,base_reference,distance,56,14,16612461070,56,14
+historical,base_reference,distance,57,13,13557157142,57,14
+historical,base_reference,distance,58,12,11245224210,58,14
+historical,base_reference,distance,59,11,8945901919,59,14
+historical,base_reference,distance,60,9,7005689639,60,14
+historical,base_reference,distance,61,7,5431948600,61,14
+historical,base_reference,distance,62,6,3948261507,62,14
+historical,base_reference,distance,63,5,2693165658,63,14
+historical,base_reference,distance,64,4,1524981872,64,14
+historical,base_reference,distance,65,3,963165643,65,14
+historical,base_reference,distance,66,2,483046140,66,14
+historical,base_reference,distance,67,1,86302190,67,14
+historical,base_reference,distance,68,0,0,68,14
+historical,strong_S,count,0,116,1036005553487,0,21
+historical,strong_S,count,1,110,1012616212357,1,21
+historical,strong_S,count,2,107,983316404239,2,21
+historical,strong_S,count,3,104,955259469089,3,21
+historical,strong_S,count,4,101,928074739486,4,21
+historical,strong_S,count,5,98,904740962834,5,21
+historical,strong_S,count,6,95,882869432102,6,21
+historical,strong_S,count,7,92,861917718536,7,21
+historical,strong_S,count,8,90,836907733337,8,21
+historical,strong_S,count,9,88,812536964453,9,21
+historical,strong_S,count,10,86,788345257951,10,21
+historical,strong_S,count,11,84,765827369056,11,21
+historical,strong_S,count,12,82,743602486515,12,21
+historical,strong_S,count,13,80,722401544292,13,21
+historical,strong_S,count,14,78,701475833307,14,21
+historical,strong_S,count,15,76,680567157509,15,21
+historical,strong_S,count,16,74,659863879343,16,21
+historical,strong_S,count,17,72,639799830468,17,21
+historical,strong_S,count,18,70,620392557489,18,21
+historical,strong_S,count,19,68,600998441849,19,21
+historical,strong_S,count,20,66,582992173457,20,21
+historical,strong_S,count,21,65,562974062150,21,21
+historical,strong_S,count,22,64,543117750821,22,21
+historical,strong_S,count,23,63,523766530289,23,21
+historical,strong_S,count,24,62,504509556903,24,21
+historical,strong_S,count,25,61,485717604833,25,21
+historical,strong_S,count,26,60,467099566895,26,21
+historical,strong_S,count,27,59,449263019723,27,21
+historical,strong_S,count,28,58,431437953958,28,21
+historical,strong_S,count,29,57,416478955126,29,21
+historical,strong_S,count,30,56,401577077356,30,21
+historical,strong_S,count,31,55,387028189643,31,21
+historical,strong_S,count,32,54,372591401562,32,21
+historical,strong_S,count,33,53,359163093934,33,21
+historical,strong_S,count,34,52,346112098755,34,21
+historical,strong_S,count,35,51,333308307294,35,21
+historical,strong_S,count,36,50,320680486692,36,21
+historical,strong_S,count,37,49,308187454092,37,21
+historical,strong_S,count,38,48,296101252287,38,21
+historical,strong_S,count,39,47,284174139645,39,21
+historical,strong_S,count,40,46,272314171694,40,21
+historical,strong_S,count,41,45,260663426163,41,21
+historical,strong_S,count,42,44,249344911838,42,21
+historical,strong_S,count,43,43,238247168421,43,21
+historical,strong_S,count,44,42,227312250127,44,21
+historical,strong_S,count,45,41,216565903533,45,21
+historical,strong_S,count,46,40,206179317952,46,21
+historical,strong_S,count,47,39,196255700572,47,21
+historical,strong_S,count,48,38,186537585328,48,21
+historical,strong_S,count,49,37,176969860854,49,21
+historical,strong_S,count,50,36,167919192893,50,21
+historical,strong_S,count,51,35,159522059863,51,21
+historical,strong_S,count,52,34,151275373492,52,21
+historical,strong_S,count,53,33,143172252775,53,21
+historical,strong_S,count,54,32,135195115230,54,21
+historical,strong_S,count,55,31,127258260686,55,21
+historical,strong_S,count,56,30,120034919979,56,21
+historical,strong_S,count,57,29,112989467636,57,21
+historical,strong_S,count,58,28,106359804981,58,21
+historical,strong_S,count,59,27,99887349684,59,21
+historical,strong_S,count,60,26,93423450729,60,21
+historical,strong_S,count,61,25,87079001180,61,22
+historical,strong_S,count,62,24,80741075873,62,22
+historical,strong_S,count,63,23,74803924539,63,22
+historical,strong_S,count,64,22,69104581895,64,22
+historical,strong_S,count,65,21,63482235409,65,22
+historical,strong_S,count,66,20,57929281731,66,22
+historical,strong_S,count,67,19,52891075882,67,22
+historical,strong_S,count,68,18,47892922424,68,22
+historical,strong_S,count,69,17,43055716053,69,22
+historical,strong_S,count,70,16,38277259667,70,22
+historical,strong_S,count,71,15,33569739121,71,22
+historical,strong_S,count,72,14,29109488732,72,22
+historical,strong_S,count,73,13,24834000015,73,22
+historical,strong_S,count,74,12,20940463996,74,22
+historical,strong_S,count,75,11,17760862547,75,22
+historical,strong_S,count,76,10,14885647232,76,22
+historical,strong_S,count,77,9,12161945851,77,22
+historical,strong_S,count,78,8,9582223335,78,22
+historical,strong_S,count,79,7,7083484687,79,22
+historical,strong_S,count,80,6,4745837857,80,22
+historical,strong_S,count,81,5,3167721902,81,22
+historical,strong_S,count,82,4,2141807001,82,22
+historical,strong_S,count,83,3,1164597828,83,22
+historical,strong_S,count,84,2,724888025,84,22
+historical,strong_S,count,85,1,356502755,85,22
+historical,strong_S,count,86,0,0,86,22
+historical,strong_S,distance,0,116,1036005553487,0,21
+historical,strong_S,distance,1,114,1004895267660,1,21
+historical,strong_S,distance,2,112,976258096425,2,21
+historical,strong_S,distance,3,111,948842136690,3,21
+historical,strong_S,distance,4,110,923825612637,4,21
+historical,strong_S,distance,5,109,899409671249,5,21
+historical,strong_S,distance,6,108,874998504009,6,21
+historical,strong_S,distance,7,107,851462735250,7,21
+historical,strong_S,distance,8,106,828854234901,8,21
+historical,strong_S,distance,9,105,806438009842,9,21
+historical,strong_S,distance,10,104,784236888196,10,21
+historical,strong_S,distance,11,103,762146404975,11,21
+historical,strong_S,distance,12,102,740379774306,12,21
+historical,strong_S,distance,13,101,718781153331,13,21
+historical,strong_S,distance,14,100,697362333990,14,21
+historical,strong_S,distance,15,99,676203313246,15,21
+historical,strong_S,distance,16,98,655251217705,16,21
+historical,strong_S,distance,17,97,634300001335,17,21
+historical,strong_S,distance,18,96,614228981958,18,21
+historical,strong_S,distance,19,95,594210870651,19,21
+historical,strong_S,distance,20,94,574354559322,20,21
+historical,strong_S,distance,21,93,554825533951,21,21
+historical,strong_S,distance,22,92,535304503262,22,21
+historical,strong_S,distance,23,90,516145654259,23,21
+historical,strong_S,distance,24,87,497416023183,24,21
+historical,strong_S,distance,25,84,479668056042,25,21
+historical,strong_S,distance,26,81,462407672224,26,21
+historical,strong_S,distance,27,79,446105697152,27,21
+historical,strong_S,distance,28,76,430365114026,28,21
+historical,strong_S,distance,29,75,415406115194,29,21
+historical,strong_S,distance,30,74,400504237424,30,21
+historical,strong_S,distance,31,73,385955349711,31,21
+historical,strong_S,distance,32,70,371843523524,32,21
+historical,strong_S,distance,33,67,358462153106,33,21
+historical,strong_S,distance,34,66,345411157927,34,21
+historical,strong_S,distance,35,65,332607366466,35,21
+historical,strong_S,distance,36,64,319979545864,36,21
+historical,strong_S,distance,37,63,307486513264,37,21
+historical,strong_S,distance,38,61,295434094100,38,21
+historical,strong_S,distance,39,60,283506981458,39,21
+historical,strong_S,distance,40,59,271647013507,40,21
+historical,strong_S,distance,41,58,259996267976,41,21
+historical,strong_S,distance,42,57,248677753651,42,21
+historical,strong_S,distance,43,56,237580010234,43,21
+historical,strong_S,distance,44,55,226645091940,44,21
+historical,strong_S,distance,45,54,215898745346,45,21
+historical,strong_S,distance,46,53,205512159765,46,21
+historical,strong_S,distance,47,52,195588542385,47,21
+historical,strong_S,distance,48,51,185870427141,48,21
+historical,strong_S,distance,49,50,176302702667,49,21
+historical,strong_S,distance,50,47,167357012461,50,21
+historical,strong_S,distance,51,46,158959879431,51,21
+historical,strong_S,distance,52,45,150713193060,52,21
+historical,strong_S,distance,53,44,142610072343,53,21
+historical,strong_S,distance,54,43,134632934798,54,21
+historical,strong_S,distance,55,42,126696080254,55,21
+historical,strong_S,distance,56,40,119473672812,56,21
+historical,strong_S,distance,57,37,112543760953,57,21
+historical,strong_S,distance,58,36,105914098298,58,21
+historical,strong_S,distance,59,35,99441643001,59,21
+historical,strong_S,distance,60,34,92977744046,60,21
+historical,strong_S,distance,61,33,86633294497,61,22
+historical,strong_S,distance,62,32,80295369190,62,22
+historical,strong_S,distance,63,31,74358217856,63,22
+historical,strong_S,distance,64,30,68658875212,64,22
+historical,strong_S,distance,65,29,63036528726,65,22
+historical,strong_S,distance,66,26,57566779287,66,22
+historical,strong_S,distance,67,25,52528573438,67,22
+historical,strong_S,distance,68,24,47530419980,68,22
+historical,strong_S,distance,69,23,42693213609,69,22
+historical,strong_S,distance,70,22,37914757223,70,22
+historical,strong_S,distance,71,19,33243241811,71,22
+historical,strong_S,distance,72,16,28860821291,72,22
+historical,strong_S,distance,73,15,24585332574,73,22
+historical,strong_S,distance,74,14,20691796555,74,22
+historical,strong_S,distance,75,13,17512195106,75,22
+historical,strong_S,distance,76,12,14636979791,76,22
+historical,strong_S,distance,77,11,11913278410,77,22
+historical,strong_S,distance,78,10,9333555894,78,22
+historical,strong_S,distance,79,9,6834817246,79,22
+historical,strong_S,distance,80,6,4745837857,80,22
+historical,strong_S,distance,81,5,3167721902,81,22
+historical,strong_S,distance,82,4,2141807001,82,22
+historical,strong_S,distance,83,3,1164597828,83,22
+historical,strong_S,distance,84,2,724888025,84,22
+historical,strong_S,distance,85,1,356502755,85,22
+historical,strong_S,distance,86,0,0,86,22

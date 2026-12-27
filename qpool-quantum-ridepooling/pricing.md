@@ -1,5 +1,7 @@
 # How much extra driving is one more request worth?
 
+[Next study](commitments.md) · When the quota rises one request at a time, how many earlier admissions must the dispatcher withdraw?
+
 Assign a time value to serving one more request, holding the fleet, requests and earlier commitments fixed in each of 435 dispatch periods. The competition uses 125 minutes. With ties favouring more requests, **32 minutes already reaches the maximum total**. At 20 minutes the solutions serve 1,351 of the 1,407 attainable request opportunities.
 
 [All price intervals](results/extension/e5_frontier.csv) · [Aggregate quotes](results/extension/e5_prices.csv) · [Construction](extension/e5_dispatch_certificates.py) · [Exact integer checks and calculator](extension/e5_price.py)

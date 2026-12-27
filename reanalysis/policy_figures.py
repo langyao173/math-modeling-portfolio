@@ -111,8 +111,60 @@ def opening():
     finish(fig, HERE/"figures/energy_opening")
 
 
+def admission():
+    q = pd.read_csv(ROOT/"qpool-quantum-ridepooling/results/extension/e10_summary.csv")
+    fig, (a, b) = pair(widths=(1, 1.12))
+    exact = q[q.rule.str.startswith("exact")]
+    single = q[q.rule.str.startswith("single")]
+    a.plot(exact.locations, exact.total_dropped, color=INK, marker="s", ms=4.5, lw=1.1)
+    a.set(title="A   Least driving at every quota", xlabel="Periods allowed to depart from price",
+          ylabel="Minimum total withdrawals", xticks=[2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+          yticks=[98, 100, 102, 104, 106, 107], ylim=(97.6, 107.9), xlim=(1.6, 11.5))
+    a.text(2.15, 99.3, "One exception at a time\n47 quotas need it", va="center")
+    b.plot(single.total_extra, single.total_dropped, color=INK, lw=1.1, marker="o", ms=4.4, mfc="white")
+    b.set(title="B   At most one withdrawal per step", xlabel="Quotas costing one extra minute",
+          ylabel="Minimum total withdrawals", xticks=[6, 10, 14, 18, 23, 25],
+          yticks=[75, 78, 81, 84, 87, 90, 93], ylim=(74, 95), xlim=(5, 26))
+    b.annotate("The last reduction\ncosts two minutes", (24, 75.5), (25, 84), ha="right",
+               arrowprops=dict(arrowstyle="->", color=GREY, lw=.85))
+    b.text(6, 77, "No path below 75")
+    finish(fig, HERE/"figures/admission")
+
+
+def score_intervals():
+    folder = ROOT/"fintechathon2026-credit-score-stability/results/extension"
+    subset = "cohort=='development' and model=='strong_S'"
+    q = pd.read_csv(folder/"e12_direction.csv").query(subset)
+    lines = pd.read_csv(folder/"e12_pooled.csv").query(subset)
+    fig, (a, b) = pair()
+    styles = [("both", INK, "-", "s", "Both directions"),
+              ("lower", GREY, "--", "o", "Learned direction")]
+    for rule, color, ls, marker, label in styles:
+        x = q[q.rule.eq(rule)].groupby("halfwidth_ticks").sum(numeric_only=True)
+        a.plot(x.index/1e10, x.changed, marker=marker, ms=4, lw=1.2, color=color,
+               ls=ls, label=label, mfc="white" if rule == "lower" else color)
+    a.set(title="A   Cost of a wider forecast band", xlabel="Half-width (percentage points)",
+          ylabel="First scores changed", xticks=[0, .25, .5, .75, 1],
+          xticklabels=["0", "0.25", "0.50", "0.75", "1.00"], ylim=(-30, 650))
+    a.annotate("347", (.5, 347), (.52, 305), ha="left")
+    a.annotate("26", (.5, 26), (.49, 61), ha="center")
+    a.legend(loc="upper left", borderaxespad=0)
+    for rule, ls, color, label in [("distance", "--", GREY, "Minimise distance"),
+                                   ("count", "-", INK, "Minimise rows, then distance")]:
+        x = lines[lines.priority.eq(rule)]
+        b.plot(x.cap, x.changed, ls=ls, lw=1.4, color=color, label=label)
+    b.set(title="B   Price of a worst-case guarantee", xlabel="Allowed excess exceptions across folds",
+          ylabel="First scores changed", xlim=(-4, 270), ylim=(-12, 369), xticks=[0, 50, 100, 150, 200, 264])
+    b.legend(loc="upper right", borderaxespad=0, fontsize=7.8)
+    b.annotate("278 rows", (20, 278), (17, 177), ha="left",
+               arrowprops=dict(arrowstyle="->", color=GREY, lw=.85))
+    finish(fig, HERE/"figures/score_intervals")
+
+
 if __name__ == "__main__":
     stable_service()
     dispatch_steps()
     energy_timing()
     opening()
+    admission()
+    score_intervals()
