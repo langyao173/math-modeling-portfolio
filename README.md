@@ -25,6 +25,12 @@ A choice can be optimal at each budget and impossible to maintain across budgets
 | [Email campaigns](meituan2026-coupon-uplift/commitment.md) | Lock the recipients before the two message quotas are known | A lottery for the last place attains the fitted minimax bound in all 150 cases. Under boosting, the estimated gain from waiting changes from −0.90 to +1.30 visits per thousand as contact rises from 30% to 50%. |
 | [Quantum compilation](lxb-noise-adaptive-quantum-compiler/alarms.md) | Spend the second bit on another readout location or a more precise reading | Two preselected locations beat the best precise single reading in 224 of 264 simulated cases. Letting the first bit choose the second location improves worst regret in 101. |
 
+## Five questions when one answer may be wrong
+
+Every prescribed decision that needs exactly two sequential threshold questions with truthful replies needs **five** if one answer can be wrong. For up to $e$ incorrect replies the exact count is $3e+2$. This applies to the four cooling menus and to 224 of the compiler's 264 readout rules. In 137 rules, committing to all comparisons before seeing a reply raises the one-error cost to nine questions.
+
+[Proof and examples](reanalysis/reliable_answers.md) · [Interactive questions](reanalysis/reliable_answers.py) · [All 268 rules](reanalysis/results/reliable_answers.csv)
+
 ## When does a common price work?
 
 A price per request can give the exact total driving cost after rounding. Can the dispatcher also use that price to assign every route? Across 435 recorded periods, 47 of 1,408 pooled quotas require an exception. **Two periods designated in advance suffice for every quota**, with at most one used per plan. No single period suffices, even if the price changes with the quota.

@@ -76,6 +76,22 @@ Across 3,115 active wire choices, 750 contain a route with an interior minimum d
 
 For Toffoli the switches on wire 6 are near 2.044688% and 2.782793%. For SAT they are near 1.419111% and 5.303489% on wire 11. In all 264 cases two questions about one wire attain the value of its best precise measurement. The table is a finite finding. More than three intervals can be needed for other families of affine scores.
 
+## A direct test of diminishing returns
+
+Let $R(S)$ denote the smallest worst regret if the precise readings of all wires in a set $S$ are known before choosing a route. Define the gain $G(S)=R(\varnothing)-R(S)$. The 38 complementary cases disprove diminishing returns for this gain function on the specified models.
+
+For each wire $r$, exhibit just one reading $t_r$ such that
+
+$$
+\min_i\max_{v,j}\{S_j(t_r,v)-S_i(t_r,v)\}=R(\varnothing).
+$$
+
+The reading is fixed before choosing the route, and the completion $v$ of the unobserved wires can depend on the choice. This proves that even a perfect reading cannot reduce worst regret. For a pair, the policy using one alarm per wire is available to a decision maker who knows both readings exactly. A strict improvement with the alarms therefore proves $G(\{r,s\})>G(\{r\})+G(\{s\})=0$.
+
+[E21](extension/e21_complements.py) tests only the two endpoints and the midpoint for the required adverse readings. [All 38 witnesses](results/extension/e21_complements.csv) work with those three choices. In 37, endpoints alone suffice. For each wire take the upper endpoint if its bit is set in `high`, the midpoint if set in `middle` and the lower endpoint otherwise. Each bit specifies a separate one-wire test. There is no requirement that the same completion be worst for all actions.
+
+For HS4 on map 1351, no single reading can reduce the loss from 11.7319 percentage points, while wires 6 and 15 reduce it to at most 10.3395. Over the 38 cases, the certified pair gains range from 0.0544 to 1.3924 points. This comparison uses the full continuous box and deterministic policies. The histogram objective is different.
+
 ## Two wires give a search over strips
 
 For a root wire $r$ and second wire $s$, hold all other coordinates at a vertex. Each regret inequality on these two axes is bilinear. Store its four endpoints. A second inequality with larger values at all four corners implies the first everywhere, so only undominated rows are needed.
@@ -109,6 +125,10 @@ The histogram calculation covers every permutation by summation, up to numerical
 
 For this mean objective two preselected locations improve on one precise location in 254 cases. Choosing the second adaptively adds more than $10^{-8}$ in 221. A precise single reading improves on the best single alarm by more than that tolerance in only 11, with maximum improvement below $10^{-7}$. The mean effect of a second location is much larger. As with the box, these are comparisons on frozen simulated programs.
 
+## An unreliable alarm
+
+For 224 of these policies, preserving the selected route when one binary reply may be wrong requires exactly five questions. The [comparison theorem and command-line procedure](../reanalysis/reliable_answers.md) give both the questioning rule and its lower bound. The readings must remain fixed during the questions.
+
 ## Files and execution
 
 The routing and contraction stage uses the [original environment and public suite construction](evaluation.md). Run from this project with the package installed or its `src` directory on `PYTHONPATH`, the portfolio's `reanalysis` modules available, and `PYTHONHASHSEED=0` set before Python starts. Use the suite root containing `S2_qasmbench`.
@@ -117,9 +137,10 @@ The routing and contraction stage uses the [original environment and public suit
 python extension/e18_readout.py path/to/suites
 python extension/e19_alarms.py
 python extension/e20_permutations.py
+python extension/e21_complements.py
 ```
 
-The last two commands run directly on the committed corner tables with NumPy, pandas and Numba. We used Python 3.13.5, NumPy 2.3.2, pandas 2.3.1 and Numba 0.65.0 for those two stages.
+The last three commands run directly on the committed corner tables with NumPy, pandas and Numba. We used Python 3.13.5, NumPy 2.3.2, pandas 2.3.1 and Numba 0.65.0 for those two stages.
 
 - [Roster and peak sizes](results/extension/e18_roster.csv). Six compressed archives, [1345](results/extension/e18_1345.npz), [1349](results/extension/e18_1349.npz), [1353](results/extension/e18_1353.npz), [1357](results/extension/e18_1357.npz), [1361](results/extension/e18_1361.npz) and [1365](results/extension/e18_1365.npz), each hold four consecutive maps. Keys end in `_wires` and `_corners`. The leading axis follows the original proxy ranking.
 - [Continuous results](results/extension/e19_alarms.csv) · [Per-wire resolution](results/extension/e19_resolution.csv) · [Bounds](results/extension/e19_policies.csv) · [Decisions and witnesses](results/extension/e19_leaves.csv). In a witness mask, bit $w$ selects the upper endpoint for wire $w$ if set, otherwise the lower endpoint. Use the leaf's own bounds for tested wires and zero to one elsewhere.

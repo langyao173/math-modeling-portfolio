@@ -14,6 +14,10 @@ A buyer assigns at least 10% weight to each of thermal resistance, pressure drop
 
 The row numbers start at zero. At 60%, all true thermal weights from 57.5% through 62.5% are possible. Row 91 covers that entire interval, even if the buyer directs all remaining discretionary weight to either of the other responses.
 
+## If a comparison can be wrong
+
+Holding the report fixed, any of the four robust menus below can also tolerate one incorrect binary reply in five adaptive comparisons. The four-design rules need nine comparisons if all questions must be scheduled in advance. [Proof and interactive questions](reliable_answers.md)
+
 ## Why the number of ticks matters
 
 ![Three robust intervals and the cells of five different reporting scales](figures/chip_menu.png)
