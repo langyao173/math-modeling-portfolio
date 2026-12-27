@@ -5,7 +5,7 @@ https://langyao173.github.io/math-modeling-portfolio/
 
 How much flexibility should a decision maker keep until better information arrives? I study that question using discrete optimization, statistical estimation and numerical simulation.
 
-[Research website](https://langyao173.github.io/math-modeling-portfolio/index.html) · [One-page overview](https://langyao173.github.io/math-modeling-portfolio/overview.pdf) · [English collection, 142 pages](https://langyao173.github.io/math-modeling-portfolio/collection.pdf) · [Plain text](https://langyao173.github.io/math-modeling-portfolio/portfolio.txt)
+[Research website](https://langyao173.github.io/math-modeling-portfolio/index.html) · [One-page overview](https://langyao173.github.io/math-modeling-portfolio/overview.pdf) · [Research catalogue](https://langyao173.github.io/math-modeling-portfolio/catalogue.html) · [English collection, 142 pages](https://langyao173.github.io/math-modeling-portfolio/collection.pdf) · [Plain text](https://langyao173.github.io/math-modeling-portfolio/portfolio.txt)
 
 **My contribution.** I independently completed the modeling, programming and writing for the competition work behind these 14 studies (2024–2026). I led the subsequent research, using generative AI to challenge assumptions, explore new approaches and help implement and communicate the analyses. [Competition records and AI use](https://langyao173.github.io/math-modeling-portfolio/record.html)
 
@@ -21,7 +21,7 @@ A data center schedules 588 jobs before it knows whether its power cap will rise
 
 I compared two policies on the Hillstrom randomized email trial with 64,000 customers. One commits to a list that limits worst-case predicted loss. The other waits until the message mix is known. With boosting, waiting cost an estimated **0.90 visits per 1,000** at 30% reach and gained **1.30** at 50%, averaging over all integer quotas. When both campaigns average a 50–50 mix, the smallest average shift in message share that erases this increase is **9.22 percentage points** on the pooled estimates.
 
-[Experiment](https://langyao173.github.io/math-modeling-portfolio/mailing.html) · [Distribution shift](https://langyao173.github.io/math-modeling-portfolio/quota-shift.html) · [Python](https://langyao173.github.io/math-modeling-portfolio/quota-shift.py.txt) · [Results](https://langyao173.github.io/math-modeling-portfolio/bounds.csv)
+[Experiment](https://langyao173.github.io/math-modeling-portfolio/mailing.html) · [Distribution shift](https://langyao173.github.io/math-modeling-portfolio/quota-shift.html) · [Two-page note](https://langyao173.github.io/math-modeling-portfolio/quota-shift.pdf) · [Python](https://langyao173.github.io/math-modeling-portfolio/quota-shift.py.txt) · [Results](https://langyao173.github.io/math-modeling-portfolio/bounds.csv)
 
 ### Which half hour should a grid controller use?
 
@@ -54,7 +54,7 @@ Each study links to its research notes. The two MathorCup rounds have separate p
 
 For a prescribed decision on a fixed input that requires exactly two adaptive threshold questions with truthful answers, I show that **five questions suffice and are necessary** if one answer can be wrong. With up to *e* errors, the minimum is 3*e* + 2. The [proof](https://langyao173.github.io/math-modeling-portfolio/questions.html) applies to cooling designs and circuit selection. [Allowing several acceptable decisions](https://langyao173.github.io/math-modeling-portfolio/routes.html) changes the bound.
 
-[Research catalogue](https://langyao173.github.io/math-modeling-portfolio/catalogue.html) · [Methods and data](https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/README.md) · [Decisions under changing constraints, 46 pages](https://langyao173.github.io/math-modeling-portfolio/decisions.pdf)
+[All research notes in plain text](https://langyao173.github.io/math-modeling-portfolio/research.txt) · [Methods and data](https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/README.md) · [Decisions under changing constraints, 46 pages](https://langyao173.github.io/math-modeling-portfolio/decisions.pdf)
 
 Unless a project states otherwise, code is MIT licensed and author-created text and figures are CC BY 4.0. Third-party materials retain their respective terms.
 
@@ -590,7 +590,7 @@ I studied this question using a randomized email experiment on 64,000 customers.
 
 This is an exploratory sensitivity analysis of the [Hillstrom estimates](https://langyao173.github.io/math-modeling-portfolio/mailing.html). The result depends on the learner, the comparison list and how the sample is split. It concerns the change in the value of waiting between two contact rates.
 
-[Python calculation](https://langyao173.github.io/math-modeling-portfolio/quota-shift.py.txt) · [Estimates and bounds](https://langyao173.github.io/math-modeling-portfolio/bounds.csv) · [Distributions at the threshold](https://langyao173.github.io/math-modeling-portfolio/couplings.csv) · [Figure](https://github.com/langyao173/math-modeling-portfolio/blob/main/meituan2026-coupon-uplift/figures/extension/quota_shift.pdf)
+[Two-page research note and code sample](https://langyao173.github.io/math-modeling-portfolio/quota-shift.pdf) · [Python calculation](https://langyao173.github.io/math-modeling-portfolio/quota-shift.py.txt) · [Estimates and bounds](https://langyao173.github.io/math-modeling-portfolio/bounds.csv) · [Distributions at the threshold](https://langyao173.github.io/math-modeling-portfolio/couplings.csv) · [Figure](https://github.com/langyao173/math-modeling-portfolio/blob/main/meituan2026-coupon-uplift/figures/extension/quota_shift.pdf)
 
 ## A decision before the quotas arrive
 
@@ -669,6 +669,8 @@ python extension/e8_quota_shift.py
 python extension/e8_figure.py
 python extension/e8_quota_shift.py path/to/hillstrom.csv
 ~~~
+
+To build the [two-page note](https://github.com/langyao173/math-modeling-portfolio/blob/main/meituan2026-coupon-uplift/paper/quota_shift.tex), run `pdflatex -halt-on-error quota_shift.tex` twice in `paper/`. The note includes the search function directly from the Python source.
 
 The analysis used Python 3.13.5, NumPy 2.3.2, pandas 2.3.1, SciPy 1.15.3 and scikit-learn 1.6.1 with one numerical thread. [Model fitting](https://github.com/langyao173/math-modeling-portfolio/blob/main/meituan2026-coupon-uplift/extension/e5_message_mix.py) uses five shuffled five-fold partitions with seeds 20261227 through 20261231. [List construction and outcome estimation](https://langyao173.github.io/math-modeling-portfolio/mailing.py.txt) use the same assignments as the earlier experiment. The doubly robust estimate corrects each fitted arm outcome by three times its observed residual when assigned to that arm. The inverse probability estimate uses the weighted outcome alone.
 
@@ -2429,9 +2431,20 @@ These dates mark public releases. The competition years in the table below ident
 https://langyao173.github.io/math-modeling-portfolio/catalogue.html
 # Research catalogue
 
-[langyao173](https://langyao173.github.io/math-modeling-portfolio/record.html) · [Overview](https://langyao173.github.io/math-modeling-portfolio/index.html) · [English collection, 142 pages](https://langyao173.github.io/math-modeling-portfolio/collection.pdf) · [Methods, data and code](https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/README.md)
+**langyao173** · University of Southampton · Jiangxi University of Finance and Economics
 
-Fourteen studies grew out of competition work I did independently. I led the follow-up research with generative AI assistance. The [author's note](https://langyao173.github.io/math-modeling-portfolio/record.html) links the original competition records and describes my use of AI.
+[Research website](https://langyao173.github.io/math-modeling-portfolio/index.html) · [One-page overview](https://langyao173.github.io/math-modeling-portfolio/overview.pdf) · [English collection, 142 pages](https://langyao173.github.io/math-modeling-portfolio/collection.pdf) · [Complete research notes in plain text](https://langyao173.github.io/math-modeling-portfolio/research.txt)
+
+I independently completed the competition modeling, programming and writing behind these 14 studies from 2024 to 2026. I led the subsequent research. I used generative AI to question assumptions, explore alternative formulations and help with implementation and writing. The [research record](https://langyao173.github.io/math-modeling-portfolio/record.html) links each competition paper and distinguishes the stages of the work.
+
+## Selected work
+
+- **Operations research.** A power limit can change in either direction. [See why a single starting schedule matters for 588 jobs](https://langyao173.github.io/math-modeling-portfolio/scheduling.html#9-the-exact-revision-limit-when-the-next-cap-is-unknown).
+- **Statistics and data science.** The value of waiting for an email quota depends on how many customers the campaign reaches. [Read the two-page case with Python code](https://langyao173.github.io/math-modeling-portfolio/quota-shift.pdf) or [follow the optimal transport calculation](https://langyao173.github.io/math-modeling-portfolio/quota-shift.html).
+- **Scientific computing.** A control action takes two minutes to affect grid frequency. [Compare a simulated controller with a bound that holds even under perfect foresight](https://langyao173.github.io/math-modeling-portfolio/grid.html).
+- **Applied mathematics.** A prescribed decision needs two questions under truthful replies. [Why do five suffice when one reply can be wrong?](https://langyao173.github.io/math-modeling-portfolio/questions.html)
+
+[Calculation guide](https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/README.md) · [Python implementation of the quota study](https://langyao173.github.io/math-modeling-portfolio/quota-shift.py.txt) · [Aggregate estimates](https://langyao173.github.io/math-modeling-portfolio/bounds.csv)
 
 ## Decisions under changing constraints
 

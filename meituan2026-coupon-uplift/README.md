@@ -4,7 +4,7 @@
 
 **[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [Committing the list, pp. 38–40](../reanalysis/decisions.pdf#page=38) · [All fourteen studies](../reanalysis/collection.pdf)
 
-**When does waiting help more at higher reach?** In a follow-up on the Hillstrom trial, the estimated advantage of waiting rises at every common message mix under boosting with a protected list. With the two distributions each averaging 50% of message A, the smallest average shift that erases this increase is 9.22 percentage points. Changing the early list or learner can bring the threshold to zero. [Optimal transport calculation](quota_shift.md) · [Python](extension/e8_quota_shift.py) · [Results](results/extension/e8_bounds.csv)
+**When does waiting help more at higher reach?** In a follow-up on the Hillstrom trial, the estimated advantage of waiting rises at every common message mix under boosting with a protected list. With the two distributions each averaging 50% of message A, the smallest average shift that erases this increase is 9.22 percentage points. Changing the early list or learner can bring the threshold to zero. [Two-page note](paper/quota_shift.pdf) · [Optimal transport calculation](quota_shift.md) · [Python](extension/e8_quota_shift.py) · [Results](results/extension/e8_bounds.csv)
 
 **Earlier editions.** [`paper/who_buys_because_of_the_coupon_proposal_zh_extended.pdf`](paper/who_buys_because_of_the_coupon_proposal_zh_extended.pdf) — the extended edition: the submitted document, unchanged (Part I, in Chinese), followed by the post-competition extensions written up in English as Part II (pages E-1 to E-4). The file as submitted, `paper/who_buys_because_of_the_coupon_proposal_zh.pdf`, is kept as handed in.
 

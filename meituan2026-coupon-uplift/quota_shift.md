@@ -6,7 +6,7 @@ I studied this question using a randomized email experiment on 64,000 customers.
 
 This is an exploratory sensitivity analysis of the [Hillstrom estimates](commitment.md). The result depends on the learner, the comparison list and how the sample is split. It concerns the change in the value of waiting between two contact rates.
 
-[Python calculation](extension/e8_quota_shift.py) · [Estimates and bounds](results/extension/e8_bounds.csv) · [Distributions at the threshold](results/extension/e8_witness.csv) · [Figure](figures/extension/quota_shift.pdf)
+[Two-page research note and code sample](paper/quota_shift.pdf) · [Python calculation](extension/e8_quota_shift.py) · [Estimates and bounds](results/extension/e8_bounds.csv) · [Distributions at the threshold](results/extension/e8_witness.csv) · [Figure](figures/extension/quota_shift.pdf)
 
 ## A decision before the quotas arrive
 
@@ -85,6 +85,8 @@ python extension/e8_quota_shift.py
 python extension/e8_figure.py
 python extension/e8_quota_shift.py path/to/hillstrom.csv
 ~~~
+
+To build the [two-page note](paper/quota_shift.tex), run `pdflatex -halt-on-error quota_shift.tex` twice in `paper/`. The note includes the search function directly from the Python source.
 
 The analysis used Python 3.13.5, NumPy 2.3.2, pandas 2.3.1, SciPy 1.15.3 and scikit-learn 1.6.1 with one numerical thread. [Model fitting](extension/e5_message_mix.py) uses five shuffled five-fold partitions with seeds 20261227 through 20261231. [List construction and outcome estimation](extension/e6_list.py) use the same assignments as the earlier experiment. The doubly robust estimate corrects each fitted arm outcome by three times its observed residual when assigned to that arm. The inverse probability estimate uses the weighted outcome alone.
 

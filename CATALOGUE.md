@@ -1,8 +1,19 @@
 # Research catalogue
 
-[langyao173](RESEARCH.md) · [Overview](README.md) · [English collection, 142 pages](reanalysis/collection.pdf) · [Methods, data and code](reanalysis/README.md)
+**langyao173** · University of Southampton · Jiangxi University of Finance and Economics
 
-Fourteen studies grew out of competition work I did independently. I led the follow-up research with generative AI assistance. The [author's note](RESEARCH.md) links the original competition records and describes my use of AI.
+[Research website](https://langyao173.github.io/math-modeling-portfolio/) · [One-page overview](https://langyao173.github.io/math-modeling-portfolio/overview.pdf) · [English collection, 142 pages](https://langyao173.github.io/math-modeling-portfolio/collection.pdf) · [Complete research notes in plain text](https://langyao173.github.io/math-modeling-portfolio/research.txt)
+
+I independently completed the competition modeling, programming and writing behind these 14 studies from 2024 to 2026. I led the subsequent research. I used generative AI to question assumptions, explore alternative formulations and help with implementation and writing. The [research record](RESEARCH.md) links each competition paper and distinguishes the stages of the work.
+
+## Selected work
+
+- **Operations research.** A power limit can change in either direction. [See why a single starting schedule matters for 588 jobs](https://langyao173.github.io/math-modeling-portfolio/scheduling.html#9-the-exact-revision-limit-when-the-next-cap-is-unknown).
+- **Statistics and data science.** The value of waiting for an email quota depends on how many customers the campaign reaches. [Read the two-page case with Python code](https://langyao173.github.io/math-modeling-portfolio/quota-shift.pdf) or [follow the optimal transport calculation](https://langyao173.github.io/math-modeling-portfolio/quota-shift.html).
+- **Scientific computing.** A control action takes two minutes to affect grid frequency. [Compare a simulated controller with a bound that holds even under perfect foresight](https://langyao173.github.io/math-modeling-portfolio/grid.html).
+- **Applied mathematics.** A prescribed decision needs two questions under truthful replies. [Why do five suffice when one reply can be wrong?](https://langyao173.github.io/math-modeling-portfolio/questions.html)
+
+[Calculation guide](reanalysis/README.md) · [Python implementation of the quota study](https://langyao173.github.io/math-modeling-portfolio/quota-shift.py.txt) · [Aggregate estimates](https://langyao173.github.io/math-modeling-portfolio/bounds.csv)
 
 ## Decisions under changing constraints
 

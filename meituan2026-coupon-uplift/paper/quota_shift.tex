@@ -1,0 +1,61 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,fancyvrb}
+\usepackage[margin=0.82in,bottom=0.83in]{geometry}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={When should a retailer wait for the message mix?},pdfauthor={langyao173},
+pdfsubject={Optimal transport and policy evaluation in a randomized email experiment}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newcommand{\web}[2]{\href{https://langyao173.github.io/math-modeling-portfolio/#1}{\underline{#2}}}
+\newcommand{\head}[1]{\par\smallskip{\large\bfseries #1}\par}
+\begin{document}
+\pdfbookmark[0]{The value of waiting}{result}
+{\LARGE\bfseries When should a retailer wait for the message mix?\par}
+langyao173 \hfill Post-competition research \enspace$\cdot$\enspace December 2026
+
+A retailer can finalize its mailing list today or wait until it knows how many copies of each of two messages it can send. Does waiting help more when the campaign reaches 50\% of customers than when it reaches 30\%?
+
+I estimated the gain from waiting using two-week visits from the randomized Hillstrom email trial of 64,000 customers. The early list minimizes the worst predicted loss over all message quotas. Both policies assign messages after the quotas arrive. Averaging over every integer quota, the estimated gain rose from $-0.90$ to $+1.30$ visits per 1,000 eligible customers as reach rose from 30\% to 50\%.
+
+\begin{center}
+\includegraphics[width=.84\linewidth]{../figures/extension/quota_shift.pdf}
+\end{center}
+{\small\textbf{Figure 1.} A. Gain from waiting at 50\% reach minus gain at 30\%, using the same planned share of A. The dashed line supports the curve at two shares. B. Each line pairs two planned shares. The labels give the probability of each pair. Each campaign still averages half A and half B.\par}
+
+\head{How much variation would change the conclusion?}
+At every common mix the estimated difference is positive. If both campaigns draw from one distribution with mean 50\% A, it is at least 0.833 visits per 1,000. Allow different distributions with this same mean, and the smallest average absolute change that erases the increase is \textbf{9.22 percentage points} of A. The four pairs above attain that minimum.
+
+These bounds use boosted response models and doubly robust estimates averaged over five partitions of one trial. In two individual partitions the common-distribution lower bound is negative. Ranking the early list by the average of the two predicted effects also brings the shift threshold to zero. The result describes sensitivity of the fitted policies to the quota mix.
+
+\newpage
+\pdfbookmark[0]{A sharp bound and a linear search}{calculation}
+{\LARGE\bfseries A sharp bound without a matrix of 80 million pairs\par}
+\head{Reduce the continuous problem to a finite one}
+Let $a(x)$ and $b(y)$ denote additional visits per 1,000 from waiting at 30\% and 50\% reach, with planned shares $x,y$ of message A. A fold has 12,800 eligible people. Randomly rounding each quota to adjacent integers while preserving its mean gives two piecewise linear functions with 3,841 and 6,401 knots. The union has 8,961 knots.
+
+Choose the joint law of $(X,Y)$ to minimize $E|X-Y|$ subject to
+\[
+ E[X]=E[Y]=1/2,\qquad E[b(Y)-a(X)]\le 0 .
+\]
+Round $X$ and $Y$ to adjacent knots of the union using the same uniform draw. This preserves both conditional means and both expected gains. The rounding is monotone, so for each pair it also preserves expected absolute distance. A finite optimum therefore suffices.
+
+\head{Certify the minimum}
+For $z\le 0$, suppose the following inequality holds at every pair of knots.
+\[
+ c+v x+w y+z\,[b(y)-a(x)]\ \le\ |x-y|.
+\]
+Taking expectations gives a lower bound of $c+(v+w)/2$. For the primary estimate the coefficients $(c,v,w,z)$ are $(0.184971,0.518670,-0.704189,-0.127415)$ to six decimal places. The resulting bound agrees with the four-pair construction at 0.092212.
+
+\head{Find the most violated inequality}
+Write $L_i=vq_i-za(q_i)$ and $R_j=wq_j+zb(q_j)$ on the sorted knots $q$. When $i\le j$, the search maximizes $(L_i+q_i)+(R_j-q_j)$. A running maximum handles every $j$ in linear time. A second pass reverses the order. The same function handles total variation (\texttt{tv}) by comparing diagonal and unrestricted maxima.
+
+\VerbatimInput[fontsize=\small,firstline=57,lastline=71]{../extension/e8_quota_shift.py}
+
+The solver adds the worst pair to a small linear program until all inequalities hold within $10^{-8}$. The analogous total variation threshold is 0.41294. With inverse probability weighting the absolute-distance threshold is 11.07 percentage points.
+
+{\small \web{quota-shift.html}{Methods and data} \quad \web{quota-shift.py.txt}{Python source} \quad \web{bounds.csv}{Dual coefficients} \quad \web{couplings.csv}{Optimal pairs} \quad \web{record.html}{Authorship and AI use}\par}
+\end{document}

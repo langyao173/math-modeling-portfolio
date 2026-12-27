@@ -4,7 +4,7 @@
 
 How much flexibility should a decision maker keep until better information arrives? I study that question using discrete optimization, statistical estimation and numerical simulation.
 
-[Research website](https://langyao173.github.io/math-modeling-portfolio/) · [One-page overview](docs/overview.pdf) · [English collection, 142 pages](reanalysis/collection.pdf) · [Plain text](https://langyao173.github.io/math-modeling-portfolio/portfolio.txt)
+[Research website](https://langyao173.github.io/math-modeling-portfolio/) · [One-page overview](https://langyao173.github.io/math-modeling-portfolio/overview.pdf) · [Research catalogue](CATALOGUE.md) · [English collection, 142 pages](https://langyao173.github.io/math-modeling-portfolio/collection.pdf) · [Plain text](https://langyao173.github.io/math-modeling-portfolio/portfolio.txt)
 
 **My contribution.** I independently completed the modeling, programming and writing for the competition work behind these 14 studies (2024–2026). I led the subsequent research, using generative AI to challenge assumptions, explore new approaches and help implement and communicate the analyses. [Competition records and AI use](RESEARCH.md)
 
@@ -20,7 +20,7 @@ A data center schedules 588 jobs before it knows whether its power cap will rise
 
 I compared two policies on the Hillstrom randomized email trial with 64,000 customers. One commits to a list that limits worst-case predicted loss. The other waits until the message mix is known. With boosting, waiting cost an estimated **0.90 visits per 1,000** at 30% reach and gained **1.30** at 50%, averaging over all integer quotas. When both campaigns average a 50–50 mix, the smallest average shift in message share that erases this increase is **9.22 percentage points** on the pooled estimates.
 
-[Experiment](meituan2026-coupon-uplift/commitment.md) · [Distribution shift](meituan2026-coupon-uplift/quota_shift.md) · [Python](meituan2026-coupon-uplift/extension/e8_quota_shift.py) · [Results](meituan2026-coupon-uplift/results/extension/e8_bounds.csv)
+[Experiment](meituan2026-coupon-uplift/commitment.md) · [Distribution shift](meituan2026-coupon-uplift/quota_shift.md) · [Two-page note](https://langyao173.github.io/math-modeling-portfolio/quota-shift.pdf) · [Python](meituan2026-coupon-uplift/extension/e8_quota_shift.py) · [Results](meituan2026-coupon-uplift/results/extension/e8_bounds.csv)
 
 ### Which half hour should a grid controller use?
 
@@ -53,6 +53,6 @@ Each study links to its research notes. The two MathorCup rounds have separate p
 
 For a prescribed decision on a fixed input that requires exactly two adaptive threshold questions with truthful answers, I show that **five questions suffice and are necessary** if one answer can be wrong. With up to *e* errors, the minimum is 3*e* + 2. The [proof](reanalysis/reliable_answers.md) applies to cooling designs and circuit selection. [Allowing several acceptable decisions](reanalysis/one_truth.md) changes the bound.
 
-[Research catalogue](CATALOGUE.md) · [Methods and data](reanalysis/README.md) · [Decisions under changing constraints, 46 pages](reanalysis/decisions.pdf)
+[All research notes in plain text](https://langyao173.github.io/math-modeling-portfolio/research.txt) · [Methods and data](reanalysis/README.md) · [Decisions under changing constraints, 46 pages](reanalysis/decisions.pdf)
 
 Unless a project states otherwise, code is MIT licensed and author-created text and figures are CC BY 4.0. Third-party materials retain their respective terms.

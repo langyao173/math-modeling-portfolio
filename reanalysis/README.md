@@ -186,7 +186,7 @@ The three `build_edition.py` commands compile the new projects. `build_studies.p
 
 ## Research website and one-page overview
 
-The [reading site](https://langyao173.github.io/math-modeling-portfolio/) uses the Markdown studies in this repository. The [one-page PDF](../docs/overview.pdf) provides a shorter introduction. To rebuild the site from the repository root, use pdfLaTeX, Python with Beautiful Soup 4 and Pandoc 3.9. The command compiles the brief in a temporary directory so TeX logs stay outside the public website.
+The [reading site](https://langyao173.github.io/math-modeling-portfolio/) uses the Markdown studies in this repository. The [one-page PDF](../docs/overview.pdf) provides a shorter introduction. To rebuild the site from the repository root, use pdfLaTeX, Python with Beautiful Soup 4 and Pandoc 3.9. After any changes to the quota study, compile its [two-page note](../meituan2026-coupon-uplift/quota_shift.md#code-and-data) before rebuilding the site. The command compiles the brief in a temporary directory so TeX logs stay outside the public website.
 
 ~~~sh
 python reanalysis/website.py

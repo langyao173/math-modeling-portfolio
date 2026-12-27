@@ -10,6 +10,7 @@
 <meta property="og:description" content="Suppose a retailer can reach either 30% or 50% of its customers. Does the larger campaign benefit more from waiting until the quantities of two messages are known?">
 <meta property="og:url" content="https://langyao173.github.io/math-modeling-portfolio/quota-shift.html">
 <link rel="canonical" href="https://langyao173.github.io/math-modeling-portfolio/quota-shift.html">
+<link rel="sitemap" type="application/xml" href="https://langyao173.github.io/math-modeling-portfolio/sitemap.xml">
 <link rel="alternate" type="text/plain" href="portfolio.txt" title="Research overview">
 <link rel="stylesheet" href="site.css">
 </head>
@@ -29,7 +30,7 @@
 <p>Suppose a retailer can reach either 30% or 50% of its customers. Does the larger campaign benefit more from waiting until the quantities of two messages are known?</p>
 <p>I studied this question using a randomized email experiment on 64,000 customers. Under a boosted model, <strong>the estimated value of waiting increases at every common message mix</strong>. It can fall if the two campaigns face different distributions of that mix, even when both average 50% of message A. The smallest average change that erases the increase is <strong>9.22 percentage points</strong> of the planned A share.</p>
 <p>This is an exploratory sensitivity analysis of the <a href="mailing.html">Hillstrom estimates</a>. The result depends on the learner, the comparison list and how the sample is split. It concerns the change in the value of waiting between two contact rates.</p>
-<p><a href="quota-shift.py.txt">Python calculation</a> · <a href="bounds.csv">Estimates and bounds</a> · <a href="couplings.csv">Distributions at the threshold</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/meituan2026-coupon-uplift/figures/extension/quota_shift.pdf">Figure</a></p>
+<p><a href="quota-shift.pdf">Two-page research note and code sample</a> · <a href="quota-shift.py.txt">Python calculation</a> · <a href="bounds.csv">Estimates and bounds</a> · <a href="couplings.csv">Distributions at the threshold</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/meituan2026-coupon-uplift/figures/extension/quota_shift.pdf">Figure</a></p>
 <section class="level2" id="a-decision-before-the-quotas-arrive">
 <h2>A decision before the quotas arrive</h2>
 <p>The retailer can wait to choose both recipients and messages, or choose recipients early and assign the messages later. In the second policy I protect the list against the worst loss in predicted visits over every possible quota. This may require a lottery for the final name. Each policy contacts the same number of people at a given rate.</p>
@@ -143,6 +144,7 @@ u+v x+w y+z\,[g_{50}(y)-g_{30}(x)]\le c(x,y)
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="ex">python</span> extension/e8_quota_shift.py</span>
 <span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="ex">python</span> extension/e8_figure.py</span>
 <span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="ex">python</span> extension/e8_quota_shift.py path/to/hillstrom.csv</span></code></pre></div>
+<p>To build the <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/meituan2026-coupon-uplift/paper/quota_shift.tex">two-page note</a>, run <code>pdflatex -halt-on-error quota_shift.tex</code> twice in <code>paper/</code>. The note includes the search function directly from the Python source.</p>
 <p>The analysis used Python 3.13.5, NumPy 2.3.2, pandas 2.3.1, SciPy 1.15.3 and scikit-learn 1.6.1 with one numerical thread. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/meituan2026-coupon-uplift/extension/e5_message_mix.py">Model fitting</a> uses five shuffled five-fold partitions with seeds 20261227 through 20261231. <a href="mailing.py.txt">List construction and outcome estimation</a> use the same assignments as the earlier experiment. The doubly robust estimate corrects each fitted arm outcome by three times its observed residual when assigned to that arm. The inverse probability estimate uses the weighted outcome alone.</p>
 <p>The archive holds one array per learner and reach. Its axes are partition, early list (protected, equal weights), estimator (fitted, inverse probability, doubly robust) and integer quota of A. Each entry averages the five folds. The <a href="bounds.csv">full table</a> reports all 72 combinations of learner, comparator, estimator and partition summary. Empty distance fields mean the lower bound stays positive even with separate distributions. The <a href="couplings.csv">paired shares</a> use integer ticks in units of 1/19,200.</p>
 </section>

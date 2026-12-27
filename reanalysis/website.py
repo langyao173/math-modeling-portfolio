@@ -52,6 +52,7 @@ FILES = {
     "collection.pdf": "reanalysis/collection.pdf",
     "decisions.pdf": "reanalysis/decisions.pdf",
     "common-prices.pdf": "reanalysis/common_prices.pdf",
+    "quota-shift.pdf": "meituan2026-coupon-uplift/paper/quota_shift.pdf",
     "overview.pdf": "docs/overview.pdf",
     "peak.html": "ising-challenge2026-datacenter-qubo/results/extension/peak.html",
     "reserve.html": "reanalysis/results/reserve.html",
@@ -143,10 +144,13 @@ def homepage(doc):
     head.h1.string = "Mathematical modeling"
     byline, lead, links, author = head.find_all("p", recursive=False)[:4]
     byline["class"], lead["class"], links["class"], author["class"] = ["byline"], ["lead"], ["links"], ["credit"]
-    links.a["href"] = "#all-14-studies"
-    links.a.string = "Studies"
-    links.find_all("a")[1].string = "One page"
-    links.find_all("a")[2].string = "142-page collection"
+    labels = {"index.html": "Studies", "overview.pdf": "One page",
+              "catalogue.html": "Catalogue", "collection.pdf": "Collection PDF"}
+    for a in links.select("a"):
+        if a["href"] in labels:
+            a.string = labels[a["href"]]
+        if a["href"] == "index.html":
+            a["href"] = "#all-14-studies"
     fields = ["Operations research", "Statistics and data science", "Scientific computing"]
     for section, field, figure in zip(doc.select("section.level3"), fields, examples(), strict=True):
         prose = doc.new_tag("div")
@@ -215,6 +219,7 @@ def render(slug, source):
 <meta property="og:description" content="{escape(summary[:300])}">
 <meta property="og:url" content="{canon}">
 <link rel="canonical" href="{canon}">
+<link rel="sitemap" type="application/xml" href="{URL}sitemap.xml">
 <link rel="alternate" type="text/plain" href="portfolio.txt" title="Research overview">
 <link rel="stylesheet" href="site.css">
 </head>
