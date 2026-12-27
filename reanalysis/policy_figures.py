@@ -396,6 +396,32 @@ def diagnostic_tests():
     finish(fig, HERE/"figures/diagnostic_tests")
 
 
+def capacity():
+    df = pd.read_csv(HERE/"results/capacity.csv")
+    fig, (a, b) = pair(height=3.32)
+    for r, ls, c, mk in [(1, "--", GREY, "s"), (2, "-", INK, "o"), (4, ":", "0.47", "^")]:
+        t = df.loc[df.dog_units == r]
+        a.plot(t.cap, 100*(1-t.pooled/t.dedicated), color=c, lw=1.45, ls=ls, marker=mk, ms=4,
+               mfc=c if r == 2 else "white", label=f"{r} unit"+("s" if r > 1 else "")+" per dog")
+    t = df.loc[df.dog_units == 2]
+    b.axhline(10, ls="--", color="0.5", lw=1.)
+    b.text(1.15, 10.55, "10% limit", fontsize=8, va="bottom", color=GREY)
+    b.plot(t.cap, t.unrestricted_bad*100/(277*128), color=INK, marker="o", ms=4, lw=1.5,
+           label="Worst unrestricted pairing")
+    b.plot(t.cap, t.independent_bad*100/(277*128), ls="--", color=GREY, marker="s", ms=4,
+           lw=1.35, mfc="white", label="Independent pairs")
+    for ax in (a, b):
+        ticks = 2**np.arange(8)
+        ax.set(xscale="log", xlim=(.92, 145), xticks=ticks, xticklabels=ticks,
+               xlabel="Pair probability cap relative to independence")
+        ax.minorticks_off()
+        ax.legend(loc="upper right")
+    a.set(title="A   Value of sharing a line", ylabel="Reserve saved (%)", ylim=(-1, 42), yticks=range(0, 41, 10))
+    b.set(title="B   Risk under a different pairing", ylabel="Three-year failure probability (%)",
+          ylim=(0, 23), yticks=range(0, 21, 5))
+    finish(fig, HERE/"figures/capacity")
+
+
 if __name__ == "__main__":
     stable_service()
     dispatch_steps()
@@ -411,3 +437,4 @@ if __name__ == "__main__":
     assay_stock()
     partition_games()
     diagnostic_tests()
+    capacity()
