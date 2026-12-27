@@ -1,8 +1,10 @@
 # Multi-energy transition under construction lags and repeated shocks — multi-agent simulation and security-constrained optimisation
 
-**Competition:** 2nd National College Student Simulation Modeling Application Challenge (全国大学生仿真建模应用挑战赛), 2026, Problem A · entry ACSF2605371
+**Competition:** 2nd National College Student Simulation Modeling Application Challenge, 2026, Problem A · entry ACSF2605371
 
 **Read first:** [`paper/ACSF2605371_paper_zh_extended.pdf`](paper/ACSF2605371_paper_zh_extended.pdf) — the extended edition: the submitted document, unchanged (Part I, in Chinese), followed by the post-competition extensions written up in English as Part II (pages E-1 to E-3). The file as submitted, `paper/ACSF2605371_paper_zh.pdf`, is kept as handed in.
+
+**December 2026.** Under two scarcity pricing rules and construction delays of up to 50%, a gas priority of 1.0625 raises the minimum simulated CO₂ saving from 149.80 to 212.60 Mt on the search grid. [Method and results](priorities.md) · [Research volume, p. 21](../reanalysis/studies.pdf#page=21)
 
 The question is when investment turns into deliverable energy, and how storage and coordination absorb
 consecutive shocks during China's multi-energy transition. The model couples four agent classes —

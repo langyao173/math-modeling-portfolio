@@ -1,0 +1,54 @@
+{
+ "q1": {
+  "n_files": 24,
+  "max_abs_diff": 6.0,
+  "n_numeric_cells": 38363,
+  "all_text_equal": false,
+  "nan_mismatch": 12,
+  "json_max_abs_diff": {
+   "shift_info.json": 2.6645352591003757e-15,
+   "scheme_grid.json": 0.0,
+   "extrapolation_check.json": 1.2212453270876722e-15,
+   "bitter_check.json": 8.881784197001252e-16
+  },
+  "seconds": 112.0074827671051,
+  "per_file": {
+   "bitter_check.csv": 0.0,
+   "consumer_gap.csv": 6.0,
+   "decomp_et.csv": 0.0,
+   "decomp_groups_blondpils.csv": 0.0,
+   "decomp_groups_twin.csv": 0.0,
+   "decomp_summary_blondpils.csv": 0.0,
+   "decomp_summary_twin.csv": 0.0,
+   "design_levers.csv": 0.0,
+   "design_per_beer.csv": 0.0,
+   "design_plans.csv": 0.0,
+   "extrapolation_per_beer.csv": 0.0,
+   "group_summary.csv": 0.0,
+   "process_fingerprint.csv": 0.0,
+   "sensory_gap.csv": 0.0,
+   "shift_table.csv": 2.0,
+   "twin_weights_by_style.csv": 0.0,
+   "within_lna_association.csv": 0.0,
+   "within_lna_driver_corr.csv": 0.0,
+   "within_lna_drivers.csv": 0.0,
+   "within_lna_raw.csv": 0.0
+  }
+ },
+ "q2": {
+  "n_arrays": 602,
+  "n_identical": 189,
+  "max_abs_diff": 1.0,
+  "seconds": 155.3344428539276,
+  "worst": {
+   "imp:mcar30_d0@knn|sset": 1.0,
+   "imp:mcar50_d0@knn|sset": 1.0,
+   "imp:mcar70_d0@knn|sset": 1.0,
+   "imp:mcar50_d0@knn|c_card": 0.2433232069015503,
+   "imp:mcar50_d0@iter|c_card": 0.20215705782175064
+  }
+ },
+ "python": "3.13.5",
+ "numpy": "2.5.3",
+ "pandas": "3.0.5"
+}

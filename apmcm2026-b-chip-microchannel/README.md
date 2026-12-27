@@ -4,6 +4,14 @@
 
 **Read first:** [`paper/Bapmcm26202913_paper_zh_extended.pdf`](paper/Bapmcm26202913_paper_zh_extended.pdf) — the extended edition: the submitted document, unchanged (Part I, in Chinese), followed by the post-competition extensions written up in English as Part II (pages E-1 to E-4). The file as submitted, `paper/Bapmcm26202913_paper_zh.pdf`, is kept as handed in.
 
+**December 2026.** All compatible cubic thermal surfaces leave two designs tied at 2,406 of 2,556 preferences on the fixed shortlist. [Method and results](../reanalysis/microchannel.md) · [Research volume, p. 14](../reanalysis/studies.pdf#page=14)
+
+The recommended width ratio 0.2200 and its neighbour 0.2225 both cover exactly 2,406 of 2,556 preferences
+for every rounding-compatible thermal cubic, holding the other two predictions and 891 archived candidates fixed.
+[All candidate bounds](../reanalysis/results/chip_decision.csv)
+
+Do GPR intervals cover unseen edge levels? [Results](../reanalysis/results/chip.csv) · [Methods and limits](../reanalysis/README.md)
+
 A manifold micro-channel heat sink with pin fins is described by three design variables — pin-fin width
 ratio $`\beta`$, manifold depth ratio $`\gamma`$ and pin rows per manifold unit $`N`$ — and three dimensionless
 responses: thermal resistance $`R^{\ast}`$, pressure drop $`\Delta P^{\ast}`$ and temperature non-uniformity $`\phi`$.
@@ -37,11 +45,12 @@ upper $`\gamma`$ boundary and inside the unsampled $`0.20\lt \beta\lt 0.30`$ gap
 was held out in turn (all 20 samples of a $`\beta`$ or $`\gamma`$ level, 16 of an $`N`$ level; the four pin-free base
 cases stay in training) and the surrogates refitted.
 
-* **$`R^{\ast}`$ in the data is an exact cubic polynomial.** A full cubic in $`(\beta,\gamma,N)`$ reproduces all 84
-  $`R^{\ast}`$ values to a maximum residual of $`5.2\times10^{-7}`$ — the six-decimal rounding of the data — and
-  predicts entire held-out levels with the same error. RSM-3's $`R^2=1.0000`$ is therefore identification of
-  the generating surface, not evidence of surrogate skill; $`\Delta P^{\ast}`$ and $`\phi`$ carry genuine cubic
-  residuals (maximum 2.6 % and 1.6 % of their range).
+* **The thermal resistance table is compatible with a cubic at six-decimal precision.**
+  The largest absolute error of a least-squares cubic is 0.518660 millionths. A minimax cubic brings the
+  largest error down to 0.405458 millionths, below the half-unit rounding allowance. Pressure drop and
+  temperature non-uniformity fail the same test. The printed values alone cannot identify a generating
+  mechanism. The [December correction and exact witnesses](../reanalysis/microchannel.md) supersede the
+  earlier wording about an exact cubic in Part II.
 * **GPR intervals do not transfer to unseen levels.** The 95 % intervals that cover 92–100 % of points
   under LOOCV cover on average 31–77 % of a held-out level (41 % on boundary levels of $`R^{\ast}`$, 31 % for
   $`\phi`$).
@@ -91,13 +100,13 @@ Carlo inputs (the tolerance sample, its Sobol column swaps and the nominal desig
 * **The paper's Problem 5 conclusion survives the surrogate uncertainty.** The tolerance spread stays below
   about 1 % and is driven by γ: its first-order Sobol index exceeds β's in every posterior draw (0.96–1.0 for
   $`R^{\ast}`$ and $`\phi`$, 0.76 for $`\Delta P^{\ast}`$).
-* **The paper's GPR understates the tolerance spread of $`R^{\ast}`$ and $`\phi`$:** its CV is 16 % and 28 % below the
-  universal-kriging value. For
-  $`R^{\ast}`$ the universal-kriging surface is the exact cubic that generated the data (E1), so 0.109 % is the
-  correct value under the stated tolerances. The pressure-drop figures agree.
-* **Tolerances, not the surrogate, dominate what is uncertain at the recommended design.** The posterior
-  s.d. of the nominal performance is about one fifth of the tolerance-induced s.d. for $`\Delta P^{\ast}`$ and
-  $`\phi`$ (ratio 0.21–0.22), and essentially zero for $`R^{\ast}`$ (ratio $`\approx10^{-4}`$).
+* **The two models give different tolerance spreads.** The GPR coefficients of variation for thermal
+  resistance and temperature non-uniformity are 16% and 28% below their universal-kriging values.
+  The thermal-resistance estimate of 0.109% is conditional on the fitted model and the assumed
+  manufacturing distribution. The pressure-drop figures agree.
+* **Tolerance effects dominate the reported posterior spread at the recommended design.** Posterior
+  standard deviations of the nominal responses are about one fifth of the tolerance-induced standard
+  deviations for pressure drop and temperature non-uniformity, and about one ten-thousandth for thermal resistance.
 
 ![Tolerance versus surrogate uncertainty](figures/extension/figE3_tolerance_vs_surrogate.png)
 
@@ -121,7 +130,7 @@ python extension/e6_figure_tolerance.py
 ## Layout
 
 ```
-competition_code/     submitted support package (代码 = code and outputs, 图表 = figures), README_zh.md
+competition_code/     submitted support package (code, outputs and figures), README_zh.md
 extension/            E1–E4 scripts, universal kriging (uk.py), figure style
 results/extension/    E1–E4 tables and JSON summaries
 figures/extension/    E1–E3 figures (PDF + PNG)
@@ -131,8 +140,8 @@ paper/                competition paper (Chinese) as submitted, and its extended
 
 ## Limitations
 
-The extension inherits the problem's 84-sample design; "exact cubic" refers to the published six-decimal
-data and says nothing about the underlying CFD. Posterior probabilities are conditional on the surrogate
+The cubic compatibility result concerns the six printed decimals of the 84 observations.
+It cannot identify the underlying CFD response. Posterior probabilities are conditional on the surrogate
 family and its hyper-parameters.
 
 ## Licence

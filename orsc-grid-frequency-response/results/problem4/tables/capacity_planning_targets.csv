@@ -1,0 +1,8 @@
+﻿target_metric,target_reduction,selected_pmax_scale,selected_emax_equiv_min,selected_cap_cost_norm,attained_reduction,status,note
+violation_time,0.1,0.25,7.5,0.25,0.1555291159457826,feasible,低成本保底容量
+violation_time,0.2,0.5,15.0,0.5,0.2931596952430285,feasible,推荐日常容量下界
+violation_time,0.3,,,,0.2978125269791936,infeasible_on_tested_grid,closest tested Pmax=1.00
+violation_time,0.4,,,,0.2978125269791936,infeasible_on_tested_grid,closest tested Pmax=1.00
+risk_integral,0.03,0.5,15.0,0.5,0.0408500695404323,feasible,推荐日常容量下界
+risk_integral,0.04,0.5,15.0,0.5,0.0408500695404323,feasible,推荐日常容量下界
+risk_integral,0.05,1.0,30.0,1.0,0.0508690528451986,feasible,尾部治理容量上界

@@ -21,12 +21,12 @@ Energies (all quadratic in the action bits, i.e. QUBO-representable, since L_t i
   quadratic       per slot, a convex quadratic a_t L_t^2 + b_t L_t fitted by least squares to the slot's
   recourse        contribution to F (expected part plus the anchor's worst scenario) on a trust window
                   around the anchor; refitted around each new solution with a halving window (sequential
-                  quadratic surrogate, four rounds)
+  quadratic surrogate, twelve rounds)
 and, as a search-quality ceiling, the same annealer on F itself (not QUBO-representable).
 
 Annealer.  Simulated annealing with one-hot-preserving moves (reassign one job); the guard and the
 optional peak cap are enforced by rejecting violating moves, as a constraint-preserving mixer would.
-Eight seeds per energy; 4 x 10^6 proposed moves per run.  Energy and F are recorded along the trajectories
+Eight seeds per energy; 12 x 10^6 proposed moves per run.  Energy and F are recorded along the trajectories
 to measure how well each energy ranks schedules.
 Run:  python extension/e3_aligned_energy.py
 """

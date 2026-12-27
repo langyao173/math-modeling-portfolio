@@ -1,0 +1,19 @@
+{
+  "problem1_events": 141028,
+  "core_events": 600,
+  "usable_problem3_events": 593,
+  "h60_risk_window_pr_auc": 0.5824315798664669,
+  "h60_event_start_pr_auc": 0.6541418716827835,
+  "problem3_trigger_subset_events": 120,
+  "problem3_triggered_mpc_ri_reduction": 0.1532583864611684,
+  "problem3_triggered_mpc_violation_time_reduction": 0.5404797335600907,
+  "problem4_balanced_mpc_ri_reduction": 0.0784189106012763,
+  "problem4_balanced_mpc_violation_time_reduction": 0.3437044241075271,
+  "problem4_balanced_mpc_violation_area_reduction": 0.3888710333091588,
+  "daily_pmax": 0.5,
+  "daily_emax": 15.0,
+  "daily_violation_reduction": 0.2931596952430285,
+  "tail_pmax": 1.0,
+  "tail_emax": 30.0,
+  "tail_violation_reduction": 0.2978125269791936
+}

@@ -1,0 +1,14 @@
+split,rule,worst,mean,below_90,shortfall_pp,radius,chosen_online
+test,environments pooled,0.8522871299,0.9208550088,2,1.563909896,119.6089053,False
+test,submitted (validation windows),0.8737346304,0.9287972744,2,0.879980972,121.8545874,False
+test,windows pooled,0.8618339835,0.9274064008,2,1.161945417,123.5568985,False
+test,windows pooled + online adaptation (gamma=0.005),0.8982437081,0.9343437345,1,0.04390729676,126.2984741,False
+test,windows pooled + online adaptation (gamma=0.01),0.8993465343,0.9328945566,1,0.01633664181,127.8726679,False
+test,windows pooled + online adaptation (gamma=0.02),0.8991819334,0.928645771,1,0.02045166494,129.560042,True
+test,worst environment,0.9342042301,0.9689610178,0,0,161.0614286,False
+validation,environments pooled,0.6923478442,0.8665340024,2,5.455167151,119.2952629,False
+validation,windows pooled,0.7639628354,0.8934266365,1,3.400929116,126.6345045,False
+validation,windows pooled + online adaptation (gamma=0.005),0.8254515085,0.9031954317,1,1.863712287,128.8774815,False
+validation,windows pooled + online adaptation (gamma=0.01),0.8616765842,0.9089644611,1,0.9580853951,131.6469538,False
+validation,windows pooled + online adaptation (gamma=0.02),0.881407245,0.9100765059,3,0.5039773195,134.7957655,True
+validation,worst environment,0.8483140203,0.9435469931,1,1.292149494,159.5777448,False

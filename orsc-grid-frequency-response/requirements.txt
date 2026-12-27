@@ -1,0 +1,14 @@
+# Python 3.13.5. The offline review uses only NumPy and pandas.
+numpy==2.3.2
+pandas==2.3.1
+scipy==1.15.3
+pyarrow==24.0.0
+osqp==1.0.5
+numba==0.65.0
+matplotlib==3.10.5
+scikit-learn==1.6.1
+lightgbm==4.6.0
+h5py==3.16.0
+openpyxl==3.1.5
+requests==2.34.2
+beautifulsoup4==4.13.4

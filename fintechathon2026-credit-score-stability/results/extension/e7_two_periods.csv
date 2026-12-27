@@ -1,0 +1,15 @@
+model,broken_weight,edit_weight,exceptions,ungated_changes,objective
+base_reference,1,5585,14,0,14
+base_reference,5,1,12,2,62
+base_reference,10,1,12,2,122
+base_reference,20,1,10,40,240
+base_reference,50,1,10,40,540
+base_reference,100,1,10,40,1040
+base_reference,5585,1,10,40,55890
+strong_S,1,5585,21,0,21
+strong_S,5,1,20,4,104
+strong_S,10,1,17,21,191
+strong_S,20,1,12,83,323
+strong_S,50,1,12,83,683
+strong_S,100,1,12,83,1283
+strong_S,5585,1,12,83,67103

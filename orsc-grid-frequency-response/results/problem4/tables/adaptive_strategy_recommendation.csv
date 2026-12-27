@@ -1,0 +1,6 @@
+﻿event_type,safety_controller,safety_eta_ri,safety_eta_t,efficiency_controller,unit_risk_gain,lowest_bad_tail_controller,bad_event_share,recommendation
+交易/调度边界事件,Forecast-triggered Scenario MPC,0.14533523562458195,0.47325475974662445,Forecast-triggered Scenario MPC,44.56015015468113,Forecast-triggered Scenario MPC,0.13214285714285715,MPC优先，配合SOC恢复和CVaR约束
+分钟极差事件,Forecast-triggered droop,0.056247143958935264,0.43312101911189094,Deadband droop,13.112202229393217,Forecast-triggered droop,0.19767441860465115,安全目标采用Forecast-triggered droop，成本目标采用Deadband droop
+大偏差事件,Forecast-triggered droop,0.10811936900031582,0.5462365591407607,Forecast-triggered droop,20.458333760353824,Forecast-triggered droop,0.14444444444444443,预测触发下垂/常规快速响应优先
+高变化率事件,Forecast-triggered droop,0.052220860467739105,0.3174603174639288,Deadband droop,13.722044518454998,Leaky integral,0.20833333333333334,安全目标采用Forecast-triggered droop，成本目标采用Deadband droop
+高波动事件,Forecast-triggered droop,0.060449740845373245,0.45454545454926887,Forecast-triggered droop,4.654818197070034,Forecast-triggered droop,0.2926829268292683,预测触发下垂/常规快速响应优先

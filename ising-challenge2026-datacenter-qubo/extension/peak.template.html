@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak power and scheduling cost</title>
+<style>
+body{font:16px/1.55 system-ui,sans-serif;color:#151515;background:white;max-width:60rem;margin:2rem auto;padding:0 1rem 3rem}
+h1{font-size:1.65rem;line-height:1.23}h2{font-size:1.17rem;margin:1.5rem 0 .5rem}
+p,summary{max-width:53rem}summary{cursor:pointer}form,section{display:flex;flex-wrap:wrap;gap:.75rem 1.6rem;align-items:flex-end}
+label{display:flex;flex-direction:column}input,button{font:inherit;background:white;color:inherit;border:1px solid #777;padding:.38rem .6rem}
+input{width:12rem;font-variant-numeric:tabular-nums}button{cursor:pointer}button:hover{background:#eee}button:disabled{color:#666}
+section{margin-top:1.4rem;padding:1rem 0;border-block:1px solid #333;align-items:flex-start}
+output{font-weight:600;display:block;font-size:1.12rem;font-variant-numeric:tabular-nums}
+svg{margin-top:1rem;width:100%;height:auto}small{display:block;margin-top:.65rem}
+table{border-collapse:collapse;min-width:16rem;font-variant-numeric:tabular-nums;text-align:right}
+th,td{padding:.3rem .6rem;border-bottom:1px solid #ccc}th:first-child,td:first-child{text-align:left}
+details{margin:1rem 0}#message{margin:.7rem 0}.buttons{display:flex;gap:.5rem;flex-wrap:wrap}
+@media print{button{display:none}}
+</style>
+<h1>Peak power and scheduling cost</h1>
+<p>Schedule 588 jobs over 24 hours under a power limit. A demand charge applies to the highest hourly load. The selected plan minimises the sum of that charge, expected recourse cost and tail cost among the 2,588 recorded schedules.</p>
+<form id="query">
+<label>Power limit (kW)<input id="cap" value="32" inputmode="decimal" required></label>
+<label>Peak charge (USD per kW)<input id="price" value="0.10" inputmode="decimal" required></label>
+<button>Find schedule</button>
+</form>
+<small>Enter nonnegative decimals with at most six fractional digits. The minimum feasible peak is 24.603648 kW. Use 43.436832 kW to allow the minimum risk cost.</small>
+<p id="message" role="status"></p>
+<div id="result" hidden>
+<section aria-label="Scheduled power and cost">
+<div>Peak (kW)<output id="peak"></output></div>
+<div>Risk cost (USD)<output id="risk"></output></div>
+<div>Peak charge (USD)<output id="charge"></output></div>
+<div>Total (USD)<output id="total"></output></div>
+</section>
+<svg id="chart" viewBox="0 0 800 245" role="img" aria-label="Scheduled power by hour in kilowatts"></svg>
+<div class="buttons">
+<button id="orders">Download job assignments</button>
+<button id="hourly">Download hourly loads</button>
+</div>
+<details><summary>Power in each hour</summary>
+<table><thead><tr><th>Hour index</th><th>Power (kW)</th></tr></thead><tbody id="values"></tbody></table>
+</details>
+</div>
+<h2>How close is the quote?</h2>
+<p>For these jobs and tariffs the total is within USD 0.01 of the global minimum at any feasible cap and nonnegative peak price. The argument uses an upper bound from a feasible schedule and a lower bound at a more permissive limit. The same guarantee holds at every intervening limit. Applying it at the peak of the best charged schedule gives a plan with at most that peak, so its charge cannot increase.</p>
+<p>The inputs use the cost and power units of the competition model. The action budget is a separate feasibility constraint. Risk cost is expected recourse plus the mean of the worst 5% of outcomes. The price per kW is an illustrative additional charge for this schedule. All computations run locally.</p>
+<script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id),scale=BigInt(data.scale),unit=1000000n;
+const kw=x=>(x/1e6).toFixed(6);
+function micro(input){
+  const text=input.value.trim();
+  if(!/^(?:\d+\.?\d{0,6}|\.\d{1,6})$/.test(text)) return null;
+  const [whole,part=""]=text.split(".");
+  return BigInt(whole||"0")*unit+BigInt(part.padEnd(6,"0"));
+}
+function usd(x){
+  const rounded=(x*1000000000n+scale/2n)/scale;
+  return String(rounded/1000000000n)+"."+String(rounded%1000000000n).padStart(9,"0");
+}
+function cheapest(cap,price){
+  let best=null;
+  for(const [peak,value,key,counts] of data.plans){
+    if(BigInt(peak)>cap) continue;
+    const charge=BigInt(peak)*price*(scale/(unit*unit)),risk=BigInt(value),total=charge+risk;
+    if(!best||total<best.total||(total===best.total&&peak<best.peak))
+      best={peak,risk,total,charge,key,counts};
+  }
+  return best;
+}
+function plot(load){
+  const chart=el("chart");
+  chart.replaceChildren();
+  function add(name,attrs,label){
+    const tag=document.createElementNS("http://www.w3.org/2000/svg",name);
+    for(const [key,value] of Object.entries(attrs)) tag.setAttribute(key,value);
+    if(label!==undefined) tag.textContent=label;
+    chart.append(tag);return tag;
+  }
+  const narrow=chart.clientWidth<560, width=narrow?400:800, spacing=(width-56)/24;
+  chart.setAttribute("viewBox","0 0 "+width+" 245");
+  const ceiling=Math.ceil(Math.max(...load)/(narrow?10e6:5e6))*(narrow?10:5);
+  for(let tick=0;tick<=ceiling;tick+=narrow?10:5){
+    const y=201-172*tick/ceiling;
+    add("line",{x1:45,x2:width-6,y1:y,y2:y,stroke:"#ddd"});
+    add("text",{x:36,y:y+5,"text-anchor":"end","font-size":14},tick);
+  }
+  add("text",{x:8,y:14,"font-size":14},"kW");
+  add("text",{x:width/2+15,y:242,"font-size":14,"text-anchor":"middle"},"Hour index");
+  for(const [i,v] of load.entries()){
+    const x=48+spacing*i,h=172*v/1e6/ceiling;
+    add("rect",{x,y:201-h,width:.76*spacing,height:h,fill:v===Math.max(...load)?"#111":"#777"});
+    if(!narrow||i%3===0||i===23) add("text",{x:x+.38*spacing,y:219,"font-size":14,"text-anchor":"middle"},i);
+  }
+}
+function download(name,lines){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([lines.map(r=>r.join(",")).join("\r\n")+"\r\n"],{type:"text/csv;charset=utf-8"}));
+  a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function display(){
+  const cap=micro(el("cap")),price=micro(el("price"));
+  el("result").hidden=true;
+  if(cap===null||price===null){el("message").textContent="Check the two decimal inputs.";return;}
+  if(cap<BigInt(data.minimum)){el("message").textContent="No schedule can complete all jobs below 24.603648 kW.";return;}
+  const best=cheapest(cap,price),order=new Map(data.base),load=data.loads.slice();
+  for(const [i,[from,to,power,actions]] of data.moves.entries()){
+    const count=best.counts[i];
+    load[from]-=count*power;load[to]+=count*power;
+    for(const [job,action] of actions.slice(0,count)) order.set(job,action);
+  }
+  if(Math.max(...load)!==best.peak||order.size!==588) throw new Error("Inconsistent schedule");
+  el("message").textContent="Plan "+best.key+" completes all jobs. Costs are shown to nine decimal places.";
+  el("peak").textContent=kw(best.peak);
+  for(const k of ["risk","charge","total"]) el(k).textContent=usd(best[k]);
+  el("values").replaceChildren();
+  const hours=load.map((z,i)=>[i,kw(z)]);
+  for(const row of hours){
+    const line=el("values").insertRow();
+    for(const v of row) line.insertCell().textContent=v;
+  }
+  el("orders").onclick=()=>download("job_assignments.csv",[["job_id","action_id"],...order]);
+  el("hourly").onclick=()=>download("hourly_loads.csv",[["hour","power_kw"],...hours]);
+  el("result").hidden=false;plot(load);
+}
+el("query").onsubmit=e=>{e.preventDefault();display();};
+el("query").oninput=()=>{el("result").hidden=true;el("message").textContent="Find a new schedule to update the quote.";};
+display();
+</script>
+</html>

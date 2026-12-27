@@ -1,0 +1,59 @@
+{
+  "sources": 27,
+  "rows": 19804283,
+  "events": 141028,
+  "core_event_scenarios": 600,
+  "audit_excluded_sources": [
+    "gb_neso_2020_2026"
+  ],
+  "white_noise_rejections_p_lt_0_001": 27,
+  "top_risk_sources": [
+    {
+      "source_id": "osf_pgf_fr",
+      "risk_score": 0.9074074074074073
+    },
+    {
+      "source_id": "de_netztransparenz_2020_2022",
+      "risk_score": 0.787037037037037
+    },
+    {
+      "source_id": "osf_pgf_hr",
+      "risk_score": 0.7777777777777778
+    },
+    {
+      "source_id": "osf_pgf_de_ka",
+      "risk_score": 0.7685185185185185
+    },
+    {
+      "source_id": "osf_pgf_pl",
+      "risk_score": 0.7314814814814814
+    }
+  ],
+  "top_core_risk_sources": [
+    {
+      "source_id": "de_netztransparenz_2020_2022",
+      "risk_score": 0.787037037037037
+    },
+    {
+      "source_id": "de_transnetbw_zenodo_2012_2019",
+      "risk_score": 0.6851851851851851
+    },
+    {
+      "source_id": "gb_nationalgrid_zenodo_2014_2019",
+      "risk_score": 0.5925925925925926
+    },
+    {
+      "source_id": "fr_rte_delta_10s_2015_2019",
+      "risk_score": 0.5925925925925926
+    },
+    {
+      "source_id": "fi_fingrid_zenodo_2015_2019",
+      "risk_score": 0.3888888888888889
+    }
+  ],
+  "outputs": {
+    "tables": "results\\problem1\\tables",
+    "figures": "results\\problem1\\figures",
+    "events": "results\\problem1\\events"
+  }
+}

@@ -1,0 +1,13 @@
+% 短表题：长说明移至表下注
+\begin{table}[!htbp]\centering\small
+\caption{模型结构的消融与泄漏对照}\label{tab:q2struct}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lrrrrrrr}\toprule
+ & \multicolumn{2}{c}{融合 $R^2$} & \multicolumn{2}{c}{图基岭 $R^2$} & \multicolumn{2}{c}{风格准确率} & 退化率\\
+配置 & 0\% & 70\% & 0\% & 70\% & 0\% & 70\% & （\%）\\\midrule
+本文模型 & 0.250 & 0.223 & 0.231 & 0.199 & 0.560 & 0.460 & 10.8\\
+不做缺失增强 & 0.246 & 0.214 & 0.231 & 0.199 & 0.557 & 0.457 & 13.0\\
+普通岭回归替代评分卡图基 & 0.247 & 0.221 & 0.228 & 0.193 & 0.560 & 0.460 & 10.6\\\midrule
+直接使用附件 2（250 款，含测试酒） & 0.250 & 0.229 & 0.231 & 0.205 & 0.559 & 0.493 & 8.7\\
+等样本量对照（200 款，含测试酒） & 0.250 & 0.228 & 0.231 & 0.205 & 0.560 & 0.492 & 8.7\\
+\bottomrule\end{tabular}\end{adjustbox}\par\vspace{2pt}{\footnotesize\setlength{\parindent}{0pt}\raggedright 注：3 次重复 $\times$ 5 折；五行共用同一批缺失掩码，每档缺失率一次抽样。图基岭一栏为该学习器单独的 $R^2$；退化率为 70\% 缺失相对完整输入的 $R^2$ 损失比例。\par}
+\end{table}

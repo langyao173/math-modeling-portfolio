@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+from itertools import combinations
 
 import cirq
 import networkx as nx
@@ -106,7 +107,7 @@ def paper_greedy_edge_layout(
         if left in layout and right in layout:
             continue
         if left not in layout and right not in layout:
-            physical_left, physical_right = _best_available_hardware_edge(hardware, available)
+            physical_left, physical_right = _best_available_pair(hardware, available, reliability_lengths)
             ordered = sorted(
                 ((left, physical_left), (right, physical_right)),
                 key=lambda item: (weighted_degree[item[0]], program.degree(item[0]), -item[0].x),
@@ -168,9 +169,12 @@ def _incident_reliability(hardware: nx.Graph, node: int) -> float:
     return sum(hardware.edges[node, neighbor]["reliability"] for neighbor in hardware.neighbors(node))
 
 
-def _best_available_hardware_edge(hardware: nx.Graph, available: set[int]) -> tuple[int, int]:
+def _best_available_pair(
+    hardware: nx.Graph, available: set[int], reliability_lengths: dict[int, dict[int, float]]
+) -> tuple[int, int]:
     edge = max(
         (edge for edge in hardware.edges if edge[0] in available and edge[1] in available),
+        default=None,
         key=lambda edge: (
             hardware.edges[edge]["reliability"],
             hardware.nodes[edge[0]]["readout_reliability"] + hardware.nodes[edge[1]]["readout_reliability"],
@@ -179,7 +183,14 @@ def _best_available_hardware_edge(hardware: nx.Graph, available: set[int]) -> tu
             -edge[1],
         ),
     )
-    return edge
+    if edge is not None:
+        return edge
+    # Free sites can form an independent set. The router can still use a path
+    # through occupied vertices, so keep both endpoints free and price that path.
+    return max(
+        combinations(sorted(available), 2),
+        key=lambda pair: _path_reliability(pair[0], pair[1], reliability_lengths),
+    )
 
 
 def _path_score(

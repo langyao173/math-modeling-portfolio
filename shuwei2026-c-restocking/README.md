@@ -1,8 +1,10 @@
 # From egocentric hand records to restocking decisions: calibrated state prediction, re-observation and reservation scheduling
 
-**Competition:** 12th ShuWei Cup (数维杯) National College Student Mathematical Modeling Challenge, autumn 2026, Problem C · entry SWBMCM2639496
+**Competition:** 12th ShuWei Cup National College Student Mathematical Modeling Challenge, autumn 2026, Problem C · entry SWBMCM2639496
 
 **Read first:** [`paper/CSWBMCM2639496_extended.pdf`](paper/CSWBMCM2639496_extended.pdf) — the extended edition: the submitted document, unchanged (Part I), followed by the post-competition extensions written up as Part II (pages E-1 to E-6). The file as submitted, `paper/CSWBMCM2639496.pdf`, is kept as handed in.
+
+**December 2026.** Stop pilot simulations if the first two winners agree. Across ten conditions the three-rule trial saves 15.5% of calls. [Method and results](../reanalysis/pilots.md#restocking) · [Research volume, p. 11](../reanalysis/studies.pdf#page=11)
 
 Restocking in an unmanned store has to be planned from observations that are intermittently unreliable.
 Starting from 69 raw egocentric demonstration records (66 070 timestamps, 24 environments in the EgoDemo,

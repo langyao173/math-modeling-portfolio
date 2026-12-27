@@ -1,0 +1,147 @@
+\section{问题二：三模态融合的批次质量预警}\label{sec:q2}
+\subsection{建模思路与模型结构}\label{sec:q2model}
+题面把化合物、相关结构与评分规范称为三个模态。它们的信息性质并不相同：附件 1 是每个批次各自的测量，附件 2 是总体层面的结构，附件 3 只是一张不含数据的空白评分卡，将三者拼接为特征并无意义。因此按各自的性质安排分工（图~\ref{fig:arch}）：\kw{化合物}提供批次自身的信息；\kw{相关结构}回答三个问题：未测项在已测项条件下的估计值、剩余的信息量，以及下一步最应补测的项目；\kw{评分规范}提供感官目标之间的层级与分区关系，用于在目标端共享信息，并提供缺陷阈值的量纲。模型由补全、融合、校准三段组成，只训练一次，随缺失模式变化的只有校准。
+
+以第~\ref{sec:q2sheet} 节预警单中的批次为例（图~\ref{fig:arch}），它没有检测酒花来源的 \v{dm.nmiss} 项化合物。第 1 步把 231 项检测值换算成正态分数，再用相关结构把未测项补为条件均值。第 2 步把补全后的向量交给三组基学习器，评分规范以图基与缺陷阈值的形式进入其中，学习器只训练一次。第 3 步是本文与“先填补、再套用保形预测”的区别所在：把库内的留出批次遮去同样的 \v{dm.nmiss} 项，用它们在这一缺失模式下的留出残差确定区间的宽度、预测集的阈值与概率的校准映射。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{figs/fig_q2_arch.png}
+\caption{三模态融合预警模型的结构}\label{fig:arch}
+\end{figure}
+
+\subsection{模型四：补全—融合—校准预警模型}
+\subsubsection{补全：高斯 Copula 条件均值}
+设训练库中化合物 $j$ 的经验分布函数为 $\hat F_j$，定义正态分数 $z_j=\Phi^{-1}(\hat F_j(x_j))$，并假定 $\bm z$ 服从相关矩阵为 $\bm R$ 的多元正态分布，即化合物之间的依赖由高斯 Copula 刻画。秩相关与潜相关之间存在闭式对应，按 Liu 等的做法\cite{liu2012}由 Spearman 相关 $\bm\rho^{S}$ 换算并向单位阵收缩：
+\begin{equation}\label{eq:shrink}
+\bm R=(1-\gamma)\cdot 2\sin\!\big(\tfrac{\pi}{6}\bm\rho^{S}\big)+\gamma\bm I .
+\end{equation}
+对缺失模式 $m$（已测部分记为 $o$），未测项以条件均值补全：
+\begin{equation}\label{eq:complete}
+\hat{\bm z}_m=\bm R_{mo}\bm R_{oo}^{-1}\bm z_o ,\qquad \bm\Sigma_{m\mid o}=\bm R_{mm}-\bm R_{mo}\bm R_{oo}^{-1}\bm R_{om}.
+\end{equation}
+补全后的向量留在正态分数空间直接送入学习器，整个变换记作 $g_m(\cdot)$。选 Copula 而不选 K 近邻或迭代回归填补，是因为它只依赖秩（与附件 1 的混合尺度无关），并且一次用上全部已测项。收缩不是可有可无的修饰：字段数（231）与训练样本数（200）相当，样本相关阵接近奇异，不收缩时条件均值会发散。$\gamma$ 只用训练库选定：把训练库分成 5 折，把留出折的检测项随机遮去 30\%、50\%、70\% 后补全，在 $\{0.05,\dots,0.6\}$ 中取使被遮单元格重构误差最小的值；\v{q2.gam.nfold} 个外层训练折选出的 $\gamma$ \v{q2.gam.seltext}。
+
+相关结构还提供两个对使用者有用的量。其一是\kw{信息保留率} $\iota(m)=\frac1p\big(|o|+\sum_{j\in m}R^2_j(m)\big)$，其中 $R^2_j(m)$ 是被遮字段 $j$ 在训练库内层折上实测的留出重构决定系数，$\iota$ 即全部字段方差中已测得或可由已测项恢复的平均比例；随机缺失 70\% 时 $\iota$ 仍有 \v{q2.info.mcar70}。其二是\kw{补测建议}：按再测一项可消去的感官预测方差对未测项排序，提示实验室下一步最应补测的项目。此外，附件 2 由全部 250 款酒算出，交叉验证中被留出的测试酒也在其中；因此在每个外层训练折内用训练酒重估 $\bm\rho^{S}$，附件 2 原表只用于部署模型，这一泄漏的大小在第~\ref{sec:checks} 节量化。
+
+\subsubsection{融合：三组基学习器的留出凸组合}
+\textbf{感官评分}由四条支路给出，归纳偏置互不相同。极端随机树\cite{geurts2006}捕捉非线性与交互；树在训练时只见过完整输入，预测时面对的却是被补全的输入，因此训练集中并入了被随机遮挡并补全后的训练样本副本（\kw{缺失增强训练}）。高斯核岭回归的核宽与正则强度逐属性按留一误差选取。评分卡图基岭回归在目标端做一次由评分卡决定的旋转。按附件 3 把 50 项属性连成一张图（每族的总分与其子项相连，香气与口味中的同名项相连，同一分区内两两相连），取图拉普拉斯矩阵的特征向量 $\bm U$ 作正交基，在旋转后的目标 $\bm Y\bm U$ 上逐分量做岭回归；沿图平滑的分量信噪比高、收缩轻，沿图剧烈变化的分量收缩重，评分卡的结构由此进入模型。第四条支路为\kw{风格后验均值}，即按预测的风格概率对各风格的平均感官谱加权，其作用大小由融合权重决定。
+
+模型采用交叉装袋：把训练库按风格分层分成 $K=5$ 折，每个样本都有一份由未使用该样本训练的模型给出的留出预测。融合权重取使留出预测平方误差最小的凸组合，
+\begin{equation}\label{eq:stack}
+\bm\omega=\arg\min_{\bm\omega\ge0,\ \bm 1^\top\bm\omega=1}\ \sum_{i,t}\Big(y_{it}-\sum_{l}\omega_l\,\hat y^{(l)}_{-k(i),t}(\bm z_i)\Big)^2 ,
+\end{equation}
+其中 $k(i)$ 为样本 $i$ 所在的折；新批次的点预测取 $K$ 组折内模型融合预测的平均。\textbf{风格判定}是 22 类分类问题，融合类别均衡的极端随机树、Ledoit--Wolf 收缩的线性判别分析与多项逻辑回归，权重取使留出对数损失最小者。\textbf{缺陷风险}合成三条支路：前两条直接以是否发生事件为标签训练极端随机树与逻辑回归；第三条是\kw{预测分布支路}，把训练库中五项缺陷属性的留出残差向量 $\bm r_i\in\RR^5$ 整体保留下来作为预测误差联合分布的经验估计，
+\begin{equation}\label{eq:route}
+\hat p_{\mathrm{any}}(\bm x)=\frac1n\sum_{i=1}^n\mathbb{1}\Big\{\max_{q=1,\dots,5}\big(\hat y^{F}_q(\bm x)+r_{iq}-\tau_q\big)\ge0\Big\},
+\end{equation}
+其中 $\tau_q$ 是在附件 4 量纲上把第 $q$ 项缺陷“超阈”与“未超阈”分得最开的切点；残差向量整体使用，保留了缺陷之间的相关。
+
+\subsubsection{校准：按缺失模式重新计算的保形不确定度}
+对缺失数据做保形预测的常规做法是先填补、再套用保形程序。Zaffran 等证明这样做只在平均意义上有效，缺得多的模式会欠覆盖，并提出把测试点的缺失模式施加到校准集上\cite{zaffran2023}。本文的情形更为有利：训练库是完整的，把新批次的模式 $m$ 施加上去之后，所有校准样本的模式都与新批次相同。具体地，对训练库的每个样本经同一变换 $g_m$ 处理，用其留出模型重新计算残差 $R_{it}(m)=|y_{it}-\hat y_{-k(i),t}(g_m(\bm x_i))|$，并按 Barber 等的 CV+ 构造区间\cite{barber2021}：
+\begin{equation}\label{eq:cvplus}
+\hat C_t(\bm x)=\Big[\hat q^{-}_{\alpha}\big\{\hat y_{-k(i),t}(g_m(\bm x))-R_{it}(m)\big\},\ \hat q^{+}_{\alpha}\big\{\hat y_{-k(i),t}(g_m(\bm x))+R_{it}(m)\big\}\Big].
+\end{equation}
+给定 $m$，先经 $g_m$ 变换、再用训练好的模型预测，仍是一个对训练样本对称的算法；只要一个批次缺哪些检测项不依赖于它自身的取值（假设五），经同一变换后的训练样本与新批次就可交换，CV+ 的结论对该模式条件成立：
+\begin{equation}\label{eq:guarantee}
+\PP\big(y_t\in\hat C_t(\bm x)\mid m\big)\ \ge\ 1-2\alpha-\sqrt{2/n}.
+\end{equation}
+这是最坏情形的下界，实际覆盖率通常接近名义水平 $1-\alpha$，下文以外层交叉验证的实测覆盖率检验。风格采用交叉保形预测集\cite{vovk2015cc}：以 $1-\hat p_{-k(i)}(s_i\mid g_m(\bm x_i))$ 为非符合度，输出保形 $p$ 值大于 $\alpha$ 的全部候选风格，信息不足时集合自然变大。缺陷概率经交叉 Venn--Abers 校准\cite{vovk2015va}：每一折以其留出样本为校准集，把新批次的得分分别以标签 0 和 1 并入做保序回归，得到一对概率 $(p_0,p_1)$，$K$ 折按几何平均合并为点概率，并以 $(p_0,p_1)$ 的合并值作为\kw{概率区间}。全流程见算法~\ref{alg:q2}。
+
+\begin{algo}{三模态融合预警（对一个缺失模式为 $m$ 的新批次）}\label{alg:q2}
+\textbf{训练（一次）：}在训练库上估计经验边际与收缩潜相关 $\bm R$（$\gamma$ 由内层折选定）；按风格分层分 5 折训练三组基学习器，以留出预测求融合权重；保存留出残差与留出得分。\\
+\textbf{步骤 1（补全）}\ \ 新批次的已测项转为正态分数，按式~\eqref{eq:complete} 补全未测项；计算信息保留率 $\iota(m)$ 与补测建议。\\
+\textbf{步骤 2（融合）}\ \ 5 组折内模型分别给出评分、风格概率与缺陷得分，按融合权重合成后取平均。\\
+\textbf{步骤 3（校准）}\ \ 把模式 $m$ 施加到训练库的留出样本上，重新计算残差与非符合度；按式~\eqref{eq:cvplus} 给出 90\% 区间，按交叉保形给出 90\% 风格预测集，按交叉 Venn--Abers 给出缺陷概率及其区间。\\
+\textbf{输出：}风格判定与预测集、40 维感官评分与区间、缺陷风险概率与概率区间、信息保留率与补测建议。
+\end{algo}
+
+\subsection{评估方案}
+评估模拟训练库完整、新批次残缺的使用情形。外层采用按风格分层的 5 折交叉验证并重复 3 次，每一折 200 款酒作训练库、50 款作新批次；外层测试酒不参与任何拟合、调参、融合权重与相关矩阵的估计。缺失只施加在测试酒上：对每款酒的每个检测项独立地以 30\%、50\%、70\% 的概率遮去，每档抽样 3 次；另设五种整块缺失，对应实验室只具备部分检测能力的情形。稳定性按题面的定义用退化率 $D(r)=\big(M(0)-M(r)\big)/M(0)$ 度量，其中 $M(r)$ 为缺失率 $r$ 下的指标。不同缺失处理方式之间的对照在一批共用的缺失掩码上进行，使各方法在同样的残缺输入上逐酒可比。
+
+\subsection{求解结果}
+\subsubsection{四档缺失下的稳定性}
+先给出题面要求的四档结果（表~\ref{tab:q2main}）。检测项齐全时，融合模型对 40 项感官属性的宏平均 $R^2$ 为 \v{q2.m00.r2}，风格准确率 \v{q2.m00.acc}（前三命中率 \v{q2.m00.top3}），任一缺陷的 AUC 为 \v{q2.m00.auc}。缺失率为 30\%、50\%、70\% 时，\kw{感官评分 $R^2$ 的退化率为 \v{q2.m30.d.r2}\%、\v{q2.m50.d.r2}\%、\v{q2.m70.d.r2}\%}，风格准确率的退化率为 \v{q2.m30.d.acc}\%、\v{q2.m50.d.acc}\%、\v{q2.m70.d.acc}\%，缺陷 AUC 的退化率为 \v{q2.m30.d.auc}\%、\v{q2.m50.d.auc}\%、\v{q2.m70.d.auc}\%。遮去七成的检测项之后，感官预测仍保留了无缺失时近九成的 $R^2$。
+
+\input{tables/tab_q2_main.tex}
+
+\textbf{稳定性从哪里来。}回答这个问题，需要把补全方法与学习器分开。做法是：模型训练好之后固定不变，缺失掩码也固定不变，只把测试酒缺失项的处理方式换成五种常用的填补，即直接在附件 1 原值上做中位数、K 近邻与迭代回归填补，以及在与本文相同的正态分数空间中做 K 近邻与迭代回归。这样，六种处理之间的任何差别都只能来自补全本身。这组对照共用一次掩码抽样，本文方法在其中的 $R^2$ 退化率为 \v{q2imp.m70.d0.d.r2}\%，与表~\ref{tab:q2main} 中三次抽样平均的 \v{q2.m70.d.r2}\% 略有出入。
+
+70\% 缺失时，本文方法的 $R^2$ 退化 \v{q2imp.m70.d0.d.r2}\%；中位数填补退化 \v{q2imp.m70.median.d.r2}\%，最好的对照（正态分数空间的 K 近邻）也退化 \v{q2imp.m70.knnz.d.r2}\%；即使把 K 近邻与迭代回归都放到正态分数空间，退化率仍是本文的 \v{q2imp.m70.ratio.lo}--\v{q2imp.m70.ratio.hi} 倍。风格准确率的差别同样明显（本文退化 \v{q2imp.m70.d0.d.acc}\%，各对照为 \v{q2imp.m70.dacc.lo}\%--\v{q2imp.m70.dacc.hi}\%）；三档缺失率下，本文的这两项退化率都是六种处理中最小的（图~\ref{fig:stability}a，数值见附录表~\ref{tab:q2abl}）。
+
+宏平均之下，逐属性的差别更大（图~\ref{fig:stability}b）。70\% 缺失时，本文方法只有 \v{ad.copula.f70}\% 的属性 $R^2$ 跌幅超过 0.1，逐属性跌幅的中位数为 \v{ad.copula.q50}；正态分数空间的 K 近邻与迭代回归分别有 \v{ad.knnz.f70}\% 与 \v{ad.iterz.f70}\% 的属性跌幅超过 0.1，中位数填补为 \v{ad.median.f70}\%。常规填补的退化并不是均匀地摊到各个属性上，而是让一批属性丧失大部分可预测性；相关结构补全则几乎保住了每一项属性。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{figs/fig_q2_stability.png}
+\caption{六种缺失处理方式的退化比较}\label{fig:stability}
+\end{figure}
+
+为什么相关结构补全能做到这一点？原因在于化合物之间高度冗余：随机遮去 70\% 的检测项后，被遮去的字段仍有约一半的方差可以由剩余项恢复（留出重构 $R^2$ 为 \v{q2.gam.rec70}）。带收缩的潜相关矩阵一次用上全部已测项来利用这种冗余；逐字段回归与基于距离的填补，在已测项只剩三成时做不到这一点。
+
+\subsubsection{逐属性的可预测性、融合与外部参照}\label{sec:q2attr}
+属性之间的可预测性差别很大：酸味、乳酸味、苦味与乙酸味的 $R^2$ 在 \v{q2.attr.top4min} 以上，最高达 \v{q2.attr.max}，它们各有浓度范围很宽的对应化合物；40 项中有 \v{q2.attr.n_r2_ge30} 项的 $R^2$ 不低于 0.30。
+
+一项属性能被预测到什么程度，首先取决于评审团自身的一致性。每款酒的感官得分是若干名品评员打分的平均（每款酒 3--31 条评分记录，中位数 8 条），平均值本身带有评分噪声。把每款酒的品评员随机分成两半（取评分记录不少于 4 条的 \v{rel.nbeer} 款酒），以两半均分的相关经 Spearman--Brown 公式\cite{spearman1910,brown1910}校正，就得到评审团均分的\kw{信度}。评分噪声与化学成分无关，所以信度就是任何只用化学数据的模型所能达到的 $R^2$ 上限。\v{rel.nrep} 次随机对半的平均表明，40 项属性的信度在 \v{rel.min}--\v{rel.max} 之间，平均为 \v{rel.mean}；没有一项属性的 $R^2$ 超过其信度（图~\ref{fig:attr}a），并且\kw{信度越高的属性，$R^2$ 也越高}（秩相关 \v{rel.rho}）。评审团评得一致的属性，模型也预测得准：乳酸味、酸味、苦味与乙酸味分别达到各自上限的 \v{rel.lactic.share}\%、\v{rel.acidity.share}\%、\v{rel.bitternes.share}\% 与 \v{rel.acetic.share}\%。木质酒花香、花香酯味与花香酯香的信度只有 \v{rel.A_hops_woody.rel}、\v{rel.F_esters_flower.rel} 与 \v{rel.A_esters_flower.rel}，品评员之间尚且难以一致，任何模型在这几项上都不会有高的 $R^2$。作为参照，原研究的多输出模型在其测试集上的平均 $R^2$ 为 0.21--0.22\cite{schreurs2024}。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{figs/fig_q2_attr.png}
+\caption{逐属性的可预测性与评审团信度上限}\label{fig:attr}
+\end{figure}
+
+融合的作用见图~\ref{fig:attr}b：\kw{融合在各缺失档都高于任一单路}，三条主要支路单独使用时分别为 \v{q2.m00.r2et}、\v{q2.m00.r2krr} 与 \v{q2.m00.r2card}，融合后为 \v{q2.m00.r2}。融合权重（图~\ref{fig:attr}c）显示，评分由随机树与评分卡图岭主导（平均权重 \v{q2.w.reg.et} 与 \v{q2.w.reg.card}）；“风格后验均值”单独可达 \v{q2.m00.r2style}，权重却为 \v{q2.w.reg.style}，说明化合物已经包含了风格所能提供的信息。缺陷风险则有 \v{q2.w.flt.rt}\% 的权重落在预测分布支路上，评分模型学到的知识被缺陷预警复用。
+
+\textbf{与表格基础模型的对照。}三路学习器是否已经把化合物中的信息用尽，需要足够强的外部参照。TabPFN\cite{hollmann2025} 与 TabICLv2\cite{qu2026} 是在大量合成表格上预训练的基础模型。把它们（公开权重，不调参）放到同一批外层折、同样的输入与同一批缺失掩码上，口径与表~\ref{tab:q2main} 相同：单独使用时 $R^2$ 为 \v{pt.tab} 与 \v{pt.icl.alone}，与三路融合的 \v{pt.fuse} 之差按对酒重抽样的 95\% 区间都包含零；TabICLv2 的风格准确率为 \v{fm.sty.icl.c00}，略高于本文的 \v{fm.sty.our.m0}。\kw{精度上本文与基础模型大体相当，差别出现在检测项缺失之后}（图~\ref{fig:q2fm}，数值见附录表~\ref{tab:q2fm}）。两种基础模型都自带缺失处理，把缺失项以空值直接交给它们，70\% 缺失时感官 $R^2$ 退化 \v{fm.pfn.dnat70}\% 与 \v{fm.icl.dnat70}\%，风格准确率退化 \v{fm.sty.icl.dnat70}\%。若在训练上下文中加入一份同样缺失的训练库副本（与本文的缺失增强对等），重度缺失得到缓解，70\% 时的退化为 \v{fm.pfn.daug70}\%、\v{fm.icl.daug70}\% 与 \v{fm.sty.icl.daug70}\%；轻度缺失时感官预测却更差，30\% 时退化 \v{fm.pfn.daug30}\% 与 \v{fm.icl.daug30}\%，高于直接输入的 \v{fm.pfn.dnat30}\% 与 \v{fm.icl.dnat30}\%。改为先经本文的 Copula 补全再输入，70\% 时的退化降到 \v{fm.pfn.dcmp70}\%、\v{fm.icl.dcmp70}\% 与 \v{fm.sty.icl.dcmp70}\%，本文的融合为 \v{fm.our.d70}\% 与 \v{fm.sty.our.d70}\%。\kw{相关结构补全因此是一个可以接到不同学习器上的稳健性来源}。把基础模型作为第四路并入，完整输入下 $R^2$ 提高 \v{pt.gain} 与 \v{pt.icl.gain}（95\% 区间的下限为 \v{pt.gain.lo} 与 \v{pt.icl.gain.lo}），70\% 缺失时只剩 \v{fm.four.gain70} 与 \v{fm.four.icl.gain70}：重度缺失下起作用的是补全与缺失增强，而不是更强的学习器。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{figs/fig_q2_fm.png}
+\caption{缺失率上升时表格基础模型的保留率}\label{fig:q2fm}
+\end{figure}
+
+\subsubsection{不确定度：覆盖率与预测集}
+区间是否可信，看的是实测覆盖率是否等于名义水平。四档缺失率下，40 项属性 90\% 区间的平均实测覆盖率为 \kw{\v{q2.m00.coverp}\%、\v{q2.m30.coverp}\%、\v{q2.m50.coverp}\%、\v{q2.m70.coverp}\%}，五种整块缺失下为 \v{q2.cover.blk.min}\%--\v{q2.cover.blk.max}\%，都紧贴名义的 90\%。覆盖率并不是靠加宽区间换来的：70\% 缺失时区间宽度只是无缺失时的 \v{q2.m70.wratio} 倍，因为补全之后预测误差本身只增加了 \v{q2.m70.d.rmse}\%。风格预测集的覆盖率在 \v{q2.setcov.min}\%--\v{q2.setcov.max}\% 之间，集合从平均 \v{q2.m00.setsize} 个风格扩大到 \v{q2.m70.setsize} 个：信息减少时，模型给出更大的候选集合，而不是同样自信的单一判定。
+
+平均覆盖率达标，并不能保证每一类批次都达标，为此做了两种分层检验（图~\ref{fig:coverage}）。第一种按批次保留的信息量分层（图~\ref{fig:coverage}b）：区间覆盖率在各层都在 \v{cv.str.iv.lo}\%--\v{cv.str.iv.hi}\% 之间，预测集在 \v{cv.str.set.lo}\%--\v{cv.str.set.hi}\% 之间；信息量最低的一层全部来自“只测常规 23 项”的批次（平均信息保留率 \v{cv.r23.info}），覆盖率同样没有下降。可见覆盖不是靠信息充足的批次把平均值撑起来的。第二种逐属性检验（图~\ref{fig:coverage}a）：70\% 缺失时每项属性有 \v{cv.nattr} 个留出批次，名义 90\% 的二项 95\% 容许带为 \v{cv.band.lo}\%--\v{cv.band.hi}\%，本文方案的 40 项属性全部落在带内，最低为 \v{cv.own.min}\%。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{figs/fig_q2_coverage.png}
+\caption{区间与预测集覆盖率的分层检验}\label{fig:coverage}
+\end{figure}
+
+按缺失模式重新校准起了什么作用？常规做法是沿用无缺失时的留出残差来确定区间宽度，它默认补全之后的预测误差与无缺失时相同。对本文的补全，这一默认大体成立：沿用常规校准时最低覆盖率为 \v{cv.unm.min}\%，重新校准后为 \v{cv.own.min}\%。但常规校准的覆盖率取决于补全的质量。换成常规填补，正态分数空间的 K 近邻有 \v{cv.knnz.nb} 项属性跌出容许带（最低 \v{cv.knnz.min}\%），中位数填补有 \v{cv.med.nb} 项（最低 \v{cv.med.min}\%）。中位数填补下跌得最深的是苦味、酒花味与麦芽味，恰是可预测性较高的属性（无缺失时 $R^2$ 不低于 \v{cv.med.worst.r2min}），因为填补偏差平移了点预测，沿用的区间宽度却没有随之放宽，区间就整体偏离了真值。按缺失模式重新校准时，校准残差是在同一缺失模式下算出的，区间宽度随补全误差自动调整，覆盖率也就不再依赖这一默认。
+
+\subsubsection{风格判定：错判沿化学谱系发生}\label{sec:q2style}
+风格准确率无缺失时为 \v{sty.acc0}\%，缺失 70\% 时为 \v{sty.acc70}\%。在 \v{sty.nstyle} 类的分类问题里，准确率本身说明不了错判的去向：把 Tripel 判成 Blond 与把它判成 Stout，对使用者的意义完全不同。为此先给风格建立一棵\kw{化学谱系}：以各风格在附件 1 上的化学质心为叶，按质心之间的相关距离做平均联结聚类，并取最优叶序，使相邻的叶在化学上尽量接近（图~\ref{fig:style}a）。这棵树在第一级分出三个分支：分支 I 是 Blond、Tripel、Dubbel、Strong ale 等 \v{sty.clade.n1} 个艾尔风格；分支 II 是 Pils/Lager、Wheat、Saison、Hoppy 等较清爽或酒花突出的风格，低/无醇啤酒也在其中；分支 III 恰好是问题一中按乳酸断层排除的六个酸啤风格。谱系完全由化合物得出，却与酿造上的分类一致。
+
+错判集中在谱系上相邻的风格之间（图~\ref{fig:style}a）：Tripel 与 Blond 在树上只隔一个风格，二者互相错判最多；其次是 Dubbel 误判为相邻的 Brown、Amber 误判为相邻的 Blond；低/无醇啤酒最常被判成的也是与它相邻的 Pils/Lager，这与题面把 Pils/Lager 列为其全醇参照是一致的。跨越分支的错判则很少，\kw{\v{sty.clade.in}\% 的错判没有离开真实风格所在的分支}，而随机错判时这一比例只有 \v{sty.clade.rand}\%。换一个不依赖树形的口径，结论相同（图~\ref{fig:style}b）：按质心距离排序，\v{sty.near1}\% 的错判落在离真实风格最近的那个风格上，\v{sty.near2}\% 落在最近的两个之内，\v{sty.near3}\% 落在最近的三个之内；错判若是随机的，这三个比例只有 \v{sty.rand1}\%、\v{sty.rand2}\% 与 \v{sty.rand3}\%。也就是说，模型判错的时候，多半是把酒判成了化学上的近邻。这解释了前三命中率（\v{q2.m00.top3}）为何远高于首选准确率，也说明了交叉保形预测集的价值：首选判定出错时，真实风格通常仍在集合之中，集合中的其他候选也多属同一分支。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{figs/fig_q2_style.png}
+\caption{风格的化学谱系与错判的去向}\label{fig:style}
+\end{figure}
+
+\subsubsection{缺陷预警：风险分层与可达上限}\label{sec:q2fault}
+任一缺陷超阈的留出 AUC 为 \v{q2.m00.auc}，按单项看 4VG 为 \v{q2.m00.auc4vg}，双乙酰 \v{q2.m00.aucdiac}，DMS \v{q2.m00.aucdms}；只用附件 4 定义事件时结论不变（AUC 为 \v{q2.m00.aucstd}）。这个 AUC 应当与什么相比？缺陷事件本身由评审团判定，判定带有噪声，模型不可能比评审团自己更一致。把每款酒的品评员随机分成两半，用一半品评员的缺陷均分去预测另一半判定的事件，300 次随机对半的平均 AUC 为 \kw{\v{q2.ceil.auc}}，两半的判定一致率为 \v{q2.ceil.agree}\%。也就是说，即使请另一半评审团重新品评同一款酒，判别力也只有 \v{q2.ceil.auc}；只看化合物的融合模型达到 \v{q2.m00.auc}，已经接近这一上限（图~\ref{fig:fault}c）。融合的价值还体现在与单一标志化合物的对比上：仅凭 DMS 浓度判别 DMS 缺陷事件，AUC 为 \v{q2.single.dms}，双乙酰浓度为 \v{q2.single.diacetyl}，融合模型则分别达到 \v{q2.m00.aucdms} 与 \v{q2.m00.aucdiac}；4VG 的标志化合物本身判别力较强（\v{q2.single.X4vg}），融合模型与之相近。
+
+对预警而言，概率是否校准比 AUC 更要紧。按预测风险把批次五等分，实际发生率随预测概率逐组上升，最高一组为 \v{q2.rel.hip}\%，最低一组为 \v{q2.rel.lop}\%，相差三倍以上（图~\ref{fig:fault}a）。以总体发生率 \v{q2.alarm.0.thr} 为报警阈值时，\v{q2.alarm.0.flagged}\% 的批次被标记，其中包含 \v{q2.alarm.0.recall}\% 的缺陷批次。
+
+按模型送检是否划算，可由决策曲线\cite{vickers2006}直接回答（图~\ref{fig:fault}b）。将概率超过阈值 $t$ 的批次送检，其净收益为 $\mathrm{NB}(t)=\mathrm{TP}/n-(\mathrm{FP}/n)\cdot t/(1-t)$，与全部送检、都不送检两种默认策略比较；阈值 $t$ 的含义是，查出一批真缺陷值得多送检 $(1-t)/t$ 批。无缺失时，模型在 $t\in[\v{dcv.0.lo},\v{dcv.0.hi}]$ 上比两种默认策略都高出至少 0.005，最大优势出现在 $t=\v{dcv.0.t}$，相当于每 100 批净多查出 \kw{\v{dcv.0.gain} 批真缺陷}；缺失 70\% 时占优区间为 $[\v{dcv.70.lo},\v{dcv.70.hi}]$，最大优势为每 100 批 \v{dcv.70.gain} 批。在这一取舍范围内，按模型分诊优于不加区分的两种策略。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{figs/fig_q2_fault.png}
+\caption{缺陷风险概率的校准、决策价值与判别力}\label{fig:fault}
+\end{figure}
+
+\subsubsection{检测方案：哪些检测项真正承载感官信息}\label{sec:q2block}
+整块缺失比随机缺失更贴近实验室的实际，因为一个实验室通常是整类指标做或不做（图~\ref{fig:blocks}）。只测附件 8 定标表中的 70 项（缺失 \v{q2.cal70.miss}\%）时，$R^2$ 为 \v{q2.cal70.r2}，不但没有下降，还略高于全部测得时的 \v{q2.m00.r2}：其余 161 个半定量字段对感官预测没有净贡献，以相关结构将其补为条件均值，相当于滤去了一部分测量噪声。完全不测酒花来源物（77 项）、酵母代谢物（78 项）或酒花与香料（100 项），$R^2$ 的退化都不超过 \v{q2.blk3.d.r2.max}\%。即使只测 23 项常规理化指标（缺失 \v{q2.rout23.miss}\%），$R^2$ 仍保住无缺失时的 \v{q2.rout23.keep}\%；风格与缺陷的判别则更依赖常规指标之外的挥发物（准确率 \v{q2.rout23.acc}，AUC \v{q2.rout23.auc}）。对实验室而言，这组结果可以直接用来安排检测预算：\kw{若目的是预测感官评分，把检测预算集中在定标表的 70 项上即可}；若还要判定风格与缺陷，则应保留挥发物的检测。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{figs/fig_q2_blocks.png}
+\caption{六种检测方案及其保留的性能}\label{fig:blocks}
+\end{figure}
+
+\subsubsection{新批次预警单}\label{sec:q2sheet}
+部署时模型在全部 250 款酒上训练，相关结构取附件 2 原表，随支撑材料提供的 \texttt{predict\_batch.py} 读入一张化合物表（没测的项留空）即可输出预警单；模型训练一次约 \v{q2.time.train} 秒（单线程），其后每个批次约 \v{q2.time.batch} 秒。下面以一个样本外批次为例（图~\ref{fig:demo}，该酒不在训练库中）：它没有检测酒花来源的 \v{dm.nmiss} 项化合物（缺失 \v{dm.missp}\%），信息保留率为 \v{dm.info}\%。预警单给出四项内容。其一，风格判定为 \v{dm.style}（概率 \v{dm.top1p}），与真实风格一致；90\% 预测集含 \v{dm.setn} 种风格，它们同属谱系的分支 I。其二，感官评分按评分卡的层级列出全部 40 项的预测值与 90\% 区间，评审团的实测得分有 \v{dm.nin40} 项落在区间之内。其三，缺陷概率为 \v{dm.pfault}\%，低于总体发生率，评审团实测也未出现缺陷。其四，标出已测与未测的检测项，并给出优先补测的三项：第一项是苦味值，其余两项是酒花来源的萜类物质，正是这一批次缺掉的那一类检测。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{figs/fig_q2_demo.png}
+\caption{批次预警单示例}\label{fig:demo}
+\end{figure}

@@ -1,0 +1,172 @@
+\headline{Storage dispatch when feedback arrives late}
+{\large Forecasting frequency risk and allocating limited regulation effort\par}
+\medskip
+Operations Research Society of China \hfill Graduate open problem\\
+2025 data-driven competition \hfill English research edition
+
+\heading{Part I \quad From a measurement to a control decision}
+How much should a storage asset change a planned injection when a fresh frequency reading arrives? A sustained deviation can reward an early plan. A reversal can make that plan counterproductive before a new command reaches the grid. The competition study starts with observed disturbances. Part II moves the decision to a continuous clock and explicitly accounts for commands still in transit.
+
+\heading{1 \quad A minute as the unit of observation}
+For each source, site and minute, the processing code retains the mean, minimum, maximum, standard deviation and number of valid readings. Let $x_t$ be the mean deviation from the source's nominal frequency in millihertz. Use
+\[
+ r_t=\frac{x_t-x_{t-1}}{60},\qquad
+ v_t=\operatorname{sd}(x_{t-59},\ldots,x_t),\qquad
+ g_t=f_{t,\max}-f_{t,\min}
+\]
+with the range in millihertz. The difference $r_t$ measures movement between minute means. It cannot resolve the instantaneous rate of change just after a disturbance. A wide within-minute range can accompany a small difference in means.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Competition data stage & Count\\
+\midrule
+Sources in the coverage table & 27\\
+Aggregated source-site minutes & 19,836,266\\
+Minutes retained for the risk analysis & 19,804,283\\
+Events after merging nearby threshold crossings & 141,028\\
+Selected scenarios / recoverable windows & 600 / 593\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heading{Which units apply?}
+Part I reports the historical tables as submitted. A French input is stored upstream as $(f-50)/0.2$. The historical importer treated this quantity as hertz. The continuous experiment in Part II uses $200$ times the supplied value in millihertz and retains the provider's imputations. The two parts also sample time differently, so their impact percentages answer separate questions.
+
+\newpage
+\headline{Capturing persistent and short-lived disturbances}
+\heading{2 \quad Constructing the risk index}
+Estimate source-specific reference quantiles on the first 70\% of each record. For a nonnegative variable $z$, define $c_s(z)=\min(3,z/q_{s,z}(.99))$ using that variable's own scale. The index combines amplitude, movement, dispersion, range and duration,
+\[
+ I_t=\frac{c_s(|x_t|)+c_s(|r_t|)+c_s(v_t)+c_s(g_t)+d_t}{5},
+ \qquad
+ d_t=\frac{1}{60}\sum_{j=0}^{59}{\bf1}\{|x_{t-j}|>q_{s,|x|}(.99)\}.
+\]
+The expression for $d_t$ assumes a full hour of history. The implementation uses available minutes at the beginning of a record. Duration makes consecutive deviations count even when the current amplitude is modest. Trading boundaries are separate covariates. Including them directly in the index would partly predetermine any association between boundary proximity and high risk.
+
+\heading{3 \quad Turning crossings into events}
+Mark minutes when the index, absolute deviation or absolute change exceeds its own 99.5th percentile. Merge candidate minutes at most two minutes apart. Record the start, end, peak, accumulated risk, direction and distance to quarter-hour, half-hour and hourly boundaries. A single event may carry several descriptors. The primary categories used for the competition summary are mutually exclusive.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Primary category & Events & Share (\%)\\
+\midrule
+Near a trading or dispatch boundary & 65,871 & 46.71\\
+Large change between minutes & 44,027 & 31.22\\
+Large absolute deviation & 20,530 & 14.56\\
+Wide range within a minute & 7,839 & 5.56\\
+High rolling volatility & 2,584 & 1.83\\
+Possible measurement issue & 176 & 0.12\\
+Persistent deviation & 1 & $<0.01$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Boundary proximity is common. To evaluate how informative it is, compare its prevalence among events with the underlying exposure to boundary minutes. In the 2020--2022 German Netztransparenz record, for example, the probability of a large deviation near a quarter-hour boundary is 1.62 times the probability away from one. The ratio describes an association in a series with repeated daily patterns.
+
+\newpage
+\headline{Forecasts for different decisions}
+\heading{4 \quad Staying alert and starting early}
+At time $t$ a risk-window label equals one if the index exceeds its reference 99.5th percentile in the next $H$ minutes. The onset task asks a different question. For a minute outside an active event with $I_t$ below its 99th percentile, does a new event begin in that interval? A new event may arise from an unusually large deviation or change even if the index alone remains below threshold.
+
+The forecasting code uses an initial 60\% training segment, the next 10\% for calibration and the final 30\% for assessment. Predictors combine lagged observations, rolling summaries, time of day, boundary proximity and source information. Isotonic regression maps gradient-boosted tree scores to estimated probabilities.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Risk window} & \multicolumn{3}{c}{New event}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+$H$ (min) & Rate & AP & Brier & Rate & AP & Brier\\
+\midrule
+5  & .029 & .483 & .021 & .042 & .413 & .031\\
+15 & .075 & .499 & .050 & .116 & .488 & .077\\
+30 & .135 & .529 & .084 & .210 & .560 & .124\\
+60 & .234 & .582 & .131 & .358 & .654 & .174\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Each rate is the positive share of its own assessment set. AP is average precision, stored as \texttt{pr\_auc} in the source tables. The Brier score is mean squared probability error.}
+
+\heading{5 \quad Choosing a warning signal}
+At 60 minutes the daily profile achieves average precision 0.479 for the risk window, and a boundary-based score reaches 0.453. Uncalibrated boosting achieves 0.587. Calibration reduces average precision slightly to 0.582 but moves the Brier score from 0.328 to 0.131. The latter matters if the controller uses reported probabilities to trade an early intervention against the cost of an unnecessary one.
+
+Longer horizons contain more events by construction. For onset, average precision rises from 0.413 to 0.654 across the four horizons, while the positive rate rises from 0.042 to 0.358. A larger raw average precision therefore does not by itself justify waiting for an hourly signal.
+
+\newpage
+\headline{How a storage command changes the trajectory}
+\heading{6 \quad Simulating incremental response}
+Write $x^j$ for the observed disturbance in a historical window $j$. The assumed response to a signed storage command $u_k$ with delay $d$ is superimposed on that path. If $a$ controls persistence and $b$ is the response gain, then
+\[
+ y^j_h=x^j_h+(Gu)_h,\qquad
+ G_{hk}=b\,a^{h-1-d-k}{\bf1}\{k\le h-1-d\},
+\]
+where the entry is zero outside the indicated triangle. This representation isolates a hypothetical increment. Frequency observations alone cannot identify the response of a particular storage device or the actions that other operators would take in reply.
+
+For each recoverable event the archival experiment selects 30 comparison windows, excluding that event itself. Similarity rewards the same source, event type, dominant sign and boundary status. It penalises differences in severity and time of day. Matching on an event's realised sign and severity makes this a retrospective planning exercise.
+
+\heading{7 \quad The objective actually solved}
+Let $D$ take differences per second. Define $X_j=\|y^j\|^2/\theta_x^2$ and $R_j=\|Dy^j\|^2/\theta_r^2$ using the source's 99.5th percentile scales. If $T$ is the fifth of comparison paths with the largest uncontrolled peaks, the quadratic problem minimises
+\[
+ \sum_j w_j(0.75 X_j+0.25 R_j)
+   +\frac{0.60}{|T|}\sum_{j\in T}(X_j+0.25 R_j)+P(u).
+\]
+The weights sum to one. The extra term emphasises a fixed set of adverse paths. Because membership is decided before optimisation, it differs from selecting a new tail of realised losses for each candidate command. The penalty $P$ discourages large injections, sharp ramps, sustained energy drift and terminal imbalance.
+
+\heading{8 \quad Power, energy and recovery}
+At the reference scale the command limit is one unit, the ramp limit 0.35 per minute and the store holds 30 normalised energy units. Its operating interval is 15--85\% of capacity with a 50\% target. The simulation accounts for charging and discharging efficiencies of 0.94. The reference delay is one minute and the assumed gain is 14 millihertz per unit input per step. Part II retains these units when allocating effort across hours.
+
+\newpage
+\headline{The value of an alarm depends on what follows silence}
+\heading{9 \quad Event-window comparisons}
+A violation minute has $|y_t|$ above the source's 99.5th percentile of absolute deviations. For an event window with $V_i^0>0$ baseline violations, its relative reduction is $1-V_i/V_i^0$. Five hundred windows support that ratio. The totals below count violations in all 593 windows, including crossings newly introduced by control.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Controller & Minutes & Mean reduction & Effort per window\\
+\midrule
+No intervention & 2,057 & 0.00\% & 0.00\\
+Deadband droop & 1,575 & 16.02\% & 6.53\\
+Proportional--integral & 1,604 & 15.13\% & 10.81\\
+Leaky integral & 1,586 & 15.63\% & 11.48\\
+Forecast-triggered droop & 1,442 & 18.26\% & 8.87\\
+Scenario controller & 1,350 & 33.79\% & 19.08\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Effort is the sum of absolute normalised commands over minutes. The reduction column averages event ratios and therefore differs from the reduction in the sum of minutes.}
+
+\heading{10 \quad Two possible operating rules}
+The archived controller takes the earliest matching warning in the hour ending at the event onset. When the record contains no matching warning, it begins at the known onset. An alternative acts only on a matching warning. The distinction affects 426 windows. Missing matches can reflect differences in the time coverage of the files as well as the warning rule.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Warning match & Windows & Baseline & Start at onset if silent & Wait if silent\\
+\midrule
+Yes & 167 & 619 & 357 & 357\\
+No  & 426 & 1,438 & 993 & 1,438\\
+\midrule
+Total & 593 & 2,057 & 1,350 & 1,795\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Of the 707 minutes removed in the archival comparison, 262 come from windows with a matched warning. Requiring a warning leaves a mean relative reduction of 12.83\% across the same 500 windows with positive denominators. In both versions, windows and comparison paths are selected with knowledge of the event. This motivates a controller that must act on every minute of a continuous record.
+
+\newpage
+\headline{How much capacity should the controller use?}
+\heading{11 \quad Comparing four sizes on the same 36 disturbances}
+Scale the power, ramp and energy limits together. At one quarter of the reference size, the mean event-level reduction in violation time is 15.55\%. Doubling to one half raises it to 29.32\%. Doubling again to the reference scale adds only 0.46 percentage points and increases mean effort from 10.69 to 16.08. At twice the reference scale, violation time increases slightly.
+
+\includegraphics[width=\linewidth]{../../figures/extension/capacity.pdf}
+{\small\textbf{Figure 1.} Panel a varies normalised capacity on a logarithmic horizontal axis. Panel b varies response gain and delay at reference capacity. Gains are expressed in millihertz per normalised command per step. Each curve concerns the sensitivity sample, which is smaller than the 593-window controller comparison.}
+
+\heading{12 \quad Capacity depends on the target}
+For a target of 20\% less violation time, the smallest qualifying multiplier in the tested menu is 0.5. For a target of 5\% less integrated risk, it is 1. No size reaches 30\% less violation time. The controller minimises a penalised quadratic objective on comparison scenarios. A larger feasible set can reduce that objective while increasing threshold crossings on the evaluated disturbances.
+
+The planning study also considers a stress multiplier $1/\gamma$. If the original target permits 80\% of baseline violation time, holding that absolute allowance under the scaled baseline requires a relative reduction of $1-0.8\gamma$. At $\gamma=0.8$ this equals 36\%, above the best stressed estimate of 25.76\% on the tested grid. This is a scenario calculation in normalised units.
+
+\heading{13 \quad The next allocation problem}
+A storage operator with a fixed annual effort budget can also change when commands are used. The next study schedules from previous observations, charges all interventions against a running allowance and counts deviations during quiet hours as well as selected disturbances.

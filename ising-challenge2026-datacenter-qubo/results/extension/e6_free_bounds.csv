@@ -1,0 +1,3 @@
+case,model,variables,integers,constraints,nodes,objective,dual,relative_gap
+free,continuous,245,21,283,3,80.8292836780789,80.8292836780789,0.0
+free,reachable,245,21,402,3,80.84258825268776,80.84258825268776,0.0

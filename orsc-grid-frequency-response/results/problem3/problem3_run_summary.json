@@ -1,0 +1,23 @@
+{
+  "horizon_min": 60,
+  "scenario_count_per_mpc": 30,
+  "evaluated_events": 593,
+  "controllers": [
+    "Deadband droop",
+    "Forecast-triggered Scenario MPC",
+    "Forecast-triggered droop",
+    "Leaky integral",
+    "No control",
+    "PI"
+  ],
+  "outputs": {
+    "tables": "results\\problem3\\tables",
+    "trajectories": "results\\problem3\\trajectories",
+    "figures": "results\\problem3\\figures"
+  },
+  "model_boundary": [
+    "Minute-scale counterfactual simulation, not second-scale closed-loop grid control.",
+    "Storage/IBR response gain is a normalized sensitivity parameter, not identified uniquely from passive frequency data.",
+    "Problem 2 direct trigger matches are reported separately because its prediction files are test-window outputs."
+  ]
+}

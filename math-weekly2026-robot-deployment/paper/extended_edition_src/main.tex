@@ -1,0 +1,192 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,graphicx}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amssymb}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.07}
+\newcommand{\heading}[1]{\par\medskip{\bfseries\large #1}\par}
+\newcommand{\headline}[1]{{\raggedright\bfseries\Large #1\par}\medskip}
+\newcommand{\figcap}[1]{{\small\textbf{Figure E1.} #1\par}}
+\newcommand{\tabcap}[1]{{\small\textbf{Table E1.} #1\par}}
+\begin{document}
+\input{competition.tex}
+\clearpage
+\setcounter{page}{1}
+\renewcommand{\thepage}{E-\arabic{page}}
+\headline{Part II. Supplier outages after robot procurement}
+The competition paper allows the buyer to reoptimise before ordering. Once the order has been paid for, a supplier failure can leave entire sites without service. Giving up CNY 0.430 million of normal net present value (NPV) raises the worst one-supplier outcome by CNY 22.759 million in the stress model below. The new deployment buys the same number of robots.
+
+\heading{E1 \quad A decision before the failure is known}
+Keep the paper's site configurations, task capacities, fit scores, discounting and costs. Each configuration specifies the robots to install at one site. We use all 2,488 configurations across 36 sites. Pruning on normal cost and service could discard a useful backup.
+
+An outage starts at deployment and lasts the full horizon. All planned costs remain payable. Affected units deliver no tasks. Surviving units at the same site take tasks in descending order of fit up to their capacities. There is no inter-site sharing, recourse purchase or insurance payout. This deliberately severe scenario measures exposure. We have no data on outage frequency.
+
+Let $v_{ik}(S)$ be the discounted value of the labour displaced by configuration $k$ at site $i$ after losing the suppliers in $S$, less its original lifecycle cost. For binary choices $x_{ik}$ define $V_S(x)=\sum_{ik}v_{ik}(S)x_{ik}$. The set $X$ imposes one configuration per site, three spending limits and the paper's attainable sector coverage floors in normal operation. With $V^*=\max_{x\in X}V_\emptyset(x)$, solve
+\[
+ \max_{x\in X,\,z} z \quad\text{subject to}\quad
+ V_\emptyset(x)\ge (1-\epsilon)V^*,\qquad
+ z\le V_S(x)\ \text{for every } S\in\mathcal S_d . \tag{E1}
+\]
+Here $\mathcal S_d$ lists every subset of $d$ of the twelve suppliers. Four suppliers have no service exposure among admissible options. Their inclusion leaves the minima unchanged. Losing a second supplier cannot restore service, so protecting against all 66 pairs also covers every single failure.
+
+\heading{E2 \quad Why two losses need a separate calculation}
+Adding two single losses can understate the damage when two machines act as substitutes. If either machine can serve the whole site, either single outage can appear harmless. Losing both removes all service. For each pair $a,b$ we therefore compute the interaction
+\[
+  v_{ik}(\{a,b\})-v_{ik}(\{a\})-v_{ik}(\{b\})+v_{ik}(\emptyset).
+\]
+The public decision table stores single-outage values and the nonzero interactions. A separate check rebuilds the selected fleets and simulates every outage with the paper's allocation routine. This checks the coefficient construction as well as the solver output.
+
+\newpage
+\headline{Financial exposure to single and paired outages}
+\begin{center}
+\includegraphics[width=\linewidth]{../../figures/extension/outages.pdf}
+\end{center}
+\figcap{Each marker is the minimum over all outages of the indicated size. Lines connect discrete decisions within each design. The pair design was evaluated at three positive caps. The vertical scales differ.}
+
+\heading{E3 \quad Comparing like budgets}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Design & Loss cap & Robots & Normal & Worst single & Worst pair\\
+\midrule
+Normal optimum & 0 & 37 & 86.02 & 40.13 & 14.56\\
+Single & 0.5\% & 37 & 85.59 & 62.89 & 39.54\\
+Pair & 0.5\% & 37 & 85.59 & 62.67 & 39.85\\
+Single & 1\% & 38 & 85.20 & 63.87 & 37.62\\
+Pair & 1\% & 38 & 85.21 & 63.07 & 41.13\\
+Single & 2\% & 39 & 84.31 & 64.51 & 38.94\\
+Pair & 2\% & 39 & 84.31 & 63.16 & 42.23\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tabcap{Lifecycle NPV in million CNY. Each column has its own adversarial failure set. Loss caps are upper bounds. Selected solutions need not use the whole allowance.}
+
+At 0.5\%, changing nine site configurations protects much of the single-failure exposure. At 1\% the single-failure optimum improves, yet its worst pair outcome falls from 39.54 to 37.62 million. Targeting pairs at the same cap recovers 3.51 million in the worst pair and costs 0.79 million in the worst single. These cross-scenario values describe the solutions returned by HiGHS. Tied optima could have different values.
+
+\heading{E4 \quad What the guarantee leaves open}
+The floors apply in normal operation only. Even with the 0.5\% single-failure design, the lowest task coverage across pairs is 51.8\%. A buyer with mandatory post-failure service would need explicit emergency constraints or a recourse fleet.
+
+{\small\textbf{Reproduction.} Run \texttt{extension/outage.py}. With the corrected workbook, \texttt{make\_options.py} rebuilds the inputs and \texttt{check\_plans.py} checks 936 plan--outage combinations. See \texttt{results/extension/}.}
+\newpage
+\headline{A bound on service after an outage}
+\heading{E5 \quad A service objective with an independent certificate}
+The NPV criterion lets high-value sites compensate for lost service elsewhere. To remove that trade-off, let $C_g(x,S)$ be the fraction of demand served in sector $g$ after the loss of supplier set $S$. Let $b_g$ be the nominal sector floor, reduced to the attainable ceiling where the original problem requires it. We ask what fraction of every target can be retained simultaneously.
+\[
+ \tau_d^*=\max_{x\in X}\min_{S\in\mathcal S_d,\,g}
+             \frac{C_g(x,S)}{b_g} . \tag{E2}
+\]
+The buyer still has to satisfy all original floors before failure. We drop the normal NPV cap in (E1) and maximise normal NPV as a secondary objective at the best service guarantee.
+
+\textbf{Upper bound.} The science education sector consists of two sites with 21 configurations each. For each of their 441 joint configurations, compute the worst coverage over the $d$-supplier losses and divide by the sector target 0.85. Take the largest of these 441 minima. Any citywide plan induces one of the 441 pairs. Its worst sector cannot do better than this sector. Ignoring the rest of the city and all budget constraints therefore gives an upper bound on (E2).
+
+\textbf{Attainment.} Require every sector in every outage to reach that bound times its own target. Maximise normal NPV subject to these linear constraints on site choices. For both values of $d$ the resulting integer programme is feasible. Rescoring the selected plans from the workbook reproduces all 546 sector--outage fractions. Feasibility and the independent upper bound establish the service optimum for the stated model.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Losses & Target retained & Education coverage & Robots & Normal NPV (million CNY)\\
+\midrule
+One & 86.84\% & 73.81\% & 46 & 77.64\\
+Two & 47.86\% & 40.68\% & 42 & 79.65\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table E2.} Worst coverage of the binding sector equals 85\% times the retained fraction. The pair design protects a lower fraction of each target. Its larger normal NPV therefore does not imply that a second failure improves service.\par}
+
+\heading{E6 \quad Information available when purchasing}
+A planner who could choose the fleet after seeing the failed supplier and ignore costs could meet every floor for every single outage. Under the loss of M08 and M09, even that relaxation would serve at most 76.32\% of emergency demand against an 85\% target. This is a different obstruction from the two-site bound. It follows directly by filling every site slot with its highest-capacity surviving eligible model.
+
+{\small\textbf{Reproduction.} \texttt{extension/protect\_service.py} computes the bound and the citywide plans. \texttt{service\_limits.py} computes the separate perfect-information relaxation using the workbook. The proof is conditional on the eligibility interpretation, fixed sites and the absence of transfers.}
+\newpage
+\headline{The price of protecting the weakest sector}
+\heading{E7 \quad Holding normal value to the same standard}
+A fixed normal NPV allowance lets us compare buyers with different priorities. The first buyer maximises the worst NPV as in (E1). The second solves (E2) under the same normal NPV floor $(1-\epsilon)V^*$, obtaining $\tau_d(\epsilon)$. Among deployments that attain it, this buyer then solves (E1) with the additional constraints
+\[
+ C_g(x,S)\ \ge\ b_g\,\tau_d(\epsilon)
+ \qquad (g=1,\ldots,7,\ S\in\mathcal S_d). \tag{E3}
+\]
+Both decisions are made before the outage. The two minima in the figure can arise from different supplier losses. A retained fraction of 60\% for an 85\% target means 51\% of sector tasks are covered.
+
+\begin{center}
+\includegraphics[width=\linewidth]{../../figures/extension/joint.pdf}
+\end{center}
+{\small\textbf{Figure E2.} Each row gives the number of suppliers lost and the allowance for loss of normal NPV. The markers in each row represent two feasible integer solutions. The line measures their difference. Intermediate deployments need not be feasible.\par}
+
+\heading{E8 \quad A high aggregate value can coexist with zero local service}
+With one loss and a 0.5\% allowance, both buyers choose 37 robots. Giving priority to service raises the minimum share of target from 27.83\% to 58.82\%. Worst NPV falls from CNY 62.89 million to 58.08 million. The implied price of insisting on the strongest service guarantee is CNY 4.81 million under a worst-case valuation.
+
+At the same allowance with two losses, the value-first plan can lose all elder-care service when M01 and M08 fail. Its worst NPV is still CNY 39.85 million. Putting service first secures 24.77\% of each target with worst NPV of CNY 17.32 million. At a 1\% allowance the latter rises to 38.76 million, then falls to 32.67 million at 2\%. At each step the secondary problem faces a stronger service floor. Its feasible sets need not be nested.
+
+{\small\textbf{Reproduction.} Run \texttt{extension/joint.py} after \texttt{outage.py}. The workbook check re-evaluates 468 plan--outage combinations. Public coefficients permit the same comparison without a workbook. Ties in the value-first solve could change the service delivered by a selected plan.}
+\newpage
+\headline{How much should each service promise cost?}
+\heading{E9 \quad Pricing seven requirements separately}
+A buyer may know the service that must survive a disruption before choosing how much normal value to sacrifice. Let $r_g$ be the requested fraction of sector $g$'s target. Within each sector solve
+\[
+ V_g(r_g)=\max_{x_g\in X_g} V_g^0(x_g)
+ \quad\text{subject to}\quad
+ C_g(x_g,S)\ge b_g r_g \quad(S\in\mathcal S_d). \tag{E4}
+\]
+Here $X_g$ includes the site choices and the normal service floor. Set the three shared spending limits aside for now. The price of the promise is the reduction in normal NPV. It does not include an assumed probability of failure.
+
+\begin{center}
+\includegraphics[width=\linewidth]{../../figures/extension/pricing.pdf}
+\end{center}
+{\small\textbf{Figure E3.} Panel A uses integer percentages of the original service targets, ending at 86\% and 47\%. Panel B splits the cost of each ten-point increase by sector. Units are millions of CNY.\par}
+
+\heading{E10 \quad Why a lookup solves a citywide optimisation}
+Suppose a local optimiser at $r$ attains $r'\ge r$. It stays feasible for every requirement in $[r,r']$. No higher value is possible there, since increasing a requirement can only shrink the feasible set. We store one row for this interval and resume at the first uncovered integer percentage. This yields 83 rows for one failure and 127 for two.
+
+For budget $j$ with limit $B_j$, let $c_{gj}(x_g)$ denote its use. Over the stored optimisers $\mathcal M_g$, compute $U_j=\sum_g\max_{x_g\in\mathcal M_g}c_{gj}(x_g)/B_j$. The three bounds are $(.4101,.3124,.4172)$ for singles and $(.5304,.3995,.5274)$ for pairs, rounded upward to four decimals. Every combination therefore fits. The sum of local optima upper-bounds the coupled optimum and their concatenation attains it. This argument uses fixed sites and the absence of inter-sector transfers.
+
+\newpage
+\headline{One purchase for four competing guarantees}
+\heading{E11 \quad The source of the steep price increase}
+With any two suppliers unavailable, raising the common target from 10 to 20\% costs an additional CNY 17,181. Elder care accounts for all of it. Raising it from 20 to 30\% costs CNY 1.117 million. Public reception accounts for 67.3\%. Moving from 30 to 40\% costs CNY 4.546 million, with 67.0\% attributable to emergency response.
+
+For each increase we also solved all $2^7$ subsets of upgraded sectors with the original budgets. The marginal costs agree across orders, as E10 predicts. The largest integer promises under pairs are 98, 100, 100, 97, 60, 65 and 47\% for inspection, hotels and retail, elder care, medical assistance, public reception, emergency response and science education. Allowing sectors to differ avoids imposing the last sector's 47\% limit on all seven.
+
+\heading{E12 \quad A common fraction of attainable improvement}
+The decomposition ceases to apply when one supplier loss changes revenue in several sectors. We now choose one fleet for four objectives $F_j$ --- worst NPV after one and two losses, and the corresponding worst service ratios. Let $L_j$ be the value of the nominal fleet and $H_j$ the best value for objective $j$ at the stated normal loss allowance. All four differences $H_j-L_j$ are positive here. We solve
+\[
+ \max_{x,t}\ t \quad\text{subject to}\quad
+ F_j(x)\ge L_j+t(H_j-L_j), \quad V^0(x)\ge (1-\epsilon)V^*. \tag{E5}
+\]
+Every scenario and sector contributing to a minimum supplies a linear constraint. The common fraction $t$ normalises four improvements in different units. It represents a preference for balanced progress across objectives.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Allowance & Units & Normal NPV & Worst 1 & Worst 2 & Service 1 / 2 & $t$\\
+\midrule
+0.5\% & 37 & 85.60 & 48.68 & 20.82 & 40.88 / 17.24\% & .2477\\
+1.0\% & 37 & 85.17 & 61.84 & 38.82 & 58.82 / 27.63\% & .9131\\
+2.0\% & 38 & 84.76 & 61.94 & 39.19 & 60.87 / 27.83\% & .8885\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table E3.} NPV in millions of CNY. A 1\% allowance secures at least 91.3\% of each attainable improvement. At 2\% all four absolute outcomes improve, but the individual optima also move. Values of $t$ therefore have different denominators.\par}
+
+{\small\textbf{Use.} Open \texttt{results/extension/procurement.html} to price a vector of promises and export site decisions. The four-objective plans use the coupled model in \texttt{extension/tradeoffs.py}.}
+
+\newpage
+\headline{E13 \quad How much does it cost to keep earlier promises?}
+Suppose the buyer specifies an acceptable loss of normal NPV rather than seven service floors. Under the \emph{leximin} criterion, first maximise the lowest whole percentage promised in any sector. Subject to that result, maximise the next lowest percentage, and continue in this order. Sectors are treated symmetrically in percentage points of their own targets.
+
+\heading{Combine the menus in order of price}
+Retain the highest percentage in each constant-price interval from E10. If an earlier commitment applies, discard intervals whose upper endpoints fall below it. Append each remaining offer to each partial solution from the previous sectors. Rank the resulting vectors by sorting their percentages from low to high. Scan in order of increasing cost, keeping only strict improvements in this rank. At a shared cost process the best rank first.
+
+To see why the scan is exact, take two sorted vectors of equal length. At the lowest percentage where their multiplicities differ, the vector containing fewer copies wins. Adding the same future offers increases both multiplicities by the same amounts, preserving the ordering. The price difference is also unchanged. It follows by induction that a discarded partial solution can never improve the final answer. The complete frontier has 843 thresholds for one failure and 658 for two.
+
+\begin{center}
+\includegraphics[width=\linewidth]{../../figures/extension/fairness.pdf}
+\end{center}
+{\small\textbf{Price and reallocation.} Each point in the right panel is evaluated at a loss allowance of 150 or 153, in units of 10,000 CNY. All choices precede the outage. The plotted percentages round guaranteed service down to whole points and stop at 100\%.\par}
+
+\heading{The value of the right to revise}
+Under two losses, raising the allowance from 150 to 153 moves the minimum from 27 to 30\%. Emergency response gains three points. Hotels and retail lose eleven, elder care loses eight, and science education loses two. At 219 of the 657 adjacent price changes, at least one sector gives up part of its guarantee.
+
+If all seven earlier promises survive, reaching 30\% costs 170.1601. That is 17.68 more than the 152.48 for an unconstrained 30\% floor. The calculator rounds minimum cap inputs up to 0.01. Keeping the promises allows the buyer to revise the order before purchase. It does not require keeping a previously chosen set of machines.
+\end{document}

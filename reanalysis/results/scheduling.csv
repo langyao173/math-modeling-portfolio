@@ -1,0 +1,33 @@
+cap,energy,restarts,subsets,mean_gap_pct,p90_gap_pct,within_one_pct
+no peak cap,action cost,1,8,23.47415718,23.47415718,0
+no peak cap,action cost,2,28,23.47415718,23.47415718,0
+no peak cap,action cost,4,70,23.47415718,23.47415718,0
+no peak cap,action cost,8,1,23.47415718,23.47415718,0
+no peak cap,exact objective (not QUBO),1,8,2.076085821,3.36511021,0.125
+no peak cap,exact objective (not QUBO),2,28,1.420903563,2.136795749,0.25
+no peak cap,exact objective (not QUBO),4,70,0.929620778,1.528394379,0.5
+no peak cap,exact objective (not QUBO),8,1,0.3897575151,0.3897575151,1
+no peak cap,linear recourse,1,8,5.69008289,6.186397969,0
+no peak cap,linear recourse,2,28,5.305850258,6.084550799,0
+no peak cap,linear recourse,4,70,4.766402263,5.842720911,0
+no peak cap,linear recourse,8,1,4.252422979,4.252422979,0
+no peak cap,quadratic recourse,1,8,4.94566915,5.696027794,0
+no peak cap,quadratic recourse,2,28,4.5368456,4.808731724,0
+no peak cap,quadratic recourse,4,70,4.335519552,4.626777375,0
+no peak cap,quadratic recourse,8,1,4.16087166,4.16087166,0
+peak capped at submitted,action cost,1,8,17.6715688,17.67780216,0
+peak capped at submitted,action cost,2,28,17.66823598,17.67282308,0
+peak capped at submitted,action cost,4,70,17.66601759,17.66549409,0
+peak capped at submitted,action cost,8,1,17.66549409,17.66549409,0
+peak capped at submitted,exact objective (not QUBO),1,8,0.4882618696,0.8038946923,1
+peak capped at submitted,exact objective (not QUBO),2,28,0.3193003912,0.7008631076,1
+peak capped at submitted,exact objective (not QUBO),4,70,0.2123360297,0.2069658316,1
+peak capped at submitted,exact objective (not QUBO),8,1,0.2039258595,0.2039258595,1
+peak capped at submitted,linear recourse,1,8,1.580181089,1.580181089,0
+peak capped at submitted,linear recourse,2,28,1.580181089,1.580181089,0
+peak capped at submitted,linear recourse,4,70,1.580181089,1.580181089,0
+peak capped at submitted,linear recourse,8,1,1.580181089,1.580181089,0
+peak capped at submitted,quadratic recourse,1,8,1.500818182,1.514951425,0
+peak capped at submitted,quadratic recourse,2,28,1.493999841,1.503461557,0
+peak capped at submitted,quadratic recourse,4,70,1.489026521,1.491857757,0
+peak capped at submitted,quadratic recourse,8,1,1.486582499,1.486582499,0

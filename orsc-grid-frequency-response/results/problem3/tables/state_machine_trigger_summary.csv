@@ -1,0 +1,7 @@
+﻿state_or_metric,value,description
+core_scenarios_total,593.0,问题一核心场景库进入问题三反事实评估的事件数
+direct_problem2_trigger_matches,167.0,可在问题二 H=60 高风险触发窗口中直接匹配到的核心事件数
+direct_match_share,0.28161888701517707,直接触发匹配比例；未匹配事件多来自非测试窗口或采样接口之外
+median_forecast_lead_min,56.0,直接匹配事件的中位提前量
+p90_forecast_lead_min,60.0,直接匹配事件的 90% 分位提前量
+mean_calibrated_start_probability,0.8209066372446103,直接匹配触发窗口的平均校准事件起始概率

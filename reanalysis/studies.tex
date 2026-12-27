@@ -1,0 +1,689 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx}
+\usepackage[left=23mm,right=23mm,top=21mm,bottom=23mm]{geometry}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={Mathematical modelling after the competitions},pdfauthor={langyao173 and project collaborators}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.055}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\topic}[2]{\clearpage\hypertarget{sec-#2}{}\pdfbookmark[1]{#1}{#2}{\raggedright\LARGE\bfseries #1\par}\smallskip}
+\newcommand{\subt}[1]{\par\smallskip{\large\bfseries #1}\par}
+\newcommand{\pic}[1]{\begin{center}\includegraphics[width=.98\linewidth]{#1}\end{center}}
+\newcommand{\source}[2]{\par\smallskip{\small\href{https://github.com/langyao173/math-modeling-portfolio/blob/main/#1}{\underline{Methods and data}}\quad #2\par}}
+\newcommand{\captext}[1]{{\small #1\par}}
+\newcommand{\entry}[4]{\hyperlink{sec-#1}{#2}&\hyperlink{sec-#1}{#3}&\hyperlink{sec-#1}{#4}\\}
+\begin{document}
+\pdfbookmark[1]{Guide to the studies}{intro}
+{\LARGE\bfseries Mathematical modelling after the competitions\par}
+{\Large From estimation to decisions\par}\medskip
+langyao173 and project collaborators \hfill December 2026
+
+A purchase order fixes the fleet before a supplier fails. A laboratory can wait for one test result before ordering another. A storage controller must respond while its last command is still in transit. In each problem the timing of information changes which decision is best.
+
+These studies extend fourteen competition projects. Each starts with a decision left open by the original analysis. Some lead to exact bounds. Others compare policies on observations, historical predictions or simulated operations. Follow the links at the foot of each page for assumptions, code and numerical results. The new work is separate from the submitted papers.
+
+\subt{Contents}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}p{3.78cm}p{10.3cm}r@{}}
+\toprule
+Study & Decision & Pages\\
+\midrule
+\entry{robot}{Robot procurement}{How much does another ten points of service cost?}{2--3}
+\entry{acquire}{Beer screening}{Which sample and laboratory test should come next?}{4}
+\entry{grid}{Grid frequency}{When should a storage controller save its effort?}{5--6}
+\entry{football}{World Cup forecasts}{How fast can forecasts adapt between match days?}{7--8}
+\entry{trend}{Pet population}{How much of a recent trend should persist?}{9}
+\entry{tasting}{Sensory prediction}{How much can two tastings reveal about a new style?}{10}
+\entry{stock}{Stock replenishment}{When is it safe to stop running pilots?}{11}
+\entry{messages}{Marketing}{Who gets a message, and which one?}{12}
+\entry{credit}{Credit scores}{How many scores must move to avoid an exception?}{13}
+\entry{chip}{Chip cooling}{Can the published precision separate two designs?}{14}
+\entry{dispatch}{Ride pooling}{What price for a new request fills the fleet?}{15}
+\entry{power}{Data centres}{How much peak power will preserve the lowest cost?}{16--18}
+\entry{compiler}{Circuit compilation}{Which candidates deserve exact simulation?}{19--20}
+\entry{energy}{Energy investment}{How do delays and price rules affect priorities?}{21--23}
+\bottomrule
+\end{tabular}
+\end{center}
+\subt{Reading the numbers}
+A service guarantee is relative to a specified target. Beer flags refer to panel scores. The grid and energy studies simulate alternative interventions. Marketing estimates use randomised assignments. Repeated partitions, synthetic noise maps and parameter grids describe variation within a study. They do not increase the number of independent populations observed.
+
+\medskip
+\href{https://github.com/langyao173/math-modeling-portfolio}{\underline{Portfolio and original papers}}\qquad
+\href{https://github.com/langyao173/math-modeling-portfolio/tree/main/reanalysis}{\underline{Methods by question}}
+
+\topic{The cost of keeping a robot fleet in service}{robot}
+A supplier outage leaves the installed robots in place but removes their service capacity. Assume an outage begins at deployment and lasts the full operating life. Contracted costs remain payable. No replacement or transfer between sites is allowed. We consider the loss of any one or any two of twelve suppliers.
+
+Let sector $s$ promise a share $r_s$ of its original service target $D_s$. For configuration $j$ let $a_{sjF}$ denote service after outage $F$ and $v_{sj}$ its net present value (NPV) under normal operation. The sector optimum is
+\[
+ V_s(r_s)=\max_j\{v_{sj}:a_{sjF}\ge r_sD_s\text{ for every allowed }F\}.
+\]
+The price of protection is the normal NPV forgone, $V_s(0)-V_s(r_s)$. It measures the opportunity cost of a commitment. Computing expected outage damage would also require failure probabilities.
+
+\pic{../math-weekly2026-robot-deployment/figures/extension/pricing.pdf}
+\captext{\textbf{Figure 1.} Discrete changes in fleet size, product mix and site assignments produce steps in the price of protection. Each target applies to all seven sectors.}
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+Two outages & Robots & NPV loss & Increment & Largest contributor to increment\\
+\midrule
+10\% &37&39.04& --- & ---\\
+20\% &37&40.75&1.72&Elder care\\
+30\% &38&152.48&111.72&Public reception, 67.3\%\\
+40\% &42&607.05&454.57&Emergency response, 67.0\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{Amounts are in CNY 10,000. Increments use the unrounded values.}
+
+\subt{Protecting existing promises}
+Given a loss limit, maximise the lowest guarantee, then the second lowest, and so on. Raising the limit from 150 to 153 lifts the lowest guarantee from 27\% to 30\%. Hotels and retail, elder care and science education lose 11, 8 and 2 percentage points. If all previous promises are binding, reaching 30\% requires a limit of 170.16009945. With two decimal places enter 170.17.
+\source{math-weekly2026-robot-deployment/README.md}{The offline calculator quotes each sector and exports a site-level order.}
+
+\topic{When can seven sectors choose independently?}{joint}
+\subt{A sufficient condition for separation}
+Fix the sites. Assume that normal values add across sectors and no robots move between them. Temporarily remove the three shared budget constraints. The sum of the seven optima bounds the attainable citywide value from above. For budget $k$, let $b_{sk}^{\max}$ be the largest amount used by any stored optimum in sector $s$. If
+\[
+ \sum_s b_{sk}^{\max}\le B_k\qquad(k=1,2,3),
+\]
+every combination of stored optima is feasible. Each reaches its corresponding upper bound and therefore solves the citywide problem. New supply limits or tighter cash budgets could invalidate this argument.
+
+A configuration that attains more service than required remains optimal until the requirement exceeds what it provides. Raising the target only shrinks the feasible set. On the whole percentage point grid we need 83 intervals for single outages and 127 for double outages. The latter encode about 19.1 trillion feasible vectors of promises. The largest sum of sector maxima uses 53.031\% of its shared budget.
+
+\subt{A common outage couples the financial outcomes}
+Summing sectorwise worst NPVs allows a different failure in each sector. For citywide profit the same suppliers must fail everywhere. Consider four objectives, worst NPV and minimum service for each of the two outage counts. For a given normal NPV loss limit, let $f_j^0$ denote the original value and $f_j^*$ the separately attainable maximum. Maximise $z$ subject to
+\[
+ f_j(x)\ge f_j^0+z(f_j^*-f_j^0),\qquad j=1,\ldots,4.
+\]
+\pic{../math-weekly2026-robot-deployment/figures/extension/joint.pdf}
+\captext{\textbf{Figure 2.} Service-first and value-first allocations under equal loss limits. The two panels show the weakest retained service share and the worst NPV.}
+
+At a 1\% limit one fleet of 37 robots achieves at least 91.3\% of each attainable improvement. Its lowest retained shares are 58.82\% and 27.63\% after one and two failures. Each denominator depends on the loss limit.
+\source{math-weekly2026-robot-deployment/extension/tradeoffs.py}{Joint programme and single-objective benchmarks.}
+
+\topic{Which beer should the laboratory test next?}{acquire}
+A laboratory can review ten of 50 beers. After 23 routine assays it may order further measurements from 47 fields, with at most three requests per beer. A missing result still costs one request. Even a highly suspicious sample may have little value for a new assay if its review status is already secure.
+
+Let $p_i$ be the current probability of a sensory flag. Remove beer $i$ and call the tenth highest remaining score $c_i$. Returning beer $i$ increases expected detections on the list by $(p_i-c_i)_+$. The one-step value of requesting assay $j$ is therefore
+\[
+ A_{ij}=\mathbb E[(p'_{ij}-c_i)_+\mid\text{observations so far}]-(p_i-c_i)_+.
+\]
+A six-class Gaussian model uses training ranks, shrunken means and shared covariance. Request the largest gain and update the probabilities and cutoffs on receipt. With a price in units of expected detections, one can stop when the best gain no longer exceeds it.
+
+\pic{../mathorcup2026-bigdata-a-beer/second_round/figures/extension/acquisition.pdf}
+\captext{\textbf{Figure 3.} Each split covers 250 beers, with 50 reviews in five batches. The style split keeps each style in a single fold. The three repeats reuse the same products.}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Policy & Requests per batch & Original splits & Held-out styles\\
+\midrule
+Routine only & 0 & 16.00 & 13.33\\
+Closest to cutoff & 25 & 19.00 & 16.33\\
+Fixed initial ranking & 25 & 18.33 & 16.67\\
+Update after every result & 25 & 20.67 & 16.67\\
+Five rounds, mixed assays & 25 & 21.00 & 14.33\\
+Five rounds, one assay per round & 25 & 20.33 & 15.33\\
+All 70 measurements & 2,350 & 21.33 & 18.00\\
+\bottomrule
+\end{tabular}
+\end{center}
+Of the 250 beers, 59 have a panel mean of at least 1.5 for one or more of five specified descriptors. The last two columns are mean counts detected. With several pending results, average each gain over the random review cutoff. Five rounds suffice on the original splits. On new styles, waiting for individual results recovers more flags than either five-round design.
+\source{mathorcup2026-bigdata-a-beer/second_round/README.md}{The sensory threshold defines a review priority.}
+
+\topic{Why must a storage controller save effort to stop?}{grid}
+An hourly storage plan can be adjusted every minute. A new command influences the observation two minutes later. Write $x_t$ for the observed baseline frequency deviation, $y_t=x_t+\Delta_t$ for the simulated response and $e_t$ for stored energy in normalised units. Then
+\[
+ \Delta_{t+1}=a\Delta_t+b u_{t-1},\qquad
+ e_{t+1}=e_t-(u_t)_+/0.94+0.94(-u_t)_+.
+\]
+We fit $a$ from earlier data. The controller assumes $b_0=14$, while the simulated response takes $b=7,14,28$. The scheduler can observe the baseline separately at the start of each hour. An actual installation would have to estimate it.
+
+\subt{A proposal for the next minute}
+At each hour take the 30 training trajectories at the same clock hour with the closest starting deviations. Use them to construct a plan $p_t$. With deadband droop $d(y_t)$ and a restoring input $s_t$ towards mid-charge, form
+\[
+ z_t=s_t+\lambda p_t+(1-\lambda)d(y_t).
+\]
+Minimising $\tfrac12(u-z_t)^2+\rho_t|u|$ gives $\operatorname{sign}(z_t)(|z_t|-\rho_t)_+$. Project onto the interval that would keep both endpoints of the two-minute forecast inside the band. If the interval is inverted, use its midpoint. This step can trigger action even after shrinkage sets the proposal to zero. Power, ramp, storage and spending constraints have final priority.
+
+\subt{A feasible path back to zero}
+Earn $B/60$ units each minute, saving up to two hours of credit. Each connected run starts at zero. With $A_t$ available and $C_t$ remaining,
+\[
+ A_t=\min\{2B,C_{t-1}+B/60\},\qquad C_t=A_t-|u_t|.
+\]
+For ramp limit $r=0.35$, the least effort needed to apply magnitude $v$ and stop is
+\[
+ D(v)=\sum_{j\ge0}(v-jr)_+=\max_{k\ge1}\{kv-rk(k-1)/2\}.
+\]
+Enforce $v\le\min_k\{A_t/k+(k-1)r/2\}$. Power is at most one, so $k\le3$ suffices. At least $D((v-r)_+)$ remains after the action. Reserve the same braking path within the storage limits. By induction a feasible continuation exists after every step.
+
+\subt{Counting future credit}
+When the increment $c=B/60$ is certain, replace $A_t$ in the bound for prefix $k$ by $A_t+(k-1)c$. If a refill reaches the cap, the resulting balance $2B\ge3$ covers the largest possible remaining effort, $D(1)=1.95$. At reference gain with fixed penalty and $B=4.5$, this refinement changes the violation count from 5,375 to 5,377 minutes.
+\source{orsc-grid-frequency-response/extension/feedback.py}{Minute-level dynamics and constraints.}
+
+\topic{When should feedback wait?}{effort}
+Six frequency records each provide four disjoint 90-day periods. In each comparison the first 335 days of the preceding 395 days fit the selection models. The next 60 days compare policies. Refit on 365 days, leaving a 30-day gap before the test period. Only adjacent complete hours share state and credit. A violation is a minute outside the training 99.5th percentile of absolute deviation.
+
+A fixed penalty takes one of $0.1,0.2,0.4,0.8$. A variable penalty multiplies it by $1-A_t/(2B)$. The plan weight is $0,0.25,0.5$ or $0.75$. Minimise the worst historical violation count across the three gains, breaking ties by mean count and then mean effort. The selector does not know the gain used in the test period.
+
+\pic{../orsc-grid-frequency-response/figures/extension/effort.pdf}
+\captext{\textbf{Figure 4.} The four allowances are 1.5, 3, 4.5 and 6 units per hour. Panel A plots realised effort. Panel B compares fixed shrinkage with droop at $B=4.5$ and $b=14$. Each row spans four periods.}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$B=4.5$, 50,166 hours & $b=7$ & $b=14$ & $b=28$ & Effort at 14, thousands\\
+\midrule
+Droop &9,951&8,192&6,670&161.8\\
+Unpenalised blend &9,290&6,919&4,558&191.1\\
+Fixed penalty &7,888&5,375&3,481&136.1\\
+Variable penalty &7,565&4,903&3,089&201.4\\
+Variable with both corrections &7,539&4,780&3,013&196.2\\
+\bottomrule
+\end{tabular}
+\end{center}
+At the reference gain, fixed shrinkage cuts violation minutes by 34.4\% and effort by 15.9\% relative to budgeted droop. All 24 periods have fewer violations. Variable shrinkage saves another 472 minutes at an additional 65,352 units of effort.
+
+Under variable shrinkage, including a pending command in droop adds six minutes. Adjusting the forecast interval for the last prediction error saves 53. Correcting both the forecast and proposal saves 123, including 88 on the British record. Records can share a synchronous grid and training periods overlap. The comparison concerns simulated responses.
+\source{orsc-grid-frequency-response/README.md}{French normalised deviations are multiplied by 200 to give mHz.}
+
+\topic{Should a new World Cup reset the model weights?}{football}
+One model refits the original features. The other includes an Elo rating. Each predicts probabilities for a home win, draw and away win. Use one set of weights for a whole match day, and update only when all the results are available. This avoids inventing an order among games from the order of rows in a file.
+
+For each day $D$, let $p_{ij}(y_i)$ be the probability assigned by model $j$ to the observed result of match $i$. The likelihood update is
+\[
+ w'_j\propto w_j\prod_{i\in D}p_{ij}(y_i)^\eta.
+\]
+Starting with equal weights, $\eta=0$ keeps the weights fixed and $\eta=1$ uses the full likelihood. At the end of 2022 the Elo model has just 0.70\% of the weight. In 2026 its average log loss is 0.8303 against 0.8971 for its competitor. Carrying the old weights forward delays the recovery.
+
+\pic{figures/tournament.pdf}
+\captext{\textbf{Figure 5.} Left, the weight of the model with Elo. Vertical lines separate three tournaments. Right, mean log loss per match relative to the equal mixture. Negative differences favour the indicated policy.}
+
+\subt{One weight chosen before the tournament}
+Let $w$ denote the weight of the Elo model. Each tournament's mean log loss $\ell_t(w)$ averages negative logarithms of affine probabilities and is therefore convex. The three separate minimisers are 0.4944, 0 and 1. To control the largest excess loss relative to each tournament's own best fixed weight, solve
+\[
+ \min_{0\le w\le1}\max_t\{\ell_t(w)-\min_{0\le v\le1}\ell_t(v)\}.
+\]
+Regret increases with $w$ in 2022 and decreases in 2026. These two curves cross at $w=0.495165$, giving regret 0.024008. At that weight, regret in 2018 is below $2\times10^{-8}$. Moving to either side raises at least one of the two binding losses. Hence the crossing also solves the three-tournament problem.
+
+This hindsight comparison explains the strong performance of equal weights. A forecaster before kickoff has no access to the three tournament optima. The next page gives a guarantee using only information already available.
+\source{reanalysis/tournament.md}{The offline comparison uses 232 archived match predictions.}
+
+\topic{A loss bound before any result is known}{forecastbound}
+A day can have several games. We want as much of a fast update as possible while keeping a bound on cumulative loss at the close of every day.
+
+Assume at most $M$ matches per day, $K$ models and strictly positive probabilities. Write $L_j$ for model $j$'s cumulative log loss through yesterday and $L$ for the forecaster's loss. Define
+\[
+ \Phi(L_1,\ldots,L_K)=-M\log\left(K^{-1}\sum_j e^{-L_j/M}\right).
+\]
+Maintaining $L\le\Phi$ implies $L-\min_jL_j\le M\log K$. A restart begins a fresh bound.
+
+\subt{An admissible forecast always exists}
+Take $w_j\propto e^{-L_j/M}$ and $s_i=\sum_j w_j p_{ij}$. For any outcomes $y$ in $m\le M$ games, pad the arithmetic--geometric mean inequality with $M-m$ ones. Then
+\[
+ \sum_j w_j\prod_{i=1}^m\left(\frac{p_{ij}(y_i)}{s_i(y_i)}\right)^{1/M}
+ \le\sum_j w_j\,\frac{M-m+\sum_i p_{ij}(y_i)/s_i(y_i)}{M}=1.
+\]
+Rearranging gives a daily log loss for $s$ no greater than the increase in $\Phi$. Initially the two cumulative quantities are zero.
+
+\subt{Use the remaining allowance for faster adaptation}
+Let $f_i$ use weights proportional to $e^{-L_j}$. Choose the largest $\gamma\in[0,1]$ for which $q_i=(1-\gamma)s_i+\gamma f_i$ satisfies
+\[
+ L-\sum_i\log q_i(y_i)\le\Phi(L'_1(y),\ldots,L'_K(y))
+\]
+for all outcomes today. Each left side is convex in $\gamma$. All admissible intervals include zero. Bisection therefore locates the upper endpoint of their intersection.
+\pic{figures/guarded.pdf}
+\captext{\textbf{Figure 6.} We enumerate 5,730 daily outcome combinations over 82 days. With two models and fresh starts, 63 days admit the full fast update. For $M=6$ the bound per tournament is $6\log 2$.}
+
+Mean log loss per game is 0.92975 for equal weights, 0.92093 for the fast rule and 0.92037 for the bounded rule. With six models the fixed slow rule performs better. The bound applies even when the empirical ranking reverses.
+\source{reanalysis/guarded_forecast.py}{Only prior results and the day's forecasts enter the choice.}
+
+\topic{How much of a seven-year trend should persist?}{trend}
+The pet industry study has short annual histories. To study a rule that might transfer, use 1,088 demographic series from the M4 archive. For each, end a five-year and a seven-year window at the same date and predict the next three values.
+
+Let $x$ be the last observation and $d_5,d_7$ the mean annual changes between the endpoints of the two windows. Seven levels give six changes. The slope over the earlier two changes is $3d_7-2d_5$. If the two slopes have opposite signs or either is zero, classify the path as reversing or flat. Otherwise distinguish a rise or fall in absolute slope.
+
+\subt{Deriving the coefficient from the loss}
+Set $D_h=\max(0,x+hd_5)-x$ and predict $x+\alpha D_h$. For a positive target $y_h$ and $D_h\ne0$,
+\[
+ \frac{|y_h-x-\alpha D_h|}{y_h}
+ =\frac{|D_h|}{y_h}\left|\frac{y_h-x}{D_h}-\alpha\right|.
+\]
+The optimal coefficient under absolute percentage loss is a weighted median of $(y_h-x)/D_h$ with weights $|D_h|/y_h$, clipped to $[0,1]$. Terms with $D_h=0$ are constant in $\alpha$. Fit one coefficient per pattern across all three horizons.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Pattern & Series & Full-sample $\alpha$ & Held-out mean percentage error$^*$\\
+\midrule
+Reversing or flat &373&0.1147&8.42\%\\
+Same direction, slowing &405&0.6111&7.33\%\\
+Same direction, accelerating &310&0.6159&7.77\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{$^*$Absolute percentage errors averaged over all three horizons. Full-sample coefficients describe the fitted patterns. Scoring uses separate training folds.}
+
+The two coefficients with unchanged direction differ by only 0.0048. The sharper distinction is whether a recent direction persists at all.
+
+\subt{Prediction for held-out series}
+Randomly partition series into five folds. Rotate three training folds, one calibration fold and one test fold. On calibration series take the $\lceil0.9(n+1)\rceil$-th order statistic of
+\[
+ \max_{1\le h\le3}|y_h-\widehat y_h|/(x\sqrt h).
+\]
+This gives simultaneous intervals for three future observations. Held-out path coverage is 89.98\%. At the third horizon, absolute percentage error falls from 10.96\% for the full recent trend to 9.46\%, compared with 9.75\% for archived ARIMA. Averaged over horizons, both grouped shrinkage and a common shrinkage of the seven-year slope give about 7.83\%. Applying the coefficients to pet counts remains an illustration until future counts are available.
+\source{reanalysis/small_samples.md}{Folds keep every series intact across its three horizons.}
+
+\topic{What can two tastings reveal about a new style?}{tasting}
+The first beer study predicts 50 sensory attributes from 231 chemical measurements. Suppose the model has never seen a style. Before forecasting a target beer, the panel can taste two other beers of that style. Leave out the entire style when fitting chemistry. Use five grouped folds within the training styles to learn a separate correction for each attribute.
+
+Let $r_i$ be the target residual. Sample $k$ of the other $N$ beers of its style without replacement. Write $\bar r_S$ for their mean residual and $\mu_{-i},V_{-i}$ for the population mean and variance among those $N$ beers. For correction strength $\alpha$,
+\[
+ \mathbb E_S(r_i-\alpha\bar r_S)^2
+ =(r_i-\alpha\mu_{-i})^2+\alpha^2\frac{N-k}{k(N-1)}V_{-i}.
+\]
+The second term is the cost of estimating a style effect from a small panel. Sum the quadratics over training targets, minimise and clip to $[0,1]$. At evaluation the same identity averages over every equally likely set of pilot beers. Neither step uses the target as its own pilot.
+
+\pic{figures/small_samples.pdf}
+\captext{\textbf{Figure 7.} Left, three-horizon mean absolute percentage error for the forecasts on the previous page. Right, the change in standardised mean square error after two tastings relative to chemistry alone. Negative values indicate an improvement.}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Forecast & One tasting & Two tastings & Four tastings\\
+\midrule
+Chemistry alone &0.8614&0.8614&0.8423\\
+Full pilot correction &1.4722&1.1041&0.9040\\
+Fixed coefficient $k/(k+1)$ &0.9514&0.9136&0.8437\\
+Learned by attribute &0.8443&0.8316&0.7986\\
+\bottomrule
+\end{tabular}
+\end{center}
+Divide each squared error by its attribute's training variance and give beers equal weight. With two tastings, 17 of 22 styles and 42 of 50 attributes improve. The four-tasting column uses only the 20 styles with enough observations, covering 243 beers. Compare methods within a column.
+
+The full correction increases error in every column. Sampling variance matters most when the pilot consists of only one beer.
+\source{mathorcup2026-bigdata-a-beer/extension/e4_new_style.py}{Imputation, scaling and trees use training data only.}
+\topic{How many pilot runs should precede restocking?}{stock}
+The third ShuWei task has two environment pools of 300 random seeds each. A pilot compares policies on a common set of tasks, with three scenarios per seed. Denote their mean utility for seed $i$ and policy $j$ by $U_{ij}$. Exclude every pilot seed from final scoring.
+
+\subt{A strong benchmark without pilots}
+For environment $e$ let $\mu_{ej}$ denote the mean utility of policy $j$. Define regret $D_{ej}=\max_l\mu_{el}-\mu_{ej}$. Allow any fixed random mixture of five executable policies. Linear programming duality gives
+\[
+ \min_{x\in\Delta_5}\max_e (Dx)_e=\max_{w\in\Delta_E}\min_j(w^\top D)_j.
+\]
+Under the original duration mapping the best fixed mixture chosen in hindsight over the two environments has worst mean regret 0.00705. Let two static policies compete on two common seeds and choose the higher pilot mean. This costs 12 simulations and gives worst mean regret 0.00668. The probability of selecting the original policy differs sharply between the pools, at 22.09\% and 87.79\%. The pilots help to identify the environment.
+
+\subt{Stop after two rounds if the winners agree}
+Five duration mappings give ten conditions. Compare the submitted rule, a static Bayesian model average and a feature-based static rule. Stop if the same rule wins twice. Otherwise try a third seed and choose by the three-round mean. Score the winner on all unused seeds.
+
+For each of the 44,850 possible initial pairs, add the evaluation when the winners agree. Now take the 4,455,100 unordered triples. If $d(T)$ of the three possible initial pairs in triple $T$ would disagree, the probability of reaching $T$ as a three-round trial is
+\[
+ \frac{d(T)}{3\binom{300}{3}}.
+\]
+The initial pairs within a triple are equally likely. Their internal order has no effect on stopping. The sum therefore averages over all pilot orders exactly.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Policy & Mean simulations & Mean regret & Worst mean regret\\
+\midrule
+Best fixed mixture of five &0&0.01271&0.01964\\
+Three rules, two rounds &18&0.00644&0.01365\\
+Three rules, three rounds &27&0.00533&0.01043\\
+Stop on agreement &22.82&0.00530&0.01016\\
+\bottomrule
+\end{tabular}
+\end{center}
+Stopping on agreement saves 15.5\% of the simulations relative to three rounds. The difference in worst regret is small. The conditions reuse seeds and utility excludes the price of the pilots.
+\source{reanalysis/pilots.md}{Condition-level utilities, stopping probabilities and competing rules.}
+
+\topic{Who receives an email, and which one?}{messages}
+Extend the coupon study to two email campaigns. Predicted changes in visit probability versus no contact are $a_i$ and $b_i$. There are $m$ slots for A and $n$ for B. No recipient may get both.
+
+\subt{Solving the two quotas exactly}
+Sort by decreasing $a_i-b_i$. If an earlier recipient gets B and a later one gets A, swapping them changes the objective by the difference in their sorting keys, which is nonnegative. Repeating gives an optimum in which all A recipients precede all B recipients. Uncontacted customers can be anywhere. Thus the optimum is
+\[
+ \max_{m\le j\le N-n}
+ \big[\operatorname{TopSum}_m(a_1,\ldots,a_j)
+ +\operatorname{TopSum}_n(b_{j+1},\ldots,b_N)\big].
+\]
+Scanning from each end with a min-heap takes $O(N\log N)$ time including the initial sort. For a fixed contact list, sorting only that list suffices. The common control prediction cancels when the two incremental effects are subtracted.
+
+\pic{figures/policy_choice.pdf}
+\captext{\textbf{Figure 8.} Left, the previous page's pilots under the original duration mapping. Right, incremental visits at 30\% contact with equal message quotas. Lines span the five estimates from different fold assignments.}
+
+\subt{Estimating visits from randomised assignments}
+The Hillstrom experiment assigns 64,000 people to two emails or no contact. Fit visit probabilities by arm for the two-week outcome using five-fold predictions and five random splits. Define
+\[
+ Z_{ia}=\widehat\mu_{ia}+3\,\mathbf 1\{T_i=a\}(Y_i-\widehat\mu_{ia}).
+\]
+Weight $Z_{ia}-Z_{i0}$ by policy assignment probabilities and average over all eligible customers.
+
+With logistic regression, random messages on a fixed uplift list yield 23.83 extra visits per thousand. Matching the messages gives 26.22. Jointly reselecting recipients and messages by uplift gives 25.57. Joint response maximisation gives 27.16. With boosted trees the four values are 23.75, 25.69, 24.23 and 24.82. The ranking depends on the estimator. Visits are observed here, coupon profit is not.
+\source{meituan2026-coupon-uplift/extension/e5_message_mix.py}{Results at different contact rates and quotas.}
+
+\topic{The price of one fewer credit score exception}{credit}
+Keep each period's original top decile under a fixed tie rule. Require its scores to exceed the rest by at least $\delta=10^{-9}$. For accounts with little change in status, aim to keep scores within radius $r$ of the previous period. Call these accounts protected. Membership in the protected group is independent of the definition of the top decile. An account can belong to either, both or neither.
+
+\subt{Recovering the smallest radius for a given exception count}
+First freeze all scores outside the protected group. Split at $t$, with selected scores at least $t+\delta$ and all others at most $t$. The frozen scores constrain $t$ to $[L,H]$. List previous scores of protected selected accounts in increasing order as $A$. List those of protected unselected accounts in decreasing order as $B$. Index from zero and append sentinels 1 and 0.
+
+Allow $m$ exceptions. If $i$ go to selected accounts, exempt the first $i$ entries of $A$. Removing a smaller past score weakens the constraints on the remaining accounts. By the same argument exempt the first $m-i$ entries of $B$. The smallest radius permitting a common threshold is
+\[
+ r^*(m)=\min_i\max\{0,L+\delta-A_i,\ B_{m-i}-H,\ (B_{m-i}+\delta-A_i)/2\}.
+\]
+With a radius of one percentage point and the recorded history fixed, the reference model needs at least 12 exceptions among 576 protected updates in the first period and two among 438 in the second. In the first period alone, reducing 12 to 11 requires changing at least 26 unprotected scores.
+
+\subt{What changes if both periods are known?}
+In the observed panel each first-period update links to at most one later update. Fix the first threshold. If a previous score can range over $[l,h]$, a protected selected account in the second period needs $t_1\le h+r-\delta$. An unselected one needs $t_1\ge l-r$. If relaxing an earlier constraint avoids a later exception more cheaply, assign its cost and the remaining difference to the two corresponding endpoints.
+
+Endpoints are constant or take the form $t_0\pm(r-\delta)$. Enumerate first-period boundaries and endpoint crossings, then sweep weighted events in the second period. Scores are integerised at precision $10^{-12}$.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Two-period objective & Exceptions & Unprotected edits\\
+\midrule
+Freeze every unprotected score &14&0\\
+Price one exception at five edits &12&2\\
+Minimise exceptions, then edits &10&40\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are hindsight bounds. An online policy lacks the next batch's membership and protection labels. Counting edits also leaves their magnitude unpriced.
+\source{fintechathon2026-credit-score-stability/thresholds.md}{Aggregate results and algorithms. Account records stay private.}
+
+\topic{Can six decimal places separate two cooling designs?}{chip}
+The microchannel study supplies 84 simulated geometries. Responses have six decimal places. Could a polynomial of total degree at most three pass through every rounding interval? If so, do all possible surfaces give the same decision?
+
+\subt{Compatibility with rounded data}
+Multiply responses by $10^6$ and let $X_d$ denote the polynomial basis with total degree at most $d$. Define
+\[
+ \epsilon_d=\min_b\|X_db-y\|_\infty.
+\]
+Compatibility requires $\epsilon_d\le1/2$. A coefficient vector gives an upper bound. Conversely, if $X_d^\top w=0$ and $\|w\|_1=1$, then for every $b$,
+\[
+ |w^\top y|=|w^\top(y-X_db)|\le\|y-X_db\|_\infty .
+\]
+When the two bounds agree, the optimum is determined. The table measures each error in units of the last printed digit.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrc@{}}
+\toprule
+Response & Quadratic error & Cubic error & Cubic compatible\\
+\midrule
+Thermal resistance &8,948.2849&0.4055&Yes\\
+Pressure drop &6,795.6250&1,575.3125&No\\
+Temperature nonuniformity &16,653.9054&718.9143&No\\
+\bottomrule
+\end{tabular}
+\end{center}
+At width ratio 0.22, depth ratio 4.5 and four rows of pin fins, minimise and maximise the predicted resistance over compatible cubics. The interval is $[0.741182772102,0.741183759563]$. This range follows from the function class and printed precision. It has no sampling confidence level.
+
+\subt{Consequences for the design choice}
+Hold fixed the 891 candidates from the archived rerun, their pressure drops and their temperature predictions. Normalise each response by its range. Consider all 2,556 triples of weights in hundredths summing to one with each weight at least 0.10. A design covers a preference if its score is within 0.05 of the minimum.
+
+Initially the designs with width ratios 0.2200 and 0.2225 cover 2,407 and 2,406 preferences. Using the same rounding errors in the differences between designs preserves their dependence. For every admissible cubic resistance surface the two designs each cover exactly 2,406 preferences. Every other candidate covers at most 2,405. List order still selects the first, but the two are tied under this criterion.
+
+The candidate set is fixed throughout. Higher polynomial degrees could permit a term vanishing at all observed geometries while changing a prediction elsewhere. In that larger function class the interval need no longer hold.
+\source{reanalysis/microchannel.md}{Rational coefficients, dual weights and the two decisive comparisons.}
+
+\topic{What is one extra ride request worth?}{dispatch}
+Fix the passengers already served, vehicles and feasible route insertions for a dispatch period. Write $R(x)$ for new requests and $T(x)$ for extra planned driving seconds. If one request is worth $p$ vehicle seconds, maximise $pR(x)-T(x)$, breaking ties in favour of more requests. Every feasible assignment gives a line. The optimum is their upper envelope.
+
+Given two optimal lines with different slopes from assignments $u,v$, solve another packing problem at their intersection
+\[
+ p=\frac{T_v-T_u}{R_v-R_u}.
+\]
+A higher optimum reveals an intervening line. Equality means the two lines meet on the envelope. Recurse to locate every change. In one five-minute period with eight vehicles, $p=420$ seconds moves the optimum from two requests to six for an extra 28 vehicle minutes. This is a joint exchange of four requests.
+
+\pic{figures/dispatch_prices.pdf}
+\captext{\textbf{Figure 9.} Left, accepted opportunities across 435 fixed dispatch periods. Right, one period with eight vehicles. A request can appear in more than one configuration.}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Minutes per request &10&15&20&32&125\\
+\midrule
+Accepted opportunities &737&1,153&1,351&1,407&1,407\\
+Extra vehicle hours &63.92&154.18&212.03&233.10&233.10\\
+\bottomrule
+\end{tabular}
+\end{center}
+The competition uses 125 minutes per request. A value of 32 already achieves the same total. At 20 minutes the loss of 56 opportunities saves 21 hours and four minutes of driving.
+
+\subt{Bounding the best possible assignment}
+For $p=a/b$, define integer gains $c_j=aR_j-bT_j$. At most one proposal in each mutually conflicting set $K$ can be used. Assign nonnegative integer weights $y_K$ such that $\sum_{K\ni j}y_K\ge10^6 c_j$. Then $\lfloor\sum_K y_K/10^6\rfloor$ bounds the integer gain. Agreement with a feasible assignment proves optimality. Endpoint bounds extend across each interval by linearity. Later vehicle states are held fixed, so the exercise does not estimate daily revenue.
+\source{qpool-quantum-ridepooling/pricing.md}{The project includes 1,086 switching points and a pricing script.}
+
+\topic{Which electricity scenario sets the tail cost?}{power}
+There are 1,341 genuine actions for 588 jobs. Pick one per job, spending at most one dollar over the sum of individual minimum action costs. First discard 184 actions that alone exceed the allowance. The remaining 569 alternatives together add just USD 0.820584. The action budget can no longer bind.
+
+\subt{A job choice becomes a transfer of load}
+At most one alternative remains per job. Each transfers a fixed amount of power between two hours. Group actions with identical origin, destination and power into 134 classes. Select $x_j$ of the $n_j$ actions in class $j$. Then
+\[
+ L=L^0+\sum_j x_jq_j(e_{v_j}-e_{u_j}),\quad
+ x_j\in\{0,\ldots,n_j\},\quad \sum_t L_t=E.
+\]
+Slots last one hour, so total controlled energy remains 0.444424704 MWh. Any choice of the same number of jobs in each class gives the same load. The counts therefore suffice to recover a schedule.
+
+\subt{Comparing all feasible schedules at once}
+Each of the five price and supply scenarios has probability at least 5\%. Consequently the mean cost in the worst 5\% equals the largest scenario cost. Let $w$ denote high peak prices with a green supply shortage. For any competitor $s$ and common price $a$, energy conservation gives
+\[
+ C_w(L)-C_s(L)\ge aE+\sum_t\min_{\ell_t\le z\le h_t}
+ \big[c_{wt}(z)-c_{st}(z)-az\big].
+\]
+Every hourly term is piecewise linear, so evaluate it at the endpoints and knots. Form the lower convex hull of each hourly difference. Starting at minimum loads, add energy in increasing order of hull segment slopes. The last slope used is the strongest common price. At that slope each hourly hull solution minimises its tilted cost, equating the relaxed objective and the bound.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Competing scenario & Hourly bounds & With energy & Energy and peak cap\\
+\midrule
+Evening stress & $-0.4896$ &3.0540&5.5381\\
+Midday solar shortfall &1.8073&6.0123&7.8993\\
+Nominal &2.9019&12.7005&12.8918\\
+High green supply, low price &4.5492&21.2927&21.6155\\
+\bottomrule
+\end{tabular}
+\end{center}
+All entries are lower bounds in USD. Every entry in the last two columns is positive. Thus the same scenario sets the tail for every schedule. At the submitted peak cap the reduced programme has 153 integer variables against 1,365 in the original formulation, with an objective of USD 81.819906. A smaller formulation did not reduce the search node count.
+\source{ising-challenge2026-datacenter-qubo/transfers.md}{Hourly costs, dual prices and job assignments.}
+
+\topic{Can a cheaper peak limit preserve minimum cost?}{cut}
+Orient each pair of hours forwards and count transfers in the reverse direction as negative. Pool all attainable class counts for a given pair into a signed flow. There are 49 such links. At each hour boundary keep only the flows crossing it. Two prefixes with the same boundary state admit the same continuations, so only the cheaper prefix matters.
+
+\subt{Replacing pairs of states with a sliding minimum}
+Fix the links passing through the hour without starting or ending there. Call the remaining incoming and outgoing sums $x$ and $y$. On a segment $\ell\le x-y\le h$ with hourly cost $m(x-y)+c$, the minimum cumulative cost is
+\[
+ c-my+\min_{y+\ell\le x\le y+h}\{D(x)+mx\}.
+\]
+Here $D$ is the previous hour's minimum cost conditional on the incoming state. Sort the two lists by flow sum. Both endpoints of the window move right as $y$ increases. When a new value is smaller and expires no earlier, the larger value at the back of the queue can be dropped. Each incoming state enters and leaves at most once per segment. States with equal totals but different destinations keep their own addresses.
+
+\pic{figures/peak_cost.pdf}
+\captext{\textbf{Figure 10.} Left, 57.88 billion potential pairs versus 44.34 million list entries in the uncapped sweep. Right, exact optima at 18 specified power limits. The last two points nearly overlap.}
+
+\subt{Two distinct thresholds}
+For feasibility alone, when all later arrivals agree it is enough to retain the smallest arrival at the current hour. After enumerating long transfers choose the smallest adjacent flow satisfying the current cap. Binary search gives a minimum of 24.603648 kW to complete all jobs. The sum of expected and tail costs there is USD 88.855213.
+
+The unconstrained minimum is USD 80.873589, attained at 43.436832 kW. Reducing the cap by one input tick to 43.436831 kW raises the minimum by USD 0.000212857. This exceeds the original tolerance of USD $10^{-6}$. Any smaller cap further restricts feasible schedules. Thus 43.436832 kW is also the least peak preserving that tolerance.
+\source{ising-challenge2026-datacenter-qubo/transfers.md}{Integer sweep and rational pricing of the recovered schedules.}
+
+\topic{A schedule for every peak limit}{menu}
+The cheapest schedule depends on the available peak. A decision maker may also face a demand charge at a rate that is unknown when the schedules are computed. We want one collection of plans that can serve either purpose.
+
+\subt{Turning results at two limits into an interval guarantee}
+Let $V(p)$ be minimum expected plus tail cost at cap $p$ in integer input ticks. Let $U(a)$ be the true cost of a feasible plan for $a$, and $L(b)$ a lower bound at a higher cap $b$. Since relaxing a cap only enlarges the feasible set,
+\[
+ L(b)\le V(b)\le V(p)\le V(a)\le U(a),\qquad a\le p\le b .
+\]
+If $U(a)-L(b)\le0.01$, the same plan therefore comes within one US cent of the optimum anywhere in the interval. One tick equals $10^{-6}$ kW. Rounding a cap down to whole ticks preserves the admissible set.
+
+\subt{Producing lower bounds quickly}
+On each segment $m z+c$ with integer argument $\ell\le z\le h$, set $S=10^{15}$ and replace its cost by
+\[
+ \underline c(z)=
+ \frac{\lfloor S(m\ell+c)\rfloor+(z-\ell)\lfloor Sm\rfloor}{S}.
+\]
+The approximation is below the true cost by less than $(1+h-\ell)/S$, even for negative slopes. Summing the largest segment allowances over the 24 hours gives less than $3.87\times10^{-7}$ dollars. The sweep minimises these lower costs in signed 64-bit integer arithmetic. A bound on partial sums precedes the sweep. Price each recovered plan again using the original rational coefficients.
+
+Start from the 18 limits on the previous page. Split an interval only when the endpoint bounds fail the one-cent test. On a single attainable tick use its own lower bound. At the unrestricted optimum, any further increase in capacity is immaterial. Starting at the first uncovered tick, take the cheapest recorded plan that fits and extend its range to the last certified limit.
+
+\subt{The guarantee survives a demand charge}
+For any nondecreasing function $H$ of actual peak, take the optimum under the new objective $C(x)+H(P(x))$. Apply the interval guarantee at its own peak $P(x)$. The menu contains a plan with at most that peak and at most one cent extra cost. Its charge cannot increase. Minimising the charged cost over the menu inherits the same one-cent bound, even under a hard cap.
+
+The search priced 2,588 schedules. A subset of 457 covers all feasible caps with a largest certified gap below USD 0.009996. The calculator uses the other schedules as well. At a cap of 50 kW the price of peak power changes which schedule it selects.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Charge (USD/kW) & 0 & 0.10 & 0.50 & 10\\
+\midrule
+Peak (kW) & 43.436832 & 32.126880 & 28.346400 & 24.603648\\
+Total cost (USD) & 80.873589 & 84.823651 & 96.870178 & 334.891693\\
+\bottomrule
+\end{tabular}
+\end{center}
+\source{ising-challenge2026-datacenter-qubo/transfers.md}{The quote script exports one action for every job.}
+\topic{Which candidate circuits need exact simulation?}{compiler}
+A compiler maps a logical circuit onto different parts of a device. The fast score uses gate reliability, readout errors, two-qubit gate count and depth. Exact scoring propagates noise and calculates the probability of an accepted measurement. The rankings can disagree.
+
+\subt{Let nearby structures determine the shortlist}
+Write $s_j$ for the fast score and $u=-\log(1-\operatorname{median}p_e)$, with $p_e$ the two-qubit error probability on a device edge. Among candidates within $u$ of the leading score, look for a pair with different two-qubit gate counts. If found, evaluate the top three, including ties at third place. Otherwise evaluate only the leaders, including ties.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Noise map & Candidates & Top-two hits & Rule calls & Rule hits\\
+\midrule
+Seven wires &1,526&47&82&51\\
+Sixteen wires &1,479&51&83&51\\
+Seven, errors rotated &1,499&50&100&51\\
+Sixteen, errors rotated &1,481&50&76&51\\
+\midrule
+Total &5,985&198&341&204\\
+\bottomrule
+\end{tabular}
+\end{center}
+A hit means the selected success probability is within $10^{-10}$ of the maximum in the pool. Each of 51 newly generated circuits is tested on all four maps. The fixed top three also recover all 204 maxima, with 612 calls. On a fresh compilation of the three original benchmark suites the structural rule recovers 63 of 65 maxima.
+
+\subt{Propagating only the information needed for scoring}
+For a noisy operation with Kraus matrices $K_j$, construct the channel tensor $\sum_j K_j\otimes\overline{K_j}$. Pair the two indices of each wire into an index of size four. Initialise every input in the zero state and attach the acceptance operator at the output, tracing out unobserved wires. Reordering the tensor contractions avoids forming a full density matrix.
+
+All 1,749 candidates for the 65 inputs can now be scored. Some involve 16 wires. The largest planned intermediate tensor has 262,144 complex entries, compared with $4^{16}$ entries in a full sixteen-wire density matrix.
+
+For a seven-wire satisfiability circuit, the accepted strings have prefix 0111 and three unrestricted trailing bits. Trace out the last three bits. A trace-preserving channel obeys $\mathcal E^*(I)=I$, so a gate whose outputs are all irrelevant can be removed in a backward pass. If one output matters, retain every input.
+
+Simplification also changes greedy contraction order. On 761 candidates, estimated work falls in 696 cases and rises in 65. Comparing the plans before execution lowers the total for this circuit from 40.958 to 18.013 billion estimated operations.
+\source{lxb-noise-adaptive-quantum-compiler/evaluation.md}{Circuits, channels, measurement factors and exact scores.}
+
+\topic{Sharing a computation budget across circuits}{alloc}
+Recompile eleven recurring circuits after shuffling the device's edge and readout errors separately. Loss is the difference between the highest success probability in a pool and the selected probability. Use 60 earlier noise maps to estimate the loss as a function of shortlist length for each circuit.
+
+\subt{Preserve existing options and reinvest saved work}
+Keep at least the first two candidates per input. Choose the cheaper contraction plan for each. Spend at most the original total work estimate to extend each prefix to at most eight. After each input retain only allocations undominated in work and estimated loss. Since both original choices remain, exact selection cannot lower the success probability in any pool.
+
+\pic{figures/compiler_budget.pdf}
+\captext{\textbf{Figure 11.} Left, estimated contraction work on 264 pools from 24 maps. Numbers count missed maxima. Right, mean shortfall by input on 24 other maps. Two inputs with no losses in either arm are omitted.}
+
+Sharing the budget raises exact calls from 528 to 1,365 but lowers estimated work from 1.570 to 1.430 billion operations. On twelve further maps median time after candidate generation rises from 0.380 to 1.589 seconds. Contraction planning alone takes a median 1.273 seconds for the shared rule.
+
+\subt{If the deliverable is a circuit, a singleton needs no score}
+Price each prefix by its measured median planning and scoring time. Limit the total price to that of two candidates per input. If a list has one candidate, scoring it cannot change the answer, so its price is zero. For each circuit find the eight earlier maps closest in the gap between the two best proxy scores. Average their loss curve and the unconditional curve with equal weights. Allocate time using this estimate before observing any exact scores.
+
+On 24 fresh maps this rule lowers mean shortfall from 0.000436 to 0.000198, while missed maxima rise from 25 to 29. The seven-wire satisfiability circuit accounts for 84.2\% of the net gain. Exact calls fall from 528 to 501. Selection is faster on 15 maps, with median time falling from 0.595 to 0.557 seconds.
+
+The price constrains predicted time. The shared candidate generation stage takes a median 6.959 seconds and is timed separately. The study uses a classical simulator and synthetic perturbations of one calibration.
+\source{lxb-noise-adaptive-quantum-compiler/evaluation.md}{Paid prefixes, measured times and per-input losses.}
+
+\topic{Investing before construction times are known}{energy}
+Observed wind and solar capacity does not determine expectations for future orders. Fix the initial construction queue to give 2025 capacities of 640.01 and 1,201.73 GW. Let $g_j^0$ be the mean annual net addition over 2022--2024 and $g_j^1$ the 2025 addition. The reference increment for new orders is
+\[
+ g_j=(1-\lambda_j)g_j^0+\lambda_jg_j^1,\qquad
+ 0\le\lambda_j\le 1,\quad j\in\{\text{wind},\text{solar}\}.
+\]
+Six multipliers weight desired orders for wind and solar, nuclear/hydro/biomass, storage, direct fuel supply, coal generation and gas generation. Construction capacity and annual spending limits apply after weighting. Doubling the weight need not double actual capacity.
+
+\subt{Keep power, fuel and investment separate}
+An initial rule constrained only the combined shortfall in useful service at the design corners. Across 150 evaluation conditions, that shortfall increases in 17. Unmet electricity, however, increases in 121. Gains in fuel service can mask power losses.
+
+In the policy scenario compare each action $x$ with unit priorities at the same input $s$. Write $\Delta C,\Delta P,\Delta F,\Delta I$ for cumulative changes over 2025--2060 in net emissions (Mt of CO$_2$), unmet electricity (TWh), unmet direct fuel (Mtce) and investment (trillion CNY). Select one action for the full set $S$ by solving
+\[
+ \min_x\max_{s\in S}\Delta C_s(x),\qquad
+ \Delta P_s(x)\le0,\quad\Delta F_s(x)\le0,\quad\Delta I_s(x)\le0\quad(s\in S).
+\]
+Each constraint applies to a cumulative quantity. Shortages in individual years can still increase.
+
+\subt{A continuous delay gives eleven discrete regimes}
+When the original construction period is $k$ years, a multiplier $d\in[1,2]$ produces $\lceil kd\rceil$ years. Collect and sort all distinct breakpoints $i/k$ in the range. There is a singleton at 1 and ten intervals open on the left and closed on the right. All construction periods are constant within an interval. When other inputs are fixed, one simulation per interval suffices.
+
+There is no equivalent reduction to four corners for the two expectations. Among 294 actions, one meets all constraints and reduces carbon at each of twelve design points spanning delays through 25\%. Its smallest reduction there is 148.47 Mt. Give both expectations seventeen equally spaced values instead. In the third construction regime the same action fails to reduce emissions at ten of the 289 pairs.
+
+The next optimisation includes interior points. It can guarantee performance on the stated grid only. No distribution over grid points is assumed.
+\source{simulation-challenge2026-a-energy-transition/priorities.md}{Initial orders, annual simulator and exact construction regimes.}
+
+\topic{The cost of extending a construction guarantee}{horizon}
+Expand the menu to 1,566 priority vectors. Start with a few conditions per vector. Any breach eliminates that vector. The worst emissions change already observed bounds its complete maximum from below. Test the remaining vector with the smallest bound over the full grid. Add its most adverse conditions and repeat until a feasible maximum matches the best lower bound.
+
+For delays up to 25\%, the search requires 5,171 annual-model runs including reference evaluations, compared with 1,357,722 possible action--condition pairs. Twenty distinct conditions enter the final screening set. The limiting point has $\lambda_w=0$ and $\lambda_s=11/16$.
+
+\pic{figures/construction.pdf}
+\captext{\textbf{Figure 12.} Left, the smallest reduction within each construction regime for the two fixed decisions. Right, reductions in billions of tonnes for the second decision at delays above 40\% and up to 50\%. Each cell corresponds to a pair of expectations.}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Delay limit & Wind/solar & Firm$^*$ & Storage & Fuel & Coal & Gas & Minimum saving, Mt\\
+\midrule
+25\% &1.125&2&1&1.25&1.50&1.50&1,479.94\\
+50\% &1.125&2&1&1.25&1.50&1.25&449.88\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{$^*$The second order group comprises nuclear, hydro and biomass. Units are multipliers on desired orders.}
+
+The decisions differ only in gas generation. Just past a 25\% delay, take $\lambda_w=0$ and $\lambda_s=1$. The first decision adds 43.90 TWh of unmet electricity versus the reference. Lowering the gas weight gives 73.64 TWh less unmet electricity than the reference. The corresponding emissions saving falls from 1,912.51 to 945.32 Mt.
+
+Five of 1,566 choices satisfy the supply and spending constraints and strictly cut emissions across all 1,734 conditions through 50\%. The best has its smallest reduction at $(1,13/16)$ in the last regime. On 1,536 additional midpoint cases it saves at least 467.29 Mt. Beyond 50\%, all five encounter a failing condition in the next regime. This threshold concerns the original finite menu.
+\source{simulation-challenge2026-a-energy-transition/priorities.md}{Optimising weights, exclusion witnesses and midpoint results.}
+
+\topic{Would a different power price change the choice?}{scarcity}
+The default simulation moves the market price from marginal cost $m$ to a scarcity tier $h$ when annual unmet electricity exceeds $10^{-6}$ TWh. This affects generator revenue and therefore later investment. Keep the rest of the simulator fixed and compare a second rule using the annual unmet fraction $f$,
+\[
+ p_{\mathrm{smooth}}=m+\max(h-m,0)\frac{f}{f+0.01}.
+\]
+The premium reaches half its maximum at a 1\% shortage. Recompute both the intervention and its reference under each rule. A common decision must satisfy the three constraints and reduce emissions in every case under both mechanisms.
+
+\subt{The five survivors from the first search}
+The original step rule already excludes 1,561 actions. Of the five remaining choices, the one with the largest worst-case reduction under step pricing now increases a shortage in 152 of 1,734 smooth-price cases. At $(13/16,13/16)$ in the last regime its electricity and fuel gaps increase by 72.27 TWh and 34.64 Mtce.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Wind/solar & Fuel & Gas & Breaches & Step saving & Smooth saving\\
+\midrule
+1.0625 &1.1875&1.00&6&422.96&1,937.63\\
+1.1250 &1.2500&1.00&0&149.80&1,570.80\\
+1.1250 &1.2500&1.25&152&449.88&1,864.75\\
+1.1250 &1.3125&1.50&282&46.87&1,424.31\\
+1.1875 &1.3125&1.25&206&13.67&1,536.89\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{Minimum savings in Mt of CO$_2$. A breach is a smooth-price case with an increase in any constrained quantity. All five use weights 2 for nuclear/hydro/biomass, 1 for storage and 1.5 for coal.}
+
+Only the second row meets both sets of requirements. Its worst-case emissions saving is 149.80 Mt. A positive emissions saving alone does not ensure adequate power and fuel supply.
+
+\subt{Does the original spacing of the weights determine the result?}
+A second search narrows the steps for the wind and solar group and direct fuels to $1/32$, for coal to $1/8$ and for gas to $1/16$. The resulting local grid contains 2,835 choices. Each decision must work under both pricing rules, six construction regimes and 289 pairs of expectations. The first search informed this exploratory refinement.
+
+Increasing only the second row's gas weight to 1.0625 raises its minimum saving to \textbf{212.60 Mt}, a 41.9\% increase. Step pricing binds at $(1,13/16)$ in the last regime. Under smooth pricing the minimum is 1,652.02 Mt. A separate grid of 3,072 midpoint cases yields no breaches and a minimum saving of 227.82 Mt.
+
+The two mechanisms represent alternative modelling assumptions. The study does not assign them probabilities or estimate the response of a real electricity market.
+\source{simulation-challenge2026-a-energy-transition/priorities.md}{Paired price interventions and the finer search.}
+\end{document}

@@ -1,8 +1,10 @@
 # QPool — quantum–classical co-optimisation for dynamic ride-pooling
 
-**Competition:** 1st Quantum Computing Application Scenario Challenge (首届量子计算应用场景挑战赛), university track, 2026 · entry *Operations Research Center* (LZJS0013)
+**Competition:** 1st Quantum Computing Application Scenario Challenge, university track, 2026 · entry *Operations Research Center* (LZJS0013)
 
 **Read first:** [`paper/QPool_report_zh_extended.pdf`](paper/QPool_report_zh_extended.pdf) — the extended edition: the submitted document, unchanged (Part I, in Chinese), followed by the post-competition extensions written up in English as Part II (pages E-1 to E-3). The file as submitted, `paper/QPool_report_zh.pdf`, is kept as handed in.
+
+**December 2026.** Compute the entire dispatch curve. At 32 vehicle minutes per request every one of 435 snapshots reaches its maximum count. [Method and results](pricing.md) · [Research volume, p. 15](../reanalysis/studies.pdf#page=15)
 **Hardware:** QBoson SPQC-550 coherent Ising machine (550 spins, signed 8-bit couplings)
 
 QPool turns each dispatch period of a dynamic ride-pooling system into a weighted conflict-graph

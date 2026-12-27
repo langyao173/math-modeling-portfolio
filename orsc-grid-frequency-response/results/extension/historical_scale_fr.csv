@@ -1,0 +1,5 @@
+source,method,rule,val_hours,test_hours,minutes,change,area,energy,days_better,days_worse
+fr_rte_delta_10s_2015_2019,none,gain_0,719,2160,564,0,30051.08333334,0.0,0,0
+fr_rte_delta_10s_2015_2019,full,gain_1,719,2160,397,-167,22709.95330118,40514.0101924,61,1
+fr_rte_delta_10s_2015_2019,droop,droop,719,2160,444,-120,24719.40514616,6531.219342095,51,0
+fr_rte_delta_10s_2015_2019,validated,gain_1,719,2160,397,-167,22709.95330118,40514.0101924,61,1

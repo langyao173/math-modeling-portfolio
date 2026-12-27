@@ -1,0 +1,22 @@
+dataset,learner,splits,share_wins,qini_wins,disagree,mean_share_gain_pp,mean_qini_gain
+hillstrom,DR-learner,20,9,9,4,0.08696677431,-0.003113596673
+hillstrom,S-learner,20,10,7,7,0.05525018631,-0.001171955077
+hillstrom,T-learner,20,7,8,3,-0.6814357128,-0.005871610415
+hillstrom,T-learner + isotonic (proposal),20,7,8,3,-0.6814357128,-0.005871608263
+hillstrom,X-learner,20,11,8,3,0.137511844,-0.0007319785157
+hillstrom,causal forest,20,7,7,6,-1.412572091,-0.002548259878
+hillstrom,transformed outcome,20,10,7,5,-1.089088721,-0.005246702212
+lenta,DR-learner,5,2,1,1,-2.1590244,-0.003364489163
+lenta,S-learner,5,1,1,0,-3.9036604,-0.003792522404
+lenta,T-learner,5,2,1,1,-1.5032706,-0.001476894553
+lenta,T-learner + isotonic (proposal),5,2,1,1,-1.5032706,-0.001476893822
+lenta,X-learner,5,3,3,2,-0.507544,-0.001178715551
+lenta,causal forest,5,1,1,0,-9.3234086,-0.004613902286
+lenta,transformed outcome,5,4,3,3,4.7058002,-0.0003535513308
+x5,DR-learner,10,10,10,0,40.98416834,0.02092962487
+x5,S-learner,10,10,10,0,44.73405324,0.02250182075
+x5,T-learner,10,10,10,0,39.92327155,0.02000282532
+x5,T-learner + isotonic (proposal),10,10,10,0,39.92327155,0.02000282516
+x5,X-learner,10,10,10,0,46.11706582,0.02339538099
+x5,causal forest,10,10,10,0,42.40673197,0.02104298008
+x5,transformed outcome,10,10,10,0,37.6934053,0.02100209309

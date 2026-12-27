@@ -7,6 +7,8 @@ import sys
 
 import cirq
 
+from noise_adaptive_hackathon.baseline.paper_greedy import paper_greedy_edge_layout
+
 from noise_adaptive_hackathon.evaluator.validate_circuit import count_two_qubit_gates, validate_compiled_circuit
 from noise_adaptive_hackathon.evaluator.validate_circuit import gate_name_for_operation
 from noise_adaptive_hackathon.formats.backend import CompetitionBackend, TRACK_A_BASIS
@@ -143,6 +145,16 @@ def star_backend(width: int = 5) -> CompetitionBackend:
             "single_qubit_error": 0.001,
         }
     )
+
+
+def test_greedy_edge_layout_routes_between_remaining_leaves() -> None:
+    qubits = cirq.LineQubit.range(4)
+    circuit = cirq.Circuit(cirq.CNOT(*qubits[:2]), cirq.CNOT(*qubits[2:]))
+    backend = star_backend(width=5)
+    layout = paper_greedy_edge_layout(circuit, backend)
+    assert set(layout) == set(qubits)
+    assert len(set(layout.values())) == 4
+    assert set(layout.values()) <= set(backend.graph().nodes)
 
 
 def test_backend_noise_model_precomputes_costs() -> None:

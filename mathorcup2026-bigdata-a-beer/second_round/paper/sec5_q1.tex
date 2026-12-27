@@ -1,0 +1,143 @@
+\section{问题一：低/无醇啤酒风味瓶颈的诊断}\label{sec:q1}
+\subsection{建模思路}
+问题一沿“差在哪里、为什么差、怎么补”的顺序建立三个模型：\kw{合成孪生对照模型}为每款低/无醇啤酒构造反事实参照并检验偏移；\kw{全醇定价分解模型}把感官差距分解到化合物功能组；\kw{调控抓手评估模型}估计补回某一类化合物能收回多少差距，并以组内剂量—反应作印证。三个模型共用同一套孪生，前一个模型的输出就是后一个模型的输入。
+
+\subsection{模型一：合成孪生对照模型}\label{sec:q1model}
+\subsubsection{模型的建立}
+低/无醇啤酒偏移了多少，是一个反事实问题：同一款酒若按全醇工艺酿造，化合物谱会是什么样。对低/无醇啤酒 $i\in\mathcal{L}$，记 $\bm u_i\in\RR^{6}$ 为六项处理前特征的标准化值，对照池为洁净发酵全醇啤酒 $\mathcal{C}$。孪生权重取 Abadie 与 L\ap{}Hour 的惩罚合成控制估计\cite{abadie2021}：
+\begin{equation}\label{eq:psc}
+\bm w_i(\lambda)=\arg\min_{\bm w\ge 0,\ \bm 1^\top\bm w=1}\ \Big\|\bm u_i-\sum_{j\in\mathcal{C}}w_j\bm u_j\Big\|_2^2+\lambda\sum_{j\in\mathcal{C}}w_j\|\bm u_i-\bm u_j\|_2^2 .
+\end{equation}
+第一项要求孪生整体上在处理前特征上贴近目标酒，第二项惩罚相距较远的供体；$\lambda\to0$ 为纯合成控制，$\lambda\to\infty$ 退化为最近邻匹配。任何量 $q$ 的孪生取值为 $q_i^{\mathrm{tw}}=\sum_j w_{ij}q_j$，偏移为 $g_i(q)=q_i-q_i^{\mathrm{tw}}$。化合物在对数尺度上，孪生对应供体浓度的加权几何平均，下文所称为孪生的若干倍，即 8 款酒各自与其孪生之比的几何平均。
+
+\textbf{匹配变量为什么只取六项。}用全部原料相关特征（酒花香气物、香料物等 104 项）匹配能使孪生与目标酒更接近，但酒花与香料的挥发物会在脱醇时随乙醇流失，属于处理的结果而非处理前的属性；以处理后的变量匹配，相当于要求孪生也经过脱醇，偏移会被系统性低估。因此只用六项处理前特征匹配，以全部原料特征匹配作为稳健性对照。惩罚强度 $\lambda$ 只用安慰剂酒选定（在 $\{0,0.01,0.03,0.1,0.3,1\}$ 中取使安慰剂酒未匹配化合物重构误差最小者，选出 $\lambda=0$），过程中不接触低/无醇样本的任何结果。
+
+\textbf{留风格安慰剂检验。}8 款酒的平均偏移是否超出偶然，需要一个参照分布。对每一款洁净全醇啤酒 $k\in\mathcal{C}$ 同样按式~\eqref{eq:psc} 构造孪生，并规定供体不得来自 $k$ 自身的风格：低/无醇啤酒的供体必然来自其他风格，安慰剂须受同样的约束。由此得到 \v{q1.nclean} 个安慰剂偏移 $g_k$，它们刻画了一款全醇啤酒与由其他风格拼成的孪生之间固有的差异。检验统计量取 $T=\frac18\sum_{i\in\mathcal{L}}g_i$，零分布由从安慰剂偏移中不放回地随机抽取 8 个取平均、重复 $B=20000$ 次得到，
+\begin{equation}
+p=\frac{1+\#\{b:\ |T^{(b)}|\ge|T|\}}{1+B},
+\end{equation}
+再对未参与匹配的 \v{q1.nunmatched} 个化合物做 Benjamini--Hochberg 校正\cite{bh1995}。
+
+\textbf{系统性偏移的五项判据。}为了让结论不依赖某一种参照方式，一个化合物须同时满足五项条件才记为系统性偏移：未参与匹配；相对孪生的安慰剂检验 $q<0.05$；与题面点名的 Blond 与 Pils/Lager（42 款）直接对比的 Mann--Whitney 检验 $q<0.05$；在五种对照设计下偏移方向相同；8 款酒中至少 7 款的方向与均值一致。感官属性沿用同一思路（孪生检验与 Blond+Pils 对比均显著且同向、至少 6 款同号），称为\kw{稳健感官缺陷}。全流程见算法~\ref{alg:q1}。
+
+\begin{algo}{合成孪生对照与系统性偏移识别}\label{alg:q1}
+\textbf{输入：}统一到对数尺度并标准化的化合物矩阵、感官得分、风格标签。\quad\textbf{输出：}系统性偏移清单、稳健感官缺陷。\\
+\textbf{步骤 1}\ \ 按乳酸断层剔除六个酸啤风格，得到洁净全醇供体池 $\mathcal{C}$；取六项处理前特征 $\bm u$。\\
+\textbf{步骤 2}\ \ 对 $\mathcal{C}$ 中每款酒在“留出本风格”的约束下解式~\eqref{eq:psc}，得到安慰剂偏移；据其重构误差选定 $\lambda$。\\
+\textbf{步骤 3}\ \ 对 8 款低/无醇啤酒解式~\eqref{eq:psc}，得到孪生与各化合物、各感官属性的偏移 $g_i$。\\
+\textbf{步骤 4}\ \ 以随机抽取 8 款安慰剂酒的平均偏移（20000 次）为零分布计算 $p$ 值，并做 BH 校正。\\
+\textbf{步骤 5}\ \ 与 Blond+Pils 直接对比及另外三种对照设计核对方向，按五项判据输出系统性偏移。
+\end{algo}
+
+\subsubsection{求解结果：孪生的构成与几何检验}
+先看孪生由谁组成。8 款低/无醇啤酒的孪生主要由 Hoppy（平均权重 \v{tw.w.hoppy}）、Tripel（\v{tw.w.tripel}）、Brut（\v{tw.w.brut}）与 Pils/Lager（\v{tw.w.pils}）等浅色风格拼成，每款酒的有效供体数在 \v{tw.neff.min}--\v{tw.neff.max} 之间。孪生贴得有多近？六项匹配特征上的拟合均方根误差为 \v{q1.fit.lna} 个标准差，与安慰剂酒的 \v{q1.fit.plc} 相当：给一款低/无醇啤酒找孪生，并不比给一款普通的全醇啤酒找孪生更难。
+
+一个合格的孪生应当“只在该像的地方像”：在匹配所用的处理前特征上与原酒几乎重合，在没有参与匹配的发酵产物上仍像一款普通的全醇啤酒，原酒则被脱醇“推”离。把原酒与孪生投影到 \v{geo.ndonor} 款洁净供体的主成分平面上，这两点都得到了印证（图~\ref{fig:twin}）。在 \v{geo.pre.n} 项处理前特征上，原酒与孪生几乎重合，且都落在供体分布之内，可见孪生是在供体之间内插得到的，没有外推。在从未参与匹配的 \v{geo.ferm.n} 项发酵产物上，孪生仍在供体分布之内，8 款原酒却整体沿同一方向离开：8 条位移与第二主成分负方向的夹角都不超过 \v{geo.ang.dev}$^\circ$，这一方向对应乙酸乙酯、辛酸乙酯等发酵产物的降低；主成分平面保留了平均位移长度的 \v{geo.ferm.cap}\%。
+
+这两点可以用整体置换检验量化（图~\ref{fig:twin}c）。统计量取 8 款酒平均位移向量的均方根；零分布来自随机抽取 8 款洁净供体、各自相对其孪生计算的同一统计量（\v{geo.B} 次）。处理前特征上的位移为 \v{geo.pre.obs} 个标准差，落在零分布之内（$p=\v{geo.pre.p}$）；发酵产物上的位移为 \v{geo.ferm.obs} 个标准差，是零分布 95\% 分位数的 \v{geo.ferm.ratio} 倍（$p<10^{-4}$）。低/无醇啤酒在不受处理影响的维度上与孪生没有区别，在发酵产物的维度上整体偏离，孪生因此可以充当反事实参照。为使结论不依赖单一参照，下文并列三种参照：对数尺度孪生（主设计）、题面点名的 Blond+Pils 直接对比，以及在物理量尺度上匹配的孪生。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{figs/fig_q1_twin.png}
+\caption{合成孪生的几何检验}\label{fig:twin}
+\end{figure}
+
+\subsubsection{求解结果：化合物维度上的系统性偏移}
+在未参与匹配的 \v{q1.nunmatched} 个化合物中，\v{q1.nq05} 个相对孪生的偏移在多重校正后显著（$q<0.05$），其中\kw{\v{q1.nsys} 个通过全部五项判据，构成系统性偏移}（图~\ref{fig:circos}）：\v{q1.nsysdown} 个偏低，\v{q1.nsysup} 个偏高。把设计中的各项选择逐一改动后复算，这 \v{q1.nsys} 个偏移的方向无一改变，其中 \v{rb.ncore} 个在全部设计变体下都通过五项判据（第~\ref{sec:checks} 节）。
+
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{figs/fig_q1_circos.png}
+\caption{低/无醇啤酒相对全醇孪生的偏移全景}\label{fig:circos}
+\end{figure}
+
+\textbf{偏移是发酵的指纹。}大幅偏低的几乎都是发酵的产物：按功能组看，偏移的中位数依次为乙醇与热量 \v{grp.E.med}、甘油 \v{grp.gly.med}、硫化物 \v{grp.sul.med}、乙酯及其他酯 \v{grp.est.med}、乙酸酯 \v{grp.acet.med} 个标准差，而酒花香气物（\v{grp.hop.med}）、香料物（\v{grp.spice.med}）与麦芽基质（\v{grp.malt.med}）的中位数都在零附近。酒花香气物与香料物并没有参与匹配，却同样不偏移，从侧面说明只在处理前特征上匹配并没有把孪生整体带偏。换回物理浓度更容易体会偏移的幅度（图~\ref{fig:pathway}）：乙酸乙酯只有孪生的 \kw{\v{sh.etac.ratio} 倍}（\v{sh.etac.lna} 对 \v{sh.etac.twin} mg/L），己酸乙酯、辛酸乙酯与乙酸异戊酯分别为 \v{sh.ethex.ratio}、\v{sh.etoct.ratio} 与 \v{sh.iaac.ratio} 倍，异戊醇为 \v{sh.iaoh.ratio} 倍；不挥发的发酵产物同样偏低，甘油 \v{sh.gly.ratio} 倍、乳酸 \v{sh.lact.ratio} 倍。唯一大幅偏高的是残糖（葡萄糖、果糖与蔗糖之和），为孪生的 \kw{\v{sh.gfs.ratio} 倍}：糖没有被酵母消耗掉。代表性化合物的物理浓度见附录表~\ref{tab:compounds}。酒花香气物作为一个整体没有偏移，但 \v{grp.hop.n} 个成员中有 \v{grp.hop.nsigdown} 个显著偏低，有定标值的萜烯醇（香茅醇 \v{sh.cit.ratio} 倍、橙花叔醇 \v{sh.ner.ratio} 倍）只有孪生的一成左右，后文把它们作为一个独立的调控抓手。
+
+\textbf{缺陷物质并未升高。}谈到低/无醇啤酒的缺陷，人们首先想到的往往是某种异味物质偏多，题面也举了乙醛青苹果味的例子。这批数据给出的图景恰好相反：乙醛系统性偏低，平均只有孪生的 \v{sh.acald.ratio} 倍，8 款酒中最高的也只有其孪生的 \v{fp.acald.max} 倍；8 个硫化物中有 \v{grp.sul.nsys} 个系统性偏低（DMS 为孪生的 \v{sh.dms.ratio} 倍）；与老化有关的反-2-壬烯醛与 3-甲基丁醛只有孪生的 \v{sh.ttn.ratio} 与 \v{sh.mba.ratio} 倍。因此，瓶颈不在于多了缺陷物质，而在于\kw{缺少发酵应当留下的产物}。这一点决定了后文调控建议的方向：要做的是把缺的补回来，而不是把多的去掉。
+
+\subsubsection{求解结果：感官缺陷的范围与大小}
+感官上，相对孪生有 \v{q1.nsens.q05} 项差距显著，其中\kw{\v{q1.nsens.robust} 项同时被 Blond+Pils 直接对比所支持}，主要集中在口感与基本味一区：酒精感相差 \v{sg.alcohol.gapraw} 个卡面等级，余味 \v{sg.aftertaste.gapraw} 个，苦味 \v{sg.bitternes.gapraw} 个，酒体 \v{sg.body.gapraw} 个，综合评价 \v{sg.overall.gapraw} 个；酒花香、贵族酒花香、杀口感与焦糖麦芽味也稳健偏低，甜味与酸味则没有显著差异。评分卡的量表只有 0 到 6 七个等级，相差 1--3 个等级是相当大的差别。换一种参照方式，结论同样成立：改在物理量尺度上匹配孪生（图~\ref{fig:sensory}a），余味、酒精感与酒体的差距为 \v{ph.aftertaste.gapraw}、\v{ph.alcohol.gapraw} 与 \v{ph.body.gapraw} 个等级，综合评价为 \v{ph.overall.gapraw} 个等级，这几项主要缺陷的方向与显著性都不随匹配尺度改变。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{figs/fig_q1_sensory.png}
+\caption{低/无醇啤酒的稳健感官缺陷与苦味检验}\label{fig:sensory}
+\end{figure}
+
+\textbf{苦味：同样的苦味值，尝起来更不苦。}苦味有一个现成的剂量指标（苦味值），因此可以不经过孪生，做一个更直接的检验。以洁净全醇啤酒拟合“苦味值 $\to$ 感知苦味”的保序剂量—反应曲线，再看 8 款低/无醇啤酒的感知苦味是否低于各自苦味值处的拟合值：8 款酒全部低于拟合值（图~\ref{fig:sensory}b），平均低 \kw{\v{bt.card} 个卡面等级}（置换检验 $p\v{bt.p}$）；换用线性拟合或全部全醇啤酒，结果在 $-\v{bt.range.lo}$ 至 $-\v{bt.range.hi}$ 之间。低/无醇啤酒的苦味值并不低（中位数 \v{bt.ibu.lna}，Blond 与 Pils/Lager 为 \v{bt.ibu.bp}）：苦味物质还在，尝起来却不苦，落差出在基质上。作为独立于评审团的第二信源，附件 7 的消费者描述词中经多重校正后稳健偏多的只有“纸板气味”（8 款酒中 \v{cg.cardboard.lna}\% 被提到，洁净全醇啤酒为 \v{cg.cardboard.clean}\%，$q=\v{cg.cardboard.q}$），而“果味”在 8 款酒中无一被提及，与酯类的大幅缺失相呼应。
+
+\subsection{模型二：全醇定价分解模型}\label{sec:q1decomp}
+\subsubsection{模型的建立}
+知道了缺什么，下一个问题是这些缺失各自“值”多少感官差距。回答它需要一个把化合物映射到感官的模型，而且这个模型不能从低/无醇样本自身学到“这类酒评分偏低”这一事实，否则就成了循环论证。为此只用 242 款全醇啤酒训练多输出岭回归\cite{hoerl1970} $\hat y_t=b_t+\bm\beta_t^\top\bm z$，正则强度逐属性按留一误差选取；系数可以理解为全醇市场上各化合物对感官的“定价”。选岭回归而不选树模型，是因为树模型在训练范围之外只能给出边界处的预测值，无法外推到接近零的乙醇水平（对 8 款酒实测差距的复现斜率，树模型为 \v{chk.slope.et}，岭回归为 \v{chk.slope.log}）。记 $\Delta\bm z=\frac18\sum_{i\in\mathcal{L}}(\bm z_i^{\mathrm{tw}}-\bm z_i)$，属性 $t$ 的实测差距 $\Delta y_t$ 可写成
+\begin{equation}\label{eq:ob}
+\Delta y_t=\underbrace{\sum_{g\in\{\mathrm{E,F,R}\}}\bm\beta_{t,g}^\top\Delta\bm z_g}_{\text{已解释：化合物差异按全醇定价}}+\ \underbrace{u_t}_{\text{未解释}},
+\end{equation}
+即 Oaxaca--Blinder 分解的禀赋项\cite{oaxaca1973,blinder1973}。未解释项 $u_t$ 以留一风格的方式估计，并与洁净全醇啤酒的同一量做安慰剂置换检验；$u_t$ 显著不为零，说明低/无醇啤酒的感官得分比它的化合物谱按全醇规律应得的还要低，这一部分来自化合物浓度之外的因素。
+
+\textbf{识别区间。}在全醇啤酒内部，酯、高级醇、甘油与乙醇同为发酵强度的产物，彼此高度共线，式~\eqref{eq:ob} 各块之间的划分因此带有不确定性。我们不把共线部分指定给某一方，而是把这种不确定性量化为区间：让乙醇块最先进入回归，它得到全部共线部分，给出乙醇份额的上界；让它最后进入，只得到独有的部分，给出下界；对数尺度与物理浓度尺度各算一遍，所有口径下的最小值与最大值即为乙醇份额的\kw{识别区间}。各份额的抽样误差由对全醇训练样本的 \v{dc.B} 次自助重抽样给出。
+
+\subsubsection{求解结果}
+\textbf{化合物偏移解释了大部分感官差距。}每项属性的实测差距被拆成乙醇与热量、发酵副产物、原料与工艺三块，以及未解释的部分（图~\ref{fig:decomp}a）。先看总量：在综合评价、酒体、余味、苦味、酒花香与杀口感这六项目标缺陷上，化合物偏移按全醇定价平均解释了实测差距的 \kw{\v{six.exp}\%}，其中乙醇与热量占 \v{six.E}\%，发酵副产物占 \v{six.F}\%，原料与工艺特征占 \v{six.R}\%。也就是说，即使不动乙醇，化合物一侧仍有相当于差距 \v{six.FR}\% 的部分可以通过调整发酵副产物与原料特征收回，这是后文评估调控抓手的出发点。再看单项：酒精感与酒体的差距几乎完全由化合物解释（已解释 \v{dc.alcohol.exp} 与 \v{dc.body.exp}，实测为 \v{dc.alcohol.obs} 与 \v{dc.body.obs}），苦味与余味分别被解释了 \v{dc.bitternes.share}\% 与 \v{dc.aftertaste.share}\%。各份额的数值与区间见附录表~\ref{tab:decomp}。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{figs/fig_q1_decomp.png}
+\caption{感官差距的化合物分解与逐酒外推检验}\label{fig:decomp}
+\end{figure}
+
+\textbf{余味与综合评价的额外落差来自基质效应。}综合评价的实测差距为 \v{dc.overall.obs}，其中 \v{dc.overall.exp} 可由化合物解释，另有 \v{dc.overall.un}（$p\v{dc.overall.pun}$）超出了化合物浓度所能解释的范围；余味的这一部分为 \kw{\v{dc.aftertaste.un}}（$p\v{dc.aftertaste.pun}$）。逐酒来看结论相同（图~\ref{fig:decomp}b）：把只见过全醇啤酒的模型用到 8 款酒的实测化学成分上，酒精感与酒体的实测评分分布在预测值上下两侧，说明全醇定价可以外推到低/无醇啤酒；余味与综合评价则多数低于预测值（8 款酒中分别有 \v{ex.aftertaste.nbelow} 款与 \v{ex.overall.nbelow} 款），即实际得分比化合物浓度“应得”的更低。这一落差有明确的物理化学解释。Gernat 等的综述指出，没有乙醇时基质极性升高，非极性的 Strecker 醛更容易逸出，常规啤酒中这类醛的保留率约为 32\%--39\%，0.5\%vol 的啤酒只有 8\%--12\%\cite{gernat2020}。本文的数据有两处与之呼应：3-甲基丁醛与反-2-壬烯醛的浓度远低于孪生，消费者却更多地提到纸板气味；同样的苦味值，在低/无醇啤酒中尝起来更不苦。浓度与感知在无乙醇、少酯的基质中发生了偏离，这提示调控应着眼于恢复由发酵产物构成的基质，而不只是提高个别物质的浓度。
+
+\textbf{发酵副产物的贡献独立于乙醇。}副产物与乙醇在全醇啤酒中共线，二者的份额需要分开来看。以酒精感为例，联合估计把 \v{dc.alcohol.E} 归给乙醇、\v{dc.alcohol.F} 归给副产物；按识别区间，乙醇的份额介于 \v{dc.alcohol.Emin} 与 \v{dc.alcohol.Emax} 之间，酒体介于 \v{dc.body.Emin} 与 \v{dc.body.Emax} 之间。区间之内哪一端更接近实际，有两方面的独立证据，都指向副产物确有其自身的贡献。其一是数据提供方的干预实验：Schreurs 等把乙酸乙酯、己酸乙酯、乙酸异戊酯、苯乙酸乙酯、甘油与乳酸的混合物回填到商业啤酒中\cite{schreurs2024}，在一款 0.0\%vol 的无醇啤酒上（即本文数据中的酒 223），不含乙醇的混合物使综合评价、酒体、酯味与甜味显著提高。这六种回填物全部在本文的系统性偏移清单之中，有定标值的五种只有孪生水平的 \v{sh.etac.ratio}--\v{sh.lact.ratio} 倍。其二来自 8 款低/无醇啤酒内部（第~\ref{sec:fingerprint} 节）：乙醇降到 0.0\%vol 的两款酒，综合评价的差距都在最小的三款之列，决定差距大小的是发酵产物的保留程度，而不是酒精度。两条证据相互独立：观测数据不借助任何感官模型就定位到了这批化合物，干预实验则证明，在没有乙醇时把它们补回去同样有效。
+
+\subsection{模型三：调控抓手评估模型}
+\subsubsection{模型的建立}
+调控单元取功能组。一个\kw{抓手}定义为：把某个功能组内相对孪生显著偏移的成员恢复到孪生水平，乙醇保持不动。抓手 $\ell$ 的收益是全醇定价模型预测的感官变化相对实测差距的比例，在综合评价、酒体、余味、苦味、酒花香与杀口感六项目标缺陷 $\mathcal{T}$ 上取平均：
+\begin{equation}\label{eq:gain}
+G_\ell=\frac{1}{|\mathcal{T}|}\sum_{t\in\mathcal{T}}\frac{\bm\beta_{t,\ell}^\top\Delta\bm z_\ell}{\Delta y_t},\qquad \text{约束：五项缺陷属性的预测得分上升}\ \le 0.10,
+\end{equation}
+即这组缺陷被收回的比例；约束保证在收回缺陷的同时不引入新的缺陷风味。硫化物与乙醛等本身是缺陷物质，不列为上调对象。线性模型下组合的收益可加，故枚举至多四个抓手的全部组合；缺陷约束须在对数尺度联合估计、物理尺度联合估计与乙醇先进入的估计三套系数下同时满足，收益的抽样误差由自助重抽样给出。在模型之外，我们另取一项不经过任何回归的证据与之对照：8 款低/无醇啤酒内部，各酒的感官差距是否随某类化合物的保留程度变化，以 Spearman 秩相关和全部 $8!=40320$ 种置换的精确 $p$ 值度量。
+
+\subsubsection{求解结果：逐酒指纹与组内剂量—反应}\label{sec:fingerprint}
+评估抓手之前，先看 8 款酒各自的化学指纹（图~\ref{fig:fingerprint}）。8 款酒明显分成两组：酒 86、40、2、83 的甘油只有孪生的 \v{fp.86.gly}--\v{fp.83.gly} 倍，乳酸同样很低，发酵产物普遍很少，属于限制发酵的产品。酒 155、223、10、141 的甘油保留在 \v{fp.155.gly}--\v{fp.141.gly} 倍，发酵进行得较充分，其中酒 10 与酒 223 的乙醇已降到 0.0\%vol，是先发酵再脱醇的产品。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{figs/fig_q1_fingerprint.png}
+\caption{8 款低/无醇啤酒的逐酒化学指纹}\label{fig:fingerprint}
+\end{figure}
+
+工艺上的这一区别与感官差距对应得相当整齐：限制发酵的四款酒，各项稳健缺陷的差距普遍更大（图~\ref{fig:fingerprint}）。甘油保留率较高的四款酒，综合评价差距平均为 \v{fp.hi.overall}，较低的四款为 \v{fp.lo.overall}；8 款酒上，甘油保留率与综合评价差距的秩相关为 \kw{\v{wl.overall.gly.rho}}（精确 $p=\v{wl.overall.gly.p}$），酒精度与综合评价差距的相关则为 \v{wl.overall.abv.rho}（$p=\v{wl.overall.abv.p}$）。这一关系并不依赖孪生的构造：直接用 8 款酒自身的甘油浓度与综合评价得分计算，秩相关为 \v{wlr.overall.gly.rho}（$p=\v{wlr.overall.gly.p}$），酒精度与综合评价得分的相关为 \v{wlr.overall.abv.rho}（$p=\v{wlr.overall.abv.p}$）。两款 0.0\%vol 的酒综合评价差距只有 \v{fp.10.overall} 与 \v{fp.223.overall}，与酒精度最高的酒 141 同属差距最小的三款：\kw{乙醇降到零并不妨碍得到接近孪生的综合评价}，关键在于发酵是否充分、发酵产物是否保留。酒花香与苦味有同样的组内证据：酒花香气物的平均保留率与酒花香差距的相关为 \v{wl.A_hops_all.hop.rho}（$p=\v{wl.A_hops_all.hop.p}$）；上一小节的苦味残差与酯保留程度的相关为 \v{bt.w.est.rho}（$p=\v{bt.w.est.p}$），与残糖比的相关为 \v{bt.w.sug.rho}（$p=\v{bt.w.sug.p}$），酯保留得越少，苦味的落差越大，与残糖的多少关系不大。这组证据不经过任何回归模型，与下文模型给出的抓手排序相互印证。
+
+\subsubsection{求解结果：各抓手的收益}
+在全部 \v{lv.ncomb} 个抓手组合中，满足缺陷约束的有 \v{lv.nfeas} 个，图~\ref{fig:levers} 列出其中收益最高的 18 个。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{figs/fig_q1_levers.png}
+\caption{调控抓手组合的收益}\label{fig:levers}
+\end{figure}
+
+先看单个抓手。把 \v{lv.est.n} 个显著偏移的乙酯及其他酯恢复到孪生水平，可收回六项目标缺陷的 \kw{\v{lv.est.gain}\%}（95\% 区间 \v{lv.est.lo}\%--\v{lv.est.hi}\%），是收益最大的抓手；其后依次是酒花香气物（\v{lv.hop.gain}\%）、高级醇（\v{lv.hoh.gain}\%）、甘油（\v{lv.gly.gain}\%）与二氧化碳（\v{lv.co2.gain}\%），区间都不含零。再看组合。收益最高的 18 个可行组合无一例外都含乙酯及其他酯，它是所有高收益方案的公共底座；以它为起点逐个加入抓手（路径①→④），收益依次为 \v{pl.path1.gain}\%、\v{pl.path2.gain}\%、\v{pl.path3.gain}\% 与 \v{pl.path4.gain}\%。三个抓手的组合“乙酯及其他酯 + 高级醇 + 酒花香气物”可收回 \kw{\v{pl.core3.gain}\%}（\v{pl.core3.lo}\%--\v{pl.core3.hi}\%），再加甘油只多带来约 \v{pl.add4} 个百分点，边际收益已明显递减。
+
+把这个数字放回上一节的分解中看，它的分量更清楚：不动乙醇时，化合物一侧可调的部分合计为差距的 \v{six.FR}\%，三个抓手已收回其中的 \kw{\v{lv.core3.addr}\%}。其余部分或属于不宜上调的缺陷物质（硫化物与羰基化合物），或分散在单项收益更小的功能组中（其中最高的甘油为 \v{lv.gly.gain}\%），不值得作为独立的调控目标。
+
+\subsection{酿造调控建议}
+综合模型、组内对比、干预实验与文献四类证据，按证据强弱给出五条建议，表~\ref{tab:q1plan} 是它们的汇总。这些建议在酵母代谢网络\cite{pires2014}上的位置见图~\ref{fig:pathway}。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{figs/fig_q1_pathway.png}
+\caption{系统性偏移在酵母代谢网络上的位置}\label{fig:pathway}
+\end{figure}
+
+\begin{table}[!htb]\centering\small\renewcommand{\arraystretch}{0.96}\setlength{\tabcolsep}{4.5pt}
+\caption{分级酿造调控方案}\label{tab:q1plan}
+\begin{tabular}{@{}c>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{4.5cm}r@{}}\toprule
+优先级 & 调控对象 & 工艺手段 & 数据依据 & 单项收益\\\midrule
+1 & 工艺路线 & 充分发酵后低热负荷脱醇，回收并回填香气；不以中止发酵控制酒精度 & 限制发酵组的乙酸乙酯为孪生的 \v{fp.lo.etac.med} 倍，充分发酵组为 \v{fp.hi.etac.med} 倍 & 前提\\
+2 & 酯及其前体 & 从脱醇冷凝液中回收酯并回填 & 四种主要的酯与异戊醇只有孪生的 \v{sh.est5.lo}\%--\v{sh.est5.hi}\% & \v{lv.est.gain}\%\\
+3 & 高级醇前体 & 补充亮氨酸、缬氨酸、异亮氨酸 & 异戊醇只有孪生的一成多 & \v{lv.hoh.gain}\%\\
+4 & 酒花香气物 & 纳入香气回收与回填 & 保留最多的两款 0.0\%vol 产品，酒花香与孪生持平 & \v{lv.hop.gain}\%\\
+5 & 口感类 & 发酵产物恢复后按感知苦味重校酒花投料；提高充气量；残糖暂不下调 & 二氧化碳为孪生的 \v{sh.co2.ratio} 倍 & \v{lv.co2.gain}\%\\
+-- & 硫化物前体、乙醛 & 不处理 & 已低于全醇水平 & --\\
+\bottomrule\end{tabular}\par\vspace{2pt}{\footnotesize\setlength{\parindent}{0pt}\raggedright 注：单项收益指把该类化合物单独恢复到孪生水平时，六项目标缺陷的平均差距被收回的比例（第 5 行为二氧化碳一项）；第 2--4 项合计为 \v{pl.core3.gain}\%（95\% 区间 \v{pl.core3.lo}\%--\v{pl.core3.hi}\%）。\par}
+\end{table}
+
+\textbf{第一，工艺路线优先于单项补救。}数据中先充分发酵、再脱醇并保留发酵产物的产品，综合评价差距远小于限制发酵的产品，后者的酯也普遍更低（表~\ref{tab:q1plan} 第 1 行）；综述文献也指出限制发酵的产品常带甜麦汁味\cite{gernat2020}。\textbf{第二，优先恢复酯及其前体。}酯是偏移最深、模型收益最大、也被回填实验证明有效的一类。乙酯的生成主要受底物浓度限制，乙酸酯的生成取决于醇乙酰转移酶的表达水平\cite{pires2014}，发酵一旦被限制，两类底物都不足，这也是路线应排第一的原因。\textbf{第三，补高级醇的前体。}模型预测异戊醇的恢复主要改善酒体。高级醇经 Ehrlich 途径由氨基酸转化而来，亮氨酸、缬氨酸与异亮氨酸分别是异戊醇、异丁醇与 2-甲基丁醇的前体\cite{pires2014}，题面所问的“前体”在高级醇上即指这三种支链氨基酸，它们同时为乙酸酯提供醇底物。\textbf{第四，把酒花香气物纳入香气回收。}酒花香气物不是发酵强度的产物，在三个主要抓手中，它的收益受乙醇与副产物之间份额划分的影响最小，是最稳妥的一项。\textbf{第五，口感类调整后置。}苦味的落差不在苦味值而在基质，酒花投料宜在发酵产物恢复之后按感知苦味重新校准；残糖是孪生的数倍却不宜先行下调，8 款酒中残糖越多、酒体差距越小（秩相关 \v{wl.body.sug.rho}，$p=\v{wl.body.sug.p}$），它在替缺失的发酵产物支撑酒体；提高充气量则是成本最低的一项调整。相反，\kw{硫化物前体与乙醛不需要处理}，它们已经低于全醇水平，上调只会带来缺陷风险。
+
+\subsection{小结}
+问题一的结论可归为三层。差在哪里：缺的是酯、高级醇、甘油、乳酸等发酵产物，多的是残糖，缺陷物质反而更低。为什么差：化合物偏移平均解释了六项目标缺陷差距的 \v{six.exp}\%，其中不依赖乙醇的部分占 \v{six.FR}\%。怎么补：以充分发酵后再脱醇为前提，优先回补酯及其前体，三个抓手合计可收回约 \v{pl.core3.gain}\% 的平均差距。

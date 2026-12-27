@@ -1,0 +1,9 @@
+/data/
+/figures/fig_*
+/results/*.npy
+/results/run_log.txt
+**/extended_edition_src/*.aux
+**/extended_edition_src/*.log
+**/extended_edition_src/*.out
+**/extended_edition_src/*.pdf
+/paper/extended_edition_src/build.txt

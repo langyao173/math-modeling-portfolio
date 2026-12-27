@@ -1,0 +1,8 @@
+scenario,lag,variable,firm,storage,fuel,coal,gas,electricity,fuel_gap,spend,worst,average,eligible
+common,0,1,1,1,1,1,1,0,0,0,0,0,23
+baseline,1,1,1,1,1,1,1,0,0,0,0,0,60
+baseline,1.5,1,1,1,1,1,1,0,0,0,0,0,78
+baseline,2,1,1,1,1,1,1,0,0,0,0,0,78
+policy,1,0.75,2,1,1,1,1,5.456968210638e-12,0,0,-9397.770874552,-11136.77924715,105
+policy,1.5,1,1,1,1,1,1,0,0,0,0,0,43
+policy,2,1,1,1,1,1,1,0,0,0,0,0,41

@@ -1,0 +1,13 @@
+/data/
+/temp/
+/results/problem*/predictions/
+/results/problem*/events/
+/results/problem*/figures/
+/results/problem*/trajectories/
+/results/problem*/report/
+/paper/extended_edition_src/*.pdf
+/paper/extended_edition_src/build.txt
+*.aux
+*.log
+*.out
+*.toc

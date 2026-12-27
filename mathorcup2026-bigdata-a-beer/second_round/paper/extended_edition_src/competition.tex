@@ -1,0 +1,174 @@
+\headline{What should a brewery measure next?}
+{\large Sensory gaps, incomplete chemistry and a limited review queue\par}
+\medskip
+MathorCup 2026 \quad Big Data A \hfill Second round\\
+English research edition
+
+\heading{Part I \quad Two decisions from one collection}
+A brewer comparing low-alcohol products with full-strength alternatives needs to know which parts of the sensory profile are missing. A laboratory receiving a new batch needs a decision before every assay is available. The first task calls for a reference beer. The second calls for a predictive distribution given the assays already observed. The distinction matters because matching two beers on a substance lost during processing can erase the difference of interest, while observing that same substance may help a laboratory predict taste.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Commercial Belgian beers & 250\\
+Low- and no-alcohol products / full-strength products & 8 / 242\\
+Styles represented & 22\\
+Chemical fields / fields excluding the internal standard & 231 / 230\\
+Sensory attributes recorded / primary profile attributes & 50 / 40\\
+Products meeting the sensory warning definition & 59\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heading{1 \quad Three measurement scales}
+Of 70 fields with physical units, 37 appear in base-ten logarithms and 33 in their original units. The other 161 fields are semi-quantitative log abundances. The composition analysis puts measurements on a common log scale and uses the archive's conventions for zeros and detection limits. The prediction model uses training-set ranks, which are invariant to strictly increasing changes of units.
+
+The 16 panellists used a scale from 0 to 6. The profile data standardise scores within assessor before aggregation. A unit change on this scale differs from a point on the original tasting card. The warning uses the latter. It is positive if the panel mean reaches 1.5 on any of five descriptors: dimethyl sulphide, diacetyl, 4-vinylguaiacol, trans-2-nonenal or stale hops.
+
+This threshold defines the study's review target. A flag indicates a sensory observation, with no inference about product safety. Part II uses the same 59 events to ask how much additional testing improves a fixed review queue.
+
+\newpage
+\headline{A reference for eight low-alcohol products}
+\heading{2 \quad Constructing a comparison beer}
+Six styles with spontaneous or mixed fermentation have markedly higher median lactic acid. Excluding those styles leaves 198 full-strength donors. For each low- or no-alcohol beer $i$, take five malt characteristics and bitterness as the six matching variables $u_i$. The design assumes these largely reflect the recipe. Volatile compounds that may be lost during processing are left free to differ.
+
+Choose weights on the donor set $C$ by solving
+\[
+ \min_{w\geq0,\;\sum_{j\in C}w_j=1}
+ \left\|u_i-\sum_{j\in C}w_j u_j\right\|^2
+ +\lambda\sum_{j\in C}w_j\|u_i-u_j\|^2 .
+\]
+The first term balances the mixture. The second discourages reliance on distant donors even if their average fits. A comparison among full-strength products selects $\lambda=0$ from six values using reconstruction error on unmatched variables. Each comparison product must use donors outside its own style.
+
+\heading{3 \quad Which differences recur?}
+Write $g_i=x_i-\sum_jw_{ij}x_j$ for a log-concentration difference. For each unmatched chemical, compare the mean of eight differences with 20,000 means of eight distinct full-strength placebo differences. Apply the Benjamini--Hochberg adjustment to the 224 unmatched fields. The screen also requires an adjusted significance level below 0.05 against 42 Blond and Pils/Lager controls, agreement in direction across five designs, and at least seven of the eight individual differences pointing the same way.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Selected compound & Concentration ratio & Adjusted placebo $q$\\
+\midrule
+Ethanol & 0.049 & $<0.001$\\
+Ethyl acetate & 0.052 & $<0.001$\\
+Ethyl hexanoate & 0.073 & $<0.001$\\
+Ethyl octanoate & 0.062 & $<0.001$\\
+Isoamyl acetate & 0.170 & $<0.001$\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Ratios are geometric means of product-to-reference ratios. The five rows illustrate the scale of the differences. The archive lists the other comparisons in its compound appendix.}
+
+Of 49 chemicals meeting all criteria, 44 are lower and five higher. No beer is observed both before and after processing. Differences in recipes and target markets can therefore contribute to these gaps.
+
+\newpage
+\headline{How much of the sensory gap tracks chemistry?}
+\heading{4 \quad Decomposition on a common scale}
+A ridge regression fitted to full-strength beers associates changes in chemistry with changes in sensory scores. For each attribute let $d_y$ denote the mean reference score minus the mean low-alcohol score. Orient chemical differences $d_x$ in the same direction. Partition the 230 chemical fields into ethanol and energy $E$, fermentation products $F$, and ingredients and processing $R$. Then
+\[
+ d_y=\underbrace{\hat\beta_E^\top d_{x,E}+
+ \hat\beta_F^\top d_{x,F}+\hat\beta_R^\top d_{x,R}}_{\text{profile difference predicted from chemistry}}+r.
+\]
+The regression coefficients translate a difference measured in the chemical panel into the units of the sensory panel. The residual includes omitted chemistry, differences in perception at low alcohol content and estimation error.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Target & Observed & Predicted & 95\% interval & $F$ component\\
+\midrule
+Aftertaste & 2.02 & 1.30 & [0.95, 1.51] & 0.78\\
+Bitterness & 1.52 & 1.13 & [0.80, 1.40] & 0.73\\
+Body & 1.35 & 1.40 & [1.12, 1.61] & 0.77\\
+Hop aroma & 1.18 & 0.96 & [0.55, 1.26] & 0.56\\
+Carbonation bite & 1.16 & 1.12 & [0.80, 1.39] & 0.63\\
+Overall assessment & 0.83 & 0.34 & [0.13, 0.55] & 0.26\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Standardised sensory units. Intervals for the predicted gap use 500 bootstrap samples with the selected regularisation held fixed. Values are rounded independently.}
+
+\heading{5 \quad A formulation hypothesis}
+Averaging the six attribute-level shares gives 21\% for ethanol and energy, 46\% for fermentation products and 10\% for ingredients and processing. The latter two sum to 56\% of the observed gap. Correlated predictors make the split sensitive to the order of attribution. For aftertaste, for instance, the ethanol component ranges from 0.16 to 0.90 across specifications.
+
+The competition model projects that jointly restoring the ester group and its precursors, higher-alcohol precursors and hop aromatics could close 35\% of the mean gap, with a resampling interval of 26--42\%. This makes a combined formulation worth comparing with individual changes in a blinded tasting. No such intervention was performed here.
+
+\newpage
+\headline{Predicting with an incomplete assay panel}
+\heading{6 \quad Conditional chemistry}
+For each field, transform its rank in the training library into a Gaussian score $z_j$. Let $\rho^S$ be the sample Spearman correlation matrix. A Gaussian copula gives the following regularised correlation estimate, with the sine applied entry by entry,
+\[
+ R=(1-\gamma)\,2\sin(\pi\rho^S/6)+\gamma I .
+\]
+For observed indices $o$ and missing indices $m$, the conditional mean and covariance in score space are
+\[
+ \hat z_m=R_{mo}R_{oo}^{-1}z_o,\qquad
+ V_{m\mid o}=R_{mm}-R_{mo}R_{oo}^{-1}R_{om}.
+\]
+The number of chemical fields exceeds the 200 products in each outer training set. Correlation shrinkage stabilises this calculation. The model selects its strength by masking training observations and scoring reconstructions within the training set. Re-estimating the ranks and dependence structure in each split prevents the held-out beers from defining their own imputation rule.
+
+\heading{7 \quad Different targets need different losses}
+The sensory model combines extremely randomised trees trained with masked copies, Gaussian kernel ridge regression, ridge regression in a basis derived from the tasting-card graph, and a mixture of style-specific mean profiles. Linking related aroma and flavour descriptors in the graph lets the model penalise irregular components of the profile more heavily.
+
+If $h_{k,-i}$ is the prediction of component $k$ from the fold model trained without beer $i$, the weights for a squared-error target solve
+\[
+ \min_{a_k\geq0,\;\sum_k a_k=1}\sum_i
+       \left(y_i-\sum_k a_k h_{k,-i}\right)^2 .
+\]
+The style classifier instead minimises log loss over a tree ensemble, shrinkage discriminant analysis and multinomial logistic regression. In both cases the internal predictions come from five folds. The reported assessment uses an outer split.
+
+For the warning, two models learn the binary event directly. A third adds a joint draw of the five held-out sensory residuals to the predicted profile and counts threshold crossings. Drawing a vector preserves co-occurrence. Treating the five events as independent would change the probability of at least one crossing.
+
+\newpage
+\headline{How much does a missing field cost?}
+\heading{8 \quad Comparing missingness patterns}
+The outer evaluation uses three repetitions of five folds, with 200 training and 50 evaluation beers per fold. The random-mask experiment draws three patterns per nonzero rate. The same held-out products recur across repetitions, so the 15 folds are paired comparisons on one collection.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Assays withheld & $R^2$ & RMSE & Style accuracy & Warning AUC & Coverage\\
+\midrule
+None & .250 & .481 & .560 & .651 & .906\\
+30\% at random & .247 & .482 & .539 & .639 & .906\\
+50\% at random & .240 & .485 & .521 & .621 & .905\\
+70\% at random & .223 & .492 & .472 & .613 & .904\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Sensory results average the 40 primary descriptors. Coverage refers to nominal 90\% prediction intervals. Style accuracy uses the first choice among 22 styles.}
+
+\includegraphics[width=\linewidth]{../../figures/extension/missing.pdf}
+{\small\textbf{Figure 1.} Panel a compares completion methods within the separate imputation experiment. Panel b compares the main model under different test panels. Panel a uses one shared mask draw per rate, while the main experiment averages three.}
+
+\heading{9 \quad Information depends on the question}
+Withholding the hop and spice blocks leaves sensory $R^2$ at 0.246, close to the complete value of 0.250. Warning AUC falls from 0.651 to 0.613, approximately the result of removing 70\% of fields at random. The routine panel of 23 measurements gives $R^2=0.210$ and AUC 0.555. A test can therefore carry relatively little information about the average profile and still matter for a review decision.
+
+The distinction also affects method selection. At 70\% masking, scaled nearest neighbours yield lower sensory $R^2$ than the copula in the imputation experiment, yet a lower warning Brier score (0.1758 versus 0.1790).
+
+\newpage
+\headline{When a risk score changes an action}
+\heading{10 \quad Matching uncertainty to the available tests}
+For the pattern $m$ seen in a batch, apply the same observation and completion map $g_m$ to the calibration rows. With fold assignment $k(i)$, compute the error
+\[
+ e_{it}(m)=\left|y_{it}-\hat y_{-k(i),t}\big(g_m(x_i)\big)\right|.
+\]
+For descriptor $t$, take lower and upper empirical quantiles of the corresponding fold predictions for the new beer minus and plus these errors. This CV+ construction uses residuals from beers with the same imposed mask. The table on the previous page reports empirical marginal coverage. The construction relies on exchangeability, which may fail when a low concentration itself makes detection unlikely.
+
+The style model returns a set of candidate styles from cross-fold conformity scores. The warning model combines fold-specific Venn--Abers calibrations. Ranking and calibration answer different questions. In a later fit, the highest unmasked risk bin had mean prediction 0.4704 and event frequency 0.3733. The archived asset generator stops when that gap exceeds 0.08. The following review experiments estimate detections directly from observed flags.
+
+\heading{11 \quad Does completion help a different predictor?}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Predictor & Complete $R^2$ & Native loss & Loss after completion\\
+\midrule
+TabPFN & .248 & 69\% & 15\%\\
+TabICLv2 & .253 & 59\% & 16\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small At 70\% random masking, loss is the relative decline from each predictor's own complete-input sensory $R^2$. These are the competition study's matched-mask results.}
+
+In contrast, field omissions tied to low values give sensory $R^2=0.220$ at 30\% missingness, compared with 0.247 under random masking. Knowledge of the detection floor raises the former to 0.244 in the specified censoring experiment.
+
+\heading{12 \quad From predicting scores to selecting tests}
+A lab with ten review slots has a further choice. Once nine beers are likely to remain in the queue, the next test may be most valuable on either side of the tenth position. Part II quantifies that value and considers both individual assays and shared plates.

@@ -1,0 +1,10 @@
+% 短表题：长说明移至表下注
+\begin{table}[H]\centering\small
+\caption{收缩强度 $\gamma$ 的敏感性}\label{tab:q2gamma}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lrrrrrrr}\toprule
+缺失率 & $\gamma=0.05$ & 0.10 & 0.20 & 0.30 & 0.40 & 0.50 & 0.60\\\midrule
+30\% & 发散 & 0.465 & 0.555 & 0.575 & 0.577 & 0.571 & 0.558\\
+50\% & 0.264 & 0.462 & 0.531 & 0.547 & 0.548 & 0.540 & 0.525\\
+70\% & 0.395 & 0.458 & 0.497 & 0.505 & 0.501 & 0.489 & 0.468\\
+\bottomrule\end{tabular}\end{adjustbox}\par\vspace{2pt}{\footnotesize\setlength{\parindent}{0pt}\raggedright 注：被遮单元格的留出重构 $R^2$（正态分数空间；5 个外层折，相关结构只用训练酒估计）。“发散”表示 $R^2<0$。\par}
+\end{table}

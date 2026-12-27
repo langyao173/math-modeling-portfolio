@@ -4,6 +4,8 @@
 
 **Read first:** [`paper/Capmcm24201771_paper_en_extended.pdf`](paper/Capmcm24201771_paper_en_extended.pdf) — the extended edition: the submitted document, unchanged (Part I), followed by the post-competition extensions written up as Part II (pages E-1 to E-5). The file as submitted, `paper/Capmcm24201771_paper_en.pdf`, is kept as handed in.
 
+**December 2026.** Learn how much of a short trend to retain. On 1,088 demographic series the fitted weight drops to 0.115 when the direction changes or either slope is flat. [Method and results](../reanalysis/small_samples.md#when-a-trend-turns) · [Research volume, p. 9](../reanalysis/studies.pdf#page=9)
+
 The paper (English, 32 pages, `paper/`) builds a layered set of models for the pet economy: (1) combined
 linear-regression / growth-rate forecasts of China's urban cat and dog populations; (2) a global market
 model with demand elasticity and market interconnectivity to forecast pet-food demand in China, the US

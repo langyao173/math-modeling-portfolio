@@ -1,8 +1,10 @@
 # Stable credit scores after credit-limit increases, with capacity-protected review lists
 
-**Competition:** 2026 FinTechathon — Shenzhen International Fintech Competition (深圳国际金融科技大赛), data-analysis track, Task 1 · entry 043
+**Competition:** 2026 FinTechathon — Shenzhen International Fintech Competition, data-analysis track, Task 1 · entry 043
 
 **Read first:** [`paper/043_report_extended_zh.pdf`](paper/043_report_extended_zh.pdf) — the extended edition: the submitted document, unchanged (Part I, in Chinese), followed by the post-competition extensions written up in English as Part II (pages E-1 to E-3). The file as submitted, `package/043-赛题1.pdf`, is kept as handed in.
+
+**December 2026.** For fixed top-decile membership, price the trade between breaking a stability promise and changing another score across two periods. [Method and results](thresholds.md) · [Research volume, p. 13](../reanalysis/studies.pdf#page=13)
 
 When a bank raises a customer's credit limit, utilisation falls mechanically even if the customer borrows
 more, so behaviour-driven risk scores move for reasons that are the bank's own action. The task asks for

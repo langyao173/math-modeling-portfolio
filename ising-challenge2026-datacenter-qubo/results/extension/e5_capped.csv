@@ -1,0 +1,2 @@
+case,variables,integers,constraints,nodes,solver,bound,relative_gap,evaluated,peak_mw,action_cost,switched
+capped,239,153,268,1233630,81.81990609434243,81.81990609434243,0.0,81.81990609434267,0.031646304,5414.855779,172

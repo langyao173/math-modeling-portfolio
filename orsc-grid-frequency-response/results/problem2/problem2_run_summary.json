@@ -1,0 +1,27 @@
+{
+  "sources": [
+    "de_netztransparenz_2020_2022",
+    "de_transnetbw_zenodo_2012_2019",
+    "gb_nationalgrid_zenodo_2014_2019",
+    "fr_rte_delta_10s_2015_2019",
+    "fi_fingrid_zenodo_2015_2019",
+    "fi_fingrid_2020_2026"
+  ],
+  "horizons_min": [
+    5,
+    15,
+    30,
+    60
+  ],
+  "main_horizon_min": 60,
+  "rows_by_split": {
+    "cal": 6497816,
+    "test": 19481478,
+    "train": 38928437
+  },
+  "outputs": {
+    "tables": "results\\problem2\\tables",
+    "figures": "results\\problem2\\figures",
+    "predictions": "results\\problem2\\predictions"
+  }
+}

@@ -1,0 +1,8 @@
+﻿component,symbol,formula,measurement,settlement_role
+容量可用性,Pay_avail,pi_P P_avail + pi_E E_avail,高风险窗口前的功率/能量预留,鼓励资源提前占用可用余量
+预测提前量,Pay_lead,"pi_L min(LeadTime/Lmax,1) I(SOC安全)",问题二触发窗口和LeadTime,把预测贡献转化为可结算价值
+动作能量,Pay_energy,pi_u sum |u_t| Delta t,实际快速有功动作能量,补偿设备动作成本，但不能单独主导
+风险削减,Pay_risk,pi_R(lambda_1 Delta J_RI + lambda_2 Delta T_vio + lambda_3 Delta A_vio),反事实基准相对真实执行轨迹,核心收益项，防止只按电量付费
+尾部治理,Pay_tail,pi_T [CVaR_ref - CVaR_act]_+,最危险5%事件的残余风险,引导资源服务尾部频率安全
+SOC恢复惩罚,Pen_soc,pi_SOC |E_end-E_ref|,事件后SOC偏差,保证可持续响应能力
+过控制惩罚,Pen_bad,pi_bad [J_RI_act-J_RI_ref]_+,控制后风险恶化,抑制高变化率/高波动场景中的局部恶化

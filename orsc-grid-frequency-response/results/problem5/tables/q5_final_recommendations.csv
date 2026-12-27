@@ -1,0 +1,5 @@
+﻿scenario,trigger_condition,capacity,control,service_focus,reason
+日常低成本运行,p_start<p_strong 且 q0.95^RI<theta0.995,"Pmax≈0.5, Emax≈15 p.u.-min",死区下垂或预测触发下垂,容量可用性、动作能量、越界时间削减,满足20%越界时间削减目标，控制代价较低
+边界事件/尾部风险,"p_start>=p_pre, q0.95^RI>=theta0.995 且边界事件概率高","Pmax≈1.0, Emax≈30 p.u.-min",预测触发Scenario MPC + CVaR约束,提前量、尾部CVaR削减、SOC恢复,边界事件RI削减14.53%，越界削减47.33%
+高变化率/分钟极差/高波动,对应事件类型概率占主导,从Pmax≈0.5起，按事件类型重调,预测触发下垂或保守CVaR-MPC,平滑性、过控制惩罚、重复触发抑制,MPC需加强爬坡、CVaR_bad和SOC恢复约束
+低惯量压力,gamma<=0.8 或新能源渗透率继续上升,当前未调参网格不足，需扩容或重调参,秒级数据驱动的重校准控制,设备约束、响应延迟、保护逻辑、通信安全,当前分钟级反事实结果只支持方向性决策

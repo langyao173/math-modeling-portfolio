@@ -1,0 +1,181 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,graphicx}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amssymb}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.07}
+\newcommand{\heading}[1]{\par\medskip{\bfseries\large #1}\par}
+\newcommand{\headline}[1]{{\raggedright\bfseries\Large #1\par}\medskip}
+\newcommand{\figcap}[1]{{\small\textbf{Figure E1.} #1\par}}
+\newcommand{\tabcap}[1]{{\small\textbf{Table E1.} #1\par}}
+\begin{document}
+\input{competition.tex}
+\clearpage
+\setcounter{page}{1}
+\renewcommand{\thepage}{E-\arabic{page}}
+\headline{Part II. Sensory screening under a review constraint}
+The second-round paper evaluates missing chemistry through prediction error, coverage and alarm probabilities. A laboratory may instead face a fixed review queue. A small change in overall accuracy can then move a different set of beers into review. We replay that decision from held-out scores and compare the original archive with a fresh training run.
+
+\heading{E1 \quad Who competes for the same slot?}
+The unit is one beer. A positive is a beer whose mean raw panel score reaches 1.5 on at least one of five indicators (DMS, diacetyl, 4-vinylguaiacol, trans-2-nonenal and stale hops). This definition gives 59 positives among 250 beers. It measures the paper's sensory criterion. It does not establish that a product is unsafe.
+
+Each of three repetitions assigns every beer to one of five disjoint outer folds. Within each test fold of 50, the top $k\in\{5,10,15,20,25\}$ scores enter review. This avoids comparing risk scores produced by different training folds in one queue. The item index breaks ties. For each boundary tie we also compute the lowest and highest possible hit counts over all choices among the tied items.
+
+For a mask $m$ let $A_m$ be the selected set, $A_0$ the list without an additional mask and $P$ the positive set in that fold. Then
+\[
+ H_m-H_0=|(A_m\setminus A_0)\cap P|-|(A_0\setminus A_m)\cap P|,
+ \qquad T_m=1-|A_m\cap A_0|/k. \tag{E1}
+\]
+Here $H_m=|A_m\cap P|$ counts hits and $T_m$ measures list turnover. We average the three random masks per missingness rate within a fold, sum counts over folds, then average across repetitions. Fixed panels use one mask each. The five folds together offer $5k$ slots. Random review has expected hit count $59k/50$. Repeated masks and splits reuse beers, so we report descriptive variation only.
+
+\heading{E2 \quad Similar assay counts can yield different decisions}
+A fixed panel of 70 assays and a random loss of 70\% of 231 measurements both leave about 70 measured fields. At ten slots per fold, the fixed panel finds 19.00 positives versus 17.78 under random loss. Relative to the unmasked list, the fixed panel loses 4.33 true positives and gains 2.67. Random loss removes 6.78 and adds 3.89. A small net difference can hide many substitutions.
+
+At five slots the fixed panel finds 12.00 positives, ahead of the unmasked 10.67. At ten the order reverses. Selecting assays by their performance at one capacity could therefore give the wrong ranking at another. The panels come from the competition design. The comparison gives no causal estimate of an assay's value.
+
+\newpage
+\headline{Sensitivity to assay availability and model refitting}
+\begin{center}
+\includegraphics[width=\linewidth]{../../figures/extension/review.pdf}
+\end{center}
+\figcap{Archived outer-fold predictions. Each point averages three evaluations of the same 250 beers. The two 70 labels refer to a count of assays and a percentage of missing fields, respectively.}
+
+\heading{E3 \quad How stable is the ranking of panels?}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Mean hits, 50 reviews} & & \multicolumn{2}{c}{Defect AUC}\\
+\cmidrule{2-3}\cmidrule{5-6}
+Input & Archive & Rerun & Turnover$^{a}$ & Archive & Rerun\\
+\midrule
+No added mask & 20.67 & 20.33 & 0.0\% & .6512 & .6508\\
+Random loss, 30\% & 19.67 & 19.56 & 18.2\% & .6389 & .6391\\
+Random loss, 70\% & 17.78 & 17.78 & 33.6\% & .6134 & .6149\\
+Fixed 70 assays & 19.00 & 18.67 & 28.0\% & .6290 & .6289\\
+Routine 23 assays & 17.33 & 16.67 & 48.0\% & .5553 & .5550\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tabcap{$^{a}$Share of the archived unmasked list replaced under each mask, with ten reviews per fold. Random review would find 11.8 positives in expectation.}
+
+We reran all 15 outer fits for the main model on Windows with Python 3.13.5 and the package versions in \texttt{requirements.txt}. With no extra mask, mean $R^2$ across the 40 targets changes from .24958 to .25025. The mean absolute difference across 11,250 paired alarm probabilities is .00749. The data identify a discrepancy but do not isolate a software or hardware cause.
+
+The two sources agree on the ordering of the fixed 70, random 70\% loss and routine 23 conditions at 20\% review. Even allowing arbitrary boundary ties, the archived fixed panel yields 19.00--19.33 hits against 17.78 for random loss. These are retrospective comparisons on one collection of Belgian beers. A brewery would need to validate its own event definition, costs and future batches.
+
+{\small\textbf{Calibration.} The highest unmasked risk bin in the refit predicts .4704 against .3733 observed. This exceeds the original manuscript generator's eight-point gap limit. We keep that limit and report both runs separately. See \texttt{extension/review\_budget.py} for the queue calculations.}
+\newpage
+\headline{Is there anything special about the 70 assays?}
+\heading{E4 \quad Hold the panel size fixed}
+Losing measurements independently on each beer changes the available panel from one sample to the next. We instead draw 99 common sets of 70 fields from the 231 available fields. Each set is shared by all 250 beers in all three repetitions. The candidate panels use identical outer fits. The fixed panel reproduces the 750 corresponding scores from the separate refit.
+
+The fixed set contains 60 pre-existing blanks among 17,500 cells. The first 99 controls contain 0--56, with median 15. A follow-up keeps the same eight partially observed fields as the fixed panel and draws 62 fields from 222 complete fields. This matches the number of available measurements on each individual beer. Samples are without replacement within a panel. The two seeds are 20261227 and 20261228.
+
+\begin{center}
+\includegraphics[width=\linewidth]{../../figures/extension/panels.pdf}
+\end{center}
+{\small\textbf{Figure E2.} Panel A counts common panels at or below each average hit count. Panel B shows the median advantage of the fixed panel and the 10th to 90th percentiles across controls. These ranges describe panel choice.\par}
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Reviews & Fixed & Any 70 & Better / 99 & Matched & Better / 99\\
+\midrule
+25  & 12.67 & 9.63  & 0  & 9.94  & 1\\
+50  & 18.67 & 18.35 & 40 & 18.24 & 31\\
+75  & 27.00 & 25.31 & 15 & 25.16 & 10\\
+100 & 32.00 & 31.83 & 41 & 31.62 & 36\\
+125 & 38.33 & 37.78 & 39 & 37.91 & 35\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table E2.} The two comparison columns count panels with strictly more hits than the fixed one. At 50 reviews, 40 and 30 remain ahead under any boundary tie. At 25 reviews the fixed set is near the top in both groups. Counting fields ignores differences in assay cost and the possibility of multiplexing.\par}
+
+\newpage
+\headline{Which beer and which measurement come next?}
+\heading{E5 \quad Price a measurement at the review boundary}
+Begin with 23 routine measurements on each of 50 beers. A request reveals one of the other 47 fields in the calibrated panel for one beer. At most three requests are made per beer. A missing result consumes a request without changing the score.
+
+Let $p_i$ be the current flag probability and $c_i$ the $k$th highest score among the \emph{other} 49 beers. A measurement $j$ on $i$ can change the optimal set only if the updated probability $p'_{ij}$ reaches or crosses $c_i$. The one-step expected increase in hits is
+\[
+ A_{ij}=\mathrm{E}\{(p'_{ij}-c_i)_+\mid\mathcal D\}-(p_i-c_i)_+
+ \ \ge\ 0 . \tag{E2}
+\]
+To see the identity, start with the best $k$ other beers. Including $i$ replaces the last of them if profitable. No independence is needed to sum expected hits. We assume one measurement updates only one beer. Nonnegativity follows from conditional expectation and convexity under a coherent model. We request the pair with largest $A_{ij}$ and update the queue.
+
+\heading{E6 \quad A tractable model for the next measurement}
+We convert the 70 measurements to normal scores using training midranks. Class 0 means no flag. A positive belongs to its largest raw descriptor, with ties settled in the E1 order. We use empirical class weights, means shrunk towards zero by $n_g/(n_g+20)$ and a common covariance averaging the full training covariance and the identity. Blanks in training normal scores are filled with zero. At prediction a missing field is integrated out.
+
+After conditioning on the observed fields, standardise a candidate result using its class-0 conditional mean and standard deviation. Under class $g$ the conditional law is $N(d_g,1)$ with $d_0=0$. Given current class probabilities $w_g$, define
+\[
+ S(t)=\sum_{g>0}w_g\exp(d_g t-d_g^2/2),\qquad
+ D(t)=(1-c_i)S(t)-c_iw_0. \tag{E3}
+\]
+For a beer below the cutoff, integrate $D(t)_+$ against a standard normal density. For one above it, integrate $(-D(t))_+$. Both expressions equal (E2) in the respective regions. The code uses a normalised grid from $-9$ to 9 with spacing 0.1. The same likelihood ratios give the posterior. This is a greedy policy. Several individually unhelpful measurements could be valuable together.
+
+\newpage
+\headline{What changes when an entire style is new?}
+\begin{center}
+\includegraphics[width=\linewidth]{../../figures/extension/acquisition.pdf}
+\end{center}
+{\small\textbf{Figure E3.} Each batch has 50 beers and ten reviews. Counts sum five batches and average over three partitions. The frozen rule keeps the initial priorities. Nearest cutoff picks the closest beer and then a field with high class separation. Random requests average ten seeded paths per fold.\par}
+
+\heading{E7 \quad Sequential decisions and transfer}
+With 25 extra measurements per batch the proposed rule finds 20.67 flags against 16.00 with routine fields alone. The new list adds 6.67 positives and drops 2.00. Using all 2,350 extra fields per batch with the same model finds 21.33. The model in E1--E4 scores risks differently.
+
+For a second comparison, pack all 22 styles into five groups of 50 using group sizes alone, without splitting a style across folds. The same budget raises the mean from 13.33 to 16.67. A frozen order also finds 16.67. The relative advantage of updating after every observation depends on the mix of beers. At 50 extra measurements the adaptive counts fall to 18.67 and 15.00. Nonnegative \emph{modelled} information value does not imply monotone empirical hit counts.
+
+\heading{E8 \quad When should the next request be declined?}
+Let $c$ be the cost of one field in expected flags. Stop at the first step with $\max A_{ij}\le c$, or after 100 requests per batch. At $c=.005$ the original splits average 105.67 requests per 250 beers and 20.67 hits, matching the fixed budget of 125 requests with fewer measurements. On unseen styles the same rule spends 96.33 requests and finds 15.33, below 16.67 for the fixed budget. Prices are illustrative and the budget scan is exploratory.
+
+{\small\textbf{Reproduction.} \texttt{extension/rankings.py} recovers the lists from saved predictions. The code in \texttt{stop.py} prices each prefix. The file \texttt{acquire.py} fits the model on the original inputs. Style splits use seeds 20261229--20261231.}
+
+\newpage
+\headline{E9 \quad Which tests can be ordered together?}
+A policy that orders 25 tests sequentially must wait for 25 returns. A laboratory can order several tests together, but a change in any one result can displace another beer from the top ten. We estimate the value of a simultaneous order while keeping the total number of requests fixed.
+
+\heading{A random admission threshold}
+Suppose some tests in the current round are pending. We allow at most one measurement of each beer in a round. We model pending scores on different beers as independent conditional on the fit and current observations. It also lets us add a proposed test on a different beer without jointly modelling two unobserved fields of the same beer.
+
+Write $P_j$ for the eventual posterior score of beer $j$. An unqueried beer retains its current score. For a threshold $t$, let $N(t)=\sum_j \mathbf{1}\{P_j>t\}$. If we sort the scores in decreasing order, then
+\[
+ \sum_{j=1}^{k}P_{(j)}=\int_0^1\min\{k,N(t)\}\,dt. \tag{E4}
+\]
+Each order statistic contributes the length of the interval below it. Replacing candidate $i$'s fixed score $p_i$ with a random score $Q_i$ changes the integrand only if fewer than $k$ other scores exceed $t$. The expected marginal change is
+\[
+ \Delta_i=\int_0^1\big[\Pr(Q_i>t)-\mathbf{1}\{p_i>t\}\big]\,
+              \Pr(N_{-i}(t)<k)\,dt. \tag{E5}
+\]
+With no pending tests this reduces to the single-request calculation in E6.
+
+\heading{Two curves serve all remaining candidates}
+Let $m(t)$ count fixed scores above $t$, including candidate $i$. Let $J(t)$ count the pending scores above $t$. Conditional independence gives the probability generating function
+\[
+ \mathrm{E}[z^{J(t)}]=\prod_{j\ {\rm pending}}
+       (1-s_j(t)+s_j(t)z),\qquad s_j(t)=\Pr(P_j>t).
+\]
+Only coefficients through degree $k$ are needed. Form two cumulative integrals with respective integrands $\Pr(J(t)<k+1-m(t))$ and $\Pr(J(t)<k-m(t))$. The former applies below $p_i$ and the latter above it. For each possible $Q_i$, integrate from $p_i$ to $Q_i$ with the corresponding curve, then average over $Q_i$. This works for every beer still available for this round.
+
+On the 181-point quadrature of E6 the distributions are discrete. We normalise the predictive mass for each request. The curves are piecewise linear between the pending and fixed score atoms, so interpolation integrates the discrete model exactly. Quadrature still approximates the continuous mixture, and the mixture is a fitted model.
+
+\newpage
+\headline{E10 \quad Five rounds of five requests}
+Each comparison uses 25 requests per 50 beers and 10 review slots. We keep the earlier three-request limit per beer. In addition, within one round the laboratory must name distinct beers. The complete list for a round is committed before any actual result is read. Missing results consume their slots.
+
+\heading{Allowing different fields in a round}
+The individual rule takes the best field per beer by single-test value, then the highest scoring distinct beers. The joint rule adds requests greedily by (E5), updating the distributions of pending scores within the round. It estimates the marginal contribution of each new request. It does not optimise all possible sets of requests or all future rounds.
+
+\begin{center}
+\includegraphics[width=\linewidth]{../../figures/extension/plates.pdf}
+\end{center}
+{\small\textbf{Holding the measurement count fixed.} Circles are the three partition totals from the same 250 beers. Overlapping circles indicate repeated counts. Diamonds and printed values give means. The sequential rule allows 25 separate returns. With a single return, all 25 requests go to different beers. The earlier frozen order in E7 could target one beer several times.\par}
+
+\heading{Requiring a common field in each round}
+For each eligible field, propose the five distinct beers with the highest individual gains. Compare fields either by adding those individual gains or by summing the sequential marginal gains in (E5) \emph{before observing any results}. The latter sum telescopes to the modelled change in the top-ten total for the proposed set. Only one field is run in each round. Subsequent rounds may reuse it.
+
+On the original folds, five mixed rounds with the joint rule find 20, 22 and 21 flags, compared with 19, 22 and 21 for sequential returns. Restricting a round to one field and evaluating the joint gain yields 20, 21 and 20 flags. For unseen styles the corresponding means are 14.33, 16.67 and 15.33. Fewer rounds can be attractive on the original folds, while the unseen-style comparison favours waiting. The study counts decisions and assays. No laboratory times or prices were observed.
+
+{\small\textbf{Calculation.} In \texttt{extension/}, run \texttt{plates.py} to select assays and \texttt{plate\_scores.py} to recover each review list from the released action paths.}
+\end{document}

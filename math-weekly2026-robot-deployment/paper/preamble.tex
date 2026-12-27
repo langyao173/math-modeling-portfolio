@@ -1,0 +1,93 @@
+% ===== 版面：A4，页边距 2.5 cm，小四号，单倍行距 =====
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{txfonts}                      % Times 风格的数学字体
+\usepackage[no-math]{fontspec}
+\usepackage{graphicx,booktabs,array,multirow,tabularx,float}
+\usepackage[table]{xcolor}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyvrb}
+\usepackage{enumitem}
+\usepackage{indentfirst}               % 标题后的首段同样缩进两字
+\usepackage[hyphens]{url}
+\urlstyle{same}
+
+% ----- 西文 Times New Roman；中文宋体（使用本机已安装的字体） -----
+\setmainfont{Times New Roman}
+\newfontfamily\cjkfont[BoldFont=SimSun, BoldFeatures={FakeBold=2.2}, ItalicFont=KaiTi, BoldItalicFont=KaiTi, BoldItalicFeatures={FakeBold=2.2}]{SimSun}
+\newfontfamily\cjkmono{SimSun}
+
+% ----- 中西文混排：用 XeTeX 原生的字符类机制切换字体与断行 -----
+\input{load-unicode-xetex-classes}
+\XeTeXcharclass"201C=2 \XeTeXcharclass"2018=2 \XeTeXcharclass"201D=3 \XeTeXcharclass"2019=3
+\XeTeXcharclass"2014=1 \XeTeXcharclass"2026=1 \XeTeXcharclass"00B7=1
+\XeTeXcharclass"2264=1 \XeTeXcharclass"2265=1 \XeTeXcharclass"2295=1               % ≤ ≥ ⊕ 取自中文字体
+\XeTeXcharclass"3000=1 \XeTeXcharclass"221D=1                     % 源码注释里的全角空格与正比号
+\XeTeXcharclass"2460=1 \XeTeXcharclass"2461=1 \XeTeXcharclass"2462=1 \XeTeXcharclass"2463=1   % ①—④
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip = 0pt plus 0.1em minus 0.02em
+\XeTeXinterchartokenstate=1
+\def\cjkon{\bgroup\cjkfont}
+\def\cjkoff{\egroup}
+\def\cjkbrk{\hskip 0pt plus 0.25em minus 0.05em\relax}            % 西文与全角标点相接处允许断行
+\XeTeXinterchartoks 0 1 = {\cjkon} \XeTeXinterchartoks 0 2 = {\cjkbrk\cjkon} \XeTeXinterchartoks 0 3 = {\cjkon}
+\XeTeXinterchartoks 4095 1 = {\cjkon} \XeTeXinterchartoks 4095 2 = {\cjkon} \XeTeXinterchartoks 4095 3 = {\cjkon}
+\XeTeXinterchartoks 1 0 = {\cjkoff} \XeTeXinterchartoks 2 0 = {\cjkoff} \XeTeXinterchartoks 3 0 = {\cjkoff\cjkbrk}
+\XeTeXinterchartoks 1 4095 = {\cjkoff} \XeTeXinterchartoks 2 4095 = {\cjkoff} \XeTeXinterchartoks 3 4095 = {\cjkoff}
+\def\pkern{\nobreak\kern-0.5em\nobreak\hskip 0pt plus 0.02em\relax}      % 相邻全角标点挤压，且不在其间断行
+\XeTeXinterchartoks 3 3 = {\pkern} \XeTeXinterchartoks 3 2 = {\pkern} \XeTeXinterchartoks 2 2 = {\pkern}
+
+\linespread{1.076}\selectfont             % 15.6 pt 行距，对应 Word 中宋体小四的单倍行距
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\tolerance=1500 \emergencystretch=1.5em \hbadness=3000   % 中西文与标点密集的行需要更宽的断行容忍度
+\allowdisplaybreaks[2]
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+
+% ----- 标题、题注、编号：一级标题“一、”，二级 5.1，三级 5.1.1；图、表、公式全文连续编号 -----
+\newcommand{\cnnum}[1]{\ifcase#1\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九\or 十\or 十一\or 十二\fi}
+\renewcommand{\thesection}{\cnnum{\value{section}}}
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}
+\titleformat{\section}{\centering\fontsize{14pt}{20pt}\selectfont\bfseries}{\thesection、}{0pt}{}
+\titleformat{\subsection}{\fontsize{12pt}{18pt}\selectfont\bfseries}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\fontsize{12pt}{18pt}\selectfont\bfseries}{\thesubsubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{8pt plus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{5pt plus 2pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{4pt plus 2pt}{2pt}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\captionsetup{font={small}, labelfont=bf, labelsep=quad, skip=4pt}
+\captionsetup[table]{position=top, skip=3pt}
+\setlength{\textfloatsep}{7pt plus 3pt minus 2pt}
+\setlength{\floatsep}{6pt plus 3pt minus 2pt}
+\setlength{\intextsep}{6pt plus 3pt minus 2pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
+\renewcommand{\arraystretch}{1.06}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\tabfont}{\fontsize{10pt}{13pt}\selectfont\setlength{\tabcolsep}{3.5pt}}
+\newcommand{\rec}[1]{\textbf{#1}}             % 表内推荐方案加粗
+\newcommand{\tabnote}[1]{\par\vspace{2pt}\parbox{\textwidth}{\fontsize{9pt}{12pt}\selectfont #1}}   % 表下注（左对齐）
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\backhead}[1]{\par\vspace{10pt}\noindent{\fontsize{12pt}{18pt}\selectfont\bfseries #1}\par\vspace{5pt}}   % 声明、参考文献、附录标题：小四加粗
+% ----- 算法框：上下粗线、标题下细线，步骤逐条编号 -----
+\newcounter{algo}
+\newenvironment{algobox}[1]{\refstepcounter{algo}\par\vspace{5pt}\noindent\begin{minipage}{\textwidth}
+  \hrule height 0.9pt\vspace{3pt}\noindent\textbf{算法 \thealgo}\quad #1\par\vspace{3pt}\hrule height 0.4pt\vspace{2pt}
+  \fontsize{11pt}{15.2pt}\selectfont
+  \begin{enumerate}[label=\textbf{步骤 \arabic*}, leftmargin=4.1em, labelsep=0.6em, itemsep=0pt, topsep=1pt, parsep=0pt]}
+ {\end{enumerate}\vspace{1pt}\hrule height 0.9pt\end{minipage}\par\vspace{6pt}}
+\newcommand{\head}[1]{\textbf{#1}}             % 段首小标题
+\pagestyle{plain}                              % 页码居中置于页脚

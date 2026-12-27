@@ -1,0 +1,221 @@
+\headline{Robot procurement under service constraints}
+{\large A municipal deployment model and the cost of supplier outages\par}
+\medskip
+Fifth Math Weekly National Undergraduate Mathematical Modelling Competition\\
+English research edition \hfill Undergraduate Second Prize
+
+\heading{Part I \quad The procurement decision}
+A city must choose among 48 robot products and place the fleet at 36 sites in seven sectors. Even a highly rated robot can fail a site's reach, safety or workload requirements. The decision therefore starts with a matrix of admissible site--product pairs. Only 186 of 1,728 pairs survive all requirements. Two sites have no admissible product.
+
+Among feasible fixed deployments the highest normal net present value (NPV) is CNY 86.0204 million. The plan places 37 robots at 34 sites and covers 95.48\% of tasks. Permitting transfers between nearby sites changes the order. At a route radius of 1.5 km the conservative time budget supports 27 units when the routes carry no additional fee. Procurement can also be staged. On the specified demand tree the first purchase falls to 33 units.
+
+\heading{Which decision can still change?}
+The comparisons condition on different information. Replacing an unavailable supplier before ordering and protecting deployed service after an outage are separate optimisation problems.
+
+\begin{center}\small
+\begin{tabular}{@{}p{3.15cm}p{5.25cm}p{5.85cm}@{}}
+\toprule
+Decision & Information available & What may change\\
+\midrule
+Site deployment & Catalogue, eligibility, cash limits and baseline demand & Products, number of units and assignment to sites\\
+Inter-site service & The same inputs plus travel time and annual route fees & Home locations and daily routes\\
+Staged purchase & Demand observed through the current node & New purchases at that node, shared by all descendant paths\\
+Outage protection & Possible supplier failures, with no probabilities specified & The original order only. Surviving units can absorb tasks at their own site.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All results refer to the competition inputs and the stated accounting model. Effective labour discounts covered tasks by suitability. It measures modelled substitution, with no observation of payroll reductions. Route fees and future demand paths are scenario assumptions.
+
+Part I presents the competition model in English using the submitted tables and archived calculations. Part II develops a new model of failure after the order has become irreversible. The original submission, exact site assignments, recorded runs and calculation scripts are available separately.
+
+\newpage
+\headline{Which catalogue entries can actually work?}
+\heading{1 \quad Recovering the site requirements}
+Eight numeric headings in the corrected workbook conflict with the field dictionary, totals and parameter ranges. Applying these headings literally leaves 30 of the 36 sites without any product. The submitted import matches the columns to their documented meanings. The four initial gates then reproduce the supplied infeasibility flags on all 1,728 pairs.
+
+The remaining requirements concern suitability, payload, degrees of freedom, operating time, precision and generalisation. Each gate acts only on surviving pairs. A small drop at a later gate can reflect overlap with earlier requirements.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Gate applied & Remaining pairs & Removed at this step\\
+\midrule
+All sites and products &1,728&---\\
+Accepted robot type &779&949\\
+Ingress protection &648&131\\
+Explosion protection &648&0\\
+Technology readiness &607&41\\
+Suitability threshold &418&189\\
+Payload &399&19\\
+Degrees of freedom &337&62\\
+Operating duration &290&47\\
+Precision &286&4\\
+Generalisation &186&100\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Only 13 products remain admissible somewhere. Ten are wheeled dual-arm units and three are tracked special-purpose units. Sites S008 and S030 together leave 50 tasks per day without an admissible solution. Additional purchase funds alone cannot fill this gap under the existing catalogue and requirements.
+
+\heading{2 \quad Product structure and local scarcity}
+The clustering uses generalisation, perception tier, technology readiness, warranty, log price, ingress protection and explosion protection. The three groups contain 16 flagship, 27 mainstream and five specialised products. The silhouette coefficient is 0.4977. Ward and $k$-means assignments agree up to permutation. Removing log price reduces the adjusted Rand index to 0.5379. Price is an important part of what these groups capture.
+
+Comparing demand with the number of admissible models gives 177.7 tasks per model in hotels and retail and 70.5 in elder care. This ratio describes dependence on a narrow product set. A procurement calculation must still use individual capacities and site limits. A feasible model at one location may be unavailable to another sector using the same catalogue.
+
+\newpage
+\headline{Product evaluation and local service capacity}
+\heading{3 \quad Combining preferences and observed variation}
+The evaluation uses 17 indicators in five criteria. For an oriented indicator with standard deviation $\sigma_k$ and correlations $\rho_{kl}$, the CRITIC information score is
+\[
+ I_k=\sigma_k\sum_l(1-\rho_{kl}).
+\]
+Normalise these scores within the weighting scheme. At criterion level choose the common weight vector minimising the sum of its relative entropies to judgement weights $a$ and information weights $b$. The solution is
+\[
+ w_k=\frac{\sqrt{a_k b_k}}{\sum_l\sqrt{a_l b_l}} .
+\]
+The judgement matrix has largest eigenvalue 5.0331 and consistency ratio 0.0074. The following entries reproduce the recorded criterion weights.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Criterion & Judgement & Information & Combined\\
+\midrule
+Performance &0.2147&0.0945&0.1521\\
+Economics &0.1209&0.2319&0.1788\\
+Suitability &0.3760&0.1844&0.2811\\
+Safety and compliance &0.2147&0.2443&0.2445\\
+Maturity &0.0738&0.2449&0.1435\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+TOPSIS ranks each product by $d^-/(d^++d^-)$, using Euclidean distances to the positive and negative ideals in the weighted indicator space. R019, R013 and R025 lead the list. The top fifteen contain seven wheeled dual-arm, three tracked, three quadruped and two wheeled single-arm designs. Ten of the thirteen locally admissible products appear. Restricting deployment to that list would discard three admissible choices.
+
+Comparing these rankings with a linear score and VIKOR yields Kendall's concordance of 0.983. Each alternative shares fourteen of the top fifteen with TOPSIS. Varying a single criterion weight by up to 30\% and proportionally rescaling the others preserves at least fourteen places.
+
+\heading{4 \quad Counting delivered tasks}
+Let $q_j$ be the product's nominal two-shift capacity, $T_i$ the site's operating hours and $s_{ij}$ its suitability score. The effective daily capacity of one unit is
+\[
+ \kappa_{ij}=0.92\min(1,T_i/16)q_j .
+\]
+A site open for eight hours receives half the shift allowance. A 24-hour site is capped at two shifts. Allocate tasks to the highest available suitability first. Each completed task counts once for coverage and $s_{ij}/100$ times in the effective labour calculation. This separates service quantity from quality of substitution.
+
+\newpage
+\headline{Four objectives and three spending limits}
+Let $a_{ij}$ indicate admissibility, $x_{ij}$ the integer number installed, $U_i$ the site limit, $D_i$ demand, $t_{ij}$ tasks allocated, and $y_i$ activation. The site conditions are
+\[
+ x_{ij}\le U_i a_{ij},\qquad \sum_j x_{ij}\le U_i y_i,\qquad
+ 0\le t_{ij}\le\kappa_{ij}x_{ij},\qquad V_i=\sum_j t_{ij}\le D_i .
+\]
+For sector $g$ define $\rho_g=\sum_{i\in g} V_i/\sum_{i\in g}D_i$. Impose $\rho_g\ge\min(0.85,\bar\rho_g)$, using the attainable ceiling from the admissibility and site limits. The ceiling for public reception is about 0.8042. The other six sectors use 0.85.
+
+\heading{5 \quad Procurement and lifecycle accounting}
+Monetary values on this page use CNY 10,000. Net purchase price is $n_j=p_j-\min(0.30p_j,25)$. Units whose battery life is less than half the service duration require dedicated charging points. Other units use one point per three units, rounded up. With $Z_i$ total points, infrastructure cost is $F_i=8y_i+6Z_i$. For a budget of $B=12{,}000$ the constraints are
+\[
+ \sum_{ij} n_j x_{ij}\le0.85B,\quad
+ \sum_{ij} m_{j1}x_{ij}\le900,\quad
+ \sum_{ij}(n_j+m_{j1})x_{ij}+\sum_iF_i\le B .
+\]
+Here $m_{j1}$ is first-year maintenance. Lifecycle cost $C$ includes net acquisition, infrastructure, energy and six years of maintenance, less discounted residual value. Discount at 5\%, grow maintenance at 3\% annually, halve it during warranty and credit 10\% of list price at the end of year six.
+
+\heading{6 \quad Coverage and benefit}
+Write $H_i$ for replaceable staffing and $h_i$ for hazard weight. Maximise effective labour $E$ and hazard-weighted coverage $W$. Minimise $C$ and the sector Gini coefficient $G$,
+\[
+ E=\sum_i\frac{H_i}{D_i}\sum_j\frac{s_{ij}}{100}t_{ij},\qquad
+ W=\frac{\sum_i h_i V_i}{\sum_i h_iD_i},\qquad
+ G=\frac{\sum_g\sum_{g'}|\rho_g-\rho_{g'}|}{14\sum_g\rho_g}.
+\]
+NPV compares the discounted value of labour saved with lifecycle cost. The present-value factor for the stated labour path is 5.6950223. The recommended order has lifecycle cost 3,738.6964 and annual labour savings of about 2,166.9. Its NPV of 8,602.0407 corresponds to CNY 86.0204 million.
+
+This order combines 32 wheeled dual-arm robots and five tracked units. It covers all modelled medical and emergency tasks, but just 80.42\% of public reception demand. The latter is already at the admissibility ceiling. This distinction matters for the protection targets in Part II.
+
+\newpage
+\headline{Which trade-offs survive the joint constraints?}
+\heading{7 \quad Enumerate site configurations first}
+The 36 sites have 2,488 local configurations in total. Within a site, compare alternatives at equal delivered volume. If one uses no more of any constrained resource, has no higher cost and preserves or improves effective labour, replacing the other preserves sector coverage and hazard coverage. The Gini coefficient also stays fixed. This elimination leaves 120 configurations. The base-ten logarithm of the product of site choice counts falls from 57.21 to 16.55.
+
+For the additive objectives a sectorwise dynamic programme gives 1,672 exact frontier points. The Gini coefficient couples sectors. For that problem the submitted search evolves vectors of local configuration indices, repairs service shortfalls and maintains an external archive. The table gives means from the recorded comparison. A hit refers to an exact point on the additive frontier.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Selection or ablation & Four-dimensional HV & IGD$^+$ & Exact hits\\
+\midrule
+Configuration NSGA-III &0.631585&0.002299&216.4\\
+NSGA-II &0.631885&0.003157&160.6\\
+SPEA2 &0.631714&0.004968&106.4\\
+RVEA &0.627088&0.009180&51.6\\
+MOEA/D &0.617837&0.024649&72.6\\
+No external archive &0.625818&0.013472&12.3\\
+No local pruning &0.527096&0.228105&0.0\\
+\bottomrule
+\end{tabular}
+\end{center}
+NSGA-II has slightly higher mean hypervolume (HV). The configuration NSGA-III run has the smallest mean IGD$^+$ distance and most exact hits in this comparison. Search representation and pruning materially affect the result.
+
+\heading{8 \quad Testing efficiency at an observed Gini level}
+For a candidate with Gini $\widehat G$, introduce $d_{gg'}\ge|\rho_g-\rho_{g'}|$ and impose $\sum_{g<g'}d_{gg'}\le7\widehat G\sum_g\rho_g$. The candidate's bound is now a fixed coefficient. With no deterioration in the other objectives, test whether any strict improvement is feasible using the integer model. This tests individual candidates without assuming an evolutionary search has enumerated every possible point.
+
+The final archived set contains 2,859 efficient alternatives. The normal NPV choice has a Gini of 0.03383 and hazard-weighted coverage of 95.72\%. Pruning for this model could remove a configuration containing a useful backup supplier. Part II therefore restores all 2,488 options.
+
+\newpage
+\headline{How valuable is a route between sites?}
+\heading{9 \quad Allowing a unit to serve a neighbouring site}
+A robot based at $i$ may travel to $d$ only when the product is admissible there and the route is within the distance limit. Let $n_{idj}$ count dispatched units and $t_{idj}$ count tasks, including local tasks when $d=i$. If $\tau_{idj}$ denotes the round trip as a share of a working day, the conservative time budget is
+\[
+ \sum_d\frac{t_{idj}}{\kappa_{dj}}+
+ \sum_{d\ne i}\tau_{idj}n_{idj}\le x_{ij},\qquad
+ t_{idj}\le\kappa_{dj}n_{idj},\quad n_{idj}\le x_{ij}\quad(d\ne i).
+\]
+Use rectilinear distance and the lower of robot speed and 1.0 m/s. A 1.5 km outward trip takes at least 50 minutes for a return journey. Visiting and resident robots count against site space. Adapt every served site and place chargers at the home site.
+
+\begin{center}
+\includegraphics[width=\linewidth]{../../figures/extension/sharing.pdf}
+\end{center}
+{\small\textbf{Figure 1.} Reoptimised NPV gain over the no-transfer plan and active route count at nine annual fee levels. Lines join tested values. They do not establish a continuous break-even price.\par}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Conservative case with no fee & Units & Coverage & NPV, million CNY\\
+\midrule
+No transfers &37&95.48\%&86.020\\
+1.0 km &32&97.38\%&91.311\\
+1.5 km &27&95.72\%&94.705\\
+2.0 km &25&96.43\%&96.751\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At 1.5 km and an annual fee of CNY 160,000, three routes remain and NPV is CNY 86.126 million. At CNY 170,000 the optimum uses no routes at either tested radius. These are decision thresholds in a cost sensitivity exercise. Actual staffing, road conditions and transfer costs are unobserved.
+
+\newpage
+\headline{Buying now or after demand is observed}
+\heading{10 \quad The stability of the first order}
+Reoptimising on a grid with 0.01 steps preserves the original order for unit-price factors from 0.80 to 1.09 and task-volume factors from 0.98 to 1.06, varied one at a time. At 20\% lower and higher demand the original order covers 98.0\% and 90.8\%. Reoptimisation calls for 36 and 39 units, respectively.
+
+In a six-input Sobol analysis of NPV, the first-order index is 0.661 for the discount rate, 0.173 for post-2029 labour growth and 0.095 for price. Demand, subsidy and effective capacity account for smaller shares. The indices depend on the assumed parameter ranges. The largest driver of monetary value need not be the main driver of how many robots to purchase.
+
+\heading{11 \quad A three-stage stochastic order}
+In 2027, 2028 and 2029 the price factors are $(1,0.88,0.80)$ and the subsidy rates are $(0.30,0.25,0.15)$. The subsidy cap per unit stays at CNY 250,000. In each of the final two years the citywide demand factor changes by $-0.1$, 0 or $+0.1$ with probabilities $0.25,0.50,0.25$. The tree has thirteen nodes and nine paths. A shared order at each node enforces the information available at that time.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Policy & Mean NPV & Worst NPV & Lower-quarter mean\\
+\midrule
+Stochastic programme &86.428&85.128&85.541\\
+Deterministic rolling plan &86.407&84.847&85.482\\
+Immediate purchase &85.952&84.165&84.865\\
+Reserve margin &85.226&84.512&84.853\\
+Wait for price declines &74.784&72.997&73.698\\
+Three hazard-based batches &76.557&74.903&75.571\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 1.} Values in million CNY under the same nine paths. The lower-quarter statistic follows the submitted calculation.\par}
+
+Order 33 robots in 2027. Add three to five in 2028 depending on observed demand, and adjust again in 2029. The expected-demand solution produces the same first order. Fixing it and optimising later purchases therefore gives zero value of the stochastic solution under this definition. Perfect information adds only CNY 57,325 in expected NPV. The larger gain relative to immediate purchase reflects the option to wait.
+
+The following study closes that option. A single installed fleet must protect service even if support for some products disappears.

@@ -1,8 +1,10 @@
-# World Cup data mining and match forecasting — with a prospective test on 2018, 2022 and 2026
+# World Cup data mining and match forecasting — a temporal holdout covering 2018, 2022 and 2026
 
-**Competition:** 2026 APMCM Asia-Pacific University LLM Competition (亚太地区大学生大模型竞赛), Problem A
+**Competition:** 2026 APMCM Asia-Pacific University LLM Competition, Problem A
 
 **Read first:** [`paper/contest_program_notes_zh_extended.pdf`](paper/contest_program_notes_zh_extended.pdf) — the extended edition: the submitted document, unchanged (Part I, in Chinese), followed by the post-competition extensions written up in English as Part II (pages E-1 to E-3). The file as submitted, `paper/contest_program_notes_zh.pdf`, is kept as handed in.
+
+**December 2026.** Compute the largest fast update that preserves a cumulative log-loss bound before any match on the date is played. [Method and results](../reanalysis/tournament.md) · [Research volume, p. 7](../reanalysis/studies.pdf#page=7)
 
 The problem asks for a fully automated Python pipeline on the 1930–2014 World Cup tables: descriptive
 statistics and trends of tournament goals, a linear regression for total goals (scored against the
@@ -16,7 +18,7 @@ This repository contains three layers:
 |---|---|
 | `contest_submission/` | the submitted program (`python main.py`), exactly as handed in; program notes in `paper/contest_program_notes_zh.pdf`; the extended edition `paper/contest_program_notes_zh_extended.pdf` adds the post-contest extensions as Part II |
 | `research/` | a research-grade continuation written after the contest: leakage-safe joint-goal models (independent Poisson, Dixon–Coles, adaptive bivariate Poisson), seven expanding-origin folds, a one-shot 2014 audit and a 2026-format tournament simulator (`paper/research_paper_en.pdf`) |
-| `extension/` | this release: a **prospective** evaluation on the 232 World Cup matches played after the data end |
+| `extension/` | a historical evaluation on the 232 World Cup matches played after the data end |
 
 ## Contest results (as submitted)
 
@@ -30,7 +32,9 @@ calibrated model (log loss 1.0227) did **not** beat the legacy Dixon–Coles com
 result was kept rather than re-tuned. Its own report concludes that any improved model needs a new,
 future holdout.
 
-## Post-competition extension: a genuine future holdout
+## Post-competition evaluation on three later tournaments
+
+This is a retrospective time-split evaluation. There is no record here of publishing forecasts before kick-off.
 
 Three World Cups have been played since the data end: 2018 (64 matches), 2022 (64) and 2026 (104, the
 first 48-team edition). The submitted classifier is applied **unchanged** — team histories frozen at
@@ -59,14 +63,14 @@ Paired match-level bootstrap (5 000 resamples):
 15 % of the 232 matches involve a team with no World Cup record before 2014 (e.g. Iceland, Panama, Qatar,
 Cape Verde), for which the contest model falls back to a neutral prior.
 
-![Prospective RPS](figures/extension/figE1_prospective_rps.png)
+![RPS on later tournaments](figures/extension/figE1_prospective_rps.png)
 
 *Fig. E1 — Ranked probability score by tournament with 95 % bootstrap intervals.*
 
 ### E2 — where the gap comes from, and a better forecaster frozen before 2018
 
 The submitted classifier was trained with `class_weight='balanced'`, which maximises balanced accuracy rather
-than the quality of the probabilities. On the 232 prospective matches its mean draw probability is 0.332,
+than the quality of the probabilities. On the 232 held-out matches its mean draw probability is 0.332,
 against an observed draw rate of 0.224. E2 refits the forecaster for probabilities and freezes every
 candidate before 2018. Regularisation is chosen by leave-one-tournament-out log loss over 1982–2010, the
 contest's own selection window, and the pool weight comes from rolling-origin forecasts of 2002–2014.

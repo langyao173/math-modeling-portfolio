@@ -1,0 +1,5 @@
+﻿gamma,stress_multiplier,required_eta_t_abs_safety,selected_pmax_scale,selected_emax_equiv_min,best_effective_eta_t,best_effective_eta_ri,status,note
+1.0,1.0,0.19999999999999996,0.5,15.0,0.2931596952430285,0.0408500695404323,feasible,推荐日常容量下界
+0.8,1.25,0.3599999999999999,,,0.2576033183872957,0.04400095909013716,exceeds_tested_grid_or_requires_retuning,当前未调参容量网格不足以维持gamma=1的绝对越界削减目标
+0.6,1.6666666666666667,0.52,,,0.2136688804227585,0.03649656271967057,exceeds_tested_grid_or_requires_retuning,当前未调参容量网格不足以维持gamma=1的绝对越界削减目标
+0.4,2.5,0.6799999999999999,,,0.16416552354161765,0.028040945010287206,exceeds_tested_grid_or_requires_retuning,当前未调参容量网格不足以维持gamma=1的绝对越界削减目标

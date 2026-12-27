@@ -1,0 +1,168 @@
+\section{支撑材料与复现方法}\label{app:repro}
+支撑材料按“数据—代码—结果—论文”组织，目录结构见表~\ref{tab:files}。全部计算使用 Python 3.13 及其开源库 numpy 2.5、pandas 3.0、scipy 1.18、scikit-learn 1.9、matplotlib 3.11 与 openpyxl 3.1（精确版本见支撑材料的 \texttt{requirements.txt}），论文用 XeLaTeX 排版；主模型与全部结果的重跑不需要 GPU，也不下载任何模型权重。第~\ref{sec:q2attr} 节作为外部参照的两种表格基础模型，其留出预测已随支撑材料存放（\texttt{q2/pretrained/}），汇总时只读取这些预测；重新生成它们需要一块 GPU 与公开权重，步骤见支撑材料的 \texttt{README.md}。在支撑材料根目录下执行命令 \texttt{python run\_all.py} 即按顺序重跑全部阶段，也可以在其后写出阶段名只跑其中几步；\texttt{python code/predict\_batch.py 新批次.csv 输出目录} 对新批次给出预警单。论文正文不手抄任何数字：每一个数值都是 \texttt{code/make\_paper\_assets.py} 从结果文件生成的宏，表格同样由结果文件生成；\ref{app:code} 的全部源程序由排版系统在编译时直接读入 \texttt{code/} 下的文件，与支撑材料逐字一致。随机性全部由固定种子控制，交叉验证划分保存在 \texttt{contract/folds.csv}，官方附件的 SHA-256 记录在 \texttt{contract/data\_contract.json}，运行时自动核对。
+
+除官方附件外，本文用到两份外部来源的输入，都已随支撑材料提供。其一是原研究公开的逐人评审记录（\texttt{data/public/}，许可为 CC BY 4.0）\cite{schreursdata}，只用于两处：把感官差距换算到评分卡的 0--6 量纲，以及定义缺陷事件；它与附件酒号的对应关系在初赛阶段通过数值复现附件 4 确定。其二是初赛阶段由附件 8 的化合物命名表整理的字段元数据（\texttt{data/derived/chemical\_metadata.csv}），记录每个字段的来源、单位、是否定标及其在附件 2 中的名称；各字段的尺度不取自这份元数据，而是每次运行时由附件 1 与附件 8 定标表逐格比对得出。为了不让结论依赖附件之外的数据，缺陷事件另设了只用附件 4 的并行口径，两种口径的结果在正文中并列给出。
+
+\begin{table}[H]\centering\small
+\caption{支撑材料的目录结构}\label{tab:files}
+\begin{tabular}{p{4.5cm}p{10.6cm}}\toprule
+路径 & 内容\\\midrule
+\texttt{run\_all.py} & 一键复现入口，分阶段调用下列脚本\\
+\texttt{code/fs\_common.py} & 数据读入、附件 1 的尺度核对与统一、功能分组、目标集合的定义\\
+\texttt{code/q1\_shift.py} & 问题一：全醇孪生、安慰剂置换、系统性偏移与感官缺陷\\
+\texttt{code/q1\_decomp.py} & 问题一：全醇定价、三块分解、识别区间、工艺指纹\\
+\texttt{code/q1\_design.py} & 问题一：调控抓手评估与组内剂量—反应\\
+\texttt{code/q1\_dose\_raw.py} & 问题一：不经过孪生的组内剂量—反应（实测水平）\\
+\texttt{code/q1\_bitter.py} & 问题一：不依赖孪生的苦味剂量—反应检验\\
+\texttt{code/q1\_robust.py} & 问题一：七个设计变体、原尺度对照与留一酒刀切\\
+\texttt{code/q1\_geometry.py} & 问题一：孪生几何、位移的整体置换检验与逐化合物零分布包络\\
+\texttt{code/q2\_core.py} & 问题二：Copula 补全、三个学习器、融合、按模式校准（\texttt{WarningModel}）\\
+\texttt{code/q2\_eval.py} & 问题二：重复交叉验证、缺失情景、对照填补、指标汇总\\
+\texttt{code/q2\_panel\_ceiling.py} & 问题二：缺陷标签的评审团对半一致性\\
+\texttt{code/q2\_attr\_ceiling.py} & 问题二：逐属性的评审团信度上限（对半相关经 Spearman--Brown 校正）\\
+\texttt{code/q2\_decision.py} & 问题二：缺陷预警的决策曲线\\
+\texttt{code/q2\_style\_map.py} & 问题二：风格混淆矩阵、化学谱系与近邻错判比例\\
+\texttt{code/q2\_attr\_degr.py} & 问题二：逐属性的缺失退化（六种缺失处理）\\
+\texttt{code/q2\_cover\_attr.py} & 问题二：逐属性与逐信息分层的覆盖率\\
+\texttt{code/predict\_batch.py} & 新批次预警单：读入化合物表，输出判定、评分、区间与补测建议\\
+\texttt{code/figkit.py} & 论文图的统一视觉系统（配色、字号与绘图小工具）\\
+\texttt{code/figs\_q1.py} & 问题一：孪生几何、感官缺陷与定价分解图\\
+\texttt{code/figs\_bio.py} & 问题一：偏移全景环图、逐酒指纹图、抓手 UpSet 图与代谢通路图\\
+\texttt{code/figs\_bio2.py} & 技术路线地铁图；问题二：风格谱系图、退化扇与覆盖率分层图\\
+\texttt{code/figs\_q2.py} & 问题二：模型结构、信度上限、缺陷预警、检测方案与预警单图\\
+\texttt{code/make\_paper\_assets*.py} & 由结果文件生成论文的数值宏与表格\\
+\texttt{code/export\_results.py} & 导出结果数据集 \texttt{MCB2600347\_计算结果.xlsx}（主要结果表与留出预测）\\
+\texttt{code/reproduce\_check.py} & 独立复现核对\\
+\texttt{data/}、\texttt{contract/} & 官方附件、两份外部输入、冻结的交叉验证划分与数据指纹\\
+\texttt{q1/}、\texttt{q1\_robust/}、\texttt{q2/} & 全部结果文件（含每一折的留出预测）\\
+\texttt{paper/} & 论文的 LaTeX 源文件、图、表与数值宏\\\bottomrule
+\end{tabular}\end{table}
+
+\clearpage
+\section{代表性化合物与系统性偏移全表}
+\input{tables/tab_q1_compounds.tex}
+\input{tables/tab_app_shift.tex}
+
+\section{分解、稳健性与灵敏度分析细表}
+本节各表是正文相应结果的逐项明细。此外，调控抓手及其组合在联合估计（对数尺度与物理量尺度）和乙醇先进入这三套定价系数下的收益，逐项列于支撑材料的 \texttt{q1/design\_levers.csv} 与 \texttt{q1/design\_plans.csv}。
+
+\input{tables/tab_q1_decomp.tex}
+\input{tables/tab_q1_robust.tex}
+\input{tables/tab_q2_ablation.tex}
+\input{tables/tab_q2_gamma.tex}
+
+\input{tables/tab_q2_struct.tex}
+
+\input{tables/tab_q2_fm.tex}
+
+\clearpage
+\section{逐属性、逐风格的预测结果}
+\input{tables/tab_app_attr.tex}
+\input{tables/tab_app_style.tex}
+
+\clearpage
+\section{全部源程序}\label{app:code}
+以下为本文编写的全部源程序（Python），由排版系统在编译时直接读入支撑材料 \texttt{code/} 目录下的文件，与支撑材料逐字一致；各文件的作用见表~\ref{tab:files}，运行方法见\ref{app:repro}。
+
+\subsection*{\texttt{run\_all.py}\quad 一键复现入口}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../run_all.py}
+
+\subsection*{\texttt{code/fs\_common.py}\quad 数据读入、尺度核对与统一、功能分组}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/fs_common.py}
+
+\subsection*{\texttt{code/build\_inputs.py}\quad 由公开评审记录生成卡面均分并核对附件指纹}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/build_inputs.py}
+
+\subsection*{\texttt{code/build\_contract.py}\quad 冻结交叉验证划分与数据契约}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/build_contract.py}
+
+\subsection*{\texttt{code/q1\_shift.py}\quad 问题一：全醇孪生、安慰剂置换、系统性偏移与感官缺陷}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/q1_shift.py}
+
+\subsection*{\texttt{code/q1\_decomp.py}\quad 问题一：全醇定价、三块分解、识别区间、工艺指纹}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/q1_decomp.py}
+
+\subsection*{\texttt{code/q1\_design.py}\quad 问题一：调控抓手与组内剂量—反应}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/q1_design.py}
+
+\subsection*{\texttt{code/q1\_dose\_raw.py}\quad 问题一：不经过孪生的组内剂量—反应}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/q1_dose_raw.py}
+
+\subsection*{\texttt{code/q1\_bitter.py}\quad 问题一：不依赖孪生的苦味检验}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/q1_bitter.py}
+
+\subsection*{\texttt{code/q1\_robust.py}\quad 问题一：稳健性复算}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/q1_robust.py}
+
+\subsection*{\texttt{code/q1\_geometry.py}\quad 问题一：孪生几何与整体置换检验}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/q1_geometry.py}
+
+\subsection*{\texttt{code/q2\_core.py}\quad 问题二：补全、学习器、融合与按模式校准}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/q2_core.py}
+
+\subsection*{\texttt{code/q2\_eval.py}\quad 问题二：交叉验证评估与对照}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/q2_eval.py}
+
+\subsection*{\texttt{code/q2\_gamma\_check.py}\quad 问题二：收缩强度敏感性}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/q2_gamma_check.py}
+
+\subsection*{\texttt{code/q2\_panel\_ceiling.py}\quad 问题二：缺陷标签的评审团一致性}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/q2_panel_ceiling.py}
+
+\subsection*{\texttt{code/q2\_attr\_ceiling.py}\quad 问题二：逐属性的评审团信度上限}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/q2_attr_ceiling.py}
+
+\subsection*{\texttt{code/q2\_decision.py}\quad 问题二：决策曲线}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/q2_decision.py}
+
+\subsection*{\texttt{code/q2\_style\_map.py}\quad 问题二：风格谱系与近邻错判}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/q2_style_map.py}
+
+\subsection*{\texttt{code/q2\_attr\_degr.py}\quad 问题二：逐属性的缺失退化}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/q2_attr_degr.py}
+
+\subsection*{\texttt{code/q2\_cover\_attr.py}\quad 问题二：覆盖率的分层检查}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/q2_cover_attr.py}
+
+\subsection*{\texttt{code/q2\_pretrained\_check.py}\quad 与表格基础模型的对照：输入打包与汇总}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/q2_pretrained_check.py}
+
+\subsection*{\texttt{code/q2\_fm\_run.py}\quad 与表格基础模型的对照：GPU 运行脚本}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/q2_fm_run.py}
+
+\subsection*{\texttt{code/predict\_batch.py}\quad 新批次预警单}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/predict_batch.py}
+
+\subsection*{\texttt{code/reproduce\_check.py}\quad 独立复现核对}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/reproduce_check.py}
+
+\subsection*{\texttt{code/export\_results.py}\quad 结果数据集导出}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/export_results.py}
+
+\subsection*{\texttt{code/figkit.py}\quad 论文图的统一视觉系统}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/figkit.py}
+
+\subsection*{\texttt{code/figs\_q1.py}\quad 问题一的图}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/figs_q1.py}
+
+\subsection*{\texttt{code/figs\_bio.py}\quad 问题一的环图、指纹图、UpSet 图与通路图}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/figs_bio.py}
+
+\subsection*{\texttt{code/figs\_bio2.py}\quad 技术路线地铁图与问题二的谱系、退化扇、覆盖率图}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/figs_bio2.py}
+
+\subsection*{\texttt{code/figs\_q2.py}\quad 问题二的图}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/figs_q2.py}
+
+\subsection*{\texttt{code/figs\_checks.py}\quad 模型检验图：设计选择的稳健性}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/figs_checks.py}
+
+\subsection*{\texttt{code/make\_paper\_assets.py}\quad 论文数值宏与表格（问题一）}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/make_paper_assets.py}
+
+\subsection*{\texttt{code/make\_paper\_assets\_q2.py}\quad 论文数值宏与表格（问题二）}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/make_paper_assets_q2.py}
+
+\subsection*{\texttt{code/make\_paper\_assets\_extra.py}\quad 论文数值宏与表格（稳健性、附录、复现）}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true,frame=lines,framesep=4pt,baselinestretch=0.9,numbers=left,numbersep=4pt,xleftmargin=1.6em]{../code/make_paper_assets_extra.py}
+

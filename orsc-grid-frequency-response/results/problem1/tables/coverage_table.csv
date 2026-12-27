@@ -1,0 +1,28 @@
+﻿source_id,provider,country,synchronous_area,measurement_site,original_resolution,start_timestamp,end_timestamp,rows,coverage_days,audit_status,duplicate_rows_removed,future_timestamp_rows,valid_30_90s_gap_ratio,low_sample_row_ratio
+de_netztransparenz_2020_2022,Netztransparenz,Germany,Continental Europe,Continental Europe frequency,1s,2020-01-01 00:00:00,2022-06-30 00:00:00,1192297,911.0,ok,22,0,0.9999681287464449,3.1032536356293774e-05
+de_transnetbw_zenodo_2012_2019,Zenodo/TransnetBW,Germany,Continental Europe,TransnetBW,1s,2012-02-01 00:00:00,2019-08-31 23:59:00,3723868,2768.9993055555556,ok,0,0,0.9998418311282784,0.000637509170572104
+fi_fingrid_2020_2026,Fingrid,Finland,Nordic,Fingrid 400 kV substations,10Hz,2020-01-01 00:00:00,2026-03-31 23:59:00,3268647,2281.9993055555556,ok,0,0,0.9998874151904442,0.0006975363200737186
+fi_fingrid_zenodo_2015_2019,Zenodo/Fingrid,Finland,Nordic,Fingrid,1s,2015-01-01 00:00:00,2019-11-30 23:59:00,2547700,1794.9993055555556,ok,0,0,0.9998630136986302,0.0006896416375554422
+fr_rte_delta_10s_2015_2019,RTE / Zenodo storage dataset,France,Continental Europe,RTE frequency deviation,10s,2015-01-01 00:00:00,2019-12-31 23:59:00,2629440,1825.9993055555556,ok,0,0,0.9999996196908848,0.0
+gb_nationalgrid_zenodo_2014_2019,Zenodo/National Grid,United Kingdom,Great Britain,Nationalgrid,1s,2014-01-01 00:00:00,2019-07-01 00:59:00,2889780,2007.0409722222223,ok,0,0,0.9999975776702725,1.730235519658936e-06
+gb_neso_2020_2026,NESO,United Kingdom,Great Britain,GB system frequency,1s,2020-01-01 00:00:00,2026-12-05 23:59:00,2779480,2530.9993055555556,excluded_future_timestamp,0,43200,0.9999697785197231,0.0
+osf_pgf_de_ka,Power Grid Frequency Database / OSF,Germany,Continental Europe,DE_KA,1s,2019-03-25 11:09:00,2019-12-31 23:59:00,268740,281.53472222222223,ok,31961,0,0.9999739525191635,3.721068690928034e-05
+osf_pgf_de_ol,Power Grid Frequency Database / OSF,Germany,Continental Europe,DE_OL,1s,2019-07-10 11:09:00,2019-08-07 16:14:00,40605,28.211805555555557,ok,0,0,0.9999507449821451,7.388252678241596e-05
+osf_pgf_ee,Power Grid Frequency Database / OSF,Estonia,Baltic Grid,EE,1s,2019-03-25 11:09:00,2019-04-17 07:32:00,32904,22.849305555555556,ok,0,0,0.99996960855823,0.0
+osf_pgf_es_gc,Power Grid Frequency Database / OSF,Spain,Gran Canaria,ES_GC,1s,2018-02-04 10:36:00,2018-11-26 12:29:00,10563,295.0784722222222,ok,0,0,0.9995266496260532,0.0006626905235255136
+osf_pgf_es_pm,Power Grid Frequency Database / OSF,Spain,Mallorca,ES_PM,1s,2019-09-29 00:00:00,2019-12-31 23:59:00,135352,93.99930555555555,ok,0,0,0.9999704474259709,5.9105148058395883e-05
+osf_pgf_fo,Power Grid Frequency Database / OSF,Faroe Islands,Faroe Grid,FO,1s,2019-11-03 21:50:00,2019-11-10 09:15:00,9313,6.475694444444445,ok,0,0,0.9984967250080533,0.6102222699452379
+osf_pgf_fr,Power Grid Frequency Database / OSF,France,Continental Europe,FR,1s,2019-04-16 00:00:00,2019-04-27 06:56:00,16228,11.28888888888889,ok,0,0,0.9997535124476213,0.00807246734039931
+osf_pgf_hr,Power Grid Frequency Database / OSF,Croatia,Continental Europe,HR,1s,2019-04-09 14:31:00,2019-04-12 09:47:00,4037,2.8027777777777776,ok,0,0,0.9997522913054249,0.0004954173891503591
+osf_pgf_is,Power Grid Frequency Database / OSF,Iceland,Icelandic Grid,IS,1s,2017-10-14 17:23:00,2017-10-20 07:54:00,6149,5.604861111111111,ok,0,0,0.9990242315823711,0.0037404456009107172
+osf_pgf_it,Power Grid Frequency Database / OSF,IT,Continental Europe,IT,1s,2019-07-02 20:32:00,2019-07-06 16:46:00,5187,3.8430555555555554,ok,0,0,0.9961442066705225,0.01098901098901099
+osf_pgf_pl,Power Grid Frequency Database / OSF,Poland,Continental Europe,PL,1s,2019-04-04 13:05:00,2019-04-07 10:42:00,4136,2.9006944444444445,ok,0,0,0.999274661508704,0.0007253384912959381
+osf_pgf_pt,Power Grid Frequency Database / OSF,Portugal,Continental Europe,PT,1s,2018-02-14 14:33:00,2019-08-16 14:12:00,54952,547.9854166666667,ok,0,0,0.9999272092007571,0.00012738389867520745
+osf_pgf_ru,Power Grid Frequency Database / OSF,Russia,Russian Grid,RU,1s,2019-04-30 23:00:00,2019-05-12 07:37:00,16358,11.359027777777778,ok,0,0,0.9999388678322534,0.0001833965032400049
+osf_pgf_se,Power Grid Frequency Database / OSF,Sweden,Nordic,SE,1s,2019-05-06 14:16:00,2019-05-13 06:54:00,9455,6.6930555555555555,ok,0,0,0.9983077736647277,0.0034902168164992068
+osf_pgf_tr,Power Grid Frequency Database / OSF,Turkey,Continental Europe,TR,1s,2019-07-09 19:34:00,2019-08-18 09:52:00,54606,39.59583333333333,ok,0,0,0.9988829066402959,0.0024356297842727907
+osf_pgf_uk,Power Grid Frequency Database / OSF,United Kingdom,Great Britain,UK,1s,2019-03-04 10:54:00,2019-12-31 23:59:00,78962,302.5451388888889,ok,0,0,0.9997593779286239,0.005990223145310403
+osf_pgf_us_tx01,Power Grid Frequency Database / OSF,United States,Texas Interconnection,US_TX01,1s,2019-05-15 04:35:00,2019-05-16 15:03:00,2069,1.4361111111111111,ok,0,0,0.9995166747220879,0.0028999516674722086
+osf_pgf_us_tx02,Power Grid Frequency Database / OSF,United States,Texas Interconnection,US_TX02,1s,2019-05-20 07:21:00,2019-05-23 23:59:00,5151,3.6930555555555555,ok,0,0,0.9953407105416424,0.0122306348281887
+osf_pgf_us_ut01,Power Grid Frequency Database / OSF,United States,US Interconnection,US_UT01,1s,2019-05-19 02:54:00,2019-05-25 11:58:00,9185,6.377777777777778,ok,0,0,0.9998911268372346,0.00010887316276537834
+osf_pgf_za,Power Grid Frequency Database / OSF,South Africa,South African Grid,ZA,1s,2017-11-19 11:33:00,2017-11-28 23:59:00,9119,9.518055555555556,ok,0,0,0.9993420331176665,0.0018642394999451694

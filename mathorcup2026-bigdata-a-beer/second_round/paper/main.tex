@@ -1,0 +1,99 @@
+% !TeX program = xelatex
+% 版式依据官方《2026年MathorCup数学应用挑战赛—大数据竞赛论文模板》：A4，上下边距 2.0 cm、左右 2.5 cm；首页为队伍编号/赛道表、题目、摘要与关键词；
+% 第二页为目录；正文小四号（12 pt）宋体 + Times 风格西文，页脚居中“第 X 页 共 Y 页”，页码自正文起编；摘要页与目录页不编页码，无页眉。
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=2.0cm,bottom=2.0cm,left=2.5cm,right=2.5cm,footskip=0.9cm]{geometry}
+\usepackage{amsmath,amssymb,bm,booktabs,graphicx,multirow,array,longtable,indentfirst,caption,float,enumitem,xcolor,colortbl,titlesec,tocloft,fancyhdr,lastpage}
+\usepackage{fvextra}
+\usepackage{adjustbox}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fontspec}
+% ---- 字体：西文 Times 风格（TeX Gyre Termes），中文宋体风格（NotoSerifCJKsc-Regular.otf）；系统没有 xeCJK，这里用 XeTeX 的字符类机制在中西文之间切换字体
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}[Scale=0.92]
+\setmonofont{NotoSansMonoCJKsc-Regular.otf}[Scale=0.9]
+\newfontfamily\cjkrm{NotoSerifCJKsc-Regular.otf}[BoldFont={NotoSerifCJKsc-Bold.otf},ItalicFont={NotoSerifCJKsc-Regular.otf},ItalicFeatures={FakeSlant=0.15},BoldItalicFont={NotoSerifCJKsc-Bold.otf},BoldItalicFeatures={FakeSlant=0.15}]
+\newfontfamily\cjksf{NotoSansCJKsc-Regular.otf}[BoldFont={NotoSansCJKsc-Bold.otf}]
+\input{load-unicode-xetex-classes.tex}% 载入 Unicode 的东亚字符类（表意文字 = 1，开标点 = 2，闭标点 = 3）
+\makeatletter
+\XeTeXcharclass"201C=2 \XeTeXcharclass"2018=2 \XeTeXcharclass"201D=3 \XeTeXcharclass"2019=3 % 弯引号按中文标点处理
+\XeTeXcharclass"2014=1 \XeTeXcharclass"2026=1 \XeTeXcharclass"00B7=1 % 破折号、省略号、间隔号用中文字体
+\XeTeXcharclass"2192=1 \XeTeXcharclass"2264=1 \XeTeXcharclass"2265=1 \XeTeXcharclass"2248=1 \XeTeXcharclass"2103=1 % → ≤ ≥ ≈ ℃
+\XeTeXcharclass"2460=1 \XeTeXcharclass"2461=1 \XeTeXcharclass"2462=1 \XeTeXcharclass"2463=1 \XeTeXcharclass"2464=1 % ①–⑤
+\def\cjk@on{\begingroup\edef\cjk@tt{\ttdefault}\edef\cjk@sf{\sfdefault}\ifx\f@family\cjk@tt\else\ifx\f@family\cjk@sf\cjksf\else\cjkrm\fi\fi}
+\def\cjk@off{\endgroup}
+\XeTeXinterchartokenstate=1
+\def\cjk@brk{\ifhmode\hskip 0pt plus 0.4pt\relax\fi}% 中西文紧邻处允许换行
+\XeTeXinterchartoks 0 1={\cjk@brk\cjk@on}\XeTeXinterchartoks 0 2={\cjk@brk\cjk@on}\XeTeXinterchartoks 0 3={\cjk@on}
+\XeTeXinterchartoks 4095 1={\cjk@on}\XeTeXinterchartoks 4095 2={\cjk@on}\XeTeXinterchartoks 4095 3={\cjk@on}
+\XeTeXinterchartoks 1 0={\cjk@off\cjk@brk}\XeTeXinterchartoks 2 0={\cjk@off}\XeTeXinterchartoks 3 0={\cjk@off\cjk@brk}
+\XeTeXinterchartoks 1 4095={\cjk@off}\XeTeXinterchartoks 2 4095={\cjk@off}\XeTeXinterchartoks 3 4095={\cjk@off}
+\def\cjk@squeeze#1{\cjk@off\kern-0.5em #1}% 相邻全角标点挤压半个字宽：先结束当前中文片段，再让后一个标点重新开始一个片段
+\XeTeXinterchartoks 3 2={\cjk@squeeze}\XeTeXinterchartoks 3 3={\cjk@squeeze}\XeTeXinterchartoks 2 2={\cjk@squeeze}
+\makeatother
+\newcommand{\ap}{\char"0027}% 西文撇号（半角直撇号）
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip = 0pt plus 1pt minus 0.1pt
+\tolerance=900\emergencystretch=1.5em
+\setlength{\parindent}{2em}\linespread{1.3}\setlength{\parskip}{0pt}
+\renewcommand{\contentsname}{目录}\renewcommand{\figurename}{图}\renewcommand{\tablename}{表}\renewcommand{\refname}{参考文献}\renewcommand{\appendixname}{附录}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,skip=5pt}
+\setcounter{topnumber}{2}\setcounter{bottomnumber}{1}\setcounter{totalnumber}{3}
+\renewcommand{\topfraction}{0.92}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.06}\renewcommand{\floatpagefraction}{0.85}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}\setlength{\intextsep}{8pt plus 2pt minus 2pt}\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\titleformat{\section}{\fontsize{14}{20}\selectfont\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}\titlespacing*{\subsection}{0pt}{8pt}{4pt}\titlespacing*{\subsubsection}{0pt}{6pt}{3pt}
+\setcounter{secnumdepth}{3}\setcounter{tocdepth}{2}
+% ---- 目录：题目四号居中，一级小四加粗，二级 11 pt 加粗
+\renewcommand{\cfttoctitlefont}{\hfill\fontsize{14}{20}\selectfont}\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftsecfont}{\normalsize\bfseries}\renewcommand{\cftsecpagefont}{\normalsize\bfseries}
+\renewcommand{\cftsubsecfont}{\fontsize{11}{14}\selectfont\bfseries}\renewcommand{\cftsubsecpagefont}{\fontsize{11}{14}\selectfont\bfseries}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{3pt}\setlength{\cftbeforesubsecskip}{0pt}
+% ---- 页脚：第 X 页 共 Y 页（页码自正文起编）
+\fancypagestyle{main}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small 第 \thepage\ 页\quad 共 \pageref*{LastPage} 页}}
+% ---- 算法框（三线式）
+\newcounter{algo}
+\newenvironment{algo}[1]{\par\addvspace{7pt}\noindent\begin{minipage}{\textwidth}\refstepcounter{algo}\small\linespread{1.1}\selectfont\setlength{\parindent}{0pt}\hrule height 0.8pt\vspace{3pt}\textbf{算法 \thealgo}\quad #1\par\vspace{2.5pt}\hrule height 0.4pt\vspace{4pt}\ignorespaces}{\par\vspace{3pt}\hrule height 0.8pt\end{minipage}\par\addvspace{7pt}}
+\newcommand{\RR}{\mathbb{R}}\newcommand{\EE}{\mathbb{E}}\newcommand{\PP}{\mathbb{P}}
+\newcommand{\cn}[1]{{\small #1}}
+\newcommand{\kw}[1]{\textbf{#1}}% 关键结论与数字加粗
+\definecolor{rulegrey}{HTML}{ECECEC}\definecolor{headgrey}{HTML}{F4F6F8}
+% ---- 由 code/make_paper_assets.py 从结果文件生成的数值宏：正文中的数字一律经 \v{键} 引用，未定义的键会显示为 ??键
+\makeatletter
+\renewcommand{\v}[1]{\ifcsname val@#1\endcsname\csname val@#1\endcsname\else\textbf{??#1}\fi}
+\newcommand{\setv}[2]{\expandafter\gdef\csname val@#1\endcsname{#2}}
+\makeatother
+\input{numbers.tex}
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\renewcommand{\arraystretch}{1.3}\begin{tabular}{|>{\centering}p{3.2cm}|>{\centering\arraybackslash}p{4.4cm}|}\hline 队伍编号 & MCB2600347\\\hline 赛道 & A\\\hline\end{tabular}}\\[0.5em]
+{\color{rulegrey}\rule{\textwidth}{1.5pt}}\\[0.7em]
+{\fontsize{14}{20}\selectfont 基于合成孪生与三模态融合的低/无醇啤酒风味诊断与质量预警}\\[0.6em]
+{\normalsize 摘\quad 要}
+\end{center}
+\input{sec0_abstract.tex}
+\newpage
+\pagenumbering{Alph}\pagestyle{empty}\tocloftpagestyle{empty}% 摘要页与目录页不编页码
+{\linespread{1.0}\selectfont\tableofcontents}
+\newpage
+\pagestyle{main}\pagenumbering{arabic}
+\input{sec1_restate.tex}
+\input{sec2_analysis.tex}
+\input{sec3_assume.tex}
+\input{sec4_data.tex}
+\input{sec5_q1.tex}
+\input{sec6_q2.tex}
+\input{sec7_checks.tex}
+\input{sec8_eval.tex}
+\input{sec9_conclusion.tex}
+\input{refs.tex}
+\newpage
+\appendix
+\addtocontents{toc}{\protect\setlength{\protect\cftsecnumwidth}{3.6em}}
+\renewcommand{\thesection}{附录 \Alph{section}}
+\input{appendix.tex}
+\end{document}

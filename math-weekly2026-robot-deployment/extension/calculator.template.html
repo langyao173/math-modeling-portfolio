@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot procurement under supplier outages</title>
+<style>
+body{max-width:72rem;margin:2rem auto;padding:0 1rem 3rem;font:16px/1.6 system-ui,sans-serif;color:#111;background:white}
+h1{font-size:1.6rem}h2{font-size:1.15rem;margin:1.5rem 0 .6rem}
+input,select,button{font:inherit;color:inherit;background:white;border:1px solid #777;padding:.25rem .55rem}
+input{width:4.6rem;text-align:right}button,select{cursor:pointer}button:hover{background:#eee}
+input[type=checkbox]{width:auto;accent-color:#222}input:read-only[type=number]{background:#eee}button:disabled,select:disabled{color:#666;cursor:default}#cap{width:6.5rem}
+input:focus,button:focus,select:focus{outline:2px solid #111;outline-offset:2px}
+fieldset{border:0;padding:0;margin:1.2rem 0;display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+main{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+th,td{padding:.45rem .55rem;border-bottom:1px solid #ddd}thead{border-block:1.5px solid #111}th:first-child,td:first-child{text-align:left}
+output{font-size:1.1rem;display:block;margin-top:1rem;font-variant-numeric:tabular-nums}
+small,p{max-width:60rem}small{display:block;font-size:.9rem}details{margin-top:1.25rem}summary{cursor:pointer}b{font-weight:650}
+@media print{button{display:none}main{overflow:visible}body{font-size:10pt}}
+</style>
+<h1>Robot procurement under supplier outages</h1>
+<p>If any one or two suppliers stop providing service, how much of each sector’s target must the fleet still meet? Enter whole percentages to maximise net present value (NPV) under normal operation. All amounts are in units of CNY 10,000. A cap of 153 means CNY 1.53 million.</p>
+<fieldset>
+<label>Outage scenario <select id="d"><option value="2">Any two suppliers</option><option value="1">Any one supplier</option></select></label>
+<span>Set all targets</span>
+<button data-t="0">0%</button><button data-t="20">20%</button><button data-t="30">30%</button><button data-t="40">40%</button><button data-t="max">Sector maxima</button>
+</fieldset>
+<h2>Allocate guarantees under an NPV loss limit</h2>
+<small>The allocation maximises the lowest guarantee, then the second lowest, and so on. To honour existing commitments, enter them below and select “Lock current targets”. The original targets stay fixed while you compare budgets. A higher spending limit can otherwise reduce an individual guarantee.</small>
+<fieldset>
+<label>Maximum NPV loss <input id="cap" type="number" min="0" max="9000" step="0.01" value="153" required> × CNY 10,000</label>
+<label><input type="checkbox" id="keep"> Lock current targets</label>
+<button id="allocate">Allocate guarantees</button>
+</fieldset>
+<small id="floors"></small>
+<small id="remark" role="status"></small>
+<main>
+<table aria-label="Service guarantees by sector"><thead><tr><th>Sector</th><th>Target (%)</th><th>Max (%)</th><th>Worst retained</th><th>Worst outage</th><th>Units</th><th>NPV loss</th><th>Cost of +10 pp</th></tr></thead><tbody id="rows"></tbody></table>
+</main>
+<output id="answer" aria-live="polite"></output>
+<p id="limits"></p>
+<small>Each percentage is relative to the sector’s original target. If that target covers 85% of demand, retaining 40% means serving at least 34% of demand. Different sectors may face different worst outages. The last column gives the additional NPV loss for a ten percentage point increase.</small>
+<h2>Purchase order</h2>
+<button id="download">Download CSV</button>
+<details><summary>Show configurations at all 36 sites</summary>
+<main><table><thead><tr><th>Sector</th><th>Site index</th><th>Option</th><th>Product index / supplier / units</th></tr></thead><tbody id="orders"></tbody></table></main>
+</details>
+<h2>How the allocation works</h2>
+<p>Choose one feasible configuration per site. An outage lasts for the fleet’s entire service life. All committed costs remain due, and only surviving robots at the same site can take over. We first maximise normal NPV within each sector. For each shared budget the sum of the highest sector expenditures among these plans remains within the citywide limit. Any combination of these sector optima is therefore feasible for the stated budgets and one percentage point grid.</p>
+<p>Under an NPV loss limit we add one sector at a time and sort the guarantees in ascending order. We discard an allocation when another costs no more and has a better sequence at the first differing position. Inserting the same next guarantee in both sequences preserves that order.</p>
+<small>Indices start at zero. Calculations run locally using the project’s menu.csv, menu_plans.csv and site tables. The guarantee covers service after an outage. Financial returns after an outage can vary.</small>
+<script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id), money=v=>Number(v).toFixed(2);
+const group=d=>data.names.map((_,i)=>data.menu.filter(p=>p.d===d&&p.g===i));
+const rows=data.names.map((name,g)=>{
+  const row=el("rows").insertRow();
+  row.insertCell().textContent=name;
+  const input=document.createElement("input");
+  input.type="number";input.value="30";input.min="0";input.step="1";input.required=true;
+  input.setAttribute("aria-label",name+" target percentage");
+  input.addEventListener("input",render);row.insertCell().append(input);
+  for(let i=0;i<6;i++) row.insertCell();
+  return {input,row};
+});
+let csv;
+function compare(a,b){
+  for(let i=0;i<a.length;i++) if(a[i]!==b[i]) return a[i]-b[i];
+  return 0;
+}
+function frontier(plans,floors){
+  let states=[{cost:0,levels:[]}];
+  plans.forEach((choices,g)=>{
+    const next=[];
+    for(const old of states) for(const p of choices) if(p.hi>=floors[g]){
+      const levels=old.levels.concat(p.hi);
+      next.push({cost:old.cost+p.cost,levels,rank:levels.slice().sort((a,b)=>a-b)});
+    }
+    next.sort((a,b)=>a.cost-b.cost||compare(b.rank,a.rank)||compare(a.levels,b.levels));
+    states=[];
+    for(const v of next) if(!states.length||compare(v.rank,states[states.length-1].rank)>0) states.push(v);
+  });
+  return states;
+}
+function clearRemark(){el("remark").textContent="";}
+let locked=null;
+el("keep").addEventListener("change",()=>{
+  clearRemark();
+  if(el("keep").checked&&rows.some(({input})=>!input.reportValidity())){
+    el("keep").checked=false;
+    return;
+  }
+  locked=el("keep").checked?rows.map(({input})=>input.valueAsNumber):null;
+  el("d").disabled=!!locked;
+  for(const {input} of rows) input.readOnly=!!locked;
+  for(const button of document.querySelectorAll("[data-t]")) button.disabled=!!locked;
+  el("floors").textContent=locked?"The locked minimum percentages in table order are "+locked.join(", ")+". Unlock to edit the targets or outage scenario.":"";
+});
+el("cap").addEventListener("input",clearRemark);
+el("allocate").onclick=()=>{
+  const cap=el("cap"),keep=el("keep").checked;
+  if(!cap.reportValidity()) return;
+  if(keep&&rows.some(({input})=>!input.reportValidity())) return;
+  const ticks=Math.round(cap.valueAsNumber*100)*1e10;
+  const floors=locked||rows.map(()=>0);
+  const states=frontier(group(Number(el("d").value)),floors);
+  const j=states.findIndex(p=>p.cost>ticks);
+  const price=p=>(Math.ceil(p.cost/1e10)/100).toFixed(2);
+  if(j===0){
+    el("remark").textContent="Keeping the current targets requires a limit of at least "+price(states[0])+". The table is unchanged.";
+    return;
+  }
+  const best=states[j<0?states.length-1:j-1],low=best.rank[0];
+  const higher=states.find(p=>p.rank[0]>low);
+  rows.forEach(({input},g)=>{input.value=best.levels[g];});
+  render();
+  el("remark").textContent=(keep?"With existing targets protected, ":"After reallocation, ")+"the lowest guarantee is "+low+"%. "
+    +(higher?"To reach "+higher.rank[0]+"%, set the limit to at least "+price(higher)+".":"This is the highest feasible minimum.");
+};
+function render(){
+  clearRemark();
+  const d=Number(el("d").value), plans=group(d);
+  const selected=[], invalid=[];
+  rows.forEach(({input,row},g)=>{
+    const list=plans[g],max=list[list.length-1].hi,n=input.valueAsNumber;
+    input.max=max;
+    const choose=t=>list.find(p=>p.lo<=t&&t<=p.hi);
+    const result=Number.isInteger(n)&&choose(n), next=choose(n+10);
+    if(!result) invalid.push(data.names[g]);
+    else selected.push(result);
+    const out=result?[max,money(100*result.retained)+"%",result.loss,result.units,money(list[0].value-result.value),next?money(result.value-next.value):"Above max"]:[max,"Infeasible","—","—","—","—"];
+    out.forEach((v,k)=>row.cells[k+2].textContent=v);
+  });
+  el("orders").replaceChildren();el("limits").textContent="";el("download").disabled=invalid.length>0;
+  if(invalid.length){el("answer").textContent="Enter a whole percentage between zero and the sector maximum for "+invalid.join(", ")+".";return;}
+  const sum=f=>selected.reduce((s,p)=>s+f(p),0);
+  const base=plans.reduce((s,v)=>s+v[0].value,0);
+  el("answer").textContent=sum(p=>p.units)+" robots. Normal NPV of "+money(sum(p=>p.value))+". NPV loss of "+money(base-sum(p=>p.value))+" against the unconstrained order.";
+  el("limits").textContent=["Purchase","Maintenance","First year"].map((s,j)=>s+" budget used "+money(100*sum(p=>p.budget[j]))+"%").join(" · ")+".";
+  csv=["outages,sector,guarantee_pct,site,option,product,supplier,units"];
+  for(const p of selected) for(const [i,k,items] of p.order){
+    const r=el("orders").insertRow();
+    [data.names[p.g],i,k,items.map(a=>a.join(" / ")).join(" · ")||"No order"].forEach(v=>r.insertCell().textContent=v);
+    for(const item of items.length?items:[["","",0]]) csv.push([d,data.names[p.g],rows[p.g].input.valueAsNumber,i,k,...item].join(","));
+  }
+}
+el("d").addEventListener("change",render);
+for(const b of document.querySelectorAll("[data-t]")) b.onclick=()=>{
+  for(const {input} of rows) input.value=b.dataset.t==="max"?input.max:b.dataset.t;
+  render();
+};
+el("download").onclick=()=>{
+  const a=document.createElement("a");a.download="procurement.csv";
+  a.href=URL.createObjectURL(new Blob(["\uFEFF"+csv.join("\r\n")],{type:"text/csv;charset=utf-8"}));
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+render();
+</script>
+</html>

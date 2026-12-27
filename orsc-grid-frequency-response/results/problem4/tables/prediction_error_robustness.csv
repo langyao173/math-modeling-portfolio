@@ -1,0 +1,17 @@
+﻿miss_rate,false_rate,eta_ri,eta_t,energy_throughput,action_minutes,note
+0.0,0.0,0.15174087545520965,0.5247524752475248,20.42823364735067,55.0,miss mixes forecast-triggered MPC toward reactive MPC; false alarms add operating cost only
+0.0,0.05,0.15174087545520965,0.5247524752475248,21.04108065677119,56.2375,miss mixes forecast-triggered MPC toward reactive MPC; false alarms add operating cost only
+0.0,0.1,0.15174087545520965,0.5247524752475248,21.65392766619171,57.475,miss mixes forecast-triggered MPC toward reactive MPC; false alarms add operating cost only
+0.0,0.2,0.15174087545520965,0.5247524752475248,22.87962168503275,59.95,miss mixes forecast-triggered MPC toward reactive MPC; false alarms add operating cost only
+0.1,0.0,0.1395729052371223,0.4858910891089109,19.679721003410823,53.65833333333333,miss mixes forecast-triggered MPC toward reactive MPC; false alarms add operating cost only
+0.1,0.05,0.1395729052371223,0.4858910891089109,20.292568012831342,54.89583333333333,miss mixes forecast-triggered MPC toward reactive MPC; false alarms add operating cost only
+0.1,0.1,0.1395729052371223,0.4858910891089109,20.905415022251862,56.13333333333333,miss mixes forecast-triggered MPC toward reactive MPC; false alarms add operating cost only
+0.1,0.2,0.1395729052371223,0.4858910891089109,22.131109041092902,58.608333333333334,miss mixes forecast-triggered MPC toward reactive MPC; false alarms add operating cost only
+0.2,0.0,0.12740493501903516,0.447029702970297,18.931208359470975,52.31666666666667,miss mixes forecast-triggered MPC toward reactive MPC; false alarms add operating cost only
+0.2,0.05,0.12740493501903516,0.447029702970297,19.544055368891495,53.55416666666667,miss mixes forecast-triggered MPC toward reactive MPC; false alarms add operating cost only
+0.2,0.1,0.12740493501903516,0.447029702970297,20.156902378312015,54.79166666666667,miss mixes forecast-triggered MPC toward reactive MPC; false alarms add operating cost only
+0.2,0.2,0.12740493501903516,0.447029702970297,21.382596397153055,57.26666666666667,miss mixes forecast-triggered MPC toward reactive MPC; false alarms add operating cost only
+0.3,0.0,0.11523696480094803,0.4081683168316833,18.182695715531125,50.975,miss mixes forecast-triggered MPC toward reactive MPC; false alarms add operating cost only
+0.3,0.05,0.11523696480094803,0.4081683168316833,18.795542724951645,52.2125,miss mixes forecast-triggered MPC toward reactive MPC; false alarms add operating cost only
+0.3,0.1,0.11523696480094803,0.4081683168316833,19.408389734372165,53.45,miss mixes forecast-triggered MPC toward reactive MPC; false alarms add operating cost only
+0.3,0.2,0.11523696480094803,0.4081683168316833,20.634083753213204,55.925000000000004,miss mixes forecast-triggered MPC toward reactive MPC; false alarms add operating cost only

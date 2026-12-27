@@ -1,0 +1,25 @@
+{
+  "evaluated_events": 593,
+  "weight_schemes": [
+    "balanced",
+    "frequency"
+  ],
+  "main_default_capacity": {
+    "pmax": 1.0,
+    "ecap_pu_min": 30.0,
+    "soc_range": [
+      0.15,
+      0.85
+    ],
+    "delay_min": 1
+  },
+  "outputs": {
+    "tables": "results\\problem4\\tables",
+    "plan": "plan/problem4_modeling_solution.md"
+  },
+  "model_boundary": [
+    "Capacity values are normalized p.u. power and p.u.-min energy, not MW/MWh engineering design.",
+    "Controller effects inherit the minute-scale counterfactual simulations from Problem 3.",
+    "Low-inertia and trigger-error tables are stress-transfer analyses calibrated by prior counterfactual outputs."
+  ]
+}

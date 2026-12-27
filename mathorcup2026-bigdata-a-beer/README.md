@@ -1,8 +1,12 @@
 # From beer chemistry to sensory profiles: prediction, key compounds, conditional generation and style transfer
 
-**Competition:** 2026 MathorCup Mathematical Application Challenge — Big Data track, Problem A (啤酒酿造化合物分析与啤酒风味预测) · entry MCB2600347
+**Competition:** 2026 MathorCup Mathematical Application Challenge — Big Data track, Problem A · entry MCB2600347
 
 **Read first:** [`paper/MCB2600347_paper_zh_extended.pdf`](paper/MCB2600347_paper_zh_extended.pdf) — the extended edition: the submitted document, unchanged (Part I, in Chinese), followed by the post-competition extensions written up in English as Part II (pages E-1 to E-3). The file as submitted, `paper/MCB2600347_paper_zh.pdf`, is kept as handed in.
+
+**December 2026.** With two tastings of a held-out style, learning an adjustment by attribute lowers standardised MSE from 0.861 to 0.832. [Method and results](../reanalysis/small_samples.md#two-tastings-for-a-new-beer-style) · [Research volume, p. 10](../reanalysis/studies.pdf#page=10)
+
+**[Second round](second_round/README.md)** covers low/no-alcohol beer, sensory warnings and the effect of missing assays on a fixed review queue. The two rounds use different test splits.
 
 250 beers, 231 chemical fields and 50 trained-panel sensory attributes. The paper links four models:
 sensory prediction, stability of key-compound rankings, style-conditional generation of chemical
