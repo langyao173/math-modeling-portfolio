@@ -153,6 +153,10 @@ Sum the assigned contrasts $Z_{ij}-Z_{i0}$, averaging over the list lottery wher
 
 Values are additional visits per 1,000 eligible people. Gains compare free selection with the protected list and use unrounded means. At 30% contact with boosting the estimated gain is negative in each of five partitions. At 50% contact it is positive in each. The free rule improves the fitted objective at every quota by construction. A fitted score can misorder people on the margin, and the free rule can act on more of those comparisons. The equal-weight list has the highest visit estimate in all six uniform-quota summaries. This remains one email trial, with repeated use of the same people. The five partitions do not give five independent experiments, and the trial measures neither coupon profit nor the cost of keeping candidates available.
 
+## If the two campaigns face different quotas
+
+[How much can the message mix change?](quota_shift.md) considers all planned mixes at 30% and 50% reach. It gives a sharp lower bound when both campaigns face the same distribution, then constructs two distributions that erase the increase in the estimated value of waiting.
+
 ## Code and tables
 
 Use the [project data instructions](extension/e1_hillstrom_rct.py) for the source CSV. The shared [model fits](extension/e5_message_mix.py) check the original file digest. The analysis requires NumPy, pandas, SciPy and scikit-learn. From this directory run
