@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exact cost and minimum peak for a 588-job schedule | langyao173</title>
+<meta name="author" content="langyao173">
+<meta name="description" content="The lowest peak compatible with the minimum risk cost is 43.436832 kW . Completing every job requires only 24.603648 kW . Keeping the transfers across each hour boundary and scanning sliding minima on tariff segments solves the secondary objective that reached its time limit in the original study. J">
+<meta property="og:title" content="Exact cost and minimum peak for a 588-job schedule | langyao173">
+<meta property="og:description" content="The lowest peak compatible with the minimum risk cost is 43.436832 kW . Completing every job requires only 24.603648 kW . Keeping the transfers across each hour boundary and scanning sliding minima on tariff segments solves the secondary objective that reached its time limit in the original study. J">
+<meta property="og:url" content="https://langyao173.github.io/math-modeling-portfolio/scheduling.html">
+<link rel="canonical" href="https://langyao173.github.io/math-modeling-portfolio/scheduling.html">
+<link rel="alternate" type="text/plain" href="portfolio.txt" title="Research overview">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Portfolio">
+<a href="index.html">langyao173</a>
+<a href="index.html#all-14-studies">14 studies</a>
+<a href="record.html">Author’s note</a>
+<a href="overview.pdf">Brief PDF</a>
+<a href="https://github.com/langyao173/math-modeling-portfolio">GitHub</a>
+</nav></header>
+<main id="main">
+<p class="links">In the collection &nbsp; <a href="collection.pdf#page=66">English paper, p. 66</a> · <a href="collection.pdf#page=101">Further work, p. 101</a></p>
+<section class="level1" id="exact-cost-and-minimum-peak-for-a-588-job-schedule">
+<h1>Exact cost and minimum peak for a 588-job schedule</h1>
+<p>The lowest peak compatible with the minimum risk cost is <strong>43.436832 kW</strong>. Completing every job requires only <strong>24.603648 kW</strong>. Keeping the transfers across each hour boundary and scanning sliding minima on tariff segments solves the secondary objective that reached its time limit in the original study. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e8_jobs.csv">Job assignments</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e9_prices.csv">18 exact capacity evaluations</a></p>
+<p>Group moves by their two hours and transferred power. The resulting 134 integer counts describe the load of 588 jobs. For every permitted schedule, the scenario combining a green energy shortage with high peak prices is the most expensive. Without a power cap, independent hourly bounds give a negative lower bound on its smallest advantage. A single shadow price for conserved energy raises that bound to <strong>USD 3.054</strong>.</p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/extension/e5_slot_transfers.py">Reduction</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/extension/e6_reachable_loads.py">Reachable loads</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/extension/e7_energy_certificate.py">Exact price certificates</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/README.md">Original study</a></p>
+<section class="level2" id="1-represent-actions-by-integer-transfers">
+<h2>1. Represent actions by integer transfers</h2>
+<p>Select one real action for each of 588 jobs and constrain the sum of action costs to be within one dollar of the cheapest assignment. Use the cheapest action of each job as its origin. Additional action costs are nonnegative.</p>
+<ul>
+<li>Of 1,341 real actions, 184 exceed the entire extra budget individually. The 569 surviving alternatives use at most <strong>820,584 microdollars</strong> even if all of them are selected. The cost guard is redundant after this elimination.</li>
+<li>Each job now has at most one alternative. Its change in power is precisely <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>j</mi></msub><mo form="prefix" stretchy="false">(</mo><msub><mi>e</mi><mi>v</mi></msub><mo>−</mo><msub><mi>e</mi><mi>u</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">q_j(e_v-e_u)</annotation></semantics></math> on two of the 24 hourly slots. Group by identical vectors. In group <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> use an integer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><msub><mi>x</mi><mi>j</mi></msub><mo>≤</mo><msub><mi>n</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">0\le x_j\le n_j</annotation></semantics></math> to specify how many jobs take the alternative.</li>
+<li>The resulting 134 counts give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><msup><mi>L</mi><mn>0</mn></msup><mo>+</mo><mi>A</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">L=L^0+Ax</annotation></semantics></math>. Every integer vector in these ranges has a job-level realisation. Any optional peak cap is imposed on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>. All feasible schedules have <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>t</mi></msub><msub><mi>L</mi><mi>t</mi></msub><mo>=</mo><mn>0.444424704</mn></mrow><annotation encoding="application/x-tex">\sum_t L_t=0.444424704</annotation></semantics></math> in the hourly MW convention, hence 0.444424704 MWh of controlled energy.</li>
+</ul>
+<p>The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e5_jobs.csv">jobs</a>, <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e5_groups.csv">transfer columns</a>, <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e5_inputs.csv">slot data</a> and <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e5_structure.csv">counts</a> are sufficient to reconstruct schedules from the reduced problem. Grouping is valid because the objective depends on the total loads and the action-cost guard has already been discharged.</p>
+</section>
+<section class="level2" id="2-from-five-scenarios-to-one-tail">
+<h2>2. From five scenarios to one tail</h2>
+<p>For scenario <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>, write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>s</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>L</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><msub><mo>∑</mo><mi>t</mi></msub><msub><mi>c</mi><mrow><mi>s</mi><mi>t</mi></mrow></msub><mo form="prefix" stretchy="false">(</mo><msub><mi>L</mi><mi>t</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C_s(L)=\sum_t c_{st}(L_t)</annotation></semantics></math>. With renewable generation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>, price <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>, reference load <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>, flexibility target <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> and penalty <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>, each cost is</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo form="prefix" stretchy="false">(</mo><mi>z</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mi>p</mi><mo form="prefix" stretchy="false">(</mo><mi>z</mi><mo>−</mo><mi>R</mi><msub><mo form="postfix" stretchy="false">)</mo><mo>+</mo></msub><mo>+</mo><mn>5</mn><mo form="prefix" stretchy="false">(</mo><mi>R</mi><mo>−</mo><mi>z</mi><msub><mo form="postfix" stretchy="false">)</mo><mo>+</mo></msub><mo>+</mo><mi>k</mi><msub><mrow><mo form="prefix" stretchy="true">[</mo><mi>f</mi><mo>−</mo><mo form="prefix" stretchy="false">(</mo><mi>b</mi><mo>−</mo><mi>z</mi><msub><mo form="postfix" stretchy="false">)</mo><mo>+</mo></msub><mo form="postfix" stretchy="true">]</mo></mrow><mo>+</mo></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+c(z)=p(z-R)_++5(R-z)_++k\left[f-(b-z)_+\right]_+.
+</annotation></semantics></math></span></p>
+<p>Every scenario has mass at least 5%, so the upper 5% tail mean equals the largest cost. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> denote <code>green_short_peak_price</code>. For any competitor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> and any scalar <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>, conservation gives</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>w</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>L</mi><mo form="postfix" stretchy="false">)</mo><mo>−</mo><msub><mi>C</mi><mi>s</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>L</mi><mo form="postfix" stretchy="false">)</mo><mo>≥</mo><mi>a</mi><mi>E</mi><mo>+</mo><munder><mo>∑</mo><mi>t</mi></munder><munder><mi mathvariant="normal">min</mi><mrow><msub><mi>ℓ</mi><mi>t</mi></msub><mo>≤</mo><mi>z</mi><mo>≤</mo><msub><mi>h</mi><mi>t</mi></msub></mrow></munder><mrow><mo form="prefix" stretchy="true">[</mo><msub><mi>c</mi><mrow><mi>w</mi><mi>t</mi></mrow></msub><mo form="prefix" stretchy="false">(</mo><mi>z</mi><mo form="postfix" stretchy="false">)</mo><mo>−</mo><msub><mi>c</mi><mrow><mi>s</mi><mi>t</mi></mrow></msub><mo form="prefix" stretchy="false">(</mo><mi>z</mi><mo form="postfix" stretchy="false">)</mo><mo>−</mo><mi>a</mi><mi>z</mi><mo form="postfix" stretchy="true">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>E</mi><mo>=</mo><munder><mo>∑</mo><mi>t</mi></munder><msub><mi>L</mi><mi>t</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+C_w(L)-C_s(L)\ge
+a E+\sum_t\min_{\ell_t\le z\le h_t}\left[c_{wt}(z)-c_{st}(z)-az\right],
+\qquad E=\sum_tL_t .
+</annotation></semantics></math></span></p>
+<p>The minimum only needs the endpoints and the kinks <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>,</mo><mi>b</mi><mo>−</mo><mi>f</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">R,b-f,b</annotation></semantics></math> from both scenarios. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a=0</annotation></semantics></math> the intervals act independently. Negative margins at zero can arise because these intervals allow <strong>mutually incompatible energy totals</strong>.</p>
+<p><strong>How to find the strongest constant price.</strong> Form the lower convex hull of the gap curve in every slot. Start at the minimum load in each slot and fill hull segments in ascending order of slope until total load reaches <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>. A slot's slopes are increasing, so this respects its segment order. At the last slope, every slot minimises the tilted gap on its convex hull. The same minimum holds on the original knots. Thus the filled primal relaxation and the constant-price lower bound agree. This proves that no scalar can improve the bound, while the original integer schedule can have a larger margin.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Competitor</th>
+<th style="text-align: right;">Without peak cap, independent boxes</th>
+<th style="text-align: right;">Optimal price</th>
+<th style="text-align: right;">Certified gap</th>
+<th style="text-align: right;">Gap with peak cap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Evening stress</td>
+<td style="text-align: right;">−0.4896</td>
+<td style="text-align: right;">25.7121</td>
+<td style="text-align: right;">3.0540</td>
+<td style="text-align: right;">5.5381</td>
+</tr>
+<tr>
+<td>Midday solar shortfall</td>
+<td style="text-align: right;">1.8073</td>
+<td style="text-align: right;">29.9975</td>
+<td style="text-align: right;">6.0123</td>
+<td style="text-align: right;">7.8993</td>
+</tr>
+<tr>
+<td>Nominal</td>
+<td style="text-align: right;">2.9019</td>
+<td style="text-align: right;">42.9914</td>
+<td style="text-align: right;">12.7005</td>
+<td style="text-align: right;">12.8918</td>
+</tr>
+<tr>
+<td>High renewables, low price</td>
+<td style="text-align: right;">4.5492</td>
+<td style="text-align: right;">71.2171</td>
+<td style="text-align: right;">21.2927</td>
+<td style="text-align: right;">21.6155</td>
+</tr>
+</tbody>
+</table></div>
+<p>Gaps are in USD and the price column is for the uncapped problem. The capped column uses its own optimal prices. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e7_certificate.csv">Rational prices and bounds</a> use the published decimal coefficients exactly. Earlier <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e5_free_bounds.csv">fixed-price witnesses</a> suffice to establish dominance. The optimal prices quantify how much the conservation constraint buys. They are specific to the instance.</p>
+</section>
+<section class="level2" id="3-two-ways-to-solve-the-reduced-schedule">
+<h2>3. Two ways to solve the reduced schedule</h2>
+<p>Now the objective is a sum of hourly tariffs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>t</mi></msub><mo form="prefix" stretchy="false">(</mo><msub><mo>∑</mo><mi>s</mi></msub><msub><mi>p</mi><mi>s</mi></msub><msub><mi>c</mi><mrow><mi>s</mi><mi>t</mi></mrow></msub><mo>+</mo><msub><mi>c</mi><mrow><mi>w</mi><mi>t</mi></mrow></msub><mo form="postfix" stretchy="false">)</mo><mo form="prefix" stretchy="false">(</mo><msub><mi>L</mi><mi>t</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\sum_t(\sum_s p_s c_{st}+c_{wt})(L_t)</annotation></semantics></math>. Each is convex on either side of the reference load. At slots crossing the reference, split the load between two branches with active masses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>y</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">1-y,y</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>∈</mo><mo form="prefix" stretchy="false">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo form="postfix" stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">y\in\{0,1\}</annotation></semantics></math>. A branch over <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">[</mo><mi>ℓ</mi><mo>,</mo><mi>h</mi><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[\ell,h]</annotation></semantics></math> with mass <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> carries load <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mo form="prefix" stretchy="false">[</mo><mi>d</mi><mi>ℓ</mi><mo>,</mo><mi>d</mi><mi>h</mi><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">u\in[d\ell,dh]</annotation></semantics></math>. For each supporting line <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>z</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">az+b</annotation></semantics></math> on that branch charge at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>u</mi><mo>+</mo><mi>b</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">au+bd</annotation></semantics></math>. This is the perspective formulation used in <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/extension/e5_slot_transfers.py">E5</a>.</p>
+<p>An integer restriction sharpens the relaxation. From a slot's lowest attainable load, every incident job either adds a fixed number of ticks or adds zero. Shift and union a bit set for each job after division by the common tick divisor. Within each linear segment, retain just the first and last attainable levels. Interpolation through these points agrees with the original tariff on every attainable load, even though it can differ in an unreachable gap. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e6_capped_support.csv">capped support table</a> records this compression. The slot supports are necessary conditions. The shared transfer counts still enforce joint feasibility.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Peak constraint</th>
+<th style="text-align: right;">Continuous counts with branch indicators</th>
+<th style="text-align: right;">After support tightening</th>
+<th style="text-align: right;">Integer objective</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Submitted peak</td>
+<td style="text-align: right;">81.716410</td>
+<td style="text-align: right;">81.729383</td>
+<td style="text-align: right;">81.819906</td>
+</tr>
+<tr>
+<td>None</td>
+<td style="text-align: right;">80.829284</td>
+<td style="text-align: right;">80.842588</td>
+<td style="text-align: right;">80.873589</td>
+</tr>
+</tbody>
+</table></div>
+<p>The integer column gives the original <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e1_full_exact.json">E1 optimum</a> at the corresponding peak condition. The lower bounds keep the branch indicators integral while relaxing the 134 transfer counts. Under the peak constraint the <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e5_capped.csv">aggregate MILP</a> has 239 variables, 153 integers and 268 constraints, compared with 1,739 variables, 1,365 integers and 1,153 constraints in E1. It visits 1,233,630 nodes. Adding support cuts improves the bound but visits 1,777,000 nodes. The reduction in decision dimension did not produce a corresponding reduction in search effort. The dominance proofs are rational. The MILP optimality statements rely on numerical solver tolerances.</p>
+<p>The two runs that solved the capped MILPs and then attempted the uncapped integer problem were stopped after 280 minutes (E5) and 249 minutes (E6) of total elapsed time. Neither uncapped search supplied an integer optimum. The exact dynamic program below solves both cases. E7 prices the recovered assignments independently using rational arithmetic.</p>
+</section>
+<section class="level2" id="4-a-sliding-minimum-solves-the-whole-instance-with-exact-prices">
+<h2>4. A sliding minimum solves the whole instance with exact prices</h2>
+<p>The peak tie-break in <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e1_full_exact.json">E1</a> reached the 1,500-second time limit. This part asks for the smallest peak that still attains the minimum risk cost, allowing either no increase or the original USD <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup><annotation encoding="application/x-tex">10^{-6}</annotation></semantics></math> tolerance. We obtain <strong>43.436832 kW</strong> in both cases. If completion is the sole objective, the smallest feasible peak is <strong>24.603648 kW</strong>.</p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/extension/e8_cut_sweep.py">Exact dynamic program</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e8_jobs.csv">Assigned actions</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e8_optima.csv">Objective fractions</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e8_cuts.csv">Cut sizes</a></p>
+<section class="level3" id="what-survives-a-boundary">
+<h3>What survives a boundary?</h3>
+<p>Orient every link from the earlier hour to the later hour. A transfer in the opposite direction is a negative flow. Combine equal-endpoint groups by enumerating their attainable signed sums. Keep one vector of integer counts per sum. This is safe because any combination of allowed alternatives still satisfies the action-cost guard. The 134 groups give 49 hour pairs.</p>
+<p>Process hours in order. At each boundary remember only the flows of links crossing it. Links entirely in the past have already been priced. Links entirely in the future are unrestricted by the prefix. Two partial schedules with the same crossing flows therefore admit the same continuations, at the same incremental costs.</p>
+<p>At hour <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>, hold fixed the links that pass through the hour without ending there. Denote by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> the sum of incoming flows on links that end here and by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> the sum on links that start here. With baseline load <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>t</mi></msub><annotation encoding="application/x-tex">b_t</annotation></semantics></math>, this hour contributes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>t</mi></msub><mo form="prefix" stretchy="false">(</mo><msub><mi>b</mi><mi>t</mi></msub><mo>+</mo><mi>x</mi><mo>−</mo><mi>y</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C_t(b_t+x-y)</annotation></semantics></math>. For each outgoing state minimise</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>t</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>y</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><munder><mi mathvariant="normal">min</mi><mi>x</mi></munder><mo form="prefix" stretchy="false">{</mo><msub><mi>D</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo><mo>+</mo><msub><mi>C</mi><mi>t</mi></msub><mo form="prefix" stretchy="false">(</mo><msub><mi>b</mi><mi>t</mi></msub><mo>+</mo><mi>x</mi><mo>−</mo><mi>y</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D_t(y)=\min_x\{D_{t-1}(x)+C_t(b_t+x-y)\}.
+</annotation></semantics></math></span></p>
+<p>Here the arguments abbreviate full boundary assignments. Equal sums on outgoing links may have different destinations and must keep separate addresses. The first and last cuts are empty. Induction on the cuts proves that the last value is the global minimum. Backtracking yields every transfer count and every job action.</p>
+</section>
+<section class="level3" id="one-pass-per-linear-piece">
+<h3>One pass per linear piece</h3>
+<p>For a shifted load <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>x</mi><mo>−</mo><mi>y</mi><mo>∈</mo><mo form="prefix" stretchy="false">[</mo><mi>ℓ</mi><mo>,</mo><mi>h</mi><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">z=x-y\in[\ell,h]</annotation></semantics></math>, suppose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>t</mi></msub><mo form="prefix" stretchy="false">(</mo><msub><mi>b</mi><mi>t</mi></msub><mo>+</mo><mi>z</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mi>m</mi><mi>z</mi><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">C_t(b_t+z)=m z+c</annotation></semantics></math>. The corresponding candidate value is</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>−</mo><mi>m</mi><mi>y</mi><mo>+</mo><munder><mi mathvariant="normal">min</mi><mrow><mi>y</mi><mo>+</mo><mi>ℓ</mi><mo>≤</mo><mi>x</mi><mo>≤</mo><mi>y</mi><mo>+</mo><mi>h</mi></mrow></munder><mo form="prefix" stretchy="false">{</mo><msub><mi>D</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo><mo>+</mo><mi>m</mi><mi>x</mi><mo form="postfix" stretchy="false">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+c-my+\min_{y+\ell\le x\le y+h}\{D_{t-1}(x)+mx\}.
+</annotation></semantics></math></span></p>
+<p>Sort incoming and outgoing states by signed sum. As <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> increases both ends of the window move right. Maintain a deque of increasing values of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo><mo>+</mo><mi>m</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">D_{t-1}(x)+mx</annotation></semantics></math>. A new smaller key eliminates larger keys at its back because it expires no earlier. Remove expired entries at the front. Each eligible input enters once and leaves at most once per piece. The formula also works with a negative slope and with nonconvex changes between pieces.</p>
+<p>For one block with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> input and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>m</mi><mo>′</mo></msup><annotation encoding="application/x-tex">m'</annotation></semantics></math> output states and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> pieces, the post-sort scan is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo form="prefix" stretchy="false">(</mo><mi>K</mi><mo form="prefix" stretchy="false">(</mo><mi>n</mi><mo>+</mo><msup><mi>m</mi><mo>′</mo></msup><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(K(n+m'))</annotation></semantics></math>. This instance has at most 912,480 addresses on any cut. The formal dense transition count over 24 hours is 57,882,019,586. The sums of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo form="prefix" stretchy="false">(</mo><mi>n</mi><mo>+</mo><msup><mi>m</mi><mo>′</mo></msup><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">K(n+m')</annotation></semantics></math> are 39,723,086 with the cap and 44,342,990 without. These are sizes of lists to scan, excluding setup, sorting, deque operations and backtracking. Complexity can still grow exponentially with the number of simultaneous open links.</p>
+<p>The input tick is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>9</mn></mrow></msup><annotation encoding="application/x-tex">10^{-9}</annotation></semantics></math> MW. The code rounds interval endpoints inward to attainable integer ticks, scales every slope and intercept by a common denominator and compares Python integers. A separate rational recomputation of the schedule under all five scenarios must agree exactly. The claim is about the decimals and integer actions in this release.</p>
+<p><img alt="Size of the transition calculation and minimum cost at different power limits" loading="lazy" src="figures/peak_cost.png"/></p>
+</section>
+</section>
+<section class="level2" id="5-how-much-peak-capacity-is-necessary">
+<h2>5. How much peak capacity is necessary?</h2>
+<p>A smaller state suffices for feasibility. For fixed future arrivals after hour <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>, keep the smallest possible current arrival. A smaller arrival weakly relaxes this hour's upper bound. There is no additional minimum-load requirement. For each choice of longer transfers beginning here, take the smallest feasible signed flow to the next hour. This also leaves the smallest next arrival. Binary search on the peak is now exact. At 24,603,648 ticks a schedule exists, and one tick below it no schedule exists.</p>
+<p>For the risk tie-break, the unrestricted optimum already supplies a feasible upper bound on peak. Solve the cost problem at <strong>one tick below</strong> the peak of this witness. Every smaller peak has a subset of the feasible schedules.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Allowed peak (kW)</th>
+<th style="text-align: right;">Attained peak (kW)</th>
+<th style="text-align: right;">Minimum risk cost (USD)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">24.603648</td>
+<td style="text-align: right;">24.603648</td>
+<td style="text-align: right;">88.855212790</td>
+</tr>
+<tr>
+<td style="text-align: right;">31.646304, submitted cap</td>
+<td style="text-align: right;">31.646304</td>
+<td style="text-align: right;">81.819906094</td>
+</tr>
+<tr>
+<td style="text-align: right;">39.015384</td>
+<td style="text-align: right;">38.974368</td>
+<td style="text-align: right;">81.031564231</td>
+</tr>
+<tr>
+<td style="text-align: right;">43.436831</td>
+<td style="text-align: right;">43.065792</td>
+<td style="text-align: right;">80.873801854</td>
+</tr>
+<tr>
+<td style="text-align: right;">Unrestricted</td>
+<td style="text-align: right;">43.436832</td>
+<td style="text-align: right;">80.873588997</td>
+</tr>
+</tbody>
+</table></div>
+<p>The one-tick exclusion raises the optimum by USD 0.000212856918. That exceeds both the exact and original tolerance thresholds. A one-tick change in the bound can force a much larger change in the <strong>attained</strong> peak because the moves are discrete. The next feasible trade can reduce peak by 0.371040 kW for this small positive premium. No physical meter resolution is assumed.</p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/extension/e9_peak.py">Capacity search</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e9_tiebreak.csv">Tie-break</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e9_prices.csv">All 18 selected caps</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e9_counts.csv">Corresponding group counts</a></p>
+</section>
+<section class="level2" id="6-a-one-cent-guarantee-at-every-capacity">
+<h2>6. A one-cent guarantee at every capacity</h2>
+<p>Use the <a href="peak.html">offline calculator</a> to enter a cap and a nonnegative demand charge. Download the HTML file and open it locally. The same calculation is available as a standard-library <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/extension/e11_quote.py">Python command</a>. Both implementations select from the same 2,588 priced schedules. At 32 kW and USD 0.10 per kW the selected schedule reaches 31.962336 kW, with USD 81.636081706 in risk cost and USD 84.832315306 including the charge.</p>
+<p><strong>E10.</strong> Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo form="prefix" stretchy="false">(</mo><mi>p</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V(p)</annotation></semantics></math> be the optimum at allowed peak <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>. For a feasible price <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo form="prefix" stretchy="false">(</mo><mi>a</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">U(a)</annotation></semantics></math> at the smaller limit and a lower bound <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo form="prefix" stretchy="false">(</mo><mi>b</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">L(b)</annotation></semantics></math> at the larger limit,</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo form="prefix" stretchy="false">(</mo><mi>b</mi><mo form="postfix" stretchy="false">)</mo><mo>≤</mo><mi>V</mi><mo form="prefix" stretchy="false">(</mo><mi>b</mi><mo form="postfix" stretchy="false">)</mo><mo>≤</mo><mi>V</mi><mo form="prefix" stretchy="false">(</mo><mi>p</mi><mo form="postfix" stretchy="false">)</mo><mo>≤</mo><mi>V</mi><mo form="prefix" stretchy="false">(</mo><mi>a</mi><mo form="postfix" stretchy="false">)</mo><mo>≤</mo><mi>U</mi><mo form="prefix" stretchy="false">(</mo><mi>a</mi><mo form="postfix" stretchy="false">)</mo><mspace width="2.0em"></mspace><mo form="prefix" stretchy="false">(</mo><mi>a</mi><mo>≤</mo><mi>p</mi><mo>≤</mo><mi>b</mi><mo form="postfix" stretchy="false">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+L(b)\le V(b)\le V(p)\le V(a)\le U(a)\qquad(a\le p\le b).
+</annotation></semantics></math></span></p>
+<p>The difference <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo form="prefix" stretchy="false">(</mo><mi>a</mi><mo form="postfix" stretchy="false">)</mo><mo>−</mo><mi>L</mi><mo form="prefix" stretchy="false">(</mo><mi>b</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">U(a)-L(b)</annotation></semantics></math> covers an entire range of limits. Start from the 18 E9 limits and split only intervals for which the difference exceeds USD 0.01. In a one-tick interval only the lower tick belongs to the interval, so use its own lower bound. The final interval uses the unrestricted optimum from E8. Every job load is a whole number of ticks, so any real capacity can be rounded down to the nearest tick.</p>
+<p>To calculate bounds rapidly, approximate each segment <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>z</mi><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">mz+c</annotation></semantics></math> on integer points <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo>≤</mo><mi>z</mi><mo>≤</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">\ell\le z\le h</annotation></semantics></math> from below with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><msup><mn>10</mn><mn>15</mn></msup></mrow><annotation encoding="application/x-tex">S=10^{15}</annotation></semantics></math> and</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi>c</mi><mo accent="true">_</mo></munder><mo form="prefix" stretchy="false">(</mo><mi>z</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mo form="prefix" stretchy="false">⌊</mo><mi>S</mi><mo form="prefix" stretchy="false">(</mo><mi>m</mi><mi>ℓ</mi><mo>+</mo><mi>c</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">⌋</mo><mo>+</mo><mo form="prefix" stretchy="false">(</mo><mi>z</mi><mo>−</mo><mi>ℓ</mi><mo form="postfix" stretchy="false">)</mo><mo form="prefix" stretchy="false">⌊</mo><mi>S</mi><mi>m</mi><mo form="postfix" stretchy="false">⌋</mo></mrow><mi>S</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\underline c(z)=\frac{\lfloor S(m\ell+c)\rfloor+(z-\ell)\lfloor Sm\rfloor}{S}.
+</annotation></semantics></math></span></p>
+<p>The error is nonnegative and below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>h</mi><mo>−</mo><mi>ℓ</mi><mo form="postfix" stretchy="false">)</mo><mi>/</mi><mi>S</mi></mrow><annotation encoding="application/x-tex">(1+h-\ell)/S</annotation></semantics></math> for either sign of the slope. Sum the largest segment allowances over 24 hours to get USD 0.000000386368394. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/extension/e10_capacity_menu.py">The compiled sweep</a> checks bounds on the integer intermediates before using 64-bit arithmetic and computes the optimum of this lower cost. It then reprices the selected actions exactly with the original rational functions. This gives a lower and upper bound at every queried limit. The 18 exact costs from E9 lie within the corresponding intervals.</p>
+<p><strong>E11.</strong> At the first uncovered tick, select the cheapest recorded plan with an attained peak no larger than that tick. Extend its range to the largest tested capacity with a sufficient lower bound. No other recorded plan covering that first tick could reach farther using these bounds. Induction gives the fewest such intervals for these particular plans and lower bounds. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e11_offers.csv">457 offers</a> cover every feasible peak limit. The largest certified gap is less than USD 0.009996.</p>
+<p>The guarantee continues to hold for any nondecreasing charge <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> on attained peak, even in combination with a hard cap. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mo>*</mo></msup><annotation encoding="application/x-tex">x^*</annotation></semantics></math> minimise <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo><mo>+</mo><mi>H</mi><mo form="prefix" stretchy="false">(</mo><mi>P</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C(x)+H(P(x))</annotation></semantics></math> and apply the guarantee at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo form="prefix" stretchy="false">(</mo><msup><mi>x</mi><mo>*</mo></msup><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(x^*)</annotation></semantics></math>. A recorded schedule has peak at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo form="prefix" stretchy="false">(</mo><msup><mi>x</mi><mo>*</mo></msup><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(x^*)</annotation></semantics></math> and risk cost at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo form="prefix" stretchy="false">(</mo><msup><mi>x</mi><mo>*</mo></msup><mo form="postfix" stretchy="false">)</mo><mo>+</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">C(x^*)+0.01</annotation></semantics></math>. Its charge is no larger. The best charged schedule in the menu therefore has total cost within one cent of the global minimum. Both calculators search all recorded plans for a linear demand charge. The following examples use a cap of 50 kW.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">USD per kW</th>
+<th style="text-align: right;">Attained peak, kW</th>
+<th style="text-align: right;">Risk cost, USD</th>
+<th style="text-align: right;">Total, USD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">43.436832</td>
+<td style="text-align: right;">80.873589</td>
+<td style="text-align: right;">80.873589</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">43.065792</td>
+<td style="text-align: right;">80.873802</td>
+<td style="text-align: right;">80.916868</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">32.126880</td>
+<td style="text-align: right;">81.610963</td>
+<td style="text-align: right;">84.823651</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">28.346400</td>
+<td style="text-align: right;">82.696978</td>
+<td style="text-align: right;">96.870178</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">28.191552</td>
+<td style="text-align: right;">82.804180</td>
+<td style="text-align: right;">110.995732</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">24.603648</td>
+<td style="text-align: right;">88.855213</td>
+<td style="text-align: right;">334.891693</td>
+</tr>
+</tbody>
+</table></div>
+<p>The prices are decision examples. We have no measured demand charge for this site. The one-cent bound concerns the stated scheduling problem. Different jobs or tariffs require a new menu.</p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e10_intervals.csv">Interval endpoints, rational prices and lower bounds</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e10_plans.csv">Class counts</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/extension/e11_calculator.py">Calculator source</a></p>
+</section>
+<section class="level2" id="7-how-many-job-assignments-have-to-change">
+<h2>7. How many job assignments have to change?</h2>
+<p>Suppose the operator draws up a plan for each possible capacity before executing any jobs. Compare the assignments for two limits using Hamming distance, the number of jobs whose action changes. A job that changes at three transitions contributes three to the sum. For a sweep of the capacity range, count transitions between successive intervals once. These totals describe the schedule as a function of capacity. They are not observations of how often an operator would replan.</p>
+<p><img alt="Changes over the entire power range and the largest single change" loading="lazy" src="figures/revisions.png"/></p>
+<p><strong>E12. Equivalent assignments.</strong> The 2,588 stored solutions contain 1,260 distinct load profiles. Different counts can give exactly the same 24 loads. For each hour, enumerate the counts on transfers whose earlier endpoint is that hour. Group these choices by their net outflow, using a negative sign for a reverse transfer. Match the required net flow, pass the remaining changes to later hours and continue. This finds 3,794 count vectors for the recorded profiles, including changes to the individual flows on links.</p>
+<p>There is a useful distinction between groups and jobs. If a group switches <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> jobs at one limit and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> at another, at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">|</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo form="prefix" stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|a-b|</annotation></semantics></math> jobs must change. Order jobs within each group once and switch the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> whenever the count is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>. The lower bound then holds with equality for <strong>all</strong> pairs of limits simultaneously. This works because the cost guard remains slack even with every retained alternative selected. The edit distance between count vectors is therefore their ordinary sum of absolute differences.</p>
+<p>For tolerance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϵ</mi><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math>, a plan with risk <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>i</mi></msub><annotation encoding="application/x-tex">C_i</annotation></semantics></math> and peak <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math> covers <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">[</mo><msub><mi>a</mi><mi>i</mi></msub><mo>,</mo><msub><mi>b</mi><mi>i</mi></msub><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[a_i,b_i]</annotation></semantics></math> where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_i</annotation></semantics></math> is the last E10 capacity whose lower bound is at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>i</mi></msub><mo>−</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">C_i-\epsilon</annotation></semantics></math>. A plan covering the final capacity can continue forever. Minimise the number of plans first, or minimise changes first, breaking ties with the other quantity. In either case there is a solution with strictly increasing right endpoints. If a later interval ends no farther to the right, keep its predecessor through that interval instead. The triangle inequality prevents an increase in total changes. Consecutive intervals may touch at adjacent integer ticks. This gives an acyclic shortest-path problem.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Excess risk allowed (US cents)</th>
+<th style="text-align: right;">Minimise number of plans, then edits</th>
+<th style="text-align: right;">Minimise edits, then plans</th>
+<th style="text-align: right;">Minimise largest single change, then edits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">457 plans, 17,043 edits</td>
+<td style="text-align: right;">17,035 edits, 458 plans</td>
+<td style="text-align: right;">149 at once, 17,141 edits</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">245 plans, 10,067 edits</td>
+<td style="text-align: right;">9,981 edits, 255 plans</td>
+<td style="text-align: right;">148 at once, 10,021 edits</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">176 plans, 7,590 edits</td>
+<td style="text-align: right;">7,398 edits, 183 plans</td>
+<td style="text-align: right;">148 at once, 7,444 edits</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">118 plans, 5,412 edits</td>
+<td style="text-align: right;">5,356 edits, 125 plans</td>
+<td style="text-align: right;">147 at once, 5,362 edits</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">70 plans, 3,463 edits</td>
+<td style="text-align: right;">3,408 edits, 77 plans</td>
+<td style="text-align: right;">145 at once, 3,502 edits</td>
+</tr>
+</tbody>
+</table></div>
+<p>The original one-cent cover uses 457 plans and 17,934 edits under the same job ordering. Optimising the path with the original group counts brings the total down to 17,366. Equivalent counts save another 323. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e12_changes.csv">All comparisons</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e12_paths.csv">Capacity paths</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/extension/e12_reschedule.py">Implementation</a>.</p>
+<p><strong>E13. Smallest possible largest change.</strong> An intermediate plan can split one large revision into two smaller revisions. Removing it by the triangle inequality can increase the largest change. Allow a move back to a shorter interval. If plan <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> first becomes reachable at tick <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>, plan <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> can follow at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">(</mo><mi>t</mi><mo>+</mo><mn>1</mn><mo>,</mo><msub><mi>a</mi><mi>j</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">u=\max(t+1,a_j)</annotation></semantics></math> provided that <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>≤</mo><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">(</mo><msub><mi>b</mi><mi>i</mi></msub><mo>+</mo><mn>1</mn><mo>,</mo><msub><mi>b</mi><mi>j</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">u\le\min(b_i+1,b_j)</annotation></semantics></math> and their distance fits the edit limit. Earlier arrivals can always wait. A priority queue therefore finds the farthest tick reachable at a proposed limit. Binary search gives the smallest feasible limit. Among paths attaining it, keep a cheaper arrival and any more costly arrival reaching the same plan earlier. A label dominated on both counts can be discarded.</p>
+<p>Under the one-cent tolerance, 148 changes per step can cover through <strong>33.252767 kW</strong>. The next tick requires a larger move. A limit of 149 covers the whole range. This result uses the stored load profiles and the specified interval bounds. It concerns adjacent capacity ticks. Skipping intervals can require larger jumps, and changing a demand charge can select a different path. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e13_bottleneck.csv">Bottlenecks</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e13_paths.csv">Schedules</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/extension/e13_bottleneck.py">Algorithm</a>.</p>
+</section>
+<section class="level2" id="8-a-one-tick-change-that-requires-99-revisions-even-outside-the-catalogue">
+<h2>8. A one-tick change that requires 99 revisions even outside the catalogue</h2>
+<p>Take adjacent limits <strong>35.381855 and 35.381856 kW</strong>. The E13 path changes 148 jobs here. Allowing any feasible schedule at each limit changes the answer. Among pairs whose risk costs lie within one US cent of their respective optima, <strong>99 changes are necessary and sufficient</strong>.</p>
+<p><img alt="Load differences for two schedules and the search ruling out a pair with at most 98 edits" loading="lazy" src="figures/revision_jump.png"/></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Capacity (kW)</th>
+<th style="text-align: right;">Attained peak (kW)</th>
+<th style="text-align: right;">Risk (USD)</th>
+<th style="text-align: right;">Maximum excess over optimum (USD)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">35.381855</td>
+<td style="text-align: right;">35.004288</td>
+<td style="text-align: right;">81.535394316</td>
+<td style="text-align: right;">0.009146092</td>
+</tr>
+<tr>
+<td style="text-align: right;">35.381856</td>
+<td style="text-align: right;">35.381856</td>
+<td style="text-align: right;">81.493791144</td>
+<td style="text-align: right;">0.006842885</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two loads differ by a net gain of 15.136 kW in slot 11, with reductions of 12.882 and 9.583 kW in slots 9 and 5. The one-milliwatt change is the resolution of the encoded capacity. The experiment locates a discrete threshold in the model. It does not measure the precision of a power meter. Section 9 embeds this pair in a path covering every feasible capacity.</p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e14_jobs.csv">Job-by-job assignments</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e14_schedules.csv">Exact costs</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e14_witness.json">Prices and count vectors</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e14_search.csv">Search by hour</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/extension/e14_revisions.py">Proof calculation</a></p>
+<section class="level3" id="the-upper-bound-uses-the-original-tariff">
+<h3>The upper bound uses the original tariff</h3>
+<p>The two action lists differ on 99 jobs. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/extension/e14_revisions.py">calculation</a> reconstructs each load vector, evaluates the five scenarios with rational arithmetic and compares each cost to an E10 <strong>lower</strong> bound. Both costs are below that lower bound plus one cent. It suffices to find any such pair.</p>
+</section>
+<section class="level3" id="the-lower-bound-searches-a-larger-feasible-set">
+<h3>The lower bound searches a larger feasible set</h3>
+<p>For side <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>s</mi></msub><annotation encoding="application/x-tex">U_s</annotation></semantics></math> be a feasible upper bound on optimal risk. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>s</mi></msub><annotation encoding="application/x-tex">c_s</annotation></semantics></math> be the integer lower tariff summed in E10, in units of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>S</mi></mrow><annotation encoding="application/x-tex">1/S</annotation></semantics></math> dollars with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><msup><mn>10</mn><mn>15</mn></msup></mrow><annotation encoding="application/x-tex">S=10^{15}</annotation></semantics></math>. Every qualifying schedule necessarily satisfies</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>s</mi></msub><mo>≤</mo><msub><mi>M</mi><mi>s</mi></msub><mo>=</mo><mo form="prefix" stretchy="false">⌊</mo><mi>S</mi><mo form="prefix" stretchy="false">(</mo><msub><mi>U</mi><mi>s</mi></msub><mo>+</mo><mn>0.01</mn><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">⌋</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+c_s\le M_s=\lfloor S(U_s+0.01)\rfloor.
+</annotation></semantics></math></span></p>
+<p>This direction allows slightly too many schedules. First compute minimum prefix and suffix costs at every crossing state. Reject a state only when their sum exceeds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>s</mi></msub><annotation encoding="application/x-tex">M_s</annotation></semantics></math>. Reversing a transfer uses the same sweep because <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mi>−</mi><mi>y</mi><mo form="postfix" stretchy="false">)</mo><mo>−</mo><mo form="prefix" stretchy="false">(</mo><mi>−</mi><mi>x</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mi>x</mi><mo>−</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">(-y)-(-x)=x-y</annotation></semantics></math>. All class decompositions of a flow are retained at the hour where its link begins.</p>
+<p>Give increment <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> in group <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> an integer price <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mrow><mi>g</mi><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">w_{gk}</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">|</mo><msub><mi>w</mi><mrow><mi>g</mi><mi>k</mi></mrow></msub><mo form="prefix" stretchy="false">|</mo><mo>≤</mo><mi>Q</mi><mo>=</mo><msup><mn>10</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">|w_{gk}|\le Q=10^6</annotation></semantics></math>. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><msub><mo>∑</mo><mi>g</mi></msub><msubsup><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>x</mi><mi>g</mi></msub></msubsup><msub><mi>w</mi><mrow><mi>g</mi><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Phi(x)=\sum_g\sum_{k=1}^{x_g}w_{gk}</annotation></semantics></math>. The common ordering of jobs implies</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo><mo>−</mo><mi mathvariant="normal">Φ</mi><mo form="prefix" stretchy="false">(</mo><mi>y</mi><mo form="postfix" stretchy="false">)</mo><mo>≤</mo><mi>Q</mi><msub><mrow><mo form="prefix" stretchy="true">‖</mo><mi>x</mi><mo>−</mo><mi>y</mi><mo form="postfix" stretchy="true">‖</mo></mrow><mn>1</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Phi(x)-\Phi(y)\le Q\lVert x-y\rVert_1.
+</annotation></semantics></math></span></p>
+<p>Use opposite signs on the two sides. With positive integer multipliers <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>s</mi></msub><annotation encoding="application/x-tex">u_s</annotation></semantics></math>, the additive charge for the first side is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">⌊</mo><mi>S</mi><msub><mi>w</mi><mrow><mi>g</mi><mi>k</mi></mrow></msub><mi>/</mi><msub><mi>u</mi><mn>0</mn></msub><mo form="postfix" stretchy="false">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor S w_{gk}/u_0\rfloor</annotation></semantics></math> per increment. On the second it is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">⌊</mo><mi>−</mi><mi>S</mi><msub><mi>w</mi><mrow><mi>g</mi><mi>k</mi></mrow></msub><mi>/</mi><msub><mi>u</mi><mn>1</mn></msub><mo form="postfix" stretchy="false">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor -S w_{gk}/u_1\rfloor</annotation></semantics></math>. Denote the sums by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>,</mo><msub><mi>A</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">A_0,A_1</annotation></semantics></math>. The two independent priced minima <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>s</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">(</mo><msub><mi>c</mi><mi>s</mi></msub><mo>+</mo><msub><mi>A</mi><mi>s</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">v_s=\min(c_s+A_s)</annotation></semantics></math> give a lower bound on edits</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>s</mi></munder><msub><mi>u</mi><mi>s</mi></msub><mo form="prefix" stretchy="false">(</mo><msub><mi>v</mi><mi>s</mi></msub><mo>−</mo><msub><mi>M</mi><mi>s</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow><mrow><mi>Q</mi><mi>S</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+B=\frac{\sum_s u_s(v_s-M_s)}{QS}.
+</annotation></semantics></math></span></p>
+<p>To see this, multiply the two inequalities <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>s</mi></msub><mo>≤</mo><msub><mi>c</mi><mi>s</mi></msub><mo>+</mo><msub><mi>A</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">v_s\le c_s+A_s</annotation></semantics></math> by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>s</mi></msub><annotation encoding="application/x-tex">u_s</annotation></semantics></math>, use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>s</mi></msub><mo>≤</mo><msub><mi>M</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">c_s\le M_s</annotation></semantics></math> and round the increments down before applying the bound on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math>. The supplied prices give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>94.58449</mn><mi>…</mi></mrow><annotation encoding="application/x-tex">B=94.58449\ldots</annotation></semantics></math>. The prices accelerate the search. They need not solve a dual problem exactly.</p>
+<p>For a proposed limit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>98</mn></mrow><annotation encoding="application/x-tex">D=98</annotation></semantics></math>, at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mi>D</mi><mo>−</mo><mi>B</mi><mo form="postfix" stretchy="false">)</mo><mi>Q</mi><mi>S</mi></mrow><annotation encoding="application/x-tex">(D-B)QS</annotation></semantics></math> remains above these minima. A side whose priced prefix plus suffix exceeds its minimum by more than this amount divided by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>s</mi></msub><annotation encoding="application/x-tex">u_s</annotation></semantics></math> cannot occur in a qualifying pair. Apply the same test to an individual transition and to alternate count decompositions. On each paired step let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> be the fewest edits for the two chosen flows, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mrow><mi>s</mi><mo>,</mo><mi>h</mi></mrow></msub><annotation encoding="application/x-tex">c_{s,h}</annotation></semantics></math> the hourly integer tariff and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mrow><mi>s</mi><mo>,</mo><mi>h</mi></mrow></msub><annotation encoding="application/x-tex">V_{s,h}</annotation></semantics></math> the minimum priced suffix before that hour. The step contributes</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mi>S</mi><mi>d</mi><mo>+</mo><munder><mo>∑</mo><mi>s</mi></munder><msub><mi>u</mi><mi>s</mi></msub><mo form="prefix" maxsize="120%" minsize="120%" stretchy="true">(</mo><msub><mi>c</mi><mrow><mi>s</mi><mo>,</mo><mi>h</mi></mrow></msub><mo>+</mo><msub><mi>V</mi><mrow><mi>s</mi><mo>,</mo><mi>h</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>V</mi><mrow><mi>s</mi><mo>,</mo><mi>h</mi></mrow></msub><mo form="postfix" maxsize="120%" minsize="120%" stretchy="true">)</mo><mo>≥</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+QSd+\sum_s u_s\big(c_{s,h}+V_{s,h+1}-V_{s,h}\big)\ge0.
+</annotation></semantics></math></span></p>
+<p>The suffix inequality and the increment-price inequality prove nonnegativity. Summing telescopes, so a qualifying pair cannot spend more than the remaining allowance. At a fixed pair of crossing states keep nondominated triples of the two cumulative lower tariffs and cumulative edits. They determine the accumulated priced contribution as well. The future depends only on the crossing states, and every group is charged exactly once. After processing slot 17 no triple survives. This rules out 98 or fewer edits even in the enlarged set.</p>
+<p>The optional <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/extension/e14_find.py">search for prices and schedules</a> begins with group prices, refines them into increment prices by adding violated schedules to a linear program, then alternates penalised schedule searches across sides. It uses seed 9203 for the last search. Any resulting candidate must still satisfy the integer and rational bounds above. The supplied proof uses the fixed integer witness, independently of how it was found.</p>
+</section>
+<section class="level3" id="commands-for-the-scheduling-extensions">
+<h3>Commands for the scheduling extensions</h3>
+<p>From the project directory, E12 and E13 need only the standard library. E14 uses the E10 environment with NumPy and Numba. The optional price search additionally uses SciPy.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="ex">python</span> extension/e12_reschedule.py</span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="ex">python</span> extension/e13_bottleneck.py</span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="ex">python</span> extension/e12_reschedule.py 32 <span class="at">--priority</span> largest <span class="at">--cents</span> 1 <span class="op">&gt;</span> jobs_at_32_kw.csv</span>
+<span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a><span class="ex">python</span> extension/e14_revisions.py</span>
+<span id="cb1-5"><a aria-hidden="true" href="#cb1-5" tabindex="-1"></a><span class="ex">python</span> extension/e14_find.py <span class="op">&gt;</span> candidate_pair.json</span></code></pre></div>
+</section>
+</section>
+<section class="level2" id="9-the-exact-revision-limit-when-the-next-cap-is-unknown">
+<h2>9. The exact revision limit when the next cap is unknown</h2>
+<p>The first schedule must be chosen <strong>before</strong> the next cap is known. All 588 jobs still need a valid action. At every feasible cap the five-scenario risk must be within USD 0.01 of the minimum there. Measure the distance between schedules by the number of jobs whose action changes. All decisions are made before execution.</p>
+<p>For any positive integer step limit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> in milliwatts, allow the new cap to move either way by at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> ticks. The following values minimise the largest possible revision, over the entire feasible range from 24.603648 kW upward.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Maximum step</th>
+<th style="text-align: right;">Smallest possible worst revision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 through 4,416 ticks (up to 4.416 W)</td>
+<td style="text-align: right;"><strong>99 jobs</strong></td>
+</tr>
+<tr>
+<td>4,417 through 10,000 ticks (up to 10 W)</td>
+<td style="text-align: right;"><strong>100 jobs</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>For a zero change the same schedule suffices. Larger steps remain open. These statements refer to the integer cap in the model. The quoting program rounds a real-valued input down to an integer tick.</p>
+<p><img alt="Edit counts across the full power range and near the critical change" loading="lazy" src="figures/dispatch_steps.png"/></p>
+<section class="level3" id="constructing-one-policy-over-the-full-range">
+<h3>Constructing one policy over the full range</h3>
+<p>The earlier E13 path uses only schedules associated with archived load profiles. It changes more than 99 actions at twelve transitions. E15 adds schedules that need only satisfy the one-cent allowance. For most transitions, use the E14 priced dynamic program to search near an interpolation of the two count vectors. A small weight on distance breaks tariff ties and a larger weight can trade some tariff slack for fewer edits. At 33.252768 kW the search places two plans before the jump. At 42.054432 kW it uses both sides. The E14 schedules anchor the hardest transition. The search is constructive. Its stopping rule plays no role in the lower bound.</p>
+<p>Each offer on an interval <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">[</mo><mi>l</mi><mo>,</mo><mi>r</mi><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[l,r]</annotation></semantics></math> passes two independent tests. Reconstruct its job actions and check the peak at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math>. Evaluate its exact rational tariff against a lower bound at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> or a higher cap. The optimal risk can only fall as the cap rises. The last offer uses the unrestricted lower bound. Hence both tests hold throughout the interval. For a pair of disjoint ordered intervals the smallest step between them is the distance between their inward endpoints. Check <strong>every</strong> pair within 10,000 ticks of one another, including those separated by other intervals. The ordering of jobs within a group is fixed, so the sum of absolute count changes equals the number of altered actions for these offers.</p>
+<p>The resulting <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e15_ramps.csv">476 offers</a> attain the two upper bounds with the <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e15_ramps_jumps.csv">same path</a>. The one-tick E14 lower bound already settles the first range.</p>
+</section>
+<section class="level3" id="why-one-more-milliwatt-costs-one-more-revision">
+<h3>Why one more milliwatt costs one more revision</h3>
+<p>Let the starting cap be <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>35.381855</mn></mrow><annotation encoding="application/x-tex">a=35.381855</annotation></semantics></math> kW. The next cap could be <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>35.381856</mn></mrow><annotation encoding="application/x-tex">b=35.381856</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>35.386272</mn></mrow><annotation encoding="application/x-tex">c=35.386272</annotation></semantics></math> kW. Consider these four qualifying schedules.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Plan</th>
+<th style="text-align: right;">Cap</th>
+<th style="text-align: right;">Group 67</th>
+<th style="text-align: right;">Group 76</th>
+<th style="text-align: right;">Edits to B</th>
+<th style="text-align: right;">Edits to C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td>A2</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">99</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>C</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The rows alone show that each pair of caps can be served separately with at most 99 revisions. They cannot establish impossibility because the starting and destination schedules could both change. E16 therefore tests all feasible alternatives.</p>
+<ol type="1">
+<li>Exclude starts with a positive count in group 67 from any qualifying pair for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math> with at most 99 revisions.</li>
+<li>Exclude starts with counts <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,0)</annotation></semantics></math> in groups 67 and 76 from the same problem.</li>
+<li>Group 76 contains one job. Every remaining start has counts <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,1)</annotation></semantics></math>. Exclude these starts from the problem for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a,c</annotation></semantics></math> with at most 99 revisions.</li>
+</ol>
+<p>On each branch, add a one-dollar penalty in the <em>priced lower-bound calculation</em> for each forbidden first-side group count. Any allowed path pays zero, so the priced minimum remains a valid bound for that branch. Filter the forbidden counts explicitly in the joint search. All three relaxed sets of pairs are empty by hour 17. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e16_exclusions.csv">hourly counts</a> retain the lower bounds as integer ratios. This exhausts the possibilities for the starting schedule.</p>
+<p>The second destination is 4,417 ticks away. No rule observing just the current cap can guarantee 99 for both destinations, even if the second schedule is chosen freely after the change. The same argument covers a controller with memory facing these possibilities on its first move. The construction works on repeated moves. Thus the bound is sharp for arbitrary sequences of permitted steps.</p>
+<p><a href="schedules.csv">Four schedules and rational costs</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e16_prices.json">Second set of prices</a> · <a href="scheduling.py.txt">Proof</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/extension/e15_generate.py">Offer construction</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e15_bounds.csv">Additional endpoint bounds</a></p>
+</section>
+<section class="level3" id="reducing-total-disruption">
+<h3>Reducing total disruption</h3>
+<p>A planner may also care about the sum of revisions when increasing the cap through every offer. E17 revisits one interval at a time with its neighbours fixed. If their group counts are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>, the contribution of count <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> to the two incident distances is</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">|</mo><mi>u</mi><mo>−</mo><mi>x</mi><mo form="prefix" stretchy="false">|</mo><mi>+</mi><mo form="prefix" stretchy="false">|</mo><mi>x</mi><mo>−</mo><mi>v</mi><mo form="prefix" stretchy="false">|</mo><mo>=</mo><mo form="prefix" stretchy="false">|</mo><mi>u</mi><mo>−</mo><mi>v</mi><mo form="prefix" stretchy="false">|</mo><mi>+</mi><mn>2</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi></mrow><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo>,</mo><mo form="prefix" stretchy="false">[</mo><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo form="postfix" stretchy="false">)</mo><mo>,</mo><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">]</mo><mo form="postfix" stretchy="false">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+|u-x|+|x-v|=|u-v|+2\,{\mathrm{dist}}(x,[\min(u,v),\max(u,v)]).
+</annotation></semantics></math></span></p>
+<p>Use distance to this box as an extra integer index in the hourly dynamic program. Try cheaper detours first and accept only a strict decrease compatible with both step bounds, including jumps across multiple offers. Round the tariff allowance inward when proposing a schedule and check the published path with the exact tariff. At the endpoints use the only neighbour twice. The total is a nonnegative integer, so repeated sweeps terminate.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th style="text-align: right;">Offers</th>
+<th style="text-align: right;">Worst adjacent change</th>
+<th style="text-align: right;">Total over an increasing sweep</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E13 archived profiles</td>
+<td style="text-align: right;">461</td>
+<td style="text-align: right;">149</td>
+<td style="text-align: right;">17,141</td>
+</tr>
+<tr>
+<td>E15 connected path</td>
+<td style="text-align: right;">476</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">17,345</td>
+</tr>
+<tr>
+<td>E17 reduced total</td>
+<td style="text-align: right;">472</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">9,795</td>
+</tr>
+</tbody>
+</table></div>
+<p>Four adjacent duplicate offers have been merged. The improvement from E15 is 43.5%. The total is a feasible upper bound. Keeping one low-tariff candidate per distance can miss another candidate that meets a neighbouring step limit. The exact minimax result concerns the largest revision.</p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/extension/e17_sweep.py">Search</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e17_iterations.csv">Six passes</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e17_sweep.csv">Reduced path</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e17_sweep_jumps.csv">Worst steps</a></p>
+</section>
+<section class="level3" id="using-the-paths">
+<h3>Using the paths</h3>
+<p>The first command prints only the changed jobs. Omit the previous cap for all jobs, or omit the sweep switch for the original E15 path. Use the same path for both caps. Reading the offers and checking them uses the standard library. The search and proof use the E14 environment. The last command generates a candidate price vector independently of the archived proof.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="ex">python</span> extension/e15_ramps.py 35.386272 <span class="at">--previous</span> 35.381855 <span class="at">--sweep</span></span>
+<span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a><span class="ex">python</span> extension/e15_ramps.py</span>
+<span id="cb2-3"><a aria-hidden="true" href="#cb2-3" tabindex="-1"></a><span class="ex">python</span> extension/e15_ramps.py <span class="at">--sweep</span></span>
+<span id="cb2-4"><a aria-hidden="true" href="#cb2-4" tabindex="-1"></a><span class="ex">python</span> extension/e15_generate.py</span>
+<span id="cb2-5"><a aria-hidden="true" href="#cb2-5" tabindex="-1"></a><span class="ex">python</span> extension/e16_fork.py</span>
+<span id="cb2-6"><a aria-hidden="true" href="#cb2-6" tabindex="-1"></a><span class="ex">python</span> extension/e17_sweep.py</span>
+<span id="cb2-7"><a aria-hidden="true" href="#cb2-7" tabindex="-1"></a><span class="ex">python</span> extension/e14_find.py <span class="at">--second-cap</span> 35386272 <span class="op">&gt;</span> candidate_prices.json</span></code></pre></div>
+</section>
+</section>
+<section class="level2" id="run">
+<h2>Run</h2>
+<p>For a quote, run the first command from this directory. The file named by <code>--output</code> must be new. Omit that option to print the costs and hourly loads without writing job assignments. Prices use USD per kW of actual peak.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a aria-hidden="true" href="#cb3-1" tabindex="-1"></a><span class="ex">python</span> extension/e11_quote.py 32 <span class="at">--price</span> 0.10 <span class="at">--output</span> selected_jobs.csv</span></code></pre></div>
+<p>To rebuild the full interval search from the E9 tables, use NumPy 2.3.2 and Numba 0.65.0 with Python 3.13.5. Only the first command needs those packages. The other two build the compact table and offline tool from the saved results.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a aria-hidden="true" href="#cb4-1" tabindex="-1"></a><span class="ex">python</span> extension/e10_capacity_menu.py</span>
+<span id="cb4-2"><a aria-hidden="true" href="#cb4-2" tabindex="-1"></a><span class="ex">python</span> extension/e11_quote.py</span>
+<span id="cb4-3"><a aria-hidden="true" href="#cb4-3" tabindex="-1"></a><span class="ex">python</span> extension/e11_calculator.py</span></code></pre></div>
+<p>The exact sweep needs only the standard library and the checked-in transfer tables. Run <code>python extension/e8_cut_sweep.py</code> and <code>python extension/e9_peak.py</code> in this order. The second reads the two objective fractions from the first.</p>
+<p>Run <code>python extension/e7_energy_certificate.py</code> from this project. The standard library suffices to recompute the strongest scalar prices, recover loads independently from the 588 job assignments and the group totals, and evaluate both schedules from E8 as exact fractions. The same calculation also compares the two capped MILP schedules against the exact capped value.</p>
+<p>To compare the two lower bounds use <code>python extension/e6_reachable_loads.py --bounds-only</code> with NumPy, pandas and SciPy. Results are available <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e6_capped_bounds.csv">with</a> and <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e6_free_bounds.csv">without</a> the cap. Omit the flag to continue to the integer search. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/results/extension/e6_capped_models.csv">capped run</a> includes the integer solution. To rebuild the aggregate inputs from the original job evaluator use <code>python extension/e5_slot_transfers.py</code> in the <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/README.md">E3 environment</a>. The MILPs can take substantial CPU time. The aggregate solution determines load and cost, with many possible assignments of individual jobs.</p>
+</section>
+</section>
+
+</main>
+<footer>
+<p><a href="index.html">Research overview</a> · <a href="catalogue.html">Catalogue</a> ·
+<a href="collection.pdf">Collected papers</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/transfers.md">Source on GitHub</a></p>
+<p>langyao173 · <a href="record.html">Contributions and AI use</a> ·
+<a href="portfolio.txt">Plain text overview</a> · <a href="research.txt">Full research notes in plain text</a></p>
+</footer>
+</body>
+</html>

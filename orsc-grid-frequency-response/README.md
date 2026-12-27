@@ -110,7 +110,7 @@ The French upstream construction in `build_delta_10s.rar` defines $\Delta=(f-50)
 
 ## Competition archive
 
-The competition [tables](results) and [44 pages](paper/grid_frequency_zh.pdf) retain the original scale and the original event study. For instance, averaging over 500 selected events with positive denominators gives a 33.79% reduction. If a missing forecast match means no intervention, that event mean is 12.83%. The [593 event records](results/extension/events.csv) include 426 without a match. Time coverage is one possible reason. Both calculations use events selected with hindsight, so their percentages cannot be compared directly with the continuous study.
+The competition tables in `results/` and [44 pages](paper/grid_frequency_zh.pdf) retain the original scale and the original event study. For instance, averaging over 500 selected events with positive denominators gives a 33.79% reduction. If a missing forecast match means no intervention, that event mean is 12.83%. The [593 event records](results/extension/events.csv) include 426 without a match. Time coverage is one possible reason. Both calculations use events selected with hindsight, so their percentages cannot be compared directly with the continuous study.
 
 The optional historical pipeline also uses NESO, the Power Grid Frequency Database, OPSD and RTE market files. The following paths write new results and rebuild the processed directory. Run them only in a separate working copy with the full source archives. The explicit `--archived-scale` flag recreates the former units solely for historical comparison. Omit it for the corrected importer.
 

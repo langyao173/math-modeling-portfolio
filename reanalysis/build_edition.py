@@ -18,7 +18,7 @@ def build(destination):
         toc = [[1, "Part I. Competition model and evidence", 1],
                [1, "Part II. Post-competition research", second+1]]
         document.set_toc(toc)
-        document.set_metadata({"title":pages[0][0],"author":"langyao173 and project collaborators"})
+        document.set_metadata({"title":pages[0][0],"author":"langyao173"})
         document.save(destination, garbage=3, deflate=True)
     print(f"{destination.name} contains {second} competition-study pages and {len(pages)-second} extension pages.")
 

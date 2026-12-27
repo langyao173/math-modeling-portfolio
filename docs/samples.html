@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much of a small sample should carry over? | langyao173</title>
+<meta name="author" content="langyao173">
+<meta name="description" content="How much weight should a forecaster give a recent trend or two samples of an unfamiliar beer style? Under absolute percentage loss the trend coefficient is a weighted median. Under squared loss the correction for two tastings depends on the sampling variance of their mean.">
+<meta property="og:title" content="How much of a small sample should carry over? | langyao173">
+<meta property="og:description" content="How much weight should a forecaster give a recent trend or two samples of an unfamiliar beer style? Under absolute percentage loss the trend coefficient is a weighted median. Under squared loss the correction for two tastings depends on the sampling variance of their mean.">
+<meta property="og:url" content="https://langyao173.github.io/math-modeling-portfolio/samples.html">
+<link rel="canonical" href="https://langyao173.github.io/math-modeling-portfolio/samples.html">
+<link rel="alternate" type="text/plain" href="portfolio.txt" title="Research overview">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Portfolio">
+<a href="index.html">langyao173</a>
+<a href="index.html#all-14-studies">14 studies</a>
+<a href="record.html">Author’s note</a>
+<a href="overview.pdf">Brief PDF</a>
+<a href="https://github.com/langyao173/math-modeling-portfolio">GitHub</a>
+</nav></header>
+<main id="main">
+
+<section class="level1" id="how-much-of-a-small-sample-should-carry-over">
+<h1>How much of a small sample should carry over?</h1>
+<p>How much weight should a forecaster give a recent trend or two samples of an unfamiliar beer style? Under absolute percentage loss the trend coefficient is a weighted median. Under squared loss the correction for two tastings depends on the sampling variance of their mean.</p>
+<p><img alt="Extrapolation errors under three histories and the effect of two tastings for each of 50 attributes" loading="lazy" src="figures/small_samples.png"/></p>
+<p>In A, each marker averages three forecast horizons and all series in the group. In B, changes are relative to chemistry alone. Negative bars indicate a reduction in loss.</p>
+<section class="level2" id="when-a-trend-turns">
+<h2>When a trend turns</h2>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/trend.py">Model and evaluation</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/trend_weights.csv">Weights by fold</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/trend_scores.csv">All methods</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/trend_patterns.csv">By pattern</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/trend_paths.csv">Individual paths</a></p>
+<p>Split seven annual observations into the first two changes and the last four. If the slopes disagree in sign or one is zero, the fit across all 1,088 series retains <strong>11.5%</strong> of the recent slope. For slowing and accelerating slopes with unchanged direction, the fitted shares are <strong>61.1% and 61.6%</strong>. Here a reversal matters more than a change in speed.</p>
+<p>The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/apmcm2024-c-pet-industry/README.md">pet-industry study</a> contains paired five- and seven-observation forecasts on the same 1,088 M4 demographic series. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> for the last level, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>5</mn></msub><mo>,</mo><msub><mi>d</mi><mn>7</mn></msub></mrow><annotation encoding="application/x-tex">d_5,d_7</annotation></semantics></math> for endpoint drifts per year over the last four and six increments. The early two-increment slope is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mn>6</mn><msub><mi>d</mi><mn>7</mn></msub><mo>−</mo><mn>4</mn><msub><mi>d</mi><mn>5</mn></msub><mo form="postfix" stretchy="false">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(6d_7-4d_5)/2</annotation></semantics></math>. We classify a series by the sign of its product with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mn>5</mn></msub><annotation encoding="application/x-tex">d_5</annotation></semantics></math>, then compare magnitudes for series with a positive product. This classification uses all seven past levels even when projecting the five-point drift.</p>
+<p>For horizon <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">h=1,2,3</annotation></semantics></math> let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>h</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">(</mo><mn>0</mn><mo>,</mo><mi>x</mi><mo>+</mo><mi>h</mi><msub><mi>d</mi><mn>5</mn></msub><mo form="postfix" stretchy="false">)</mo><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">D_h=\max(0,x+hd_5)-x</annotation></semantics></math> and predict <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>α</mi><msub><mi>D</mi><mi>h</mi></msub></mrow><annotation encoding="application/x-tex">x+\alpha D_h</annotation></semantics></math>. For a positive realised level <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mi>h</mi></msub><annotation encoding="application/x-tex">y_h</annotation></semantics></math> and nonzero <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>h</mi></msub><annotation encoding="application/x-tex">D_h</annotation></semantics></math>,</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mo form="prefix" stretchy="false">|</mo><msub><mi>y</mi><mi>h</mi></msub><mo>−</mo><mi>x</mi><mo>−</mo><mi>α</mi><msub><mi>D</mi><mi>h</mi></msub><mo form="prefix" stretchy="false">|</mo></mrow><msub><mi>y</mi><mi>h</mi></msub></mfrac><mo>=</mo><mfrac><mrow><mo form="prefix" stretchy="false">|</mo><msub><mi>D</mi><mi>h</mi></msub><mo form="prefix" stretchy="false">|</mo></mrow><msub><mi>y</mi><mi>h</mi></msub></mfrac><mrow><mo form="prefix" stretchy="true">|</mo><mfrac><mrow><msub><mi>y</mi><mi>h</mi></msub><mo>−</mo><mi>x</mi></mrow><msub><mi>D</mi><mi>h</mi></msub></mfrac><mo>−</mo><mi>α</mi><mo form="postfix" stretchy="true">|</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{|y_h-x-\alpha D_h|}{y_h}
+=\frac{|D_h|}{y_h}\left|\frac{y_h-x}{D_h}-\alpha\right|.
+</annotation></semantics></math></span></p>
+<p>Terms with zero offset are constant. A weighted median of the ratios with weights <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">|</mo><msub><mi>D</mi><mi>h</mi></msub><mo form="prefix" stretchy="false">|</mo><mi>/</mi><msub><mi>y</mi><mi>h</mi></msub></mrow><annotation encoding="application/x-tex">|D_h|/y_h</annotation></semantics></math> minimises the pooled loss. Clip it to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>. This yields one estimate per pattern using just the training series. A pooled control removes the classification step.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Forecast</th>
+<th style="text-align: right;">One year</th>
+<th style="text-align: right;">Two years</th>
+<th style="text-align: right;">Three years</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">Three-year paths covered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Last value</td>
+<td style="text-align: right;">6.20%</td>
+<td style="text-align: right;">8.43%</td>
+<td style="text-align: right;">10.47%</td>
+<td style="text-align: right;">8.37%</td>
+<td style="text-align: right;">89.98%</td>
+</tr>
+<tr>
+<td>Full five-point drift</td>
+<td style="text-align: right;">6.36%</td>
+<td style="text-align: right;">8.84%</td>
+<td style="text-align: right;">10.96%</td>
+<td style="text-align: right;">8.72%</td>
+<td style="text-align: right;">90.99%</td>
+</tr>
+<tr>
+<td>Shared five-point weight</td>
+<td style="text-align: right;">6.01%</td>
+<td style="text-align: right;">8.03%</td>
+<td style="text-align: right;">9.67%</td>
+<td style="text-align: right;">7.91%</td>
+<td style="text-align: right;">90.35%</td>
+</tr>
+<tr>
+<td>Five-point weight by pattern</td>
+<td style="text-align: right;">6.05%</td>
+<td style="text-align: right;">7.98%</td>
+<td style="text-align: right;"><strong>9.46%</strong></td>
+<td style="text-align: right;">7.83%</td>
+<td style="text-align: right;">89.98%</td>
+</tr>
+<tr>
+<td>Shared seven-point weight</td>
+<td style="text-align: right;">6.01%</td>
+<td style="text-align: right;">7.87%</td>
+<td style="text-align: right;">9.61%</td>
+<td style="text-align: right;">7.83%</td>
+<td style="text-align: right;">89.98%</td>
+</tr>
+<tr>
+<td>Archived ARIMA</td>
+<td style="text-align: right;">6.00%</td>
+<td style="text-align: right;">7.79%</td>
+<td style="text-align: right;">9.75%</td>
+<td style="text-align: right;">7.85%</td>
+<td style="text-align: right;">90.63%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use a permutation of series IDs with seed 20261227. In each of five rotations, three folds fit weights, one calibrates the path band and one measures performance. Compute the maximum of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">|</mo><msub><mi>y</mi><mi>h</mi></msub><mo>−</mo><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>h</mi></msub><mo form="prefix" stretchy="false">|</mo><mi>/</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><msqrt><mi>h</mi></msqrt><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">|y_h-\hat y_h|/(x\sqrt h)</annotation></semantics></math> along each calibration path, then take order statistic <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">⌈</mo><mn>.9</mn><mo form="prefix" stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">⌉</mo></mrow><annotation encoding="application/x-tex">\lceil .9(n+1)\rceil</annotation></semantics></math> for a band around all three forecasts. The coverage column counts complete paths inside their bands. The design measures transfer between series. It assumes exchangeability for a nominal coverage interpretation and gives no such guarantee for a specific country.</p>
+<p>Most of the difference versus full short drift occurs in the 373 turning or flat paths, where mean absolute percentage error falls from 10.28% to 8.42%. Against a single learned seven-point weight the overall mean is effectively tied. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/trend_china.csv">2025-origin illustrations for China</a> apply the full-data weights to the paper's rounded series. They are extrapolations without observed future labels in this experiment.</p>
+</section>
+<section class="level2" id="two-tastings-for-a-new-beer-style">
+<h2>Two tastings for a new beer style</h2>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/README.md">First-round paper</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/extension/e4_new_style.py">Algorithm</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/results/extension/e4_summary.csv">Scores</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/results/extension/e4_coefficients.csv">Fitted correction factors</a></p>
+<p>A chemical model trained without the target style can be corrected by tasting two other beers from that style. Applying the entire average error risks overcorrection. Attribute-specific shrinkage improves the average score for <strong>17 of 22 styles</strong> and <strong>42 of 50 attributes</strong>. Alcohol sensation has the largest reduction in standardised mean square error. Floral ester and t2n still deteriorate slightly.</p>
+<p>Hold out each of 22 styles in turn. A multi-output Extra Trees regressor uses 231 chemical variables to predict 50 sensory attributes. Median imputation and label standardisation use the training styles only. Each fit has 500 trees, 30% candidate features, at least two samples per leaf and random state 0. Within the training data, five group folds generate residuals on styles excluded from the corresponding fit. These residuals determine a coefficient for each attribute and panel size. The test style influences the adjustment only through the other beers actually tasted.</p>
+<p>For one attribute let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>i</mi></msub><mo>=</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">r_i=y_i-\hat y_i</annotation></semantics></math>. Sample a uniform subset <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> of the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> <strong>other</strong> beers of the same style. Add <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><msub><mover><mi>r</mi><mo accent="true">‾</mo></mover><mi>S</mi></msub></mrow><annotation encoding="application/x-tex">\alpha\bar r_S</annotation></semantics></math> to the chemistry forecast. With mean <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mrow><mi>−</mi><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">\mu_{-i}</annotation></semantics></math> and population variance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mrow><mi>−</mi><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">V_{-i}</annotation></semantics></math> of those other residuals, sampling without replacement gives</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="double-struck">𝔼</mi><mi>S</mi></msub><mo form="prefix" stretchy="false">[</mo><mo form="prefix" stretchy="false">(</mo><msub><mi>r</mi><mi>i</mi></msub><mo>−</mo><mi>α</mi><msub><mover><mi>r</mi><mo accent="true">‾</mo></mover><mi>S</mi></msub><msup><mo form="postfix" stretchy="false">)</mo><mn>2</mn></msup><mo form="postfix" stretchy="false">]</mo><mo>=</mo><mo form="prefix" stretchy="false">(</mo><msub><mi>r</mi><mi>i</mi></msub><mo>−</mo><mi>α</mi><msub><mi>μ</mi><mrow><mi>−</mi><mi>i</mi></mrow></msub><msup><mo form="postfix" stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><msup><mi>α</mi><mn>2</mn></msup><mfrac><mrow><mi>N</mi><mo>−</mo><mi>k</mi></mrow><mrow><mi>k</mi><mo form="prefix" stretchy="false">(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo form="postfix" stretchy="false">)</mo></mrow></mfrac><msub><mi>V</mi><mrow><mi>−</mi><mi>i</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathbb E_S[(r_i-\alpha\bar r_S)^2]
+=(r_i-\alpha\mu_{-i})^2+
+\alpha^2\frac{N-k}{k(N-1)}V_{-i}.
+</annotation></semantics></math></span></p>
+<p>This evaluates every possible choice of tasters' samples with equal probability. Minimising the sum across eligible training targets gives</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>α</mi><mo accent="true">̂</mo></mover><mo>=</mo><msub><mrow><mi mathvariant="normal">clip</mi><mo>⁡</mo></mrow><mrow><mo form="prefix" stretchy="false">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo form="postfix" stretchy="false">]</mo></mrow></msub><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>r</mi><mi>i</mi></msub><msub><mi>μ</mi><mrow><mi>−</mi><mi>i</mi></mrow></msub></mrow><mrow><munder><mo>∑</mo><mi>i</mi></munder><mo form="prefix" maxsize="120%" minsize="120%" stretchy="true">(</mo><msubsup><mi>μ</mi><mrow><mi>−</mi><mi>i</mi></mrow><mn>2</mn></msubsup><mo>+</mo><msub><mi>V</mi><mrow><mi>−</mi><mi>i</mi></mrow></msub><mo form="prefix" stretchy="false">(</mo><msub><mi>N</mi><mi>i</mi></msub><mo>−</mo><mi>k</mi><mo form="postfix" stretchy="false">)</mo><mi>/</mi><mo form="prefix" stretchy="false">[</mo><mi>k</mi><mo form="prefix" stretchy="false">(</mo><msub><mi>N</mi><mi>i</mi></msub><mo>−</mo><mn>1</mn><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">]</mo><mo form="postfix" maxsize="120%" minsize="120%" stretchy="true">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\hat\alpha=\operatorname{clip}_{[0,1]}
+\frac{\sum_i r_i\mu_{-i}}
+{\sum_i \big(\mu_{-i}^2+V_{-i}(N_i-k)/[k(N_i-1)]\big)}.
+</annotation></semantics></math></span></p>
+<p>The variance term explains why a noisy two-beer offset should be attenuated even when style effects are present. The conditional calculation is exact given the fitted models and the observed beers. Its deployment interpretation is a random panel and a target outside the panel.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th style="text-align: right;">One tasting</th>
+<th style="text-align: right;">Two tastings</th>
+<th style="text-align: right;">Four tastings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chemistry alone</td>
+<td style="text-align: right;">0.8614</td>
+<td style="text-align: right;">0.8614</td>
+<td style="text-align: right;">0.8423</td>
+</tr>
+<tr>
+<td>Full residual offset</td>
+<td style="text-align: right;">1.4722</td>
+<td style="text-align: right;">1.1041</td>
+<td style="text-align: right;">0.9040</td>
+</tr>
+<tr>
+<td>Fixed weight <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>/</mi><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>k</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">k/(1+k)</annotation></semantics></math></td>
+<td style="text-align: right;">0.9514</td>
+<td style="text-align: right;">0.9136</td>
+<td style="text-align: right;">0.8437</td>
+</tr>
+<tr>
+<td>Learned attribute weights</td>
+<td style="text-align: right;"><strong>0.8443</strong></td>
+<td style="text-align: right;"><strong>0.8316</strong></td>
+<td style="text-align: right;"><strong>0.7986</strong></td>
+</tr>
+<tr>
+<td>Eligible beers / styles</td>
+<td style="text-align: right;">250 / 22</td>
+<td style="text-align: right;">250 / 22</td>
+<td style="text-align: right;">243 / 20</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cells average squared errors divided by each attribute's training variance, with equal weight per eligible target. At two tastings, using only the tastings gives 1.1994. With equal style weights, the learned correction yields 0.8739 versus 0.9145 for chemistry alone. Four tastings require at least five beers in a style, so compare rules within each column. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/results/extension/e4_styles.csv">style</a> and <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/results/extension/e4_attributes.csv">attribute</a> tables preserve the heterogeneity.</p>
+<p>Run <code>python reanalysis/trend.py</code> and <code>python mathorcup2026-bigdata-a-beer/extension/e4_new_style.py</code> from the portfolio root. The second command needs the <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/README.md">supplementary workbook</a>, scikit-learn and openpyxl in addition to NumPy and pandas. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/README.md">second round</a> asks a different question about which chemical measurement to request next.</p>
+</section>
+<section class="level2" id="a-price-for-undersupply">
+<h2>A price for undersupply</h2>
+<p>Forecast accuracy is symmetric in the previous experiment. If undersupply costs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> and excess costs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>, score an order <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>i</mi></msub><mo>=</mo><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><mi>a</mi><msub><mi>D</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">q_i=x_i+aD_i</annotation></semantics></math> by</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><mi>u</mi><mo form="prefix" stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mi>q</mi><mi>i</mi></msub><msub><mo form="postfix" stretchy="false">)</mo><mo>+</mo></msub><mo>+</mo><mi>v</mi><mo form="prefix" stretchy="false">(</mo><msub><mi>q</mi><mi>i</mi></msub><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><msub><mo form="postfix" stretchy="false">)</mo><mo>+</mo></msub></mrow><mrow><mo form="prefix" stretchy="false">(</mo><mi>u</mi><mo>+</mo><mi>v</mi><mo form="postfix" stretchy="false">)</mo><msub><mi>y</mi><mi>i</mi></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">L_i=\frac{u(y_i-q_i)_++v(q_i-y_i)_+}{(u+v)y_i}.</annotation></semantics></math></span></p>
+<p>Each nonzero offset gives a root <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>i</mi></msub><mo>=</mo><mo form="prefix" stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mi>x</mi><mi>i</mi></msub><mo form="postfix" stretchy="false">)</mo><mi>/</mi><msub><mi>D</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">z_i=(y_i-x_i)/D_i</annotation></semantics></math> and a derivative increase <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>=</mo><mo form="prefix" stretchy="false">|</mo><msub><mi>D</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">|</mo><mi>/</mi><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">w_i=|D_i|/y_i</annotation></semantics></math>. At the far left, an order with a negative offset is already too large. The first root at which accumulated weight reaches</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mi>u</mi><munder><mo>∑</mo><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></mrow></munder><msub><mi>w</mi><mi>i</mi></msub><mo>+</mo><mi>v</mi><munder><mo>∑</mo><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>&lt;</mo><mn>0</mn></mrow></munder><msub><mi>w</mi><mi>i</mi></msub></mrow><mrow><mi>u</mi><mo>+</mo><mi>v</mi></mrow></mfrac><annotation encoding="application/x-tex">\frac{u\sum_{D_i&gt;0}w_i+v\sum_{D_i&lt;0}w_i}{u+v}</annotation></semantics></math></span></p>
+<p>minimises the sum. Clip to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math> for a trend share. If the positive and negative offsets each carry half the weight, this share is insensitive to <strong>any</strong> positive price ratio. The sign-specific estimate separates the two directions within each historical pattern.</p>
+<p>A second policy uses the symmetric trend forecast as its centre and adds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mi>x</mi><msqrt><mi>h</mi></msqrt></mrow><annotation encoding="application/x-tex">b x\sqrt{h}</annotation></semantics></math>. Fit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> on the calibration fold by the same weighted rule with positive offsets, then floor the order at zero. The level and ARIMA comparators use the same reserve procedure. Every model uses the original five folds. Trend coefficients use three folds and reserve coefficients use a fourth. Losses use the fifth.</p>
+<p><img alt="Estimated trend fractions and change in held-out asymmetric loss" loading="lazy" src="figures/demand.png"/></p>
+<p>When a shortage costs nine times as much as excess, the shared price fit scores 0.03898, the separate directions score 0.03086 and the trend with a reserve scores 0.02388. This last score is 40.1% below the symmetric fit at 0.03988. The ARIMA reserve scores 0.02384. When prices are reversed, a reserve around the latest level has smaller loss than the trend reserve (0.02801 versus 0.02863). The seven scenarios apply hypothetical unit costs to the same demographic series. There is no inventory or financial outcome from a pet-food company in these data.</p>
+<p>Run <code>python reanalysis/demand.py</code> to obtain the <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/demand_scores.csv">cost comparison</a>, <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/demand_coefficients.csv">coefficient estimates</a> and <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/demand_paths.csv">losses for each series</a>.</p>
+</section>
+</section>
+
+</main>
+<footer>
+<p><a href="index.html">Research overview</a> · <a href="catalogue.html">Catalogue</a> ·
+<a href="collection.pdf">Collected papers</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/small_samples.md">Source on GitHub</a></p>
+<p>langyao173 · <a href="record.html">Contributions and AI use</a> ·
+<a href="portfolio.txt">Plain text overview</a> · <a href="research.txt">Full research notes in plain text</a></p>
+</footer>
+</body>
+</html>

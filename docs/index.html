@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>langyao173 · Mathematical modeling</title>
+<meta name="author" content="langyao173">
+<meta name="description" content="langyao173’s 14 mathematical modeling studies in operations research, statistics and scientific computing. Independent competition work and subsequent research, 2024–2026.">
+<meta property="og:title" content="langyao173 · Mathematical modeling">
+<meta property="og:description" content="langyao173’s 14 mathematical modeling studies in operations research, statistics and scientific computing. Independent competition work and subsequent research, 2024–2026.">
+<meta property="og:url" content="https://langyao173.github.io/math-modeling-portfolio/">
+<link rel="canonical" href="https://langyao173.github.io/math-modeling-portfolio/">
+<link rel="alternate" type="text/plain" href="portfolio.txt" title="Research overview">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Portfolio">
+<a href="index.html">langyao173</a>
+<a href="index.html#all-14-studies">14 studies</a>
+<a href="record.html">Author’s note</a>
+<a href="overview.pdf">Brief PDF</a>
+<a href="https://github.com/langyao173/math-modeling-portfolio">GitHub</a>
+</nav></header>
+<main id="main">
+
+<section class="level1" id="langyao173--mathematical-modeling">
+<h1>Mathematical modeling</h1>
+<p class="byline"><strong>langyao173</strong> · University of Southampton · Jiangxi University of Finance and Economics</p>
+<p class="lead">How much flexibility should a decision maker keep until better information arrives? I study that question using discrete optimization, statistical estimation and numerical simulation.</p>
+<p class="links"><a href="#all-14-studies">Studies</a> · <a href="overview.pdf">One page</a> · <a href="collection.pdf">142-page collection</a> · <a href="portfolio.txt">Plain text</a></p>
+<p class="credit"><strong>My contribution.</strong> I independently completed the modeling, programming and writing for the competition work behind these 14 studies (2024–2026). I led the subsequent research, using generative AI to challenge assumptions, explore new approaches and help implement and communicate the analyses. <a href="record.html">Competition records and AI use</a></p>
+<section class="level2" id="selected-research">
+<h2>Selected research</h2>
+<section class="level3" id="how-many-jobs-must-a-data-center-reschedule"><div><p class="field">Operations research</p>
+<h3>How many jobs must a data center reschedule?</h3>
+<p>A data center schedules 588 jobs before it knows whether its power cap will rise or fall. I constructed schedules within one US cent of the minimum risk cost at each cap. I used dynamic programming to prove a lower bound on how many jobs must move. On this instance, increasing the maximum cap change from 4.416 to 4.417 watts raises the minimum worst-case number of jobs that must move from <strong>99 to 100</strong>. The starting schedule must work in both directions.</p>
+<p class="links"><a href="scheduling.html#9-the-exact-revision-limit-when-the-next-cap-is-unknown">Construction and proof</a> · <a href="scheduling.py.txt">Python</a> · <a href="schedules.csv">Four schedules</a></p>
+</div><figure><div class="scroll" tabindex="0"><table><caption>Jobs revised after a cap increase</caption>
+<thead><tr><th scope="col">Initial plan</th><th scope="col">+1 mW</th><th scope="col">+4,417 mW</th></tr></thead><tbody><tr><th scope="row">A</th><td>99</td><td>100</td></tr><tr><th scope="row">A′</th><td>102</td><td>99</td></tr></tbody></table></div>
+<figcaption>Two plans at the same initial cap. Each reaches a different destination in 99 edits.</figcaption></figure></section>
+<section class="level3" id="when-should-a-retailer-finalize-a-mailing-list"><div><p class="field">Statistics and data science</p>
+<h3>When should a retailer finalize a mailing list?</h3>
+<p>I compared two policies on the Hillstrom randomized email trial with 64,000 customers. One commits to a list that limits worst-case predicted loss. The other waits until the message mix is known. With boosting, waiting cost an estimated <strong>0.90 visits per 1,000</strong> at 30% reach and gained <strong>1.30</strong> at 50%, averaging over all integer quotas. When both campaigns average a 50–50 mix, the smallest average shift in message share that erases this increase is <strong>9.22 percentage points</strong> on the pooled estimates.</p>
+<p class="links"><a href="mailing.html">Experiment</a> · <a href="quota-shift.html">Distribution shift</a> · <a href="quota-shift.py.txt">Python</a> · <a href="bounds.csv">Results</a></p>
+</div><figure><div class="scroll" tabindex="0"><table><caption>Gain from waiting per 1,000 customers</caption>
+<thead><tr><th scope="col">Visits</th><th scope="col">30% reach</th><th scope="col">50% reach</th></tr></thead><tbody><tr><th scope="row">Predicted</th><td>+1.14</td><td>+1.36</td></tr><tr><th scope="row">Held out</th><td>−0.90</td><td>+1.30</td></tr></tbody></table></div>
+<figcaption>Five partitions of one trial. The second row uses a doubly robust estimate.</figcaption></figure></section>
+<section class="level3" id="which-half-hour-should-a-grid-controller-use"><div><p class="field">Scientific computing</p>
+<h3>Which half hour should a grid controller use?</h3>
+<p>A storage command takes two minutes to affect frequency. I derived a bound on how much a delayed controller can correct. Across 50,166 simulated hours at the reference gain, starting on the hour forces at least <strong>5,473 minutes</strong> outside the target band, even with perfect foresight. Choosing the start from earlier records gave <strong>4,399 minutes</strong> under the same allowance and used more of it.</p>
+<p class="links"><a href="grid.html">Model and bound</a> · <a href="duty.py.txt">Python</a> · <a href="windows.csv">Simulations</a></p>
+</div><figure><div class="scroll" tabindex="0"><table><caption>Minutes outside the frequency band</caption>
+<thead><tr><th scope="col">Gain</th><th scope="col">On-hour floor</th><th scope="col">Chosen start</th></tr></thead><tbody><tr><th scope="row">7</th><td>7,163</td><td>6,405</td></tr><tr><th scope="row">14</th><td>5,473</td><td>4,399</td></tr><tr><th scope="row">28</th><td>3,947</td><td>3,497</td></tr></tbody></table></div>
+<figcaption>The bound applies to any policy starting on the hour. Each alternative start uses earlier data.</figcaption></figure></section>
+</section>
+<section class="level2" id="all-14-studies">
+<h2>All 14 studies</h2>
+<p>Each study links to its research notes. The two MathorCup rounds have separate papers and share one of the 13 project folders.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Study</th>
+<th>Selected finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="scheduling.html">Data center scheduling</a></td>
+<td>Two nearly optimal schedules differ by just three jobs, yet each prepares for a different change in the power limit.</td>
+</tr>
+<tr>
+<td><a href="mailing.html">Email targeting</a></td>
+<td>A lottery for one place minimizes worst predicted loss across all 3,841 quotas in the 30% contact folds.</td>
+</tr>
+<tr>
+<td><a href="grid.html">Grid frequency</a></td>
+<td>With a two-minute delay, the controller spends 36.5% of its effort in the last four minutes of each hour at the reference gain.</td>
+</tr>
+<tr>
+<td><a href="robots.html">Robot procurement</a></td>
+<td>Keeping all seven sectors’ service promises as funding rises requires an extra CNY 1.805 million under two supplier outages.</td>
+</tr>
+<tr>
+<td><a href="rides.html">Ride pooling</a></td>
+<td>Keeping every accepted ride can cost 11 extra driving minutes. One withdrawal per step reduces the required allowance to one minute.</td>
+</tr>
+<tr>
+<td><a href="credit.html">Credit scoring</a></td>
+<td>Protecting a range of future cutoffs reduced stability exceptions from 49 to 40 on three development folds.</td>
+</tr>
+<tr>
+<td><a href="warehouse.html">Warehouse pilots</a></td>
+<td>With 24 simulation calls, an optimal experiment tests five rules and deploys only three.</td>
+</tr>
+<tr>
+<td><a href="capacity.html">Pet demand</a></td>
+<td>When dogs require two units and cats one, shared production saved up to 39.922% of the reserve in the model.</td>
+</tr>
+<tr>
+<td><a href="forecast.html">World Cup forecasting</a></td>
+<td>On the fixed 2022 forecast schedule, Cameroon–Serbia was the most informative result to release early under worst-case log loss.</td>
+</tr>
+<tr>
+<td><a href="tasting.html">Sensory prediction</a></td>
+<td>Across 22 held-out styles, a learned pairing with 81 ratings matched the error of uniform pairing with 100 to within 0.001.</td>
+</tr>
+<tr>
+<td><a href="screening.html">Laboratory screening</a></td>
+<td>Across 1,362,350 ways to group beers by style, a single assay selected on the archive averaged 13.97 detections per 50 reviews.</td>
+</tr>
+<tr>
+<td><a href="cooling.html">Microchannel cooling</a></td>
+<td>Three designs suffice to stay within 0.05 of the best score among 891 options using one reported preference.</td>
+</tr>
+<tr>
+<td><a href="energy.html">Energy investment</a></td>
+<td>A rule tied to construction delays matched the best of 4,478,976 timing policies in the simulator.</td>
+</tr>
+<tr>
+<td><a href="compiler.html">Quantum compilation</a></td>
+<td>Two threshold readings reduced worst-case loss more than one exact reading in 224 of 264 simulated cases.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="links">Try a decision   <a href="peak.html">Schedule jobs</a> · <a href="reserve.html">Size a reserve</a> · <a href="procurement.html">Choose a robot fleet</a></p></section>
+<section class="level2" id="mathematical-results-across-projects">
+<h2>Mathematical results across projects</h2>
+<p>For a prescribed decision on a fixed input that requires exactly two adaptive threshold questions with truthful answers, I show that <strong>five questions suffice and are necessary</strong> if one answer can be wrong. With up to <em>e</em> errors, the minimum is 3<em>e</em> + 2. The <a href="questions.html">proof</a> applies to cooling designs and circuit selection. <a href="routes.html">Allowing several acceptable decisions</a> changes the bound.</p>
+<p><a href="catalogue.html">Research catalogue</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/README.md">Methods and data</a> · <a href="decisions.pdf">Decisions under changing constraints, 46 pages</a></p>
+<p>Unless a project states otherwise, code is MIT licensed and author-created text and figures are CC BY 4.0. Third-party materials retain their respective terms.</p>
+</section>
+</section>
+
+</main>
+<footer>
+<p><a href="index.html">Research overview</a> · <a href="catalogue.html">Catalogue</a> ·
+<a href="collection.pdf">Collected papers</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/README.md">Source on GitHub</a></p>
+<p>langyao173 · <a href="record.html">Contributions and AI use</a> ·
+<a href="portfolio.txt">Plain text overview</a> · <a href="research.txt">Full research notes in plain text</a></p>
+</footer>
+</body>
+</html>

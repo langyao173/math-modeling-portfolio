@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many different assays must a laboratory keep? | langyao173</title>
+<meta name="author" content="langyao173">
+<meta name="description" content="Review problem · Three-test orders · Inventory frontier · Responses to one loss · Actual review decisions">
+<meta property="og:title" content="How many different assays must a laboratory keep? | langyao173">
+<meta property="og:description" content="Review problem · Three-test orders · Inventory frontier · Responses to one loss · Actual review decisions">
+<meta property="og:url" content="https://langyao173.github.io/math-modeling-portfolio/laboratory.html">
+<link rel="canonical" href="https://langyao173.github.io/math-modeling-portfolio/laboratory.html">
+<link rel="alternate" type="text/plain" href="portfolio.txt" title="Research overview">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Portfolio">
+<a href="index.html">langyao173</a>
+<a href="index.html#all-14-studies">14 studies</a>
+<a href="record.html">Author’s note</a>
+<a href="overview.pdf">Brief PDF</a>
+<a href="https://github.com/langyao173/math-modeling-portfolio">GitHub</a>
+</nav></header>
+<main id="main">
+
+<section class="level1" id="how-many-different-assays-must-a-laboratory-keep">
+<h1>How many different assays must a laboratory keep?</h1>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/README.md">Review problem</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/results/extension/stock/orders.csv">Three-test orders</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/results/extension/stock/frontier.csv">Inventory frontier</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/results/extension/stock/paths.csv">Responses to one loss</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/results/extension/stock/batches.csv">Actual review decisions</a></p>
+<p>A laboratory has 23 routine measurements, 47 optional assays and at most three requests per beer. It can stop after seeing one or two results. Is it possible to fix one assay order for the entire batch while leaving the laboratory free to decide which beer to test next?</p>
+<p>In a fitted <strong>binary Gaussian experiment</strong>, a single order attains the information maximum at all three stopping depths in 23 of 30 fits (20 of 27 distinct training sets). The remaining fits admit orders retaining at least 97.23% of the maximum at every depth. This measures separation of conditional distributions. The separate review experiment below measures actual detections under the recorded sensory labels.</p>
+<p><img alt="Worst information after one initial kit loss and the six most consequential losses" loading="lazy" src="figures/assay_stock.png"/></p>
+<section class="level2" id="a-spare-or-a-wider-catalogue">
+<h2>A spare or a wider catalogue?</h2>
+<p>Before learning which of the 30 models will apply, stock a set of assay types. After the model is revealed and any damage is known, choose three in order. Every beer follows this same order as far as needed. Each unit is one batch-capable kit. One loss disables one kit before testing. No kit is consumed by a single request in this model. All kit types count equally, since purchase prices are unknown.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Assay types without losses</th>
+<th style="text-align: right;">Optimal worst information</th>
+<th style="text-align: right;">Units under one loss giving this same optimum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">74.3403%</td>
+<td style="text-align: right;">6–7</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">81.4602%</td>
+<td style="text-align: right;">8–9</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">85.6944%</td>
+<td style="text-align: right;">10–11</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">86.7115%</td>
+<td style="text-align: right;">12–13</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">92.1735%</td>
+<td style="text-align: right;">14–15</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">92.5726%</td>
+<td style="text-align: right;">16–17</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">97.2333%</td>
+<td style="text-align: right;">18 or more</td>
+</tr>
+</tbody>
+</table></div>
+<p>For each row, <strong>two kits of each chosen type are optimal</strong> when one can fail. Partial duplication cannot improve the value even with the odd extra unit. This is a property of these fits. It follows from the finite inventory search, with no assumption that duplication must be optimal.</p>
+<ul>
+<li>With six units, stock two each of cis-3-hexenol (53), E,E-2,4-decadienal (138) and eugenol (145). This gives 74.3403% after any one loss. If the <strong>order</strong> must also be fixed before the fit is revealed, even an intact full inventory permits only 51.7825% across all fits.</li>
+<li>With one copy of <strong>all 47 types</strong>, the loss of eugenol caps the guarantee at 39.2118%. Just four distinct types attain this same outage limit. Add gamma-nonalactone (146) to the three above. These four have no missing entries in the workbook and also attain the best intact four-type value.</li>
+<li>At five units the best guarantee is 52.1801%. One attaining stock uses fields 20, 51, 53 and 145 with a spare for 145. Restricting stock to fields with no recorded blanks caps the ratio at 89.4628%, attained by seven types. See <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/results/extension/stock/fields.csv">chemical names</a> and <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/results/extension/stock/outages.csv">individual losses</a>.</li>
+</ul>
+</section>
+<section class="level2" id="a-criterion-valid-at-any-stopping-depth">
+<h2>A criterion valid at any stopping depth</h2>
+<p>Collapse the five sensory flags into one binary indicator <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>. Each of the 30 training sets provides an empirical Gaussian rank transform, a mean for each class shrunk by the factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>g</mi></msub><mi>/</mi><mo form="prefix" stretchy="false">(</mo><msub><mi>n</mi><mi>g</mi></msub><mo>+</mo><mn>20</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">n_g/(n_g+20)</annotation></semantics></math>, and one shared covariance halfway between the sample covariance and the identity. Fit the same model as in <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/extension/acquire.py">the acquisition study</a> with only the maximum of the five descriptors supplied. Denote the routine and optional blocks by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math> for the difference of fitted class means and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> for their common covariance. After conditioning on routine measurements the optional fields have covariance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> and mean difference <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>,</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><msub><mi>C</mi><mrow><mi>E</mi><mi>E</mi></mrow></msub><mo>−</mo><msub><mi>C</mi><mrow><mi>E</mi><mi>R</mi></mrow></msub><msubsup><mi>C</mi><mrow><mi>R</mi><mi>R</mi></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><msub><mi>C</mi><mrow><mi>R</mi><mi>E</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>d</mi><mo>=</mo><msub><mi mathvariant="normal">Δ</mi><mi>E</mi></msub><mo>−</mo><msub><mi>C</mi><mrow><mi>E</mi><mi>R</mi></mrow></msub><msubsup><mi>C</mi><mrow><mi>R</mi><mi>R</mi></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><msub><mi mathvariant="normal">Δ</mi><mi>R</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+S=C_{EE}-C_{ER} C_{RR}^{-1} C_{RE},\qquad
+d=\Delta_E-C_{ER}C_{RR}^{-1}\Delta_R .
+</annotation></semantics></math></span></p>
+<p>Neither depends on a particular beer's routine readings. Subtract the conditional mean under <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H=0</annotation></semantics></math>. An observed subset <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> then has distribution <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo form="prefix" stretchy="false">(</mo><mi>H</mi><msub><mi>d</mi><mi>A</mi></msub><mo>,</mo><msub><mi>S</mi><mrow><mi>A</mi><mi>A</mi></mrow></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">N(Hd_A,S_{AA})</annotation></semantics></math>. Measure information by squared Mahalanobis separation</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo form="prefix" stretchy="false">(</mo><mi>A</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><msubsup><mi>d</mi><mi>A</mi><mi>⊤</mi></msubsup><msubsup><mi>S</mi><mrow><mi>A</mi><mi>A</mi></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><msub><mi>d</mi><mi>A</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>M</mi><mi>r</mi></msub><mo>=</mo><munder><mi mathvariant="normal">max</mi><mrow><mo form="prefix" stretchy="false">|</mo><mi>A</mi><mo form="prefix" stretchy="false">|</mo><mo>=</mo><mi>r</mi></mrow></munder><mi>I</mi><mo form="prefix" stretchy="false">(</mo><mi>A</mi><mo form="postfix" stretchy="false">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+I(A)=d_A^\top S_{AA}^{-1}d_A,\qquad
+M_r=\max_{|A|=r} I(A).
+</annotation></semantics></math></span></p>
+<p>Both directional Gaussian Kullback–Leibler divergences equal <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">I/2</annotation></semantics></math>. For an ordering <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math> of three distinct fields, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>r</mi></msub><annotation encoding="application/x-tex">A_r</annotation></semantics></math> contain its first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> fields. The criterion is</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo form="prefix" stretchy="false">(</mo><mi>π</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><munder><mi mathvariant="normal">min</mi><mrow><mi>r</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn></mrow></munder><mi>I</mi><mo form="prefix" stretchy="false">(</mo><msub><mi>A</mi><mi>r</mi></msub><mo form="postfix" stretchy="false">)</mo><mi>/</mi><msub><mi>M</mi><mi>r</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\rho(\pi)=\min_{r=1,2,3} I(A_r)/M_r.
+</annotation></semantics></math></span></p>
+<p>The denominator always uses all 47 optional assays, even in an outage. In original repeat 2, fold 0 (both zero-based), greedy selection starts with ethyl nicotinate and retains only 92.5726% in its weakest prefix. Starting with gamma-nonalactone gives up 0.59% at the first step but permits both later maxima, for 99.4087% overall.</p>
+<section class="level3" id="why-the-ratio-gives-an-operational-guarantee">
+<h3>Why the ratio gives an operational guarantee</h3>
+<p>Fix a fit, assume all requested results return, and allow one request at a time on a given beer. <strong>The first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> answers of the chosen order suffice to simulate any adaptive choice of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> assays in an experiment with conditional mean contrast scaled by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>ρ</mi></msqrt><annotation encoding="application/x-tex">\sqrt{\rho}</annotation></semantics></math>, for every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≤</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">r\le3</annotation></semantics></math>.</strong> The simulator need not know when testing will stop. Both experiments keep the routine measurements and residual covariance unchanged.</p>
+<p>To see this, regress each new observation on its predecessors under the null. Its innovation has conditional variance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> and mean <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>δ</mi></mrow><annotation encoding="application/x-tex">H\delta</annotation></semantics></math>. Multiply by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>/</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">\delta/v</annotation></semantics></math> to obtain a normal increment with mean <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><msup><mi>δ</mi><mn>2</mn></msup><mi>/</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">H\delta^2/v</annotation></semantics></math> and variance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>δ</mi><mn>2</mn></msup><mi>/</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">\delta^2/v</annotation></semantics></math>. Block elimination shows <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>δ</mi><mn>2</mn></msup><mi>/</mi><mi>v</mi><mo>=</mo><mi>I</mi><mo form="prefix" stretchy="false">(</mo><mi>A</mi><mo>∪</mo><mo form="prefix" stretchy="false">{</mo><mi>j</mi><mo form="postfix" stretchy="false">}</mo><mo form="postfix" stretchy="false">)</mo><mo>−</mo><mi>I</mi><mo form="prefix" stretchy="false">(</mo><mi>A</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\delta^2/v=I(A\cup\{j\})-I(A)</annotation></semantics></math>. With zero contrast the innovation can be drawn independently.</p>
+<p>The chosen sequence therefore reveals a Brownian motion with drift <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> at successive times <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo form="prefix" stretchy="false">(</mo><msub><mi>A</mi><mi>r</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">I(A_r)</annotation></semantics></math>. To simulate the next adaptive request, its time is determined by the previous simulated answers and the requested field. The scaled experiment needs time at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><msub><mi>M</mi><mi>r</mi></msub><mo>≤</mo><mi>I</mi><mo form="prefix" stretchy="false">(</mo><msub><mi>A</mi><mi>r</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\rho M_r\le I(A_r)</annotation></semantics></math>. Reveal the next actual answer, then sample the requested point between the adjacent known times. Conditional on both endpoints, linear interpolation plus a centred Gaussian bridge has a distribution independent of the drift. Use the previously sampled bridge points as endpoints too. Convert the increment back into the simulated innovation. This implements the requested experiment successively without consulting later answers.</p>
+<p>The factor is sharp. At a binding depth, the best fixed subset in an experiment scaled more strongly would have strictly greater separation. A test with equal class probabilities then has lower optimal error <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo form="prefix" stretchy="false">(</mo><mi>−</mi><msqrt><mi>I</mi></msqrt><mi>/</mi><mn>2</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Phi(-\sqrt I/2)</annotation></semantics></math> than the chosen prefix can attain. Randomisation of that prefix cannot lower its optimal error.</p>
+<p>The argument concerns a common-covariance binary model with cost per measurement. Multiple classes with different contrasts, assay-specific prices, nonreturns and compulsory same-assay rounds fall outside the theorem. No proportional guarantee on top-ten detections follows from a proportional information bound.</p>
+</section>
+</section>
+<section class="level2" id="computing-the-inventory-frontier">
+<h2>Computing the inventory frontier</h2>
+<p>The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/extension/stock.py">order calculation</a> evaluates all 16,215 unordered triples and six orderings each. Each model assigns a triple its largest prefix ratio. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/extension/stock_frontier.py">inventory search</a> sorts the resulting floating-point breakpoints. At a proposed threshold every fit needs one qualifying triple contained in stock. Branch on an uncovered fit and complete one of its qualifying triples. A branch requiring a superset of an already failed addition cannot help. Binary search over the breakpoints gives the intact frontier.</p>
+<p>Under one loss, a fit fails precisely when some unprotected type is common to every qualifying triple currently present. For such a type any feasible extension must add a spare or complete a qualifying triple excluding that type. The search tries both. Types indispensable even with all others present require two copies from the start. We test the next representable threshold above each intact value at the corresponding odd budget. Four- and five-unit stocks can be handled directly by enumerating all four-type sets and protecting the most damaging loss, comparing with the ceiling for no spares. All combinatorial comparisons use the computed double-precision ratios.</p>
+<p>The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/results/extension/stock/laws.npz">saved conditional laws</a> store <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> and field indices in order of the <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/results/extension/stock/orders.csv">fit table</a>. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/results/extension/stock/paths.csv">switch table</a> gives an attaining order for each model and relevant failure. A loss code of −1 denotes the intact stock. Losing one of two copies leaves the same types available.</p>
+</section>
+<section class="level2" id="does-the-order-help-in-the-review-queue">
+<h2>Does the order help in the review queue?</h2>
+<p>For this test we <strong>refit within each training set</strong>. The common inventory comparison above uses all fits and would be inappropriate as an independent validation. The local rule uses the best order of the current binary fit. The robust rule first chooses a triple maximising worst prefix coverage on the training set and five further training subsets omitting whole groups of styles. The order for that triple uses the current full training fit. The six scenarios share data.</p>
+<p>Use the earlier descriptor-specific model for item priorities and posterior updates. Each batch of 50 has 25 requests and ten reviews. All conditions use the same one-step objective. A shared plate sends five requests for one assay by maximising the sum of the individual gains. A mixed plate sends the best five distinct beers. The single-request version updates all priorities immediately. An unreturned measurement still consumes its place.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Timing</th>
+<th>Fields available</th>
+<th style="text-align: right;">Original splits</th>
+<th style="text-align: right;">Whole styles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sequential</td>
+<td>Unrestricted</td>
+<td style="text-align: right;">20.67</td>
+<td style="text-align: right;">16.67</td>
+</tr>
+<tr>
+<td>Sequential</td>
+<td>Local order</td>
+<td style="text-align: right;">19.33</td>
+<td style="text-align: right;">14.33</td>
+</tr>
+<tr>
+<td>Sequential</td>
+<td>Robust triple</td>
+<td style="text-align: right;">20.33</td>
+<td style="text-align: right;">15.00</td>
+</tr>
+<tr>
+<td>Five mixed plates</td>
+<td>Unrestricted</td>
+<td style="text-align: right;">20.33</td>
+<td style="text-align: right;">15.00</td>
+</tr>
+<tr>
+<td>Five mixed plates</td>
+<td>Robust triple</td>
+<td style="text-align: right;">19.00</td>
+<td style="text-align: right;">15.00</td>
+</tr>
+<tr>
+<td>Five shared plates</td>
+<td>Unrestricted</td>
+<td style="text-align: right;">20.33</td>
+<td style="text-align: right;">14.67</td>
+</tr>
+<tr>
+<td>Five shared plates</td>
+<td>Local order</td>
+<td style="text-align: right;">19.00</td>
+<td style="text-align: right;">13.67</td>
+</tr>
+<tr>
+<td>Five shared plates</td>
+<td>Robust triple</td>
+<td style="text-align: right;">19.67</td>
+<td style="text-align: right;">15.00</td>
+</tr>
+</tbody>
+</table></div>
+<p>Entries are mean flag counts over 50 reviews of 250 beers, repeated on the original three partitions of each type. Sharing an assay across a plate changes the comparison. The robust triple gives up 1.67 detections on the sequential whole-style comparison and gains 0.33 on the shared-plate comparison. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/results/extension/stock/summary.csv">complete results</a> include the binary model as a separate scoring rule. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/results/extension/stock/totals.csv">Repetition totals</a>, <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/results/extension/stock/actions.csv.gz">request paths</a>, <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/results/extension/stock/training_menus.csv">training menus</a> and <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/results/extension/stock/screen_totals.csv">the exploratory 47-field screen</a> explain the calculations.</p>
+<p>The new programs use <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/data/external/ATTRIBUTION.md">public chemistry measurements</a> and the <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/data/public/PUBLIC_DATA_PROVENANCE.json">public sensory records with their mapping</a>. They run from this folder without the contest attachments. Use NumPy, pandas, SciPy, scikit-learn and openpyxl.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="ex">python</span> extension/stock_frontier.py</span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="ex">python</span> extension/stock_review.py</span></code></pre></div>
+</section>
+</section>
+
+</main>
+<footer>
+<p><a href="index.html">Research overview</a> · <a href="catalogue.html">Catalogue</a> ·
+<a href="collection.pdf">Collected papers</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/stock.md">Source on GitHub</a></p>
+<p>langyao173 · <a href="record.html">Contributions and AI use</a> ·
+<a href="portfolio.txt">Plain text overview</a> · <a href="research.txt">Full research notes in plain text</a></p>
+</footer>
+</body>
+</html>

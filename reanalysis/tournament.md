@@ -60,7 +60,7 @@ The entries are mean log losses across 232 matches in 2018, 2022 and 2026. With 
 
 **Why equal mixing is a strong fixed baseline.** For two experts, each tournament's loss $\ell_t(w)$ is convex in the Elo-model weight $w$. The individual minima are at 0.4944, 0 and 1. Subtract each tournament's own minimum and minimise the largest of these three regrets. The 2022 regret is increasing, the 2026 regret decreasing. They intersect at **0.495165** with regret 0.024008 per game. The 2018 regret there is below $2\times10^{-8}$. This proves minimax optimality for those three observed tournaments. It is a hindsight benchmark.
 
-[Other scoring rules](results/daily_scores.csv) · [Unconstrained weights](results/daily_weights.csv) · [Fixed mixtures](results/cup_regret.csv) · [Original study](../apmcm2026-llm-a-worldcup)
+[Other scoring rules](results/daily_scores.csv) · [Unconstrained weights](results/daily_weights.csv) · [Fixed mixtures](results/cup_regret.csv) · [Original study](../apmcm2026-llm-a-worldcup/README.md)
 
 Run `python reanalysis/tournament.py` and `python reanalysis/guarded_forecast.py` from the portfolio root. Both use only NumPy, pandas and the archived probabilities and calendar. The history uses the recorded date as its time unit. Newly scheduled matches with more than six on a date require a larger bound or a different batching convention.
 

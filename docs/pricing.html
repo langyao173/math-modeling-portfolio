@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much extra driving is one more request worth? | langyao173</title>
+<meta name="author" content="langyao173">
+<meta name="description" content="Next study · When the quota rises one request at a time, how many earlier admissions must the dispatcher withdraw?">
+<meta property="og:title" content="How much extra driving is one more request worth? | langyao173">
+<meta property="og:description" content="Next study · When the quota rises one request at a time, how many earlier admissions must the dispatcher withdraw?">
+<meta property="og:url" content="https://langyao173.github.io/math-modeling-portfolio/pricing.html">
+<link rel="canonical" href="https://langyao173.github.io/math-modeling-portfolio/pricing.html">
+<link rel="alternate" type="text/plain" href="portfolio.txt" title="Research overview">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Portfolio">
+<a href="index.html">langyao173</a>
+<a href="index.html#all-14-studies">14 studies</a>
+<a href="record.html">Author’s note</a>
+<a href="overview.pdf">Brief PDF</a>
+<a href="https://github.com/langyao173/math-modeling-portfolio">GitHub</a>
+</nav></header>
+<main id="main">
+
+<section class="level1" id="how-much-extra-driving-is-one-more-request-worth">
+<h1>How much extra driving is one more request worth?</h1>
+<p><a href="rides.html">Next study</a> · When the quota rises one request at a time, how many earlier admissions must the dispatcher withdraw?</p>
+<p>Assign a time value to serving one more request, holding the fleet, requests and earlier commitments fixed in each of 435 dispatch periods. The competition uses 125 minutes. With ties favouring more requests, <strong>32 minutes already reaches the maximum total</strong>. At 20 minutes the solutions serve 1,351 of the 1,407 attainable request opportunities.</p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/qpool-quantum-ridepooling/results/extension/e5_frontier.csv">All price intervals</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/qpool-quantum-ridepooling/results/extension/e5_prices.csv">Aggregate quotes</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/qpool-quantum-ridepooling/extension/e5_dispatch_certificates.py">Construction</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/qpool-quantum-ridepooling/extension/e5_price.py">Exact integer checks and calculator</a></p>
+<p><img alt="The price staircase across all snapshots and the non-unit jumps in one five-minute period" loading="lazy" src="figures/dispatch_prices.png"/></p>
+<p>A dispatcher can change the relative value of a new request without changing the vehicles' current commitments. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">R(x)</annotation></semantics></math> be the number of additional requests and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">T(x)</annotation></semantics></math> the additional planned driving time in seconds. For time value <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p\ge0</annotation></semantics></math> in seconds per request, choose a conflict-free set of candidate insertions to maximise</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>R</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo><mo>−</mo><mi>T</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p R(x) - T(x).
+</annotation></semantics></math></span></p>
+<p>The original utility <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>−</mo><mn>0.08</mn><mi>T</mi><mi>/</mi><mn>600</mn></mrow><annotation encoding="application/x-tex">R-0.08T/600</annotation></semantics></math> implies <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>7</mn><mo>,</mo><mn>500</mn></mrow><annotation encoding="application/x-tex">p=7{,}500</annotation></semantics></math> seconds. A breakpoint is a trade between entire packings. With eight vehicles in five-minute period 1, the schedule moves from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mi>R</mi><mo>,</mo><mi>T</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mo form="prefix" stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>360</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(R,T)=(2,360)</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mn>6</mn><mo>,</mo><mn>2040</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(6,2040)</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>420</mn></mrow><annotation encoding="application/x-tex">p=420</annotation></semantics></math> seconds. Four additional requests enter together. A one-request-at-a-time argument could miss this exchange.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Minutes per request</th>
+<th style="text-align: right;">Request opportunities</th>
+<th style="text-align: right;">Extra vehicle hours</th>
+<th style="text-align: right;">Periods below maximum count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">737</td>
+<td style="text-align: right;">63.92</td>
+<td style="text-align: right;">312</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">1,153</td>
+<td style="text-align: right;">154.18</td>
+<td style="text-align: right;">185</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">1,351</td>
+<td style="text-align: right;">212.03</td>
+<td style="text-align: right;">54</td>
+</tr>
+<tr>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">1,406</td>
+<td style="text-align: right;">232.57</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">1,407</td>
+<td style="text-align: right;">233.10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">1,407</td>
+<td style="text-align: right;">233.10</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last breakpoint occurs in <code>f16_e60_s11</code>, period 13. The best plan with one request adds 1,020 seconds. Two requests require 2,940 seconds. Their difference is 1,920 seconds. All quotes favour more requests at exact ties. With any larger positive price above the final breakpoint, every period attains its maximum count and minimises additional driving at that count.</p>
+<section class="level2" id="computing-the-entire-curve">
+<h2>Computing the entire curve</h2>
+<p>Each feasible packing contributes a line. For two optimal points <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">u,v</annotation></semantics></math> with distinct request counts, evaluate their intersection <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mo form="prefix" stretchy="false">(</mo><msub><mi>T</mi><mi>v</mi></msub><mo>−</mo><msub><mi>T</mi><mi>u</mi></msub><mo form="postfix" stretchy="false">)</mo><mi>/</mi><mo form="prefix" stretchy="false">(</mo><msub><mi>R</mi><mi>v</mi></msub><mo>−</mo><msub><mi>R</mi><mi>u</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p=(T_v-T_u)/(R_v-R_u)</annotation></semantics></math>. If a new packing wins, its request count falls between the two and the search splits there. If the two tie for the maximum, they meet on the upper envelope. Sort the resulting vertices, omitting intermediate collinear ones. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/qpool-quantum-ridepooling/results/extension/e5_envelopes.jsonl">1,086 breakpoints</a> determine all 1,521 intervals over 435 snapshots.</p>
+<p>The extrema also have finite certificates. The initial solution has zero extra driving and hence wins at zero. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn><mo>+</mo><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>T</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">p=1+\sum_j T_j</annotation></semantics></math> seconds, one more request outweighs any possible extra driving. The optimum there has maximum count, so it remains optimal for all larger prices. Inside each interval, a line that beats every alternative at both endpoints beats them throughout.</p>
+</section>
+<section class="level2" id="why-these-integer-objectives-can-be-certified-by-a-continuous-relaxation">
+<h2>Why these integer objectives can be certified by a continuous relaxation</h2>
+<p>At price <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>/</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">a/b</annotation></semantics></math>, give candidate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> the integer profit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>j</mi></msub><mo>=</mo><mi>a</mi><msub><mi>R</mi><mi>j</mi></msub><mo>−</mo><mi>b</mi><msub><mi>T</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">c_j=aR_j-bT_j</annotation></semantics></math>. Build a clique for each shared vehicle or request. A feasible packing uses at most one candidate from any such clique. Further cliques can include candidates conflicting for different reasons. For each clique <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>, assign a nonnegative integer weight <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mi>K</mi></msub><annotation encoding="application/x-tex">y_K</annotation></semantics></math> satisfying</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mi>K</mi><mo>∋</mo><mi>j</mi></mrow></munder><msub><mi>y</mi><mi>K</mi></msub><mo>≥</mo><msup><mn>10</mn><mn>6</mn></msup><msub><mi>c</mi><mi>j</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sum_{K\ni j}y_K\ge 10^6 c_j.
+</annotation></semantics></math></span></p>
+<p>For any feasible packing, summing over chosen candidates bounds its integer profit by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">⌊</mo><msub><mo>∑</mo><mi>K</mi></msub><msub><mi>y</mi><mi>K</mi></msub><mi>/</mi><msup><mn>10</mn><mn>6</mn></msup><mo form="postfix" stretchy="false">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor\sum_K y_K/10^6\rfloor</annotation></semantics></math>. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/qpool-quantum-ridepooling/extension/e5_price.py">standard-library checker</a> verifies all pairwise conflicts within each clique, all cover inequalities and a feasible matching lower bound. Checking the stored proofs requires no LP solver. It recovers integer driving seconds from the archived utilities with a tolerance of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup><annotation encoding="application/x-tex">10^{-8}</annotation></semantics></math> seconds.</p>
+<p>When constructing the proofs, the code solves a packing LP, rounds its dual weights upwards and covers any residual deficits by singleton cliques. A feasible incumbent is built greedily by decreasing LP mass and profit. If a gap remains, find maximal cliques on the fractional support and add violated rows. <strong>At the original price</strong>, ordinary dominance reduction leaves nonempty cores in 140 periods. The vehicle/request LP and its incumbent settle 427 periods. A total of 36 extra clique rows across the remaining eight close all eight gaps. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/qpool-quantum-ridepooling/results/extension/e5_bounds.csv">Counts by period</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/qpool-quantum-ridepooling/results/extension/e5_covers.jsonl">Original-price proofs</a></p>
+<p>The method can leave a gap on other conflict graphs. It does not assert integrality for arbitrary ride pooling. These computations cover the <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/qpool-quantum-ridepooling/results/stage2/contest_replay/all_runs.csv">submitted snapshots</a> with 8, 16, 32 or 48 vehicles at 60 or 300 seconds, seed 11. They hold future states fixed. The results do not project a changed dispatch policy through time or measure device performance. The separate <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/qpool-quantum-ridepooling/results/extension/e3_density_runs.csv">density study</a> changes demand and the replay itself.</p>
+</section>
+<section class="level2" id="use-a-different-price">
+<h2>Use a different price</h2>
+<p>Run from this directory with Python 3.11 or later. Decimal and fractional minutes are accepted. With no arguments the reader writes the frontier and aggregate price tables.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="ex">python</span> extension/e5_price.py 17 20 31.5 32 125</span></code></pre></div>
+<p>Constructing the certificates from the saved snapshots used Python 3.13.5, SciPy 1.15.3 (HiGHS), NumPy 2.3.2, pandas 2.3.1 and NetworkX 3.5. Different optimal dual weights can certify the same objective.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install numpy pandas scipy networkx</span>
+<span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a><span class="ex">python</span> extension/e5_dispatch_certificates.py</span>
+<span id="cb2-3"><a aria-hidden="true" href="#cb2-3" tabindex="-1"></a><span class="ex">python</span> extension/e5_price.py</span></code></pre></div>
+</section>
+<section class="level2" id="what-a-direct-service-quota-can-do">
+<h2>What a direct service quota can do</h2>
+<p>The price curves above break ties in favour of more requests. If the operator is allowed to choose <strong>any</strong> tied optimum, can the operator always serve exactly the desired count? To answer this we also need the plans strictly above the lower convex hull of driving time against count.</p>
+<p><img alt="Intermediate counts and the saving from a single exception to a common price" loading="lazy" src="figures/dispatch_quotas.png"/></p>
+<section class="level3" id="one-period-at-a-time">
+<h3>One period at a time</h3>
+<p>Use each vehicle once. For each request subset <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>v</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>S</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F_v(S)</annotation></semantics></math> be the minimum driving seconds after considering the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> vehicles. Start with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mn>0</mn></msub><mo form="prefix" stretchy="false">(</mo><mi>⌀</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">F_0(\varnothing)=0</annotation></semantics></math> and infinity elsewhere. A candidate itinerary <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> on vehicle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> serves <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>f</mi></msub><annotation encoding="application/x-tex">A_f</annotation></semantics></math> in extra time <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>f</mi></msub><annotation encoding="application/x-tex">t_f</annotation></semantics></math>. The recurrence is</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>v</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>S</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mrow><mo form="prefix" stretchy="true">{</mo><msub><mi>F</mi><mrow><mi>v</mi><mo>−</mo><mn>1</mn></mrow></msub><mo form="prefix" stretchy="false">(</mo><mi>S</mi><mo form="postfix" stretchy="false">)</mo><mo>,</mo><munder><mi mathvariant="normal">min</mi><mrow><mi>f</mi><mo>:</mo><msub><mi>A</mi><mi>f</mi></msub><mo>⊆</mo><mi>S</mi></mrow></munder><mrow><mo form="prefix" stretchy="true">[</mo><msub><mi>F</mi><mrow><mi>v</mi><mo>−</mo><mn>1</mn></mrow></msub><mo form="prefix" stretchy="false">(</mo><mi>S</mi><mo>\</mo><msub><mi>A</mi><mi>f</mi></msub><mo form="postfix" stretchy="false">)</mo><mo>+</mo><msub><mi>t</mi><mi>f</mi></msub><mo form="postfix" stretchy="true">]</mo></mrow><mo form="postfix" stretchy="true">}</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+F_v(S)=\min\left\{F_{v-1}(S),\min_{f:A_f\subseteq S}
+\left[F_{v-1}(S\setminus A_f)+t_f\right]\right\}.
+</annotation></semantics></math></span></p>
+<p>The second minimum is over that vehicle's itineraries. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/qpool-quantum-ridepooling/extension/e6_quotas.py">implementation</a> checks that shared requests and vehicles exhaust the recorded conflicts. This makes the subset a sufficient state. The largest snapshot has 16 distinct candidate requests, despite having as many as 264 candidate itineraries across the study. Take the minimum at each cardinality to obtain <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo form="prefix" stretchy="false">(</mo><mi>k</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">T(k)</annotation></semantics></math>. A point can win at some nonnegative price if and only if a supporting line of nonnegative slope touches it. Keep all collinear ties. The lower hull starts at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,0)</annotation></semantics></math> and no driving time is negative, so its slopes are nonnegative.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Independent choice</th>
+<th style="text-align: right;">Number of feasible counts including zero</th>
+<th style="text-align: right;">Counts that no price attains</th>
+<th style="text-align: right;">Quotas with a strict time saving</th>
+<th style="text-align: right;">Largest saving</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Each of 435 periods separately</td>
+<td style="text-align: right;">1,842</td>
+<td style="text-align: right;">94</td>
+<td style="text-align: right;">92</td>
+<td style="text-align: right;">14 min</td>
+</tr>
+<tr>
+<td>Periods pooled within each of eight runs</td>
+<td style="text-align: right;">1,415</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">14 min</td>
+</tr>
+<tr>
+<td>All 435 periods pooled</td>
+<td style="text-align: right;">1,408</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">14 min</td>
+</tr>
+</tbody>
+</table></div>
+<p>For minimum quota <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> compare the least time at any count <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">k\ge q</annotation></semantics></math> to the least time at such a count attainable by a price. This comparator can exploit all ties. In 74 individual periods some feasible count is unattainable. In two of the 94 instances an attainable larger count costs the same. A strict time saving compares plans that both satisfy the service floor and can differ in the number of passengers served.</p>
+<p>In <code>f8_e300_s11</code>, period 1, counts 2 through 6 cost 6, 13, 21, 27 and 34 minutes. Counts 2, 3, 5 and 6 all tie at seven minutes per request. Four lies one minute above their line. A direct quota of four costs 21 minutes. The cheapest price-optimal plan meeting the floor takes five and costs 27. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/qpool-quantum-ridepooling/results/extension/e6_quotas.csv">individual table</a> includes zero-based itinerary indices from each original snapshot. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/qpool-quantum-ridepooling/results/extension/e6_pooled.csv">pooled table</a> combines periods by adding times and minimising over splits of the count.</p>
+</section>
+<section class="level3" id="a-price-and-at-most-one-exception">
+<h3>A price and at most one exception</h3>
+<p>Pooling here is an offline calculation on independent decisions. The snapshots may share people and histories. The pooled totals count opportunities and <strong>do not describe a continuous fleet trajectory</strong>. Pooled quotas can represent service requirements across a collection of independent dispatch problems.</p>
+<p>For any common price <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p\ge0</annotation></semantics></math>, the lower bound on the time for quota <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> is</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>p</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>q</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mi>p</mi><mi>q</mi><mo>+</mo><munder><mo>∑</mo><mi>i</mi></munder><munder><mi mathvariant="normal">min</mi><mi>k</mi></munder><mo form="prefix" stretchy="false">{</mo><msub><mi>T</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>k</mi><mo form="postfix" stretchy="false">)</mo><mo>−</mo><mi>p</mi><mi>k</mi><mo form="postfix" stretchy="false">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+L_p(q)=pq+\sum_i\min_k\{T_i(k)-pk\}.
+</annotation></semantics></math></span></p>
+<p>Each itinerary takes a whole number of additional minutes. Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>60</mn><mo form="prefix" stretchy="false">⌈</mo><msub><mi>L</mi><mi>p</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>q</mi><mo form="postfix" stretchy="false">)</mo><mi>/</mi><mn>60</mn><mo form="postfix" stretchy="false">⌉</mo></mrow><annotation encoding="application/x-tex">60\lceil L_p(q)/60\rceil</annotation></semantics></math> seconds is also a lower bound. For each distinct price breakpoint, the <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/qpool-quantum-ridepooling/extension/e7_quota_pricing.py">construction</a> draws on the E5 bounds for each minimum. It tries all tied counts and allows at most one period to depart from a tied optimum by <strong>less than 60 seconds in reduced cost</strong>. A short dynamic program adds the count deviations from the smallest tied choices. For a given total deviation, keep the smallest excess. A zero excess leaves the exception available. Every positive excess has consumed it.</p>
+<p>The resulting feasible plans meet the rounded lower bound at <strong>all 1,408 pooled quotas</strong>. This establishes optimality for the recorded instances. For 1,361 counts the price alone suffices, with coordinated ties. For the other 47 a single exception is necessary and sufficient. The excess over the unrounded bound is 30 seconds at 45 counts, 20 seconds at one and 40 at another. At a quota of 1,080 a price of 870 seconds gives a lower bound of 489,570 seconds. Rounding gives 489,600, attained with one exception. Pure pricing needs 490,440 seconds and serves 1,081. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/qpool-quantum-ridepooling/results/extension/e7_quotas.csv">per-quota data</a> identify the exception.</p>
+<p>The integer bound always holds on this time grid. Its attainment by one exception is empirical. The single-period example above has a 20-minute bound for four requests and needs 21. Independent periods can absorb some indivisibilities that survive in isolation.</p>
+<p>From the QPool directory, the following commands use only the Python standard library and the stored snapshots and E5 results.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a aria-hidden="true" href="#cb3-1" tabindex="-1"></a><span class="ex">python</span> extension/e6_quotas.py</span>
+<span id="cb3-2"><a aria-hidden="true" href="#cb3-2" tabindex="-1"></a><span class="ex">python</span> extension/e7_quota_pricing.py</span>
+<span id="cb3-3"><a aria-hidden="true" href="#cb3-3" tabindex="-1"></a><span class="ex">python</span> extension/e7_quota_pricing.py 1080 <span class="op">&gt;</span> dispatch_1080.csv</span></code></pre></div>
+<p>The final command returns one row per period. An empty selection leaves the new requests unassigned and preserves existing commitments.</p>
+</section>
+</section>
+<section class="level2" id="can-the-dispatcher-designate-the-periods-in-advance">
+<h2>Can the dispatcher designate the periods in advance?</h2>
+<p>Among the 1,408 pooled quotas, 47 need one departure from the common price. Keep the minimum driving time fixed and ask which period could supply that departure. At a price of <code>a/b</code> minutes per request in lowest terms, each period's excess above its best priced cost is an integer multiple of <code>1/b</code>. The total excess is less than one minute because the rounded bound is attained. Track the total requests, the scaled excess and the number of periods with positive excess. At each state add the numbers of count vectors and take the union of the possible locations. <a href="common-prices.pdf">Derivation</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/dispatch_overrides.csv">Count vectors and periods</a></p>
+<p>For 46 quotas every optimal allocation requires one override at the reported price. At 471 requests and 20/3 minutes per request, 83 allocations need one and 578 need two. These are distinct vectors of counts across periods. Routes tied within a period count once.</p>
+<p>The best single period covers 44 of the 47 quotas at the published prices. Exactly <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/dispatch_pairs.csv">271 pairs</a> cover all 47. Allowing the price to change adds <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/dispatch_alternatives.csv">30 quota–period combinations</a> and raises the number of <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/dispatch_pairs_any_price.csv">covering pairs to 276</a>. The best single period still covers only 44. Thus two designated periods are necessary and sufficient when at most one can depart from the price per plan.</p>
+<p>To check all nonnegative prices, it suffices to test zero and the nonnegative intersections of the local cost lines. A fixed set of locally optimal counts continues to minimise cost at a closed endpoint of its common price interval. For each potential override, a bit set records every sum of tied counts in the other periods. An override is feasible if the remaining count is reachable and the combined cost is optimal. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/common_prices.py">calculation</a> uses integers for this comparison.</p>
+<p>The first pair in the table ranked by overlap is period 10 of <code>f16_e300_s11</code> and period 16 of <code>f48_e300_s11</code>. Period indices start at zero. Either period works for 40 quotas. Run from the portfolio root with the standard library to generate <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/qpool-quantum-ridepooling/results/extension/e7_fixed_pair.csv">the restricted plans</a> and the selected itineraries at any one quota.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a aria-hidden="true" href="#cb4-1" tabindex="-1"></a><span class="ex">python</span> reanalysis/common_prices.py</span>
+<span id="cb4-2"><a aria-hidden="true" href="#cb4-2" tabindex="-1"></a><span class="ex">python</span> qpool-quantum-ridepooling/extension/e7_quota_pricing.py <span class="at">--fixed-pair</span></span>
+<span id="cb4-3"><a aria-hidden="true" href="#cb4-3" tabindex="-1"></a><span class="ex">python</span> qpool-quantum-ridepooling/extension/e7_quota_pricing.py 471 <span class="at">--fixed-pair</span> <span class="op">&gt;</span> dispatch_471.csv</span></code></pre></div>
+</section>
+</section>
+
+</main>
+<footer>
+<p><a href="index.html">Research overview</a> · <a href="catalogue.html">Catalogue</a> ·
+<a href="collection.pdf">Collected papers</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/qpool-quantum-ridepooling/pricing.md">Source on GitHub</a></p>
+<p>langyao173 · <a href="record.html">Contributions and AI use</a> ·
+<a href="portfolio.txt">Plain text overview</a> · <a href="research.txt">Full research notes in plain text</a></p>
+</footer>
+</body>
+</html>

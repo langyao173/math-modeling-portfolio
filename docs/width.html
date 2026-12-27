@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What can six printed decimals identify? | langyao173</title>
+<meta name="author" content="langyao173">
+<meta name="description" content="Microchannel design · 84 data rows · Exact certificates · All 891 decisions">
+<meta property="og:title" content="What can six printed decimals identify? | langyao173">
+<meta property="og:description" content="Microchannel design · 84 data rows · Exact certificates · All 891 decisions">
+<meta property="og:url" content="https://langyao173.github.io/math-modeling-portfolio/width.html">
+<link rel="canonical" href="https://langyao173.github.io/math-modeling-portfolio/width.html">
+<link rel="alternate" type="text/plain" href="portfolio.txt" title="Research overview">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Portfolio">
+<a href="index.html">langyao173</a>
+<a href="index.html#all-14-studies">14 studies</a>
+<a href="record.html">Author’s note</a>
+<a href="overview.pdf">Brief PDF</a>
+<a href="https://github.com/langyao173/math-modeling-portfolio">GitHub</a>
+</nav></header>
+<main id="main">
+
+<section class="level1" id="what-can-six-printed-decimals-identify">
+<h1>What can six printed decimals identify?</h1>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/apmcm2026-b-chip-microchannel/README.md">Microchannel design</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/apmcm2026-b-chip-microchannel/data/attachment2.tsv">84 data rows</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/chip_rounding.json">Exact certificates</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/chip_decision.csv">All 891 decisions</a></p>
+<p>Can one cubic surface pass through all 84 rounding intervals if every response is recorded to six decimal places? Such a surface exists for thermal resistance. It cannot exist for pressure drop or temperature nonuniformity. Over every admissible thermal surface the original recommendation retains maximum coverage, with width ratios 0.2225 and 0.2200 tied. This conclusion concerns the 891 archived candidates. No new fluid simulations enter the calculation.</p>
+<section class="level2" id="1-a-test-of-compatibility">
+<h2>1. A test of compatibility</h2>
+<p>The earlier extension used a least-squares fit and attributed its small residual to a cubic data generator. Least squares minimises the sum of squared errors. The rounding question requires a uniform bound. Even a successful uniform fit cannot identify the generator.</p>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> be the published values multiplied by one million. We interpret shorter decimals as having trailing zeros. The assumed observation interval is closed and has radius <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math> in these units. This models printing precision only. No CFD discretisation or physical measurement error has been estimated.</p>
+<p>Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>d</mi></msub><annotation encoding="application/x-tex">X_d</annotation></semantics></math> for the monomials of total degree at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mn>100</mn><mi>β</mi><mo>−</mo><mn>15</mn><mo>,</mo><mn>2</mn><mi>γ</mi><mo>−</mo><mn>7</mn><mo>,</mo><mi>N</mi><mo>−</mo><mn>4</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(100\beta-15, 2\gamma-7, N-4)</annotation></semantics></math>. This invertible change of units keeps the sample design integral. The quadratic and cubic models contain 10 and 20 terms. For each of the three responses compute</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mi>d</mi></msub><mo>=</mo><munder><mi mathvariant="normal">min</mi><mi>b</mi></munder><mo form="postfix" stretchy="false">‖</mo><msub><mi>X</mi><mi>d</mi></msub><mi>b</mi><mo>−</mo><mi>y</mi><msub><mo form="postfix" stretchy="false">‖</mo><mi>∞</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\delta_d=\min_b \Vert X_d b-y\Vert_\infty.
+</annotation></semantics></math></span></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Response</th>
+<th style="text-align: right;">Best quadratic error</th>
+<th style="text-align: right;">Best cubic error</th>
+<th>Cubic fits all 84 rounding intervals</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thermal resistance</td>
+<td style="text-align: right;">8,948.284881</td>
+<td style="text-align: right;">0.405458</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Pressure drop</td>
+<td style="text-align: right;">6,795.625000</td>
+<td style="text-align: right;">1,575.312500</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Temperature non-uniformity</td>
+<td style="text-align: right;">16,653.905418</td>
+<td style="text-align: right;">718.914329</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<p>Errors in the table are in millionths of the dimensionless response. Ordinary least squares for thermal resistance misses one or more intervals with a maximum error of 0.518660. The minimax error is exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>24071049</mn><mi>/</mi><mn>59367526</mn></mrow><annotation encoding="application/x-tex">24071049/59367526</annotation></semantics></math> millionths. For each cell the supplied coefficients give the stated error and a signed weight vector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> satisfies</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>X</mi><mi>d</mi><mi>⊤</mi></msubsup><mi>w</mi><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><mo form="postfix" stretchy="false">‖</mo><mi>w</mi><msub><mo form="postfix" stretchy="false">‖</mo><mn>1</mn></msub><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>w</mi><mi>⊤</mi></msup><mi>y</mi><mo>=</mo><msub><mi>δ</mi><mi>d</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+X_d^\top w=0,\qquad \Vert w\Vert_1=1,\qquad w^\top y=\delta_d .
+</annotation></semantics></math></span></p>
+<p>For any other coefficients <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>b</mi><mo>′</mo></msup><annotation encoding="application/x-tex">b'</annotation></semantics></math>, the absolute weighted residual is bounded above by the largest absolute residual. The weight vector therefore proves a matching lower bound. The solver locates tight inequalities. Rational arithmetic checks the equalities and all 84 inequalities after the solve.</p>
+</section>
+<section class="level2" id="2-a-sharp-range-at-the-recommended-geometry">
+<h2>2. A sharp range at the recommended geometry</h2>
+<p>Set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> to the cubic basis at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mn>0.22</mn><mo>,</mo><mn>4.5</mn><mo>,</mo><mn>4</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0.22,4.5,4)</annotation></semantics></math>. Minimise and maximise <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mi>⊤</mi></msup><mi>b</mi></mrow><annotation encoding="application/x-tex">q^\top b</annotation></semantics></math> over the same 84 rounding intervals. For any <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>X</mi><mn>3</mn><mi>⊤</mi></msubsup><mi>w</mi><mo>=</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">X_3^\top w=q</annotation></semantics></math>, the value lies between <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>w</mi><mi>⊤</mi></msup><mi>y</mi><mi>−</mi><mo form="postfix" stretchy="false">‖</mo><mi>w</mi><msub><mo form="postfix" stretchy="false">‖</mo><mn>1</mn></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">w^\top y-\Vert w\Vert_1/2</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>w</mi><mi>⊤</mi></msup><mi>y</mi><mi>+</mi><mo form="postfix" stretchy="false">‖</mo><mi>w</mi><msub><mo form="postfix" stretchy="false">‖</mo><mn>1</mn></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">w^\top y+\Vert w\Vert_1/2</annotation></semantics></math>. Separate weight vectors and feasible surfaces attain the two endpoints.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th style="text-align: right;">Dimensionless thermal resistance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lowest compatible cubic</td>
+<td style="text-align: right;">0.741182772102</td>
+</tr>
+<tr>
+<td>Highest compatible cubic</td>
+<td style="text-align: right;">0.741183759563</td>
+</tr>
+<tr>
+<td>Competition cubic least-squares prediction</td>
+<td style="text-align: right;">0.741183212982</td>
+</tr>
+<tr>
+<td>Competition Gaussian process prediction</td>
+<td style="text-align: right;">0.741295228876</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last two predictions come from the <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/apmcm2026-b-chip-microchannel/competition_code/%E4%BB%A3%E7%A0%81/dual_proxy_check.csv">archived comparison</a>. A prediction can fall inside the interval even when the fitted surface violates an interval elsewhere. The Gaussian process belongs to a different model class. A new CFD evaluation would be needed to compare the two predictions against an observed response.</p>
+<p>There is also a simple counterexample to unconditional identification. Add any multiple of</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo form="prefix" stretchy="false">(</mo><mi>β</mi><mo>−</mo><mn>0.10</mn><mo form="postfix" stretchy="false">)</mo><mo form="prefix" stretchy="false">(</mo><mi>β</mi><mo>−</mo><mn>0.15</mn><mo form="postfix" stretchy="false">)</mo><mo form="prefix" stretchy="false">(</mo><mi>β</mi><mo>−</mo><mn>0.20</mn><mo form="postfix" stretchy="false">)</mo><mo form="prefix" stretchy="false">(</mo><mi>β</mi><mo>−</mo><mn>0.30</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
+\beta(\beta-0.10)(\beta-0.15)(\beta-0.20)(\beta-0.30)
+</annotation></semantics></math></span></p>
+<p>to a compatible cubic. This fifth-degree term vanishes at all 84 observed geometries and changes the prediction at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0.22</mn></mrow><annotation encoding="application/x-tex">\beta=0.22</annotation></semantics></math>. The sharp interval therefore depends on the model restriction. It is not a confidence interval.</p>
+</section>
+<section class="level2" id="3-does-the-recommendation-depend-on-that-choice">
+<h2>3. Does the recommendation depend on that choice?</h2>
+<p>Freeze the <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/apmcm2026-b-chip-microchannel/competition_code/%E4%BB%A3%E7%A0%81/p3_pareto_front.csv">891 candidates from the archived rerun</a>, their pressure drops and their temperature scores. This archive differs in size from the 884 candidates reported for the original run. We use the <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/apmcm2026-b-chip-microchannel/competition_code/%E4%BB%A3%E7%A0%81/p4_weight_robust.py">competition coverage rule</a>, with a separate min–max normalisation of each response over the frozen list. For each of the 2,556 weight triples in hundredths summing to one with each weight at least 0.10, a design counts if its weighted score is within 0.05 of the lowest score. The criterion maximises the number of such weights. It differs from minimising the largest regret.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Zero-based row</th>
+<th style="text-align: right;">Width ratio</th>
+<th style="text-align: right;">Depth ratio</th>
+<th style="text-align: right;">Pin rows</th>
+<th style="text-align: right;">Original coverage count</th>
+<th style="text-align: right;">Count over all compatible cubics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>311</td>
+<td style="text-align: right;">0.2200</td>
+<td style="text-align: right;">4.5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2,407</td>
+<td style="text-align: right;">2,406</td>
+</tr>
+<tr>
+<td>312</td>
+<td style="text-align: right;">0.2225</td>
+<td style="text-align: right;">4.5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2,406</td>
+<td style="text-align: right;">2,406</td>
+</tr>
+<tr>
+<td>779</td>
+<td style="text-align: right;">0.224680</td>
+<td style="text-align: right;">≈4.5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2,404</td>
+<td style="text-align: right;">2,405</td>
+</tr>
+<tr>
+<td>310</td>
+<td style="text-align: right;">0.2175</td>
+<td style="text-align: right;">4.5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2,405</td>
+<td style="text-align: right;">2,402–2,404</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first two designs tie for every compatible cubic. No other candidate can cover more than 2,405 weights. A first-occurrence tie break still returns the original row 311. The two measures of stability differ. The selected row is unchanged, while uniqueness is lost.</p>
+<p><strong>How the bounds are obtained.</strong> Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mo form="prefix" stretchy="false">(</mo><msubsup><mi>X</mi><mn>3</mn><mi>⊤</mi></msubsup><msub><mi>X</mi><mn>3</mn></msub><msup><mo form="postfix" stretchy="false">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><msubsup><mi>X</mi><mn>3</mn><mi>⊤</mi></msubsup></mrow><annotation encoding="application/x-tex">L=(X_3^\top X_3)^{-1}X_3^\top</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>a</mi><mi>i</mi><mi>⊤</mi></msubsup><mo>=</mo><msubsup><mi>q</mi><mi>i</mi><mi>⊤</mi></msubsup><mi>L</mi></mrow><annotation encoding="application/x-tex">a_i^\top=q_i^\top L</annotation></semantics></math>. The exact relation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><msub><mi>X</mi><mn>3</mn></msub><mo>=</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">LX_3=I</annotation></semantics></math> implies <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>i</mi></msub><mo>=</mo><msubsup><mi>a</mi><mi>i</mi><mi>⊤</mi></msubsup><mo form="prefix" stretchy="false">(</mo><mi>y</mi><mo>+</mo><mi>e</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">R_i=a_i^\top(y+e)</annotation></semantics></math> for a single vector of rounding errors with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">|</mo><msub><mi>e</mi><mi>j</mi></msub><mo form="prefix" stretchy="false">|</mo><mo>≤</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">|e_j|\le 1/2</annotation></semantics></math>. Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>a</mi><mi>i</mi><mi>⊤</mi></msubsup><mi>y</mi><mi>±</mi><mo form="postfix" stretchy="false">‖</mo><msub><mi>a</mi><mi>i</mi></msub><msub><mo form="postfix" stretchy="false">‖</mo><mn>1</mn></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">a_i^\top y\pm\Vert a_i\Vert_1/2</annotation></semantics></math> encloses each prediction. These simultaneous outer bounds already fix the minimum and maximum thermal rows. We propagate the bounds through normalisation, rounding every lower score down and every upper score up. The count of weights known to be covered and the count still possible bound every design's result.</p>
+<p>Only two unresolved comparisons can affect first place. Both involve row 527 at weights <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mn>0.64</mn><mo>,</mo><mn>0.23</mn><mo>,</mo><mn>0.13</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0.64,0.23,0.13)</annotation></semantics></math>. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>i</mi></msub><mo>,</mo><msub><mi>T</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">P_i,T_i</annotation></semantics></math> for the two fixed normalised responses. Multiplying the difference from the allowed regret by the positive factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo form="prefix" stretchy="false">(</mo><msub><mi>R</mi><mi mathvariant="normal">max</mi></msub><mo>−</mo><msub><mi>R</mi><mi mathvariant="normal">min</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">100(R_{\max}-R_{\min})</annotation></semantics></math> gives</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>64</mn><mo form="prefix" stretchy="false">(</mo><msub><mi>R</mi><mi>i</mi></msub><mo>−</mo><msub><mi>R</mi><mn>527</mn></msub><mo form="postfix" stretchy="false">)</mo><mo>+</mo><mrow><mo form="prefix" stretchy="true">[</mo><mn>23</mn><mo form="prefix" stretchy="false">(</mo><msub><mi>P</mi><mi>i</mi></msub><mo>−</mo><msub><mi>P</mi><mn>527</mn></msub><mo form="postfix" stretchy="false">)</mo><mo>+</mo><mn>13</mn><mo form="prefix" stretchy="false">(</mo><msub><mi>T</mi><mi>i</mi></msub><mo>−</mo><msub><mi>T</mi><mn>527</mn></msub><mo form="postfix" stretchy="false">)</mo><mo>−</mo><mn>5</mn><mo form="postfix" stretchy="true">]</mo></mrow><mo form="prefix" stretchy="false">(</mo><msub><mi>R</mi><mi mathvariant="normal">max</mi></msub><mo>−</mo><msub><mi>R</mi><mi mathvariant="normal">min</mi></msub><mo form="postfix" stretchy="false">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+64(R_i-R_{527})+
+\left[23(P_i-P_{527})+13(T_i-T_{527})-5\right] (R_{\max}-R_{\min}).
+</annotation></semantics></math></span></p>
+<p>Substitute the shared error vector once for this entire expression. Its upper bounds are strictly negative for both rows, as recorded in the <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/chip_contrasts.csv">two rational comparisons</a>. Each row therefore covers that weight. Other intervals in the table may be conservative. This calculation does not regenerate the Pareto set, perturb the other two response models or establish an optimum over continuous designs.</p>
+</section>
+<section class="level2" id="what-happens-between-the-2556-preference-vectors">
+<h2>What happens between the 2,556 preference vectors?</h2>
+<p>Restrict every weight to at least 0.10 and integrate over all such preferences using ordinary area. This is a specific decision rule. The finite grid gives positive mass to its boundary points, while the continuous triangle gives them zero mass. Both use the same regret allowance of 0.05. For normalised response vector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>i</mi></msub><annotation encoding="application/x-tex">z_i</annotation></semantics></math>, the region accepting design <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> is the intersection</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>i</mi></msub><mo>=</mo><mrow><mo form="prefix" stretchy="true">{</mo><mi>w</mi><mo>:</mo><msup><mn mathvariant="bold">𝟏</mn><mi>⊤</mi></msup><mi>w</mi><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>w</mi><mo>≥</mo><mn>0.10</mn><mo>,</mo><mspace width="1.0em"></mspace><msup><mi>w</mi><mi>⊤</mi></msup><mo form="prefix" stretchy="false">(</mo><msub><mi>z</mi><mi>i</mi></msub><mo>−</mo><msub><mi>z</mi><mi>j</mi></msub><mo form="postfix" stretchy="false">)</mo><mo>≤</mo><mn>0.05</mn><mspace width="0.222em"></mspace><mrow><mtext mathvariant="normal">for every </mtext><mspace width="0.333em"></mspace></mrow><mi>j</mi><mo form="postfix" stretchy="true">}</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A_i=\left\{w:\mathbf{1}^\top w=1,\ w\ge0.10,\quad w^\top(z_i-z_j)\le0.05\ \text{for every }j\right\}.
+</annotation></semantics></math></span></p>
+<p>Substitute <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>ϕ</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>w</mi><mi>R</mi></msub><mo>−</mo><msub><mi>w</mi><mi>P</mi></msub></mrow><annotation encoding="application/x-tex">w_\phi=1-w_R-w_P</annotation></semantics></math> and clip the triangle by one half-plane per rival. Divide the resulting polygon area by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>0.7</mn><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">0.7^2/2</annotation></semantics></math>. For a pair of cubic projections <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mi>i</mi></msub><mo>,</mo><msub><mi>l</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">l_i,l_j</annotation></semantics></math> the thermal contrast has centre <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><msub><mi>l</mi><mi>i</mi></msub><mo>−</mo><msub><mi>l</mi><mi>j</mi></msub><msup><mo form="postfix" stretchy="false">)</mo><mi>⊤</mi></msup><mi>y</mi></mrow><annotation encoding="application/x-tex">(l_i-l_j)^\top y</annotation></semantics></math> and radius at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo form="prefix" stretchy="true">‖</mo><msub><mi>l</mi><mi>i</mi></msub><mo>−</mo><msub><mi>l</mi><mi>j</mi></msub><mo form="postfix" stretchy="true">‖</mo></mrow><mn>1</mn></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\lVert l_i-l_j\rVert_1/2</annotation></semantics></math> in last-digit units. Bound the positive normalisation range with the same argument. This shared-error bound tightens the candidates whose outer area can reach the largest inner area in the initial calculation.</p>
+<p>Rounding every difference upward to an integer multiple of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup><annotation encoding="application/x-tex">10^{-10}</annotation></semantics></math> gives a sufficient inequality for every nonnegative weight. Rounding down gives a necessary one. The code computes all intersections with integer homogeneous coordinates and compares rational areas exactly. Individual inner and outer polygons can be conservative. A strict separation nevertheless proves a unique maximiser.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Design on the archived list</th>
+<th style="text-align: right;">Width</th>
+<th style="text-align: right;">Original predictions, area (%)</th>
+<th style="text-align: right;">Compatible cubic, enclosing area range (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>311</td>
+<td style="text-align: right;">0.220000</td>
+<td style="text-align: right;">94.59816</td>
+<td style="text-align: right;">94.55031–94.55807</td>
+</tr>
+<tr>
+<td>312</td>
+<td style="text-align: right;">0.222500</td>
+<td style="text-align: right;">94.59139</td>
+<td style="text-align: right;">94.57505–94.58279</td>
+</tr>
+<tr>
+<td>779</td>
+<td style="text-align: right;">0.224680</td>
+<td style="text-align: right;">94.53810</td>
+<td style="text-align: right;">94.55308–94.56090</td>
+</tr>
+</tbody>
+</table></div>
+<p>The lower area for 312 exceeds the largest upper area of any rival, belonging to 779, by more than <strong>0.014 percentage points</strong>. The winner has depth ratio 4.5 and four pin rows. The result concerns the continuous distribution of weights. The design list is still discrete, and the pressure and uniformity columns are unchanged. There is no new CFD observation.</p>
+<p><img alt="Preference polygon and the area comparison across four leading widths" loading="lazy" src="figures/chip_area.png"/></p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/chip_area.py">Integer clipping and area calculation</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/chip_area.csv">All 891 bounds</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/chip_polygons.json">Exact fractions and vertices</a></p>
+</section>
+<section class="level2" id="reproduce">
+<h2>Reproduce</h2>
+<p>From the repository root, Python 3.13 with NumPy and pandas suffices to verify all eight rational certificates and repeat the preference calculation. Run <code>python reanalysis/verify.py</code>. To build the certificates, decision tables and area polygons from the raw table, use</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install scipy sympy</span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="ex">python</span> reanalysis/chip_rounding.py</span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="ex">python</span> reanalysis/chip_decision.py</span>
+<span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a><span class="ex">python</span> reanalysis/chip_area.py</span></code></pre></div>
+<p>The JSON stores coefficients in increasing total degree and then lexicographic order of variable-index combinations with repetition. Weight keys use one-based row numbers from the input table. The decision CSV uses zero-based candidate indices to match the archived program. The LP solutions can have different valid certificates on different solver versions. Exact checks depend on feasibility and matching bounds.</p>
+</section>
+</section>
+
+</main>
+<footer>
+<p><a href="index.html">Research overview</a> · <a href="catalogue.html">Catalogue</a> ·
+<a href="collection.pdf">Collected papers</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/microchannel.md">Source on GitHub</a></p>
+<p>langyao173 · <a href="record.html">Contributions and AI use</a> ·
+<a href="portfolio.txt">Plain text overview</a> · <a href="research.txt">Full research notes in plain text</a></p>
+</footer>
+</body>
+</html>

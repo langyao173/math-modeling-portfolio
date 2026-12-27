@@ -2,7 +2,7 @@
 
 **Fifth Math Weekly National Undergraduate Mathematical Modelling Competition · Undergraduate Second Prize**
 
-[English research paper](paper/robot_deployment.pdf) · [Archived submission](paper/robot_deployment_zh.pdf) · [Model](extension/outage.py) · [Results](results/extension)
+[English research paper](paper/robot_deployment.pdf) · [Archived submission](paper/robot_deployment_zh.pdf) · [Model](extension/outage.py) · [Service frontier](results/extension/service_frontier.csv)
 
 [Preserving service, pp. 3–4](../reanalysis/decisions.pdf#page=3) · [All fourteen studies](../reanalysis/collection.pdf)
 
@@ -146,6 +146,6 @@ python extension/check_plans.py
 
 The 34 competition scripts use seed 20261127 and ten evolutionary seeds 20261127–20261136. The full run includes the evolutionary benchmark, integer efficiency tests, sharing, rolling procurement, plots and tables. For the new study alone, skip `code/run_all.py`. Its results are independent of the evolutionary archive. See [replay notes](REPLAY.md) for differences across environments.
 
-The competition PDF is byte-preserved. The XeLaTeX source in [paper](paper) uses installed Times New Roman, SimSun and KaiTi and references the single copy of the Python sources in `../code`. The competition plots also use Windows fonts. The [English edition](paper/extended_edition_src/main.tex) concludes with seven pages on supplier outages, labelled E-1 to E-7. Figure and edition rebuild commands are in the [portfolio guide](../reanalysis/README.md).
+The competition PDF is byte-preserved. The XeLaTeX source in [paper/main.tex](paper/main.tex) uses installed Times New Roman, SimSun and KaiTi and references the single copy of the Python sources in `../code`. The competition plots also use Windows fonts. The [English edition](paper/extended_edition_src/main.tex) concludes with seven pages on supplier outages, labelled E-1 to E-7. Figure and edition rebuild commands are in the [portfolio guide](../reanalysis/README.md).
 
 Code is under [MIT](LICENSE). Author-created text and figures follow the portfolio's CC BY 4.0 terms. These terms do not cover organiser data or third-party materials.

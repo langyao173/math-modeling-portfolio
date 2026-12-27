@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much exact simulation should a compiler buy? | langyao173</title>
+<meta name="author" content="langyao173">
+<meta name="description" content="Differences in two-qubit gate counts help decide how many candidate circuits to score. On 51 newly generated programs and four noise maps, 341 exact evaluations recover all 204 pool maxima. On other circuits, a fixed number of evaluations can require very different amounts of work. We study how the ">
+<meta property="og:title" content="How much exact simulation should a compiler buy? | langyao173">
+<meta property="og:description" content="Differences in two-qubit gate counts help decide how many candidate circuits to score. On 51 newly generated programs and four noise maps, 341 exact evaluations recover all 204 pool maxima. On other circuits, a fixed number of evaluations can require very different amounts of work. We study how the ">
+<meta property="og:url" content="https://langyao173.github.io/math-modeling-portfolio/simulation.html">
+<link rel="canonical" href="https://langyao173.github.io/math-modeling-portfolio/simulation.html">
+<link rel="alternate" type="text/plain" href="portfolio.txt" title="Research overview">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Portfolio">
+<a href="index.html">langyao173</a>
+<a href="index.html#all-14-studies">14 studies</a>
+<a href="record.html">Author’s note</a>
+<a href="overview.pdf">Brief PDF</a>
+<a href="https://github.com/langyao173/math-modeling-portfolio">GitHub</a>
+</nav></header>
+<main id="main">
+
+<section class="level1" id="how-much-exact-simulation-should-a-compiler-buy">
+<h1>How much exact simulation should a compiler buy?</h1>
+<p>Differences in two-qubit gate counts help decide how many candidate circuits to score. On 51 newly generated programs and four noise maps, 341 exact evaluations recover all 204 pool maxima. On other circuits, a fixed number of evaluations can require very different amounts of work. We study how the best allocation changes when the budget concerns calls, arithmetic operations or elapsed time.</p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/extension/e6_gap_transfer.py">Generator</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/extension/channel_network.py">Channel contraction</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/shortlist.py">Selection rules</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/allocation_cost.py">Allocation</a></p>
+<section class="level2" id="1-when-is-a-close-second-worth-evaluating">
+<h2>1. When is a close second worth evaluating?</h2>
+<p>The proxy is the compiler's log reliability less 0.002 per two-qubit gate and 0.0005 per layer. Rank in decreasing order, using generation order for a tie in a fixed-size list. A pool is matched when its best shortlisted success probability is within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup><annotation encoding="application/x-tex">10^{-10}</annotation></semantics></math> of its maximum. Each score is the probability of an accepted measurement under the evaluator's channel model. All comparisons use the identical pool for a given circuit and map.</p>
+<p><strong>Archive.</strong> Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>j</mi></msub><mo>=</mo><msub><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mi>i</mi></msub><msub><mi>s</mi><mi>i</mi></msub><mo>−</mo><msub><mi>s</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">d_j=\max_i s_i-s_j</annotation></semantics></math> for proxy scores <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>j</mi></msub><annotation encoding="application/x-tex">s_j</annotation></semantics></math>. On each training suite, measure the smallest gap to a maximiser. Retain candidates with small raw gap or small gap divided by the pool standard deviation. Choosing the largest required gap on the other two suites gives <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/shortlist.csv">89 evaluations for 57 matches</a> on the scoreable E4 inputs. Several scaling rules were explored on these data. Freezing the two limits on the whole E4 archive gives 0.00097528 and 0.01369853.</p>
+<p><strong>E6, new generator seeds.</strong> Generate all eight families at widths 6 and 7 with seeds 303, 404, 505 and 606. Remove exact circuit duplicates against public inputs and earlier draws. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e6_generation.csv">generation log</a> keeps all 64 draws. The gap rule matches 61/61 pools on the seven-qubit backend and 56/61 on the sixteen-qubit backend. Five misses motivate a rule sensitive to differences in circuit structure.</p>
+<p><strong>E7, a second set of draws.</strong> Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>−</mi><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mrow><mi mathvariant="normal">median</mi><mo>⁡</mo></mrow><msub><mi>p</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi></mrow></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">u=-\log(1-\operatorname{median}p_{\mathrm{edge}})</annotation></semantics></math>. If two candidates within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> of the leading proxy have different two-qubit gate counts, evaluate the top three, including ties at the third score. Otherwise evaluate the leading ties. Use seeds 707, 808, 909 and 1010, with the public inputs and E6 also excluded from the <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e7_generation.csv">new roster</a>. In each rotated map, cycle the values of the two-qubit and readout error tables by one position in file order. This preserves both histograms.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Map</th>
+<th style="text-align: right;">Candidates</th>
+<th style="text-align: right;">Top two, matches</th>
+<th style="text-align: right;">Structural rule, calls</th>
+<th style="text-align: right;">Structural rule, matches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Small</td>
+<td style="text-align: right;">1,526</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">82</td>
+<td style="text-align: right;">51</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td style="text-align: right;">1,479</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">83</td>
+<td style="text-align: right;">51</td>
+</tr>
+<tr>
+<td>Small, rotated</td>
+<td style="text-align: right;">1,499</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">51</td>
+</tr>
+<tr>
+<td>Medium, rotated</td>
+<td style="text-align: right;">1,481</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">51</td>
+</tr>
+<tr>
+<td>Total</td>
+<td style="text-align: right;">5,985</td>
+<td style="text-align: right;">198</td>
+<td style="text-align: right;">341</td>
+<td style="text-align: right;">204</td>
+</tr>
+</tbody>
+</table></div>
+<p>The fixed top three also match 204/204 with 612 calls. Four maps reuse each of the 51 programs. There is no guarantee that a pool with a large gap cannot hide a better candidate. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/transfer.csv">E6</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/structural.csv">E7</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/structural_circuits.csv">Individual decisions</a></p>
+</section>
+<section class="level2" id="2-score-wide-routing-detours-by-local-channel-contraction">
+<h2>2. Score wide routing detours by local channel contraction</h2>
+<p>A circuit with a long routing detour can touch many wires without a comparable increase in interaction width. We encountered a thirteen-wire candidate in the rotated medium configuration. The new evaluator contracts the success probability directly.</p>
+<p>For a noisy operation with Kraus matrices <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>a</mi></msub><annotation encoding="application/x-tex">K_a</annotation></semantics></math>, build the local transfer tensor from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>a</mi></msub><msub><mi>K</mi><mi>a</mi></msub><mo>⊗</mo><mover><msub><mi>K</mi><mi>a</mi></msub><mo accent="true">¯</mo></mover></mrow><annotation encoding="application/x-tex">\sum_a K_a\otimes\overline{K_a}</annotation></semantics></math>. Interleave ket and bra axes so each wire has dimension four. Initialise every input with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,0,0,0)</annotation></semantics></math>. Terminate an unobserved wire with the trace <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,0,0,1)</annotation></semantics></math>. On measured outputs, contract diagonal projectors in the declared measurement order and sum over accepted bitstrings. This is density-matrix propagation in a different contraction order. No truncation or measurement sampling is used. It assumes the single terminal measurement convention of these benchmarks.</p>
+<p>For E6 and the first three E7 configurations the original dense simulator is used. The fourth E7 configuration uses the network. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/extension/e8_all_pools.py">E8</a> rebuilds all three E4 input suites with the current compiler and scores <strong>all 65 inputs, 1,749 candidates</strong>, including 229 candidates for eight inputs without complete earlier scores. This is a fresh run. Thirty of the 65 proxy sequences differ from the archive, so assigning these probabilities to old rows by position would be incorrect.</p>
+<ul>
+<li>The largest planned intermediate has 262,144 complex entries. Some candidates touch 16 wires, for which the full density matrix would have <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>4</mn><mn>16</mn></msup><annotation encoding="application/x-tex">4^{16}</annotation></semantics></math> entries. These counts describe tensor dimensions. Peak process memory and elapsed time also depend on the implementation.</li>
+<li>One narrow candidate per input was also scored by the dense method when it used at most nine wires. For the <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e8_overlap.csv">48 comparisons</a>, the largest absolute difference is below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>14</mn></mrow></msup><annotation encoding="application/x-tex">10^{-14}</annotation></semantics></math>.</li>
+<li>The structural shortlist recovers 63/65 maxima. The misses are <code>hs4_n4</code> and <code>qec_en_n5</code>, at losses of 0.0000020 and 0.0050191. Combining the gap and structural rules recovers all 65 with 148 calls in this exploratory comparison. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e8_networks.csv">Pools</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/network.csv">Summary</a></li>
+</ul>
+</section>
+<section class="level2" id="3-sharing-a-budget-across-a-repeated-library">
+<h2>3. Sharing a budget across a repeated library</h2>
+<p><strong>E9.</strong> Keep the 11 QASMBench inputs fixed. Shuffle error values separately over medium-device edges and readouts with NumPy generator seeds 1201–1212. The compiler regenerates each pool. The combined rule retains 122 of 132 maxima with 318 calls. A variant keeping leaders of every nearby gate-count class plus the gap rule matches 126 with 313 calls. Both can lose as much as 0.03223 in success probability. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e9_calibrations.csv">Score table</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/calibration.csv">Comparison</a></p>
+<p><strong>E10.</strong> Use the E9 maps to estimate each circuit's mean shortfall <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>k</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">R_i(k)</annotation></semantics></math> if the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> candidates are evaluated. A separate objective estimates the fraction of times the maximum is missed. For each total allowance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> compute</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>B</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><munder><mi mathvariant="normal">min</mi><mrow><mn>1</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mn>10</mn></mrow></munder><mo form="prefix" stretchy="false">{</mo><msub><mi>D</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo form="prefix" stretchy="false">(</mo><mi>B</mi><mo>−</mo><mi>k</mi><mo form="postfix" stretchy="false">)</mo><mo>+</mo><msub><mi>R</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>k</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">}</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>D</mi><mn>0</mn></msub><mo form="prefix" stretchy="false">(</mo><mn>0</mn><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D_i(B)=\min_{1\le k\le 10}\{D_{i-1}(B-k)+R_i(k)\},\qquad D_0(0)=0.
+</annotation></semantics></math></span></p>
+<p>Break objective ties by the sum of squared allocations, then lexicographically. Fix the allocations and generate 24 further maps, seeds 1213–1236. Each table row below uses 22 calls per map for all 11 circuits, or 528 calls across 264 pools.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Allocation</th>
+<th style="text-align: right;">Misses</th>
+<th style="text-align: right;">Mean shortfall</th>
+<th style="text-align: right;">Worst shortfall</th>
+<th style="text-align: right;">Estimated contraction work, billions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two per input</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">0.000497</td>
+<td style="text-align: right;">0.04435</td>
+<td style="text-align: right;">1.571</td>
+</tr>
+<tr>
+<td>Minimise misses on E9</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">0.000598</td>
+<td style="text-align: right;">0.04435</td>
+<td style="text-align: right;">0.879</td>
+</tr>
+<tr>
+<td>Minimise mean loss on E9</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">0.000123</td>
+<td style="text-align: right;">0.01336</td>
+<td style="text-align: right;">3.934</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mean loss and the number of exact ties measure different objectives. The mean-loss allocation spends five calls on <code>sat_n7</code> but just one on six other inputs. It cuts average loss by about 75% while requiring 2.50 times the estimated arithmetic of uniform allocation. The flop totals sum the greedy contraction planner's estimates over shortlisted candidates. They exclude planning, compilation, and memory traffic. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/allocation.py">Allocation code</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/library_allocations.csv">Training choices</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/library_summary.csv">E10 outcomes</a></p>
+</section>
+<section class="level2" id="4-reusing-computation-saved-by-simplifying-the-measurement">
+<h2>4. Reusing computation saved by simplifying the measurement</h2>
+<p><strong>E11.</strong> A fixed number of calls gives expensive and cheap contractions the same price. For a prefix of length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≤</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">k\le8</annotation></semantics></math> on circuit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>k</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F_i(k)</annotation></semantics></math> be the sum of its estimated operation counts. Given the current map and a reference depth <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>, limit both the number of calls to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>11</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">11r</annotation></semantics></math> and work to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>F</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>r</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\sum_i F_i(r)</annotation></semantics></math>. Fit mean loss curves on the preceding 36 maps. After each circuit, retain nondominated combinations of calls, work and expected loss, with a backpointer to the chosen prefixes. Future costs are additive, so discarding a dominated state cannot improve the minimum attainable loss.</p>
+<p>At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">r=2</annotation></semantics></math> on seeds 1237–1260, budgeting calls alone lowers mean loss from 0.000324 to 0.000119 and raises estimated work from 1.608 to 3.848 billion operations. With both caps it takes 1.605 billion operations and gives 0.000325 loss, with 50 misses against 18. The training loss curves cannot tell which map will need a longer list. This motivates finding savings that allow us to retain the initial choices. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e11_cost_maps.csv">Map results</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/cost_summary.csv">Two budgets</a></p>
+<p><strong>E12.</strong> Factor the indicator of an accepted measurement into fixed bits, free bits and a residual table. An output bit is free only if flipping it preserves membership for <em>every</em> accepted string. By closure under the individual flips, the indicator is constant on each joint free-bit fibre. Preserve the full joint table on the residual bits. Tracing out a free wire is exact. A trace-preserving channel with no relevant output can then be removed by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi mathvariant="script">ℰ</mi><mo>*</mo></msup><mo form="prefix" stretchy="false">(</mo><mi>I</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">\mathcal E^*(I)=I</annotation></semantics></math>, marking every input relevant whenever even one output matters.</p>
+<p>For <code>sat_n7</code> the eight accepted strings are <code>0111xxx</code>. Removing all three trailing bits helps 696 candidates but raises the estimate on 65 others because the greedy contraction order changes. Total estimated work for 761 candidates rises from 40.958 to 68.770 billion operations if the factored network is always used. Choosing the cheaper of the two plans <strong>from tensor shapes before evaluation</strong> reduces this to 18.013 billion. E12 compares both plans inside the same candidate generation for all four set-valued inputs on the E11 maps. This pairing matters because independent regeneration changed some candidate scores in a preliminary run. The maximum discrepancy in accepted probability over 2,057 pairs is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.06</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>15</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3.06\times10^{-15}</annotation></semantics></math> or smaller. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/extension/channel_network.py">Implementation</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e12_paired.csv">Pairs</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/factor_profile.csv">By input</a></p>
+<p><strong>E13.</strong> Keep the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> candidates of every circuit. Allow up to eight using the cheaper plan for each and reinvest the savings. Within a circuit, extend the prefix until its original work runs out. Across the library, use a Pareto frontier for work and mean loss fitted on the preceding 60 maps. The original prefixes are feasible because each planned contraction costs at most the original one. Every extended prefix contains the original choices, so exact selection cannot increase loss in any pool. The guarantee is for the work estimate and probability under the model. There is no cap on the number of calls in this experiment.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Seeds 1261–1284, initial depth two</th>
+<th style="text-align: right;">Calls</th>
+<th style="text-align: right;">Work, billions</th>
+<th style="text-align: right;">Misses in 264</th>
+<th style="text-align: right;">Mean loss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original</td>
+<td style="text-align: right;">528</td>
+<td style="text-align: right;">1.570</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">0.00033327</td>
+</tr>
+<tr>
+<td>Cheaper plan</td>
+<td style="text-align: right;">528</td>
+<td style="text-align: right;">0.530</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">0.00033327</td>
+</tr>
+<tr>
+<td>Extend each separately</td>
+<td style="text-align: right;">729</td>
+<td style="text-align: right;">1.371</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0.00011860</td>
+</tr>
+<tr>
+<td>Share savings</td>
+<td style="text-align: right;">1,365</td>
+<td style="text-align: right;">1.430</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.00000040</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e13_frontier.csv">All 5,813 candidates</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/reinvest.py">Allocation</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/reinvest_cases.csv">Decisions</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/reinvest.csv">Totals</a></p>
+</section>
+<section class="level2" id="5-when-the-budget-is-time">
+<h2>5. When the budget is time</h2>
+<p><strong>E14.</strong> Price and run the plans on 12 more maps (seeds 1285–1296). The three arms run in each of the six possible orders twice, caching local channels within an arm. Time starts after the common generation and proxy sort and ends after the selected contractions. Only then do we score the full pools. At depth two the original, cheaper-plan and shared rules miss 7, 7 and 1 of 132 optima. Their median times per library are 0.380, 0.436 and 1.589 seconds. In the shared rule the median planning time alone is 1.273 seconds. Median common input preparation is 5.680 seconds. Choosing a contraction order is expensive on these small problems. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e14_time.csv">Clock measurements</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e14_circuits.csv">Inputs</a></p>
+<p><strong>E15.</strong> When the requested output is a circuit, evaluating a singleton list cannot change the answer. Assign zero cost to this decision. If the probability must also be reported, it still needs evaluation. For longer lists, calibrate median cumulative microseconds on a separate run of the 12 E14 maps, including contraction planning and execution with the original network, sharing local channels within a circuit. Set the total price limit to the sum of calibrated prices for depth two. We test three allocations under this limit. Each allows 1–8 candidates per input.</p>
+<ol type="1">
+<li>Pay for every list and minimise the mean loss curve estimated on E9–E11.</li>
+<li>Skip singleton evaluations and re-optimise with the same curves.</li>
+<li>Also use the observed difference between the two highest proxy scores. Average the unconditional curve and the curve on the eight closest training gaps for that circuit, with equal weights. Decide before observing any success probabilities.</li>
+</ol>
+<p>For seeds 1297–1320, use one of the 24 possible execution orders per map, permuted with seed 1297. The clock includes allocation. The calibrated price limits predicted time only. All methods use the same pools and a separate post-decision scoring pass.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th style="text-align: right;">Calls</th>
+<th style="text-align: right;">Misses in 264</th>
+<th style="text-align: right;">Mean loss</th>
+<th style="text-align: right;">Worst loss</th>
+<th style="text-align: right;">Median seconds for 11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two per input</td>
+<td style="text-align: right;">528</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">0.000436</td>
+<td style="text-align: right;">0.019744</td>
+<td style="text-align: right;">0.595</td>
+</tr>
+<tr>
+<td>Pay for every list</td>
+<td style="text-align: right;">504</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">0.000302</td>
+<td style="text-align: right;">0.019744</td>
+<td style="text-align: right;">0.617</td>
+</tr>
+<tr>
+<td>Skip singleton</td>
+<td style="text-align: right;">528</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">0.000214</td>
+<td style="text-align: right;">0.019744</td>
+<td style="text-align: right;">0.573</td>
+</tr>
+<tr>
+<td>Skip and condition on gap</td>
+<td style="text-align: right;">501</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">0.000198</td>
+<td style="text-align: right;">0.018669</td>
+<td style="text-align: right;">0.557</td>
+</tr>
+</tbody>
+</table></div>
+<p>The conditional rule has 54.5% lower mean shortfall and four more misses than depth two. Per map, mean shortfall falls on 11, ties on seven and rises on six. One input, <code>sat_n7</code>, accounts for 84.2% of the net decrease. It receives three to five candidates and loses no probability on these maps. The rule is faster on 15 of 24 maps, with a median paired time ratio of 0.948. Median common preparation takes 6.959 seconds. The machine was running other CPU work (Windows, i9-13900HX, BLAS limited to one thread). Treat these as exploratory paired clocks, with no fixed speed guarantee.</p>
+<p><img alt="Estimated work and loss by circuit" loading="lazy" src="figures/compiler_budget.png"/></p>
+<p>The left panel uses E13. The right uses E15 and omits two circuits with zero loss in both arms. A longer list is always safe for probability at fixed pool membership. A prescribed deadline needs a different model of cost.</p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e15_calibration.csv">Calibration</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/extension/e15_clock.py">Timed code</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/clock_budget.py">Allocator</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e15_decisions.csv">Decisions</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/timed_scores.csv">Paired clocks</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/timed_summary.csv">Totals</a></p>
+</section>
+<section class="level2" id="6-score-eight-candidates-in-less-time-than-two">
+<h2>6. Score eight candidates in less time than two</h2>
+<p>The E15 study allocates time assuming a particular scoring algorithm. We next changed the cost of scoring itself. In 24 fresh maps (seeds 1321–1344) the new method evaluated eight candidates per input in less time than the original method took for two on <strong>23 maps</strong>. It reached the best score in all 264 pools. The comparison includes shortlist allocation, contraction planning and evaluation. It excludes generating and sorting the same candidates for all methods.</p>
+<p><img alt="Paired times for the same eleven programs and number of missed maxima at each depth" loading="lazy" src="figures/fused.png"/></p>
+<section class="level3" id="absorb-the-channel-in-the-gate">
+<h3>Absorb the channel in the gate</h3>
+<p>Use the Hilbert–Schmidt orthonormal basis <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mi>I</mi><mo>,</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo>,</mo><mi>Z</mi><mo form="postfix" stretchy="false">)</mo><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">(I,X,Y,Z)/\sqrt{2}</annotation></semantics></math> on each wire. Density operators and Hermiticity-preserving maps have real coefficients in this basis. For a unitary <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> wires, put <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">d=2^n</annotation></semantics></math>. The error model mixes the output with a uniformly chosen nonidentity Pauli conjugation with total probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>. Summing all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>d</mi><mn>2</mn></msup><annotation encoding="application/x-tex">d^2</annotation></semantics></math> Pauli conjugations maps <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">(</mo><mi>A</mi><mo form="postfix" stretchy="false">)</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">d\operatorname{tr}(A)I</annotation></semantics></math>. Subtract the identity action and divide by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d^2-1</annotation></semantics></math>. The identity coordinate is unchanged and every traceless component is multiplied by</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mfrac><msup><mn>4</mn><mi>n</mi></msup><mrow><msup><mn>4</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn></mrow></mfrac><mi>p</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+1-\frac{4^n}{4^n-1}p .
+</annotation></semantics></math></span></p>
+<p>Scale those rows of the unitary transfer matrix once. Cache the matrix by gate and error probability within a single circuit's candidate list. Multiply successive one-wire maps into the next two-wire input, starting from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo form="postfix" stretchy="false">)</mo><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">(1,0,0,1)/\sqrt2</annotation></semantics></math>. For a readout flip probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> and outcome bit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>, the final row is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mo form="prefix" stretchy="false">(</mo><mi>−</mi><mn>1</mn><msup><mo form="postfix" stretchy="false">)</mo><mi>b</mi></msup><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>r</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">(1,0,0,(-1)^b(1-2r))/\sqrt2</annotation></semantics></math>. This leaves binary indices at the acceptance mask. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/extension/pauli_score.py">implementation</a> also drops channels outside the measured past and factors the accepted strings as in E12. It assumes the Track A terminal measurement convention and the specified depolarising and independent bit-flip channels.</p>
+</section>
+<section class="level3" id="a-paired-time-comparison">
+<h3>A paired time comparison</h3>
+<p>For each map the eleven input programs, circuit pools, outputs and proxy ranking are identical across methods. Each of the 24 permutations of the four methods occurs once, shuffled with seed 1321. Only after all timed decisions are complete is the complete pool scored by the original channel implementation. A miss means loss greater than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup><annotation encoding="application/x-tex">10^{-10}</annotation></semantics></math>. Times are medians over the 24 maps for one library of eleven inputs.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Decision rule</th>
+<th style="text-align: right;">Calls</th>
+<th style="text-align: right;">Misses</th>
+<th style="text-align: right;">Mean loss</th>
+<th style="text-align: right;">Worst loss</th>
+<th style="text-align: right;">Seconds</th>
+<th style="text-align: right;">Median paired time ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original, first two</td>
+<td style="text-align: right;">528</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">0.000344</td>
+<td style="text-align: right;">0.025836</td>
+<td style="text-align: right;">0.500</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr>
+<td>E15 conditional allocation</td>
+<td style="text-align: right;">460</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">0.000159</td>
+<td style="text-align: right;">0.009953</td>
+<td style="text-align: right;">0.478</td>
+<td style="text-align: right;">0.986</td>
+</tr>
+<tr>
+<td>Fused, first two</td>
+<td style="text-align: right;">528</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">0.000344</td>
+<td style="text-align: right;">0.025836</td>
+<td style="text-align: right;">0.073</td>
+<td style="text-align: right;">0.151</td>
+</tr>
+<tr>
+<td>Fused, first eight</td>
+<td style="text-align: right;">2,112</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.295</td>
+<td style="text-align: right;">0.593</td>
+</tr>
+</tbody>
+</table></div>
+<p>The largest absolute score difference against the original contraction among the first eight was <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.61</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>14</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3.61\times10^{-14}</annotation></semantics></math> or less. The speed gain at depth two buys a larger search. Of the 264 pools, 189 first reach the maximum at rank one and 52 more at rank two. Four require rank five or six. The depth-six observation is retrospective. The timed policy always scores eight.</p>
+<p>Common candidate preparation has a median of 5.277 seconds. Including that cost, medians for the original two and fused eight are 5.766 and 5.552 seconds, and the median paired reduction is <strong>3.08%</strong>. The scores concern a simulated success event. The times are measurements on one local machine with other workloads running. There were no quantum processor calls.</p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/extension/e16_fused.py">E16 experiment</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e16_timings.csv">Timings</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e16_decisions.csv">Decisions</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e16_pools.csv">All 5,724 candidates</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e16_summary.csv">Summary</a></p>
+</section>
+<section class="level3" id="what-does-wire-fusion-contribute">
+<h3>What does wire fusion contribute?</h3>
+<p>A separate <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/extension/e17_fusion.py">ablation</a> uses the 12 earlier timing-calibration maps and fixes the same two candidates per program. All six execution orders occur twice. Moving from the original calculation to real coordinates with absorbed noise, simplified outputs and explicit gate tensors changes the median from 0.450 to 0.103 seconds. Fusing the one-wire segments reduces it further to 0.071 seconds. This last comparison changes only the fusion step. It is faster on 11 of 12 maps, with a median paired ratio of 0.681. Maximum score discrepancy is below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.59</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>14</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3.59\times10^{-14}</annotation></semantics></math>. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e17_ablation.csv">All 36 timings</a>.</p>
+</section>
+</section>
+<section class="level2" id="commands-and-scope">
+<h2>Commands and scope</h2>
+<p>The tests concern classical simulation of the competition channels. The perturbations are synthetic relabellings of a single calibration. The final stages ask about recurring programs on altered maps. They provide no evidence of performance on unseen devices. Exact candidate scoring uses the benchmark's acceptance predicate. The timing experiments measure a library selection stage, with no comparison against the full contest deadline. Re-running E15 fits prices to the new machine and can change decisions.</p>
+<p>From this project, install the existing package and the extensions in an isolated environment. The study used Cirq 1.6.1, NumPy 2.4.6, pandas 2.3.3, opt_einsum 3.4.0 and ply 3.11. Use a fresh suite path because the original builder replaces generated suites there. Set <code>PYTHONHASHSEED=0</code> before starting Python, for example <code>export PYTHONHASHSEED=0</code> in a POSIX shell or <code>$env:PYTHONHASHSEED='0'</code> in PowerShell. The project includes the QASMBench inputs and <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/extension/LICENSE_QASMBench">license</a>.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-e</span> . cirq==1.6.1 numpy==2.4.6 pandas==2.3.3 opt_einsum==3.4.0 ply==3.11</span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="ex">python</span> extension/build_suites.py . extension/qasmbench ../generated_suites</span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="ex">python</span> extension/e6_gap_transfer.py</span>
+<span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a><span class="ex">python</span> extension/e6_gap_transfer.py e7</span>
+<span id="cb1-5"><a aria-hidden="true" href="#cb1-5" tabindex="-1"></a><span class="ex">python</span> extension/e8_all_pools.py ../generated_suites</span>
+<span id="cb1-6"><a aria-hidden="true" href="#cb1-6" tabindex="-1"></a><span class="ex">python</span> extension/e9_calibrations.py ../generated_suites</span>
+<span id="cb1-7"><a aria-hidden="true" href="#cb1-7" tabindex="-1"></a><span class="ex">python</span> extension/e9_calibrations.py ../generated_suites test</span>
+<span id="cb1-8"><a aria-hidden="true" href="#cb1-8" tabindex="-1"></a><span class="ex">python</span> extension/e9_calibrations.py ../generated_suites cost</span>
+<span id="cb1-9"><a aria-hidden="true" href="#cb1-9" tabindex="-1"></a><span class="ex">python</span> extension/e9_calibrations.py ../generated_suites factor</span>
+<span id="cb1-10"><a aria-hidden="true" href="#cb1-10" tabindex="-1"></a><span class="ex">python</span> extension/e9_calibrations.py ../generated_suites frontier</span>
+<span id="cb1-11"><a aria-hidden="true" href="#cb1-11" tabindex="-1"></a><span class="ex">python</span> extension/e14_library.py ../generated_suites</span>
+<span id="cb1-12"><a aria-hidden="true" href="#cb1-12" tabindex="-1"></a><span class="ex">python</span> extension/e15_clock.py ../generated_suites</span>
+<span id="cb1-13"><a aria-hidden="true" href="#cb1-13" tabindex="-1"></a><span class="ex">python</span> extension/e16_fused.py ../generated_suites</span>
+<span id="cb1-14"><a aria-hidden="true" href="#cb1-14" tabindex="-1"></a><span class="ex">python</span> extension/e17_fusion.py ../generated_suites</span></code></pre></div>
+<p>The following shorter path starts from the checked-in score tables. Run it at the portfolio root with NumPy and pandas.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="ex">python</span> reanalysis/shortlist.py</span>
+<span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a><span class="ex">python</span> reanalysis/allocation.py</span>
+<span id="cb2-3"><a aria-hidden="true" href="#cb2-3" tabindex="-1"></a><span class="ex">python</span> reanalysis/allocation_cost.py</span>
+<span id="cb2-4"><a aria-hidden="true" href="#cb2-4" tabindex="-1"></a><span class="ex">python</span> reanalysis/reinvest.py</span>
+<span id="cb2-5"><a aria-hidden="true" href="#cb2-5" tabindex="-1"></a><span class="ex">python</span> reanalysis/clock_budget.py</span></code></pre></div>
+</section>
+</section>
+
+</main>
+<footer>
+<p><a href="index.html">Research overview</a> · <a href="catalogue.html">Catalogue</a> ·
+<a href="collection.pdf">Collected papers</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/evaluation.md">Source on GitHub</a></p>
+<p>langyao173 · <a href="record.html">Contributions and AI use</a> ·
+<a href="portfolio.txt">Plain text overview</a> · <a href="research.txt">Full research notes in plain text</a></p>
+</footer>
+</body>
+</html>

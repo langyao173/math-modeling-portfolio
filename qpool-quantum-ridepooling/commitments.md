@@ -82,4 +82,4 @@ python extension/e10_paths.py
 python extension/e10_paths.py 519 --rule single_75 > quota_519.csv
 ~~~
 
-Rules are `exact_2` through `exact_11`, `single_75` through `single_93` and `nested`. Each output row is a nonempty period. Itinerary indices are zero-based in the corresponding [archived snapshot](results/stage2/contest_replay). Bit positions follow sorted request IDs in that period. The change table stores replacements as `period=mask`, including zero for an emptied period. Replaying them from the empty allocation reconstructs the path.
+Rules are `exact_2` through `exact_11`, `single_75` through `single_93` and `nested`. Each output row is a nonempty period. Itinerary indices are zero-based in the corresponding [archived run index](results/stage2/contest_replay/all_runs.csv). Bit positions follow sorted request IDs in that period. The change table stores replacements as `period=mask`, including zero for an emptied period. Replaying them from the empty allocation reconstructs the path.

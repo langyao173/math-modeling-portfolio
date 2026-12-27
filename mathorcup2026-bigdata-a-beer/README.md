@@ -30,18 +30,20 @@ large arrays and pretrained-model caches removed) is in `support_material/`.
 
 ### E1 — the fusion design under the published reference protocol
 
-The contest data are drawn from the public study of Schreurs et al., *Nature Communications* 15, 2368
-(2024) (Zenodo 10653704, CC BY 4.0), whose best model — multi-output gradient boosting — reports a
-trained-panel $`R^2`$ of 0.21 on a 70/30 split stratified by beer style. The contest paper's numbers use a
-different protocol (grouped hold-out) and TabICL foundation models, so they cannot be placed next to 0.21
-directly. Here the **fusion design itself** was re-implemented without foundation models (RBF kernel ridge
-in both branches, convex weights per attribute group from inner 3-fold OOF predictions) and scored under
-the reference study's own protocol: its split (`random_state=0`) plus 10 further stratified splits.
+[Schreurs et al., Table 1](https://bio.kuleuven.be/eeb/tw/schreurs-etal-natcomm-2024.pdf#page=6)
+report a trained-panel $R^2$ of **0.22** for Extra Trees, random forest and XGBoost.
+Gradient boosting scores 0.21 for that target and leads on the separate RateBeer target.
+The data come from their 2024 study in *Nature Communications* 15, 2368 (Zenodo 10653704, CC BY 4.0).
+The competition analysis uses a grouped holdout and TabICL foundation models.
+The follow-up uses a 70/30 split stratified by beer style. I re-implemented the
+**fusion design** without foundation models (RBF kernel ridge
+in both branches, convex weights per attribute group from inner 3-fold OOF predictions) and scored it on the reference split (`random_state=0`) and 10 further stratified splits.
 Script: `extension/e1_published_protocol.py`; data: the study's supplementary workbook in
 `data/external/`.
 
 | Model (macro $`R^2`$ over 50 attributes) | Reference split | Mean of 10 splits (sd) |
 |---|---:|---:|
+| Extra Trees, random forest and XGBoost, published | 0.22 | — |
 | GBR, reference study (published, tuned) | 0.21 | — |
 | GBR, re-run (fixed hyper-parameters) | 0.167 | 0.169 (0.030) |
 | KRR-RBF, 50 independent outputs | 0.170 | 0.191 (0.022) |
@@ -54,9 +56,9 @@ Script: `extension/e1_published_protocol.py`; data: the study's supplementary wo
 * The fusion step transfers: it improves on the better of its two branches in the mean (+0.004 macro
   $`R^2`$, the same order as the +0.008–0.019 gain reported in the paper) and beats the re-run GBR in 9 of
   10 splits (+0.029).
-* A well-regularised Extra Trees model is the strongest learner on this protocol and exceeds the
-  published GBR on the reference split (0.222 vs 0.21); the natural next step is to use it, rather than
-  kernel ridge, as a branch learner in the fusion.
+* Extra Trees had the highest mean among the E1 fits. I used it as a branch in E2.
+  The archived E1 label `GBR (reference study's best model)` identifies the gradient boosting
+  comparator. The trained-panel leaders are listed above.
 * Linear ridge is unstable under macro $`R^2`$ (single attributes with near-constant test values produce very
   negative $`R^2`$), which mirrors the large negative linear-model entries in the reference study's
   Supplementary Table S3; macro $`R^2`$ alone is a fragile headline metric for 50-dimensional sensory
@@ -78,14 +80,17 @@ Script: `extension/e2_strong_fusion.py`.
 | Extra Trees, 50 outputs | 0.220 | 0.232 (0.019) |
 | Fusion of the three chemistry branches | 0.219 | 0.232 (0.019) |
 | **Fusion including the style prior** | **0.224** | **0.238 (0.017)** |
-| *Published GBR (tuned)* | *0.21* | — |
+| Published Extra Trees, random forest and XGBoost | 0.22 | — |
+| Published gradient boosting | 0.21 | — |
 
 In E2 every branch is fitted to standardised targets, so a multi-output tree weights the 50 attributes
 equally; with raw targets (E1) the same Extra Trees configuration scores 0.222 / 0.231.
 
-* **A new best under the published protocol.** Fusion with the style prior beats Extra Trees by +0.0065
-  (s.e. 0.0020) and wins in 9 of 10 splits. It beats the re-run GBR in all 10 (+0.069).
-* **With strong branches, the gain comes from style, not from mixing learners.** The chemistry-only fusion
+* **Paired comparison.** On [ten matched splits](results/extension/e2_split_scores.csv)
+  (seeds 100–109), fusion with a style prior averaged 0.23815 against 0.23167 for Extra Trees.
+  The paired difference averaged +0.00647 and favored fusion in nine splits. Both models used
+  the same beers. The paper's two-decimal reference scores describe one split.
+* **Adding style information.** The chemistry-only fusion
   ties Extra Trees, and adding the style prior adds +0.006 (9 of 10 splits). Style alone reaches half of
   the best macro $`R^2`$ and receives 22 % of the fusion weight on average (27–28 % for aroma and flavour
   groups, 16–17 % for the rest). It is never sufficient, though: the fusion beats the style prior on all 50

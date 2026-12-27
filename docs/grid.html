@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When does a storage controller have to be available? | langyao173</title>
+<meta name="author" content="langyao173">
+<meta name="description" content="An action affects the frequency reading two minutes later. Forecasting beyond the clock hour is useful even when the action itself lasts one minute. In the same 50,166 simulated hours used by the earlier controller , the new policy reduces violations from 4,780 to 3,127 minutes and absolute input fr">
+<meta property="og:title" content="When does a storage controller have to be available? | langyao173">
+<meta property="og:description" content="An action affects the frequency reading two minutes later. Forecasting beyond the clock hour is useful even when the action itself lasts one minute. In the same 50,166 simulated hours used by the earlier controller , the new policy reduces violations from 4,780 to 3,127 minutes and absolute input fr">
+<meta property="og:url" content="https://langyao173.github.io/math-modeling-portfolio/grid.html">
+<link rel="canonical" href="https://langyao173.github.io/math-modeling-portfolio/grid.html">
+<link rel="alternate" type="text/plain" href="portfolio.txt" title="Research overview">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Portfolio">
+<a href="index.html">langyao173</a>
+<a href="index.html#all-14-studies">14 studies</a>
+<a href="record.html">Author’s note</a>
+<a href="overview.pdf">Brief PDF</a>
+<a href="https://github.com/langyao173/math-modeling-portfolio">GitHub</a>
+</nav></header>
+<main id="main">
+<p class="links">In the collection &nbsp; <a href="collection.pdf#page=73">English paper, p. 73</a> · <a href="collection.pdf#page=110">Further work, p. 110</a></p>
+<section class="level1" id="when-does-a-storage-controller-have-to-be-available">
+<h1>When does a storage controller have to be available?</h1>
+<p>An action affects the frequency reading two minutes later. Forecasting beyond the clock hour is useful even when the action itself lasts one minute. In the same 50,166 simulated hours used by the <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/orsc-grid-frequency-response/README.md#which-disturbance-will-still-need-correction-in-two-minutes">earlier controller</a>, the new policy reduces violations from <strong>4,780 to 3,127 minutes</strong> and absolute input from 196,220 to 158,581 at the reference gain. It needs no hourly optimisation of a planned input sequence.</p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/orsc-grid-frequency-response/extension/tail_control.py">Controller</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/orsc-grid-frequency-response/results/extension/tail_selection.csv">Historical choices</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/orsc-grid-frequency-response/results/extension/tail_periods.csv">All periods</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/orsc-grid-frequency-response/results/extension/tail_clock.csv">Minute of hour</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/orsc-grid-frequency-response/results/extension/tail_summary.csv">Totals</a></p>
+<section class="level2" id="e12-a-forecast-across-the-hour">
+<h2>E12. A forecast across the hour</h2>
+<p>The disturbance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>t</mi></msub><annotation encoding="application/x-tex">x_t</annotation></semantics></math> is a recorded time series. The simulated observation is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>t</mi></msub><mo>=</mo><msub><mi>x</mi><mi>t</mi></msub><mo>+</mo><msub><mi>I</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">y_t=x_t+I_t</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>a</mi><msub><mi>I</mi><mi>t</mi></msub><mo>+</mo><msub><mi>g</mi><mi>t</mi></msub><msub><mi>u</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">I_{t+1}=a I_t+g_t u_{t-1}</annotation></semantics></math>. The controller observes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mi>t</mi></msub><annotation encoding="application/x-tex">y_t</annotation></semantics></math> and its own commands. The simulator alone sees <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>t</mi></msub><annotation encoding="application/x-tex">x_t</annotation></semantics></math> and the physical gain <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>t</mi></msub><annotation encoding="application/x-tex">g_t</annotation></semantics></math>. Keep the threshold <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> at the training 99.5th percentile of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">|</mo><mi>x</mi><mo form="prefix" stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|x|</annotation></semantics></math> and the original limits on storage, power, ramp and effort. Each complete hour has 61 readings and contributes 60 outcomes. The state carries across adjacent hours. A gap resets the simulation.</p>
+<p>Fit separate regressions at each minute of the hour. Each training window has twelve readings ending at the decision time and eight future readings. Estimate a mean vector for each hour of day and weekday/weekend group, shrinking it towards the minute-specific mean with 30 pseudo-observations. Estimate a common slope matrix within each minute on the centred vectors. Retain the residual distribution separately by minute and horizon. The first lead is used to learn the response. The action uses leads 2 through <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">H+1</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> selected from 2, 3 and 4. After a reset, collect twelve readings before applying the tail rule.</p>
+<p>For an estimated response <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>, subtract <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> times the unit response to past commands before using the regressions. Restore the forecast effect of those commands, including the one still in the queue. Tilt the forecast downwards by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mi>θ</mi><mi>s</mi><mi>/</mi><mn>10.5</mn></mrow><annotation encoding="application/x-tex">\xi\theta s/10.5</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> is stored energy relative to the midpoint. This small shift favours discharge when energy is abundant. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>j</mi></msub><annotation encoding="application/x-tex">f_j</annotation></semantics></math> for the result at lead <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">j+1</annotation></semantics></math> before the new action.</p>
+<section class="level3" id="the-value-of-an-input">
+<h3>The value of an input</h3>
+<p>At proposed centre <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> the empirical slope of mean excursion outside the band is</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>j</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>z</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mrow><mi mathvariant="normal">Pr</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">(</mo><mi>z</mi><mo>+</mo><msub><mi>ϵ</mi><mi>j</mi></msub><mo>&gt;</mo><mi>θ</mi><mo form="postfix" stretchy="false">)</mo><mo>−</mo><mrow><mi mathvariant="normal">Pr</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">(</mo><mi>z</mi><mo>+</mo><msub><mi>ϵ</mi><mi>j</mi></msub><mo>&lt;</mo><mi>−</mi><mi>θ</mi><mo form="postfix" stretchy="false">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D_j(z)=\Pr(z+\epsilon_j&gt;\theta)-\Pr(z+\epsilon_j&lt;-\theta).
+</annotation></semantics></math></span></p>
+<p>Opposite tails cancel. At a symmetric forecast with large uncertainty the sign of the correction can matter more than the width of the interval. Tabulate the slope at 801 equally spaced centres from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mi>θ</mi></mrow><annotation encoding="application/x-tex">-2\theta</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>θ</mi></mrow><annotation encoding="application/x-tex">2\theta</annotation></semantics></math>. Interpolate linearly, hold the endpoints constant beyond the grid, and let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">Φ</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\Phi_j</annotation></semantics></math> be an antiderivative. Monotonicity makes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">Φ</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\Phi_j</annotation></semantics></math> convex. With later commands set to zero in this calculation, minimise</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mi>b</mi></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>H</mi></munderover><msub><mi mathvariant="normal">Φ</mi><mi>j</mi></msub><mo form="prefix" stretchy="false">(</mo><msub><mi>f</mi><mi>j</mi></msub><mo>+</mo><mi>b</mi><msup><mi>a</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>u</mi><mo form="postfix" stretchy="false">)</mo><mo>+</mo><mi>λ</mi><mo form="prefix" stretchy="false">|</mo><mi>u</mi><mo>−</mo><msub><mi>u</mi><mn>0</mn></msub><mo form="prefix" stretchy="false">|</mo><mi>+</mi><mfrac><mrow><mo form="prefix" stretchy="false">(</mo><mi>u</mi><mo>−</mo><msub><mi>u</mi><mn>0</mn></msub><msup><mo form="postfix" stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>c</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac1b\sum_{j=1}^H\Phi_j(f_j+b a^{j-1}u)
++\lambda |u-u_0|+\frac{(u-u_0)^2}{2c}.
+</annotation></semantics></math></span></p>
+<p>The restoring input is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mn>0</mn></msub><mo>=</mo><mi>γ</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">u_0=\gamma s</annotation></semantics></math>. The price <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> is the selected penalty times the square of the unfilled fraction of effort credit. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> is the derivative of the first term, the unconstrained optimum solves <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><msub><mi>u</mi><mn>0</mn></msub><mo>−</mo><mi>c</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">n</mi></mrow><mo form="prefix" stretchy="false">(</mo><mi>D</mi><mo form="prefix" stretchy="false">(</mo><mi>u</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mo form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false">|</mo><mi>D</mi><mo form="prefix" stretchy="false">(</mo><mi>u</mi><mo form="postfix" stretchy="false">)</mo><mo form="prefix" stretchy="false">|</mo><mi>−</mi><mi>λ</mi><msub><mo form="postfix" stretchy="false">)</mo><mo>+</mo></msub></mrow><annotation encoding="application/x-tex">u=u_0-c\,\mathrm{sign}(D(u))(|D(u)|-\lambda)_+</annotation></semantics></math>. The right side is nonincreasing. Ten bisections on the power and ramp interval leave an uncertainty of at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.7</mn><mi>/</mi><mn>1024</mn></mrow><annotation encoding="application/x-tex">0.7/1024</annotation></semantics></math> input units. Project onto the tighter storage and effort interval. Its braking reserve funds every step needed to reach zero. The forecast and command are recomputed next minute.</p>
+</section>
+</section>
+<section class="level2" id="e13-learning-the-response-from-earlier-commands">
+<h2>E13. Learning the response from earlier commands</h2>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>a</mi><msub><mi>h</mi><mi>t</mi></msub><mo>+</mo><msub><mi>u</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">h_{t+1}=a h_t+u_{t-1}</annotation></semantics></math>. When the gain is constant, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>t</mi></msub><mo>=</mo><mi>g</mi><msub><mi>h</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">I_t=g h_t</annotation></semantics></math>. Apply the fitted one-step forecast to the observed history and subtract it from the next observation to get <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>t</mi></msub><annotation encoding="application/x-tex">r_t</annotation></semantics></math>. Apply the same linear slopes to the unit response history, omitting the intercept, to get the corresponding residual <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>t</mi></msub><annotation encoding="application/x-tex">d_t</annotation></semantics></math>. Then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>t</mi></msub><mo>=</mo><mi>g</mi><msub><mi>d</mi><mi>t</mi></msub><mo>+</mo><msub><mi>ϵ</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">r_t=g d_t+\epsilon_t</annotation></semantics></math>. Use the gain minimising</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>t</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>b</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mn>32</mn><mo form="prefix" stretchy="false">(</mo><mi>b</mi><mo>−</mo><mn>14</mn><msup><mo form="postfix" stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>≤</mo><mi>t</mi></mrow></munder><msup><mi>ρ</mi><mrow><mi>t</mi><mo>−</mo><mi>i</mi></mrow></msup><mo form="prefix" stretchy="false">(</mo><msub><mi>r</mi><mi>i</mi></msub><mo>−</mo><mi>b</mi><msub><mi>d</mi><mi>i</mi></msub><msup><mo form="postfix" stretchy="false">)</mo><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><mn>7</mn><mo>≤</mo><mi>b</mi><mo>≤</mo><mn>28</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+F_t(b)=32(b-14)^2+\sum_{i\le t}\rho^{t-i}(r_i-bd_i)^2,\qquad 7\le b\le28.
+</annotation></semantics></math></span></p>
+<p>The fit is updated only after the corresponding observation arrives. The main rule uses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho=1</annotation></semantics></math>. A sensitivity run uses a seven-day half-life in contiguous minutes. The data-dependent residuals need not be independent. This regression may absorb model error and has no claim to structural identification.</p>
+<p><strong>A pathwise guarantee.</strong> Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">A_{t-1}</annotation></semantics></math> for the quadratic coefficient of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">F_{t-1}</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>b</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat b</annotation></semantics></math> for its constrained minimiser, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℓ</mi><mi>t</mi></msub><mo>=</mo><mo form="prefix" stretchy="false">(</mo><msub><mi>r</mi><mi>t</mi></msub><mo>−</mo><mover><mi>b</mi><mo accent="true">̂</mo></mover><msub><mi>d</mi><mi>t</mi></msub><msup><mo form="postfix" stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\ell_t=(r_t-\hat b d_t)^2</annotation></semantics></math>. Since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo form="prefix" stretchy="false">(</mo><mi>b</mi><mo form="postfix" stretchy="false">)</mo><mo>≥</mo><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><msub><mi>F</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>A</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo form="prefix" stretchy="false">(</mo><mi>b</mi><mo>−</mo><mover><mi>b</mi><mo accent="true">̂</mo></mover><msup><mo form="postfix" stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">F_{t-1}(b)\ge\min F_{t-1}+A_{t-1}(b-\hat b)^2</annotation></semantics></math>, completing the square gives</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><msub><mi>F</mi><mi>t</mi></msub><mo>≥</mo><mi>ρ</mi><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><msub><mi>F</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>ℓ</mi><mi>t</mi></msub><mfrac><mrow><mi>ρ</mi><msub><mi>A</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><mrow><mi>ρ</mi><msub><mi>A</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msubsup><mi>d</mi><mi>t</mi><mn>2</mn></msubsup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\min F_t\ge\rho\min F_{t-1}
++\ell_t\frac{\rho A_{t-1}}{\rho A_{t-1}+d_t^2}.
+</annotation></semantics></math></span></p>
+<p>The unused <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo form="postfix" stretchy="false">)</mo><mn>32</mn><mo form="prefix" stretchy="false">(</mo><mi>b</mi><mo>−</mo><mn>14</mn><msup><mo form="postfix" stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(1-\rho)32(b-14)^2</annotation></semantics></math> is nonnegative. Summation bounds the discounted online loss above the best penalised constant on the same realised regressors by the discounted sum of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℓ</mi><mi>t</mi></msub><msubsup><mi>d</mi><mi>t</mi><mn>2</mn></msubsup><mi>/</mi><mo form="prefix" stretchy="false">(</mo><mi>ρ</mi><msub><mi>A</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msubsup><mi>d</mi><mi>t</mi><mn>2</mn></msubsup><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\ell_t d_t^2/(\rho A_{t-1}+d_t^2)</annotation></semantics></math>. At the end of each contiguous stretch the code records both sides. The bound concerns forecast residuals. It cannot certify a violation count on a different control trajectory.</p>
+</section>
+<section class="level2" id="e14-which-part-of-the-hour-matters">
+<h2>E14. Which part of the hour matters?</h2>
+<p><img alt="Clock-minute counts and sweep of the permitted half-hour" loading="lazy" src="figures/dispatch_clock.png"/></p>
+<p>The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/orsc-grid-frequency-response/extension/tail_experiment.py">selection program</a> evaluates 162 settings at gains 7, 14 and 28 in the preceding 60-day window of each record and origin. Training uses 335 days before that window. Minimise the largest violation count over gains, then the total count, effort and grid index. Refit the regressions on the first 365 days of the 395-day pre-test history. The next 90 days supply the test. No window straddles a split. The four test blocks per record are disjoint. The comparisons use existing competition histories, including periods previously examined in designing the method.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Controller at 4.5 units per hour</th>
+<th style="text-align: right;">Gain 7</th>
+<th style="text-align: right;">Gain 14</th>
+<th style="text-align: right;">Gain 28</th>
+<th style="text-align: right;">Effort at 14, thousands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Earlier queued-input and innovation rule</td>
+<td style="text-align: right;">7,539</td>
+<td style="text-align: right;">4,780</td>
+<td style="text-align: right;">3,013</td>
+<td style="text-align: right;">196.22</td>
+</tr>
+<tr>
+<td>New rule, two-minute lead alone</td>
+<td style="text-align: right;">7,222</td>
+<td style="text-align: right;">4,774</td>
+<td style="text-align: right;">2,886</td>
+<td style="text-align: right;">89.87</td>
+</tr>
+<tr>
+<td>Remove hour of day and weekend grouping</td>
+<td style="text-align: right;">6,236</td>
+<td style="text-align: right;">4,029</td>
+<td style="text-align: right;">3,226</td>
+<td style="text-align: right;">168.98</td>
+</tr>
+<tr>
+<td>Forecast only readings before the next hour</td>
+<td style="text-align: right;">8,376</td>
+<td style="text-align: right;">6,517</td>
+<td style="text-align: right;">5,036</td>
+<td style="text-align: right;">95.89</td>
+</tr>
+<tr>
+<td>No effort price, hard budget retained</td>
+<td style="text-align: right;">6,378</td>
+<td style="text-align: right;">3,542</td>
+<td style="text-align: right;">2,276</td>
+<td style="text-align: right;">167.01</td>
+</tr>
+<tr>
+<td>No storage tilt</td>
+<td style="text-align: right;">5,695</td>
+<td style="text-align: right;">3,183</td>
+<td style="text-align: right;">2,055</td>
+<td style="text-align: right;">160.61</td>
+</tr>
+<tr>
+<td>Fixed estimate of 14</td>
+<td style="text-align: right;">5,704</td>
+<td style="text-align: right;">3,144</td>
+<td style="text-align: right;">2,497</td>
+<td style="text-align: right;">158.55</td>
+</tr>
+<tr>
+<td>Full rule</td>
+<td style="text-align: right;"><strong>5,659</strong></td>
+<td style="text-align: right;"><strong>3,127</strong></td>
+<td style="text-align: right;"><strong>1,999</strong></td>
+<td style="text-align: right;">158.58</td>
+</tr>
+</tbody>
+</table></div>
+<p>All new variants retain the full rule's setting in each block except for the change named. Suppressing predictions across the hour leaves the restoring term and physical projection active. With the full rule at gain 14 the first five minutes of each clock hour contribute 941 violations, down from 4,529 without cross-hour forecasts. The other 55 minutes contribute 2,186, up from 1,988. Minutes 56 through 59 absorb 36.5% of all input. The controlled path avoids 10,109 of the 13,038 uncontrolled violations and introduces 198 others.</p>
+<p>Relative to the earlier rule, 22 of 24 blocks improve at gain 14. All twelve budget-by-gain totals improve in violation minutes. At the smallest budget, 1.5, total area outside the band rises at gains 7 and 14. These records overlap geographically and the budget comparisons reuse them.</p>
+<p>Under an additional stress, the response alternates weekly between gains 7 and 28. Reversing the starting phase gives a second schedule. Using a fixed estimate, the full update and a seven-day half-life gives respectively 4,202, 4,170 and 4,151 violations starting at 7, and 3,980, 3,863 and 3,853 starting at 28. A single fitted gain then approximates a mixture of past responses.</p>
+</section>
+<section class="level2" id="e15-give-the-controller-only-half-the-hour">
+<h2>E15. Give the controller only half the hour</h2>
+<p>Constrain nonzero commands to a repeating 30-minute window. The storage state, queued response and effort account continue through the other half. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> active minutes remain, including the present one, limit the action magnitude to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.35</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">0.35k</annotation></semantics></math> to allow a ramp back to zero. Credit continues to arrive at 4.5 units per hour and at most nine units can be banked. Test all 60 starts in the earlier window with the same rule for breaking ties.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Gain</th>
+<th style="text-align: right;">Start at minute 00, observed</th>
+<th style="text-align: right;">Start at 00, lower bound for any controller</th>
+<th style="text-align: right;">Start chosen on history, observed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">9,713</td>
+<td style="text-align: right;">7,163</td>
+<td style="text-align: right;">6,405</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">8,375</td>
+<td style="text-align: right;">5,473</td>
+<td style="text-align: right;">4,399</td>
+</tr>
+<tr>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">7,222</td>
+<td style="text-align: right;">3,947</td>
+<td style="text-align: right;">3,497</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The controller with more useful timing beats a lower bound for every controller starting at the hour</strong>, even one with access to future disturbances. The windows have equal length and receive the same credit. They need not spend it equally. At gain 14, starting at 00 spends 69,752 effort units and choosing the start spends 129,774. The best single common start in hindsight is minute 45 with 4,386 violations. The historical rule uses different starts across blocks. In both German records and the French record it beats the earlier all-hour controller. In the other three it has more violations.</p>
+<section class="level3" id="a-timing-bound-independent-of-the-forecast">
+<h3>A timing bound independent of the forecast</h3>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> be the command minute relative to the start, reduced modulo 60. Power, availability and ramp imply</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">|</mo><msub><mi>u</mi><mi>m</mi></msub><mo form="prefix" stretchy="false">|</mo><mo>≤</mo><msub><mi>p</mi><mi>m</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">(</mo><mn>0</mn><mo>,</mo><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>0.35</mn><mo form="prefix" stretchy="false">(</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo form="postfix" stretchy="false">)</mo><mo>,</mo><mn>0.35</mn><mo form="prefix" stretchy="false">(</mo><mn>30</mn><mo>−</mo><mi>m</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+|u_m|\le p_m=\max(0,\min(1,0.35(m+1),0.35(30-m))).
+</annotation></semantics></math></span></p>
+<p>For a reading at minute <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>, the response uses commands <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mrow><mi>t</mi><mo>−</mo><mn>2</mn><mo>−</mo><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">u_{t-2-j}</annotation></semantics></math> with weights <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><msup><mi>a</mi><mi>j</mi></msup></mrow><annotation encoding="application/x-tex">g a^j</annotation></semantics></math>. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>k</mi></msub><annotation encoding="application/x-tex">S_k</annotation></semantics></math> for the sum of the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> magnitudes in this order. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>4.5</mn></mrow><annotation encoding="application/x-tex">B=4.5</annotation></semantics></math>, the credit account bounds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>k</mi></msub><annotation encoding="application/x-tex">S_k</annotation></semantics></math> by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>B</mi><mo>+</mo><mo form="prefix" stretchy="false">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo form="postfix" stretchy="false">)</mo><mi>B</mi><mi>/</mi><mn>60</mn></mrow><annotation encoding="application/x-tex">2B+(k-1)B/60</annotation></semantics></math>. An upper bound on all prefix sums is therefore <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">M_0=0</annotation></semantics></math> and</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">{</mo><msub><mi>M</mi><mi>j</mi></msub><mo>+</mo><msub><mi>p</mi><mrow><mi>t</mi><mo>−</mo><mn>2</mn><mo>−</mo><mi>j</mi></mrow></msub><mo>,</mo><mspace width="0.222em"></mspace><mn>2</mn><mi>B</mi><mo>+</mo><mi>j</mi><mi>B</mi><mi>/</mi><mn>60</mn><mo form="postfix" stretchy="false">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+M_{j+1}=\min\{M_j+p_{t-2-j},\ 2B+jB/60\}.
+</annotation></semantics></math></span></p>
+<p>Summation by parts with nonincreasing weights gives <span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">|</mo><msub><mi>I</mi><mi>t</mi></msub><mo form="prefix" stretchy="false">|</mo><mo>≤</mo><mi>g</mi><mrow><mo form="prefix" stretchy="true">[</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mn>179</mn></munderover><msup><mi>a</mi><mi>j</mi></msup><mo form="prefix" stretchy="false">(</mo><msub><mi>M</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>M</mi><mi>j</mi></msub><mo form="postfix" stretchy="false">)</mo><mo>+</mo><mfrac><msup><mi>a</mi><mn>180</mn></msup><mrow><mn>1</mn><mo>−</mo><mi>a</mi></mrow></mfrac><mo form="postfix" stretchy="true">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+|I_t|\le g\left[\sum_{j=0}^{179}a^j(M_{j+1}-M_j)+\frac{a^{180}}{1-a}\right].
+</annotation></semantics></math></span></p>
+<p>The tail allows unit input forever. A gap can only remove terms. If the uncontrolled magnitude exceeds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> plus this bound, no admissible input history can save that reading. The count uses a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup><annotation encoding="application/x-tex">10^{-8}</annotation></semantics></math> margin. It relaxes storage and simultaneous feasibility, so the bound need not be attainable. With unlimited effort, replace the bracket by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mn>59</mn></msubsup><msup><mi>a</mi><mi>j</mi></msup><msub><mi>p</mi><mrow><mi>t</mi><mo>−</mo><mn>2</mn><mo>−</mo><mi>j</mi></mrow></msub><mi>/</mi><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>a</mi><mn>60</mn></msup><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\sum_{j=0}^{59} a^j p_{t-2-j}/(1-a^{60})</annotation></semantics></math>. At gain 14 the corresponding floor for the 00 start is <strong>5,201</strong>, still above 4,399.</p>
+<p><a href="duty.py.txt">Half-hour experiment and bounds</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/orsc-grid-frequency-response/results/extension/tail_duty_training.csv">Selection scores</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/orsc-grid-frequency-response/results/extension/tail_duty_choice.csv">Chosen starts</a> · <a href="windows.csv">Test sweep</a></p>
+</section>
+<section class="level3" id="run-from-this-directory">
+<h3>Run from this directory</h3>
+<p>Use the existing Python environment for the grid project. The runs used Python 3.13.5, NumPy 2.3.2, pandas 2.3.1 and Numba 0.65.0. The selected minute series in <code>data/selected</code> (<a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/orsc-grid-frequency-response/extension/sources.csv">six sources</a>) and <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/orsc-grid-frequency-response/results/extension/chronology.csv">split dates</a> are already included. Use one BLAS thread for the small regression systems. The scripts run six control simulations at a time.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="ex">python</span> extension/tail_experiment.py</span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="ex">python</span> extension/duty.py</span></code></pre></div>
+<p>The first program writes <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/orsc-grid-frequency-response/results/extension/tail_calibration.csv">all calibration scores</a>, selections, daily results, period results, clock profiles and totals. In a clock profile, effort is indexed by command minute and violations by outcome minute. A listed zero gain regret for the fixed arm means that the learner was off. The second program uses the chosen settings, evaluates all starts at gain 14 and compares the hour and historical starts at the other gains. All results are for the stated storage simulator.</p>
+</section>
+</section>
+</section>
+
+</main>
+<footer>
+<p><a href="index.html">Research overview</a> · <a href="catalogue.html">Catalogue</a> ·
+<a href="collection.pdf">Collected papers</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/orsc-grid-frequency-response/availability.md">Source on GitHub</a></p>
+<p>langyao173 · <a href="record.html">Contributions and AI use</a> ·
+<a href="portfolio.txt">Plain text overview</a> · <a href="research.txt">Full research notes in plain text</a></p>
+</footer>
+</body>
+</html>

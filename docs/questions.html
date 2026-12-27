@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five questions when one answer may be wrong | langyao173</title>
+<meta name="author" content="langyao173">
+<meta name="description" content="A buyer reports one thermal weight. A device reports whether a wire&#x27;s readout error has crossed a threshold. In either setting two successive comparisons can determine a decision. Suppose one reply can be incorrect, at an unknown time and in either direction.">
+<meta property="og:title" content="Five questions when one answer may be wrong | langyao173">
+<meta property="og:description" content="A buyer reports one thermal weight. A device reports whether a wire&#x27;s readout error has crossed a threshold. In either setting two successive comparisons can determine a decision. Suppose one reply can be incorrect, at an unknown time and in either direction.">
+<meta property="og:url" content="https://langyao173.github.io/math-modeling-portfolio/questions.html">
+<link rel="canonical" href="https://langyao173.github.io/math-modeling-portfolio/questions.html">
+<link rel="alternate" type="text/plain" href="portfolio.txt" title="Research overview">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Portfolio">
+<a href="index.html">langyao173</a>
+<a href="index.html#all-14-studies">14 studies</a>
+<a href="record.html">Author’s note</a>
+<a href="overview.pdf">Brief PDF</a>
+<a href="https://github.com/langyao173/math-modeling-portfolio">GitHub</a>
+</nav></header>
+<main id="main">
+
+<section class="level1" id="five-questions-when-one-answer-may-be-wrong">
+<h1>Five questions when one answer may be wrong</h1>
+<p>A buyer reports one thermal weight. A device reports whether a wire's readout error has crossed a threshold. In either setting two successive comparisons can determine a decision. Suppose one reply can be incorrect, at an unknown time and in either direction.</p>
+<p><strong>Five comparisons suffice, and every decision that genuinely needs two comparisons without errors requires all five in the worst case.</strong> The result applies even when the final output has just two possible values. On 137 of the compiler's 264 rules, asking a fixed list of questions would require nine.</p>
+<p><a href="questions.py.txt">Interactive question procedure</a> · <a href="rules.csv">All 268 rules at zero, one and two errors</a> · <a href="cooling.html">Cooling menus</a> · <a href="compiler.html">Compiler policies</a></p>
+<section class="level2" id="an-example">
+<h2>An example</h2>
+<p>On HS4, map 1345, use route 1 if both wire 2 and wire 6 have sufficiently high error. Use route 6 otherwise. The thresholds are approximately 4.046099% and 4.236577% respectively. One answer to either question leaves a branch on which both decisions are possible.</p>
+<p>Ask about wire 2 twice. Agreement settles that comparison. If wire 6 still matters, ask about it until one answer occurs twice. If the first two replies disagree, ask about wire 2 once more. The error is now spent and one question about wire 6 is enough. This last path takes only four comparisons. The longest path takes five.</p>
+<p>The model of error is important. The underlying vector stays fixed, a comparison tests one coordinate against a real threshold, and at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math> binary answers in total can be flipped. The guarantee allows an adversary to choose flips after seeing the questions. It cannot repair a drifting quantity or a permanently biased instrument. In the cooling example the reported number can already differ from the true preference within the published radius. The additional flips occur when comparing that fixed report.</p>
+</section>
+<section class="level2" id="minimum-depth-with-adaptive-questions">
+<h2>Minimum depth with adaptive questions</h2>
+<p>Consider a prescribed deterministic function on a Cartesian product of intervals. Fix a consistent convention at each cut, with equality assigned to the upper interval as in our code. The policies here are finite threshold trees. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> for the smallest worst-case depth without errors. When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d\le2</annotation></semantics></math>, the minimum depth allowing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math> errors is</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Clean depth</th>
+<th style="text-align: right;">Protected depth</th>
+<th style="text-align: right;">One error</th>
+<th style="text-align: right;">Two errors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>e</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2e+1</annotation></semantics></math></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>e</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">3e+2</annotation></semantics></math></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Upper bound.</strong> Repeat the first comparison until one answer occurs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">e+1</annotation></semantics></math> times. That answer must be correct. If the minority appeared <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> times, then exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> errors have been spent. The second comparison costs at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo form="prefix" stretchy="false">(</mo><mi>e</mi><mo>−</mo><mi>m</mi><mo form="postfix" stretchy="false">)</mo><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2(e-m)+1</annotation></semantics></math> more. The sum is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>e</mi><mo>+</mo><mn>2</mn><mo>−</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">3e+2-m</annotation></semantics></math>. The same accounting gives an upper bound <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>+</mo><mo form="prefix" stretchy="false">(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo form="postfix" stretchy="false">)</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">d+(d+1)e</annotation></semantics></math> for a clean tree of any positive depth.</p>
+<p><strong>Two different outputs.</strong> Two fixed inputs needing different outputs can produce a common transcript for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>e</mi></mrow><annotation encoding="application/x-tex">2e</annotation></semantics></math> questions. Whenever their truthful replies disagree, charge the discrepancy to one input with remaining error allowance. The two allowances cover all possible disagreements. This gives the depth-one lower bound.</p>
+<p><strong>Three different outputs.</strong> Choose three inputs needing pairwise different outputs. Return the majority of their truthful replies to each question. At most one discrepancy is charged per question. If no input has exceeded its allowance after <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>e</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">3e+1</annotation></semantics></math> questions, the output is ambiguous. Otherwise let question <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> be the first time a count reaches <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">e+1</annotation></semantics></math>. The other two inputs together have spent at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>−</mo><mi>e</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t-e-1</annotation></semantics></math> errors. Their remaining allowances sum to at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>e</mi><mo>+</mo><mn>1</mn><mo>−</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">3e+1-t</annotation></semantics></math>, so they can give identical replies through question <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>e</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">3e+1</annotation></semantics></math>.</p>
+<p><strong>Only two outputs, but two questions needed.</strong> There exist inputs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">x,y,z</annotation></semantics></math> for which <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">x,z</annotation></semantics></math> require one output, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> requires the other and each coordinate of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> lies between the corresponding coordinates of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">x,z</annotation></semantics></math>. Otherwise each output class contains the coordinate box between any two of its points. Recombining coordinates one at a time shows each class is a product of intervals. Two nonempty disjoint boxes partitioning the domain must be separated in a single coordinate. For the finite threshold partitions here that gives a single comparison, contrary to the hypothesis.</p>
+<p>For this triple, a threshold on any one coordinate can never single out <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>. Under majority replies <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> therefore makes no discrepancies. The first eliminated input, if any, must be an endpoint, leaving two different required outputs. The same counting proof forces <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>e</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">3e+2</annotation></semantics></math>. For HS4 take one input high on both wires and the other two high on just one wire each. The high-high input is coordinatewise between the others.</p>
+</section>
+<section class="level2" id="if-all-questions-must-be-chosen-in-advance">
+<h2>If all questions must be chosen in advance</h2>
+<p>A boundary is essential when, with all other coordinates fixed, crossing it changes the output on some neighbouring cells. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> count distinct essential coordinate–threshold pairs. Each pair must occur at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>e</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2e+1</annotation></semantics></math> times on a fixed questionnaire. Otherwise two sufficiently close points across that boundary give truthful reply strings at distance at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>e</mi></mrow><annotation encoding="application/x-tex">2e</annotation></semantics></math>. They permit the same received string after errors. Repeating each essential test <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>e</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2e+1</annotation></semantics></math> times and decoding by majority suffices, so the fixed minimum is exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo form="prefix" stretchy="false">(</mo><mn>2</mn><mi>e</mi><mo>+</mo><mn>1</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">b(2e+1)</annotation></semantics></math>.</p>
+</section>
+<section class="level2" id="cooling-with-uncertain-reports">
+<h2>Cooling with uncertain reports</h2>
+<p>For each of the four <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/chip_menu.json">optimal menus</a>, the prescribed thresholds divide the allowed report range into three or four ordered intervals with distinct actions. The first question can split the ordered cells into two groups of at most two. This gives the following budgets when one reply may be false.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Width condition</th>
+<th style="text-align: right;">Maximum error in the initial report, percentage points</th>
+<th>Archive rows</th>
+<th style="text-align: right;">Adaptive</th>
+<th style="text-align: right;">Fixed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Free, at most three designs</td>
+<td style="text-align: right;">2.077503</td>
+<td>312, 93, 558</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Free, full catalogue</td>
+<td style="text-align: right;">2.174214</td>
+<td>312, 103, 85, 558</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Common, at most three designs</td>
+<td style="text-align: right;">1.938165</td>
+<td>312, 91, 558</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Common, full catalogue</td>
+<td style="text-align: right;">1.948278</td>
+<td>312, 91, 82, 558</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">9</td>
+</tr>
+</tbody>
+</table></div>
+<p>Here the five-question lower bound also holds if <strong>any design meeting the original tolerance</strong> may be returned. Each design's safe set of reports is an interval. A minimum cover of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> intervals has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> ordered witness points no two of which fit in a single safe interval. To construct them, begin at the left endpoint, then choose the next point just beyond the farthest reachable right endpoint, before any strictly larger boundary. The catalogue is finite, so one can choose the step small enough that the intervals containing this point are exactly those covering a sufficiently short next segment. Continue until the end. Greedy covering supplies the matching upper bound.</p>
+<p>Two designs already fail with exact reports and full preference information. At the larger radii even three designs fail by the strict three-design bounds. Thus the three-input argument applies to the welfare target, and adjacent witnesses also give the fixed-question lower bound. When a width must be common it is chosen before the questions.</p>
+</section>
+<section class="level2" id="readout-alarms">
+<h2>Readout alarms</h2>
+<p>Use the <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e19_leaves.csv">continuous minimax rules</a>. If the optimal loss matches a shallower rule within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup><annotation encoding="application/x-tex">10^{-8}</annotation></semantics></math>, use that shallower rule. The compiler must preserve the prescribed route for every input despite the reply errors. This statement concerns the actual policy. <a href="routes.html">Allowing a different route within a loss limit</a> leads to a second problem. On the specified panels this saves prewritten questions on three programs and maps. The adaptive minimum stays unchanged.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Clean depth</th>
+<th style="text-align: right;">Essential thresholds</th>
+<th style="text-align: right;">Rules</th>
+<th style="text-align: right;">Adaptive, one error</th>
+<th style="text-align: right;">Fixed, one error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">87</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">137</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">9</td>
+</tr>
+</tbody>
+</table></div>
+<p>Among the 224 depth-two rules, <strong>107 have only two distinct route outputs</strong>. Their lower bounds use the coordinatewise middle input. Summing worst-case question counts over the 264 separate problems gives 1,156 for adaptive questions and 1,791 for fixed questions at one error. Each run gets its own error allowance. These are comparison counts, with no conversion to hardware time.</p>
+</section>
+<section class="level2" id="try-the-questions">
+<h2>Try the questions</h2>
+<p>Run from the repository root. Reply <code>y</code> or <code>n</code>. The displayed percentages are rounded to ten decimal places. The source tables retain the rational thermal cutoffs and numerical readout thresholds.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="ex">python</span> reanalysis/reliable_answers.py <span class="at">--chip</span> free_unlimited <span class="at">--errors</span> 1</span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="ex">python</span> reanalysis/reliable_answers.py <span class="at">--wire</span> 1345 qasmbench_hs4_n4 <span class="at">--errors</span> 1</span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="ex">python</span> reanalysis/reliable_answers.py <span class="at">--wire</span> 1363 qasmbench_hs4_n4 <span class="at">--errors</span> 2</span></code></pre></div>
+<p>Running <code>python reanalysis/reliable_answers.py</code> without a case regenerates the table. It collapses redundant boundaries, constructs a minimum-depth decision tree and enumerates all reply changes up to the stated allowance on every cell for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">e=0,1,2</annotation></semantics></math>. The calculations use only the Python standard library.</p>
+</section>
+</section>
+
+</main>
+<footer>
+<p><a href="index.html">Research overview</a> · <a href="catalogue.html">Catalogue</a> ·
+<a href="collection.pdf">Collected papers</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/reliable_answers.md">Source on GitHub</a></p>
+<p>langyao173 · <a href="record.html">Contributions and AI use</a> ·
+<a href="portfolio.txt">Plain text overview</a> · <a href="research.txt">Full research notes in plain text</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much can one truthful reply buy? | langyao173</title>
+<meta name="author" content="langyao173">
+<meta name="description" content="Consider a compiler allowed two binary questions about a fixed device. Either reply may be false, but at least one is true. The compiler may choose any route whose loss is small enough. A wrong first answer may send it to a different second wire. Can two such replies still help?">
+<meta property="og:title" content="How much can one truthful reply buy? | langyao173">
+<meta property="og:description" content="Consider a compiler allowed two binary questions about a fixed device. Either reply may be false, but at least one is true. The compiler may choose any route whose loss is small enough. A wrong first answer may send it to a different second wire. Can two such replies still help?">
+<meta property="og:url" content="https://langyao173.github.io/math-modeling-portfolio/routes.html">
+<link rel="canonical" href="https://langyao173.github.io/math-modeling-portfolio/routes.html">
+<link rel="alternate" type="text/plain" href="portfolio.txt" title="Research overview">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Portfolio">
+<a href="index.html">langyao173</a>
+<a href="index.html#all-14-studies">14 studies</a>
+<a href="record.html">Author’s note</a>
+<a href="overview.pdf">Brief PDF</a>
+<a href="https://github.com/langyao173/math-modeling-portfolio">GitHub</a>
+</nav></header>
+<main id="main">
+
+<section class="level1" id="how-much-can-one-truthful-reply-buy">
+<h1>How much can one truthful reply buy?</h1>
+<p>Consider a compiler allowed two binary questions about a fixed device. Either reply may be false, but at least one is true. The compiler may choose any route whose loss is small enough. A wrong first answer may send it to a different second wire. Can two such replies still help?</p>
+<p><strong>Yes on 10 of 264 simulated program–map pairs.</strong> Four different routes are necessary for a strict improvement. With both questions written in advance, four cases still improve. With three questions and only one guaranteed truth, none improve. These comparisons optimise the thresholds over the full continuous readout box. A second experiment keeps the number of errors fixed and varies the question budget on a specified panel of available cuts.</p>
+<p><a href="compiler.html">Readout model and inputs</a> · <a href="questions.html">Preserving a specified decision</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/extension/e22_one_truth.py">Continuous calculation</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/extension/e23_panel.py">Panel calculation</a></p>
+<p><img alt="Gains with one possible false reply and the number of cases reaching their original target" loading="lazy" src="figures/one_truth.png"/></p>
+<p><em>Left. The ten cases with positive gains from two questions, each with its own choice of thresholds. A square with a dot inside indicates a tie. Right. A separate experiment allows at most one error throughout. On each panel, reach the loss attained by the original two truthful adaptive questions, allowing a change of route. The prewritten questionnaire reaches 128 cases at six questions, 130 at eight and all 264 at nine.</em></p>
+<section class="level2" id="why-four-routes-are-necessary">
+<h2>Why four routes are necessary</h2>
+<p>Let a deterministic policy ask <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> binary questions with at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q-1</annotation></semantics></math> false replies. Questions may depend on earlier replies. Any early stop can be padded to length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> without changing its output. Fix an input. Exactly one transcript is impossible. Starting at the root, always give the opposite of the true answer. Every other transcript has at least one truthful position and can occur.</p>
+<p>If two transcripts select the same action, every input can produce at least one of them. The action must therefore meet the claimed guarantee everywhere. It could have been used with no questions. This proves that <strong>a strict improvement requires <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>q</mi></msup><annotation encoding="application/x-tex">2^q</annotation></semantics></math> distinct actions</strong>. More precisely, assign an action to each transcript. The guarantee holds if and only if all inputs where that action fails follow the all-false path to that transcript.</p>
+<p>The bound can be attained. For an unknown <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mo form="prefix" stretchy="false">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><msup><mo form="postfix" stretchy="false">]</mo><mi>q</mi></msup></mrow><annotation encoding="application/x-tex">x\in[0,1]^q</annotation></semantics></math> choose a corner <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∈</mo><mo form="prefix" stretchy="false">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><msup><mo form="postfix" stretchy="false">}</mo><mi>q</mi></msup></mrow><annotation encoding="application/x-tex">a\in\{0,1\}^q</annotation></semantics></math> and pay <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>j</mi></msub><mo form="prefix" stretchy="false">|</mo><msub><mi>x</mi><mi>j</mi></msub><mo>−</mo><msub><mi>a</mi><mi>j</mi></msub><mo form="prefix" stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">\sum_j |x_j-a_j|</annotation></semantics></math>. Regret subtracts the cost of the nearest corner. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> questions and up to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math> false replies, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>e</mi><mo>≤</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">0\le e\le q</annotation></semantics></math>, the optimal worst regret is exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>.</p>
+<ul>
+<li>Ask once per coordinate which side of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math> it occupies. A false reply costs at most one unit, and a truthful reply costs nothing in regret.</li>
+<li>Restrict the inputs to corners. Each corner permits exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mi>e</mi></msubsup><mrow><mo form="prefix" stretchy="true">(</mo><mfrac linethickness="0"><mi>q</mi><mi>i</mi></mfrac><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sum_{i=0}^e\binom qi</annotation></semantics></math> transcripts, even if the questions adapt to the replies. Each set of flipped positions produces a different transcript. By counting input–transcript pairs, some transcript is compatible with at least this many corners. A ball of Hamming radius <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">e-1</annotation></semantics></math> contains fewer. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">e=0</annotation></semantics></math> use nonnegativity.</li>
+</ul>
+<p>Taking <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mi>q</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">e=q-1</annotation></semantics></math> gives a strict gain of one over the best constant and uses exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>q</mi></msup><annotation encoding="application/x-tex">2^q</annotation></semantics></math> actions. With a single scalar report and an interval of safe reports for each action, even two questions with one possible error cannot help. Follow the branch for the lower half of the first comparison, then the upper half of a second nontrivial comparison. The same returned action must be safe at both extremes of the report range. A constant question also gives a transcript safe everywhere. This applies to the <a href="cooling.html">cooling menus</a>.</p>
+</section>
+<section class="level2" id="from-one-truthful-comparison-to-a-whole-tree">
+<h2>From one truthful comparison to a whole tree</h2>
+<p>For the <a href="compiler.html">readout score</a>, normalise each wire to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>∈</mo><mo form="prefix" stretchy="false">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">t\in[0,1]</annotation></semantics></math>. Loss is the best acceptance probability in the pool minus that of the chosen route. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>w</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C_w(i,j)</annotation></semantics></math> be the smallest worst loss attainable by choosing route <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> below a cut on wire <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> above it. At a cut, equality goes to the upper side. Continuity lets us use closed intervals for suprema.</p>
+<p>Every regret inequality on this axis is a line from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>, obtained by fixing a competitor and a vertex of the other wires. For the lower segment take all costs at zero and the rising lines. For the upper segment take all costs at one and the falling lines. A rising line <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>u</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">a+ut</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u=b-a&gt;0</annotation></semantics></math> and a falling line <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>−</mo><mi>v</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">c-vt</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>c</mi><mo>−</mo><mi>d</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v=c-d&gt;0</annotation></semantics></math> impose the joint lower bound</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mspace width="0.222em"></mspace><mo>≥</mo><mspace width="0.222em"></mspace><mfrac><mrow><mi>a</mi><mi>v</mi><mo>+</mo><mi>c</mi><mi>u</mi></mrow><mrow><mi>u</mi><mo>+</mo><mi>v</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+R\ \ge\ \frac{av+cu}{u+v}.
+</annotation></semantics></math></span></p>
+<p>Take the maximum of the endpoint costs and all such pair bounds. For any proposed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>, each rising line supplies an upper limit on the cut and each falling line a lower limit. The bounds say precisely that all limits are compatible with a cut in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>. This computes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> directly without a threshold grid.</p>
+<p>Consider a node whose low and high descendants use sets <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> of routes. Each low descendant must work on the <em>entire</em> low half, even outside the region traced by earlier answers. One truthful answer at this node is sufficient for that transcript to be possible. Conversely, every possible transcript has such a node. A common cut on wire <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> therefore costs</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>w</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>L</mi><mo>,</mo><mi>H</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><munder><mi mathvariant="normal">max</mi><mrow><mi>i</mi><mo>∈</mo><mi>L</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>j</mi><mo>∈</mo><mi>H</mi></mrow></munder><msub><mi>C</mi><mi>w</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo form="postfix" stretchy="false">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+C_w(L,H)=\max_{i\in L,\ j\in H} C_w(i,j).
+</annotation></semantics></math></span></p>
+<p>All prefix upper limits must exceed all suffix lower limits, with equality allowed. Minimise over wires at each node and take the largest node cost. For two questions, enumerate distinct assignments <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a,b,c,d)</annotation></semantics></math> to transcripts 00, 01, 10, 11, where 0 means below. The root splits <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">{</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo form="postfix" stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\{a,b\}</annotation></semantics></math> from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">{</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo form="postfix" stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\{c,d\}</annotation></semantics></math>.</p>
+<ul>
+<li><strong>Adaptive.</strong> Each second comparison has its own wire and cut.</li>
+<li><strong>Locations fixed.</strong> Both second comparisons use the same wire, with individually chosen cuts.</li>
+<li><strong>Prewritten.</strong> The second comparison has one cut. It splits <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">{</mo><mi>a</mi><mo>,</mo><mi>c</mi><mo form="postfix" stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\{a,c\}</annotation></semantics></math> from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">{</mo><mi>b</mi><mo>,</mo><mi>d</mi><mo form="postfix" stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\{b,d\}</annotation></semantics></math>.</li>
+</ul>
+<p>At a strict improvement the cuts are interior. Reusing the root wire in either branch would force one action to cover both extreme faces. Affinity in that coordinate would make it safe everywhere. Dominated routes can be replaced by their dominators. A collision after replacement would imply a constant solution, so the distinctness argument still applies.</p>
+</section>
+<section class="level2" id="the-continuous-calculation">
+<h2>The continuous calculation</h2>
+<p>All figures are for the same 264 frozen pools, with deterministic routes, no new gate errors and independent readout coordinates in the box. The two-question rows allow up to one false reply. The final row increases the error allowance as well as the budget.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Questions</th>
+<th style="text-align: right;">Mean worst loss, percentage points</th>
+<th style="text-align: right;">Pools improving on no measurement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>None</td>
+<td style="text-align: right;">11.086224</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>One, truthful</td>
+<td style="text-align: right;">10.365985</td>
+<td style="text-align: right;">198</td>
+</tr>
+<tr>
+<td>Two, prewritten</td>
+<td style="text-align: right;">11.081315</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Two, locations fixed</td>
+<td style="text-align: right;">11.081274</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Two, adaptive</td>
+<td style="text-align: right;">11.075556</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Three, up to two errors</td>
+<td style="text-align: right;">11.086224</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each policy is optimised per pool before averaging. The mean gain of 0.010668 percentage points from two adaptive questions is concentrated in a few cases. On HS4, map 1352, the best constant loses 16.2570 points, two prewritten questions lose 15.9860 and the adaptive pair loses 15.4448. The policy asks first whether wire 0 is below 3.454671% readout error.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>First reply</th>
+<th>Second comparison</th>
+<th style="text-align: right;">Route below</th>
+<th style="text-align: right;">Route at or above</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Below</td>
+<td>Wire 5 at 2.942186%</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td>At or above</td>
+<td>Wire 2 at 4.237841%</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Thresholds shown here are rounded. The full precision policies include the worst loss for each transcript, priced again at the vertices of its two half-boxes. Across the ten improving cases there are 41 distinct successful four-route sets, counted within their own pools. <strong>No pool contains two disjoint successful sets.</strong> Any improving three-question policy with two errors would have to supply two such sets. Each child must work over the whole box whenever at least one reply in that subtree is true, irrespective of how the first reply was obtained. The same obstruction rules out every larger <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> with only one guaranteed truth.</p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e22_limits.csv">All 264 bounds</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e22_policies.csv">Thresholds and individual transcript risks</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e22_quartets.csv">All 41 sets</a></p>
+</section>
+<section class="level2" id="hold-the-number-of-errors-fixed">
+<h2>Hold the number of errors fixed</h2>
+<p>A different question is how much of the original two-alarm guarantee can be recovered with <strong>one</strong> possible false reply and extra time. For each program and map, make available all cuts used by three policies in its own pool.</p>
+<ol type="1">
+<li>The optimal one-alarm rule with correct replies.</li>
+<li>The optimal adaptive two-alarm rule with correct replies.</li>
+<li>The adaptive two-question rule allowing one error, when it improves on the constant.</li>
+</ol>
+<p>These 961 cuts across pools partition the boxes into 2,973 cells. A cut is a wire and threshold together. A panel has at most seven cuts. All further minima refer to this finite panel, with the continuous input still unrestricted within its box. In particular the panel need not include the best prewritten pair of the preceding calculation.</p>
+<p>For each cell and route, evaluate worst loss at the vertices. Define <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo form="prefix" stretchy="false">(</mo><mi>S</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V(S)</annotation></semantics></math> as the smallest worst loss of a single route over cells in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>. At any transcript let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> hold cells consistent with no lie so far and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> those consistent with exactly one. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> is the set giving the received answer truthfully, update</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo form="postfix" stretchy="false">)</mo><mspace width="0.222em"></mspace><mo>↦</mo><mspace width="0.222em"></mspace><mo form="prefix" stretchy="false">(</mo><mi>A</mi><mo>∩</mo><mi>T</mi><mo>,</mo><mspace width="0.222em"></mspace><mo form="prefix" stretchy="false">(</mo><mi>B</mi><mo>∩</mo><mi>T</mi><mo form="postfix" stretchy="false">)</mo><mo>∪</mo><mo form="prefix" stretchy="false">(</mo><mi>A</mi><mo>\</mo><mi>T</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(A,B)\ \longmapsto\ (A\cap T,\ (B\cap T)\cup(A\setminus T)).
+</annotation></semantics></math></span></p>
+<p>At zero remaining questions use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo form="prefix" stretchy="false">(</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V(A\cup B)</annotation></semantics></math>. Otherwise minimise over the next test the worse of its two continuation values, with stopping allowed. For a prewritten list take each possible received word, collect all cells within one bit of it and minimise over routes. More than three copies of a test are unnecessary since a majority of three lets us supply further truthful copies ourselves.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Maximum questions</th>
+<th style="text-align: right;">Mean worst loss, prewritten</th>
+<th style="text-align: right;">Mean worst loss, adaptive</th>
+<th style="text-align: right;">Adaptive cases reaching target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">11.086224</td>
+<td style="text-align: right;">11.086224</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">11.086224</td>
+<td style="text-align: right;">11.086224</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">11.081850</td>
+<td style="text-align: right;">11.075556</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">10.365985</td>
+<td style="text-align: right;">10.365985</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">10.365985</td>
+<td style="text-align: right;">10.355854</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">10.343524</td>
+<td style="text-align: right;">9.509712</td>
+<td style="text-align: right;">264</td>
+</tr>
+</tbody>
+</table></div>
+<p>Loss is in percentage points. The target for each pool is its own two-truthful-alarm minimax loss plus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup><annotation encoding="application/x-tex">10^{-8}</annotation></semantics></math> in probability. Seven panels gain from a fourth adaptive question. None of the seven reaches its target until the fifth. The averages describe simulated channel models, with no assertion about elapsed time or the frequency of faulty replies.</p>
+</section>
+<section class="level2" id="the-minimum-budget-for-any-number-of-false-replies">
+<h2>The minimum budget for any number of false replies</h2>
+<p>For a cell <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>x</mi></msub><annotation encoding="application/x-tex">S_x</annotation></semantics></math> contain every retained route that attains the target throughout that cell. A reported answer string can be decoded exactly when the cells still possible have at least one route in common. We permit the decoder to choose a different route on different transcripts for the same input.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Panels</th>
+<th style="text-align: right;">Adaptive questions</th>
+<th style="text-align: right;">Prewritten questions</th>
+<th style="text-align: right;">Prewritten, one error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>e</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2e+1</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>e</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2e+1</annotation></semantics></math></td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>e</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">3e+2</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>e</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">4e+2</annotation></semantics></math></td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>e</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">3e+2</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>e</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">5e+3</annotation></semantics></math></td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td style="text-align: right;">134</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>e</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">3e+2</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>e</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">6e+3</annotation></semantics></math></td>
+<td style="text-align: right;">9</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Adaptive.</strong> The upper bounds follow by protecting the truthful tree. For the 12 cases in the second row there are two cells with disjoint acceptable routes. For all 224 remaining nonconstant cases there are three cells <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">x,y,z</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>y</mi></msub><annotation encoding="application/x-tex">S_y</annotation></semantics></math> disjoint from both <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>x</mi></msub><annotation encoding="application/x-tex">S_x</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>z</mi></msub><annotation encoding="application/x-tex">S_z</annotation></semantics></math>. No panel test distinguishes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> from both endpoints at once. Majority replies among the three keep <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> consistent and charge at most one error per question. If an endpoint is first eliminated at time <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>, the other endpoint and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> have at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>e</mi><mo>+</mo><mn>1</mn><mo>−</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">3e+1-t</annotation></semantics></math> errors left between them. They can keep giving identical answers through question <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>e</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">3e+1</annotation></semantics></math>. This extends the <a href="questions.html">prescribed-route argument</a> to overlapping sets of choices.</p>
+<p><strong>Fixed lower bounds.</strong> If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>x</mi></msub><mo>∩</mo><msub><mi>S</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">S_x\cap S_y</annotation></semantics></math> is empty, their two true reply strings must be at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>e</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2e+1</annotation></semantics></math> bits apart. Otherwise a received word can be within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math> changes of both. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">D(x,y)</annotation></semantics></math> for the panel positions distinguishing the two cells and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>j</mi></msub><annotation encoding="application/x-tex">m_j</annotation></semantics></math> for the number of copies of position <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>. Every such pair requires</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi>D</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo form="postfix" stretchy="false">)</mo></mrow></munder><msub><mi>m</mi><mi>j</mi></msub><mo>≥</mo><mn>2</mn><mi>e</mi><mo>+</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sum_{j\in D(x,y)}m_j\ge 2e+1 .
+</annotation></semantics></math></span></p>
+<p>On 262 panels we find <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> disjoint difference sets and a matching list of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> clean questions, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">0\le k\le3</annotation></semantics></math>. Repeat each <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>e</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2e+1</annotation></semantics></math> times. The other two panels admit five pair inequalities in which no test occurs more than twice. Adding them gives at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">⌈</mo><mn>5</mn><mo form="prefix" stretchy="false">(</mo><mn>2</mn><mi>e</mi><mo>+</mo><mn>1</mn><mo form="postfix" stretchy="false">)</mo><mi>/</mi><mn>2</mn><mo form="postfix" stretchy="false">⌉</mo><mo>=</mo><mn>5</mn><mi>e</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\lceil5(2e+1)/2\rceil=5e+3</annotation></semantics></math> questions. Below, positions are numbered from one in the saved panel order. Repetition of an inequality gives it twice the weight.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Pool</th>
+<th>Five difference sets</th>
+<th>Multiplicities in panel order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toffoli 1349</td>
+<td>{1}, {1}, {2,3}, {2,4}, {3,4}</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mn>2</mn><mi>e</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>e</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>e</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>e</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(2e+1,e+1,e+1,e)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>Cat 1359</td>
+<td>{1,2}, {1,3,7}, {3,4,5,6}, {4,5,7}, {2,6}</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mi>e</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>e</mi><mo>+</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mi>e</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>e</mi><mo>,</mo><mi>e</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(e+1,e+1,0,0,e+1,e,e)</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why the two lists suffice.</strong> Write each as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>e</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">m=a+eb</annotation></semantics></math>. The three positions with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>j</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a_j=1</annotation></semantics></math> form a clean questionnaire. If all cells consistent with a received word agree there, use the clean decision. Otherwise two of them differ on a clean position <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>. Their true words are at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>e</mi></mrow><annotation encoding="application/x-tex">2e</annotation></semantics></math> apart, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>j</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b_j=1</annotation></semantics></math> and they agree on every other position with positive <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>. The same argument with the opposite member of the pair forces every remaining cell to agree on those other positions. The release checks that these positions alone have a common valid route for every possible pattern. This proves sufficiency for all integer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">e\ge0</annotation></semantics></math> without assuming pairwise intersection implies joint intersection.</p>
+<p>Allowing substitutes saves three prewritten questions on Adder 1348 and one each on Toffoli 1349 and Cat 1359 at one error. The sum across separate pools falls from 1,791 to 1,786, while the adaptive sum stays 1,156. Each pool has its own error allowance.</p>
+</section>
+<section class="level2" id="run-the-decisions">
+<h2>Run the decisions</h2>
+<p>From the compiler project directory, these commands read the published results with the Python standard library. Use 0 for below and 1 for at or above. Comparisons use normalised error <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mo form="prefix" stretchy="false">(</mo><mi>p</mi><mo>−</mo><mn>0.0044</mn><mo form="postfix" stretchy="false">)</mo><mi>/</mi><mn>0.0556</mn></mrow><annotation encoding="application/x-tex">t=(p-0.0044)/0.0556</annotation></semantics></math>.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="ex">python</span> extension/use_panel.py 1352 qasmbench_hs4_n4 <span class="at">--questions</span> 2</span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="ex">python</span> extension/use_panel.py 1349 qasmbench_toffoli_n3 <span class="at">--fixed-errors</span> 1</span></code></pre></div>
+<p>For the first command, replies 0 and 1 select rank 11. For the second, collect all listed comparisons and enter the count of high replies for each. The decoder chooses the smallest rank valid for every cell still possible.</p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e23_panel.csv">Panel results</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e23_trees.json">Questions and trees</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e23_proofs.json">All cell sets and proof witnesses</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/extension/use_panel.py">Decoder</a></p>
+<p>In the trees file, each adaptive entry is a rank or a triple containing a zero-based test index and the two continuations, below first. The array is indexed by question budget from zero to five. The fixed entry is one minimum-length schedule at one error. In the proof file the multiplicities for arbitrary <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math> are <code>base + e * extra</code> component by component. The two files use the same program and map keys. The proof pairs are cell words in the listed order of tests.</p>
+<p>To rebuild, use the <a href="compiler.html#files-and-execution">E18–E21 environment and stored corners</a>. The new calculations add no sampling. They use double precision and distinguish improvements above <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup><annotation encoding="application/x-tex">10^{-8}</annotation></semantics></math> in probability. The derivations are exact for the model, while numerical comparisons use that tolerance.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="ex">python</span> extension/e22_one_truth.py</span>
+<span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a><span class="ex">python</span> extension/e23_panel.py</span></code></pre></div>
+</section>
+</section>
+
+</main>
+<footer>
+<p><a href="index.html">Research overview</a> · <a href="catalogue.html">Catalogue</a> ·
+<a href="collection.pdf">Collected papers</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/one_truth.md">Source on GitHub</a></p>
+<p>langyao173 · <a href="record.html">Contributions and AI use</a> ·
+<a href="portfolio.txt">Plain text overview</a> · <a href="research.txt">Full research notes in plain text</a></p>
+</footer>
+</body>
+</html>

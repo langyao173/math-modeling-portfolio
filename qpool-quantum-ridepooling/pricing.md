@@ -45,7 +45,7 @@ For any feasible packing, summing over chosen candidates bounds its integer prof
 
 When constructing the proofs, the code solves a packing LP, rounds its dual weights upwards and covers any residual deficits by singleton cliques. A feasible incumbent is built greedily by decreasing LP mass and profit. If a gap remains, find maximal cliques on the fractional support and add violated rows. **At the original price**, ordinary dominance reduction leaves nonempty cores in 140 periods. The vehicle/request LP and its incumbent settle 427 periods. A total of 36 extra clique rows across the remaining eight close all eight gaps. [Counts by period](results/extension/e5_bounds.csv) · [Original-price proofs](results/extension/e5_covers.jsonl)
 
-The method can leave a gap on other conflict graphs. It does not assert integrality for arbitrary ride pooling. These computations cover the [submitted snapshots](results/stage2/contest_replay) with 8, 16, 32 or 48 vehicles at 60 or 300 seconds, seed 11. They hold future states fixed. The results do not project a changed dispatch policy through time or measure device performance. The separate [density study](results/extension/e3_density_runs.csv) changes demand and the replay itself.
+The method can leave a gap on other conflict graphs. It does not assert integrality for arbitrary ride pooling. These computations cover the [submitted snapshots](results/stage2/contest_replay/all_runs.csv) with 8, 16, 32 or 48 vehicles at 60 or 300 seconds, seed 11. They hold future states fixed. The results do not project a changed dispatch policy through time or measure device performance. The separate [density study](results/extension/e3_density_runs.csv) changes demand and the replay itself.
 
 ## Use a different price
 

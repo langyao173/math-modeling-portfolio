@@ -1,0 +1,55 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs}
+\usepackage[margin=0.83in]{geometry}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={Mathematical modeling under changing constraints},pdfauthor={langyao173},
+pdfsubject={Selected work in operations research, statistics and scientific computing}}
+\pagestyle{empty}
+\linespread{1.063}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\web}[2]{\href{https://langyao173.github.io/math-modeling-portfolio/#1}{\underline{#2}}}
+\newcommand{\study}[2]{\par\medskip{\large\bfseries #1}\hfill{\small\itshape #2}\par}
+\begin{document}
+{\LARGE\bfseries Mathematical modeling under changing constraints\par}
+{\large langyao173}\hfill 2024--2026\par
+University of Southampton \enspace$\cdot$\enspace Jiangxi University of Finance and Economics
+
+\smallskip
+I study how much flexibility to keep when a decision has to precede the information that will determine its cost. These questions illustrate the different roles of proof, estimation and simulation.
+
+\study{How many assignments must change?}{Operations research}
+A data center publishes a schedule for 588 jobs. The next power cap can rise or fall. Every schedule must remain within one US cent of minimum risk cost over five scenarios. A plan that works for one direction can fail in the other.
+
+I constructed a path of schedules across feasible caps and used a paired dynamic program to exclude smaller revisions. On this instance, allowing the cap to change by at most 4.416 watts requires a worst case of \textbf{99 job revisions}. At 4.417 watts the minimum rises to \textbf{100}. The threshold comes from the discrete job choices. \web{scheduling.html\#9-the-exact-revision-limit-when-the-next-cap-is-unknown}{Construction and lower bound}
+
+\study{When is it worth waiting for a quota?}{Statistics and data science}
+A retailer must name customers before it learns the mix of two messages. I compared an early list that minimizes the worst predicted loss with a policy that waits. The table uses boosting and five repeated partitions of the same randomized Hillstrom email trial with 64,000 customers.
+
+\begin{center}\small
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Gain from waiting per 1,000 eligible customers & 30\% reach & 50\% reach\\
+\midrule
+Predicted visits & $+1.14$ & $+1.36$\\
+Held-out visits, doubly robust estimate & $-0.90$ & $+1.30$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Each column averages over all integer quotas. I then held the average message mix at 50--50 and allowed its distribution to change. The smallest mean shift that erases the increase in the estimated value of waiting is \textbf{9.22 percentage points} of message share. That threshold falls to zero with a different early list. \web{mailing.html}{Experiment} \enspace \web{quota-shift.html}{Optimal transport calculation}
+
+\study{Can foresight make up for lost time?}{Scientific computing}
+A storage controller can act for 30 consecutive minutes per hour. A command takes two minutes to affect frequency. I bounded the effect of all feasible commands under ramp and effort limits. At the reference gain, starting on the hour forces at least \textbf{5,473 minutes} outside the band even with perfect foresight. Choosing the start on earlier data gave \textbf{4,399 minutes} across 50,166 simulated hours. The policy used more of the same allowance. \web{grid.html}{Model and simulations}
+
+\study{What if one answer is wrong?}{Applied mathematics}
+Cooling design and circuit selection both require decisions from noisy measurements. For a fixed input and a prescribed decision that requires exactly two adaptive threshold questions under truthful replies, I proved that $3e+2$ questions are necessary and sufficient when up to $e$ replies can be wrong. A single error raises the minimum from two to five. \web{questions.html}{Proof and examples}
+
+\medskip
+{\small\textbf{Contribution.} I independently carried out the competition modeling, programming and writing. I led the subsequent research and used generative AI to question assumptions, explore approaches and assist with implementation and writing. \web{record.html}{Competition records and AI use}\par}
+\smallskip
+{\small \web{}{langyao173.github.io/math-modeling-portfolio/}\hfill
+\web{collection.pdf}{14 studies}\quad \web{catalogue.html}{Research catalogue}\quad
+\href{https://github.com/langyao173/math-modeling-portfolio}{\underline{Code}}\par}
+\end{document}

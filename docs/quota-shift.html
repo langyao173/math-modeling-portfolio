@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much can the message mix change before waiting loses its advantage? | langyao173</title>
+<meta name="author" content="langyao173">
+<meta name="description" content="Suppose a retailer can reach either 30% or 50% of its customers. Does the larger campaign benefit more from waiting until the quantities of two messages are known?">
+<meta property="og:title" content="How much can the message mix change before waiting loses its advantage? | langyao173">
+<meta property="og:description" content="Suppose a retailer can reach either 30% or 50% of its customers. Does the larger campaign benefit more from waiting until the quantities of two messages are known?">
+<meta property="og:url" content="https://langyao173.github.io/math-modeling-portfolio/quota-shift.html">
+<link rel="canonical" href="https://langyao173.github.io/math-modeling-portfolio/quota-shift.html">
+<link rel="alternate" type="text/plain" href="portfolio.txt" title="Research overview">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Portfolio">
+<a href="index.html">langyao173</a>
+<a href="index.html#all-14-studies">14 studies</a>
+<a href="record.html">Author’s note</a>
+<a href="overview.pdf">Brief PDF</a>
+<a href="https://github.com/langyao173/math-modeling-portfolio">GitHub</a>
+</nav></header>
+<main id="main">
+
+<section class="level1" id="how-much-can-the-message-mix-change-before-waiting-loses-its-advantage">
+<h1>How much can the message mix change before waiting loses its advantage?</h1>
+<p>Suppose a retailer can reach either 30% or 50% of its customers. Does the larger campaign benefit more from waiting until the quantities of two messages are known?</p>
+<p>I studied this question using a randomized email experiment on 64,000 customers. Under a boosted model, <strong>the estimated value of waiting increases at every common message mix</strong>. It can fall if the two campaigns face different distributions of that mix, even when both average 50% of message A. The smallest average change that erases the increase is <strong>9.22 percentage points</strong> of the planned A share.</p>
+<p>This is an exploratory sensitivity analysis of the <a href="mailing.html">Hillstrom estimates</a>. The result depends on the learner, the comparison list and how the sample is split. It concerns the change in the value of waiting between two contact rates.</p>
+<p><a href="quota-shift.py.txt">Python calculation</a> · <a href="bounds.csv">Estimates and bounds</a> · <a href="couplings.csv">Distributions at the threshold</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/meituan2026-coupon-uplift/figures/extension/quota_shift.pdf">Figure</a></p>
+<section class="level2" id="a-decision-before-the-quotas-arrive">
+<h2>A decision before the quotas arrive</h2>
+<p>The retailer can wait to choose both recipients and messages, or choose recipients early and assign the messages later. In the second policy I protect the list against the worst loss in predicted visits over every possible quota. This may require a lottery for the final name. Each policy contacts the same number of people at a given rate.</p>
+<p>For a planned fraction <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> of message A, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>r</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>q</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">g_r(q)</annotation></semantics></math> be the estimated additional visits per 1,000 eligible customers from waiting, at contact rate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>. Positive values favor waiting. The earlier analysis averaged over all integer quotas and found <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.897</mn></mrow><annotation encoding="application/x-tex">-0.897</annotation></semantics></math> at 30% contact and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1.302</mn></mrow><annotation encoding="application/x-tex">+1.302</annotation></semantics></math> at 50%. I now let the planned share vary. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">Kq</annotation></semantics></math> lies between integers, choose the neighboring quotas with probabilities that preserve its expectation. This makes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>r</mi></msub><annotation encoding="application/x-tex">g_r</annotation></semantics></math> linear between adjacent quota fractions.</p>
+<p><img alt="Difference in the value of waiting across reach levels and the four pairs of shares that attain the transport threshold" loading="lazy" src="figures/quota_shift.png"/></p>
+<p><em>Panel A shows the difference between the two gains at each common share of A. The dashed line touches the curve at two shares. Panel B pairs the two campaigns at the smallest average change that brings the difference to zero. The percentages above the dots are probabilities of the four pairs.</em></p>
+</section>
+<section class="level2" id="what-survives-a-common-distribution">
+<h2>What survives a common distribution?</h2>
+<p>The smallest pointwise difference <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mn>50</mn></msub><mo form="prefix" stretchy="false">(</mo><mi>q</mi><mo form="postfix" stretchy="false">)</mo><mo>−</mo><msub><mi>g</mi><mn>30</mn></msub><mo form="prefix" stretchy="false">(</mo><mi>q</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">g_{50}(q)-g_{30}(q)</annotation></semantics></math> is 0.5404 visits per 1,000. If both campaigns draw from the same distribution with mean one half, a supporting line gives a stronger lower bound. In the units of the figure, its equation to six decimal places is</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo form="prefix" stretchy="false">(</mo><mi>q</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mn>1.762610</mn><mo>−</mo><mn>1.859526</mn><mi>q</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\ell(q) = 1.762610 - 1.859526 q .
+</annotation></semantics></math></span></p>
+<p>The line lies below the difference at every knot, up to rounding. Between knots both sides are linear. Taking expectations gives a lower bound of <strong>0.83285</strong>. A mixture with probability 0.54170 on a share of 36.693% and the rest on 65.729% attains the bound to the precision shown.</p>
+<p>Allow each campaign its own distribution with the same mean, and the lower bound falls to <strong>−0.96163</strong>. The sharp question is how different these distributions must be to reach zero.</p>
+</section>
+<section class="level2" id="pricing-a-change-in-the-mix">
+<h2>Pricing a change in the mix</h2>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> be the planned shares of A at 30% and 50% reach. Couple them to minimize a cost subject to</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo form="prefix" stretchy="false">[</mo><mi>X</mi><mo form="postfix" stretchy="false">]</mo><mo>=</mo><mi>E</mi><mo form="prefix" stretchy="false">[</mo><mi>Y</mi><mo form="postfix" stretchy="false">]</mo><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>E</mi><mo form="prefix" stretchy="false">[</mo><msub><mi>g</mi><mn>50</mn></msub><mo form="prefix" stretchy="false">(</mo><mi>Y</mi><mo form="postfix" stretchy="false">)</mo><mo>−</mo><msub><mi>g</mi><mn>30</mn></msub><mo form="prefix" stretchy="false">(</mo><mi>X</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">]</mo><mo>≤</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+E[X]=E[Y]=1/2, \qquad E[g_{50}(Y)-g_{30}(X)]\le 0.
+</annotation></semantics></math></span></p>
+<p>With cost <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">|</mo><mi>X</mi><mo>−</mo><mi>Y</mi><mo form="prefix" stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|X-Y|</annotation></semantics></math>, the minimum is the smallest first Wasserstein distance between two distributions that can erase the increase. With cost <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn mathvariant="bold">𝟏</mn><mo form="prefix" stretchy="false">{</mo><mi>X</mi><mo>≠</mo><mi>Y</mi><mo form="postfix" stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\mathbf{1}\{X\ne Y\}</annotation></semantics></math> it is the smallest total variation distance. Both are distances between distributions of the planned shares. Neither counts how many customers change.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Probability</th>
+<th style="text-align: right;">A share at 30% reach</th>
+<th style="text-align: right;">A share at 50% reach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">25.39%</td>
+<td style="text-align: right;">11.484%</td>
+<td style="text-align: right;">27.469%</td>
+</tr>
+<tr>
+<td style="text-align: right;">15.39%</td>
+<td style="text-align: right;">23.880%</td>
+<td style="text-align: right;">27.469%</td>
+</tr>
+<tr>
+<td style="text-align: right;">39.56%</td>
+<td style="text-align: right;">65.781%</td>
+<td style="text-align: right;">65.516%</td>
+</tr>
+<tr>
+<td style="text-align: right;">19.66%</td>
+<td style="text-align: right;">88.438%</td>
+<td style="text-align: right;">65.516%</td>
+</tr>
+</tbody>
+</table></div>
+<p>This coupling makes the two estimated gains equal at −0.604 visits per thousand. Averaging the absolute changes gives 9.221 percentage points. A different coupling gives the total variation threshold of 0.41294.</p>
+<section class="level3" id="why-the-calculation-is-sharp">
+<h3>Why the calculation is sharp</h3>
+<p>A held-out fold contains 12,800 people. The two campaign sizes are 3,840 and 6,400. The union of their quota fractions contains 8,961 knots. Round both planned shares onto these knots with the same uniform draw, using the adjacent knots and preserving each conditional mean. The rounding preserves both expected gains. It is monotone, so it preserves expected absolute distance for each pair. Equal inputs stay equal, so disagreement probability cannot increase. This reduces both continuous problems to finite linear programs.</p>
+<p>For costs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">c(x,y)</annotation></semantics></math>, a lower bound follows from any four numbers <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>,</mo><mi>v</mi><mo>,</mo><mi>w</mi><mo>,</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">u,v,w,z</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z\le 0</annotation></semantics></math> satisfying</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>+</mo><mi>v</mi><mi>x</mi><mo>+</mo><mi>w</mi><mi>y</mi><mo>+</mo><mi>z</mi><mspace width="0.167em"></mspace><mo form="prefix" stretchy="false">[</mo><msub><mi>g</mi><mn>50</mn></msub><mo form="prefix" stretchy="false">(</mo><mi>y</mi><mo form="postfix" stretchy="false">)</mo><mo>−</mo><msub><mi>g</mi><mn>30</mn></msub><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">]</mo><mo>≤</mo><mi>c</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
+u+v x+w y+z\,[g_{50}(y)-g_{30}(x)]\le c(x,y)
+</annotation></semantics></math></span></p>
+<p>for every pair of knots. Under the mean and sign constraints, expected cost is at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>+</mo><mo form="prefix" stretchy="false">(</mo><mi>v</mi><mo>+</mo><mi>w</mi><mo form="postfix" stretchy="false">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">u+(v+w)/2</annotation></semantics></math>. The four pairs above attain this value for absolute distance. The CSV supplies the coefficients for both costs.</p>
+<p>There are 80,299,521 possible pairs. The <a href="quota-shift.py.txt">algorithm</a> solves a small linear program on candidate pairs and adds the most violated inequality until none exceeds the tolerance of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup><annotation encoding="application/x-tex">10^{-8}</annotation></semantics></math>. For absolute distance, separate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≤</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x\le y</annotation></semantics></math> from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≥</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x\ge y</annotation></semantics></math>. In the first region, maximizing the violation for a given <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> requires only the running maximum of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mi>v</mi><mo>+</mo><mn>1</mn><mo form="postfix" stretchy="false">)</mo><mi>x</mi><mo>−</mo><mi>z</mi><msub><mi>g</mi><mn>30</mn></msub><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(v+1)x-zg_{30}(x)</annotation></semantics></math> over <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≤</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x\le y</annotation></semantics></math>. The other region reverses the roles. For disagreement, compare the best diagonal pair with the separate maxima less one. Each search takes linear time in the number of knots.</p>
+</section>
+</section>
+<section class="level2" id="how-the-result-changes-with-the-model">
+<h2>How the result changes with the model</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Estimator and early list</th>
+<th style="text-align: right;">Minimum with common mix</th>
+<th style="text-align: right;">Minimum with separate mixes</th>
+<th style="text-align: right;">Smallest average shift in percentage points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Boosting, doubly robust, protected</td>
+<td style="text-align: right;">0.833</td>
+<td style="text-align: right;">−0.962</td>
+<td style="text-align: right;">9.22</td>
+</tr>
+<tr>
+<td>Boosting, inverse probability weighting, protected</td>
+<td style="text-align: right;">0.751</td>
+<td style="text-align: right;">−0.732</td>
+<td style="text-align: right;">11.07</td>
+</tr>
+<tr>
+<td>Boosting, doubly robust, equal weights</td>
+<td style="text-align: right;">−0.172</td>
+<td style="text-align: right;">−1.927</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Logistic regression, doubly robust, protected</td>
+<td style="text-align: right;">−1.418</td>
+<td style="text-align: right;">−1.742</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The equal-weight list ranks customers by the sum of both fitted effects. A zero threshold means the comparison can already reverse under a common distribution. The first two numerical columns report changes in <strong>estimated</strong> visits per 1,000. The mean constraint applies to every row.</p>
+<p>The primary analysis averages the gain curves over five partitions, each with five folds, before solving for the worst case. Optimizing on each partition separately gives common-distribution minima of 1.361, −1.001, 0.287, 0.103 and −0.600. Two partitions therefore admit a reversal without any distribution change. All partitions reuse the same trial. The bounds characterize the estimated curves and do not measure sampling uncertainty. The email trial measures visits, with no observation of coupon profit or the cost of waiting.</p>
+</section>
+<section class="level2" id="code-and-data">
+<h2>Code and data</h2>
+<p>From the project folder, run the first command on the <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/meituan2026-coupon-uplift/results/extension/e8_curves.npz">aggregate curves</a>. The second draws the figure. The third regenerates the curves and estimates from the <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/meituan2026-coupon-uplift/extension/e1_hillstrom_rct.py">original Hillstrom data</a>.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="ex">python</span> extension/e8_quota_shift.py</span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="ex">python</span> extension/e8_figure.py</span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="ex">python</span> extension/e8_quota_shift.py path/to/hillstrom.csv</span></code></pre></div>
+<p>The analysis used Python 3.13.5, NumPy 2.3.2, pandas 2.3.1, SciPy 1.15.3 and scikit-learn 1.6.1 with one numerical thread. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/meituan2026-coupon-uplift/extension/e5_message_mix.py">Model fitting</a> uses five shuffled five-fold partitions with seeds 20261227 through 20261231. <a href="mailing.py.txt">List construction and outcome estimation</a> use the same assignments as the earlier experiment. The doubly robust estimate corrects each fitted arm outcome by three times its observed residual when assigned to that arm. The inverse probability estimate uses the weighted outcome alone.</p>
+<p>The archive holds one array per learner and reach. Its axes are partition, early list (protected, equal weights), estimator (fitted, inverse probability, doubly robust) and integer quota of A. Each entry averages the five folds. The <a href="bounds.csv">full table</a> reports all 72 combinations of learner, comparator, estimator and partition summary. Empty distance fields mean the lower bound stays positive even with separate distributions. The <a href="couplings.csv">paired shares</a> use integer ticks in units of 1/19,200.</p>
+</section>
+</section>
+
+</main>
+<footer>
+<p><a href="index.html">Research overview</a> · <a href="catalogue.html">Catalogue</a> ·
+<a href="collection.pdf">Collected papers</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/meituan2026-coupon-uplift/quota_shift.md">Source on GitHub</a></p>
+<p>langyao173 · <a href="record.html">Contributions and AI use</a> ·
+<a href="portfolio.txt">Plain text overview</a> · <a href="research.txt">Full research notes in plain text</a></p>
+</footer>
+</body>
+</html>

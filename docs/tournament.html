@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How fast can a forecaster learn between match days? | langyao173</title>
+<meta name="author" content="langyao173">
+<meta name="description" content="Next study · When does it matter which result arrives first?">
+<meta property="og:title" content="How fast can a forecaster learn between match days? | langyao173">
+<meta property="og:description" content="Next study · When does it matter which result arrives first?">
+<meta property="og:url" content="https://langyao173.github.io/math-modeling-portfolio/tournament.html">
+<link rel="canonical" href="https://langyao173.github.io/math-modeling-portfolio/tournament.html">
+<link rel="alternate" type="text/plain" href="portfolio.txt" title="Research overview">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Portfolio">
+<a href="index.html">langyao173</a>
+<a href="index.html#all-14-studies">14 studies</a>
+<a href="record.html">Author’s note</a>
+<a href="overview.pdf">Brief PDF</a>
+<a href="https://github.com/langyao173/math-modeling-portfolio">GitHub</a>
+</nav></header>
+<main id="main">
+
+<section class="level1" id="how-fast-can-a-forecaster-learn-between-match-days">
+<h1>How fast can a forecaster learn between match days?</h1>
+<p><a href="forecast.html">Next study</a> · When does it matter which result arrives first?</p>
+<p>At the end of the 2022 World Cup the model including Elo retained just 0.70% of the weight. It then had lower loss in 2026. We separate two decisions. Should a new tournament reset the weights? How fast can they move between match days?</p>
+<p>Before kickoff we limit the daily update using every possible set of outcomes. Six matches on 27 June 2026 allow 729 win, draw and loss combinations. The largest share of the fast forecast consistent with the cumulative loss bound is about <strong>60.16%</strong> that day. In an offline study of 82 match days the full fast forecast is admissible on 63.</p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/tournament.py">Daily forecast code</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/guarded_forecast.py">New decision rule</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/guarded_scores.csv">Losses</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/guarded_paths.csv">All daily choices</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/guarded_predictions.csv">Match predictions</a></p>
+<p><img alt="Tournament restarts and the loss of carrying one tournament's beliefs into the next" loading="lazy" src="figures/tournament.png"/></p>
+<p>The left panel shows the ordinary likelihood update with two experts before adding the constraint. Dates with several matches use a single vector of weights. The right panel subtracts the loss of their equal mixture. A negative value means an improvement.</p>
+<section class="level2" id="a-bound-at-the-end-of-every-match-day">
+<h2>A bound at the end of every match day</h2>
+<p>Consider <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> experts that issue strictly positive probability triples before a batch of at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> matches. All matches in that batch are forecast before any result enters the update. Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">M=6</annotation></semantics></math>. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>j</mi></msub><annotation encoding="application/x-tex">L_j</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> be the cumulative log losses of expert <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> and of the published mixture since the last reset. Define</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo form="prefix" stretchy="false">(</mo><msub><mi>L</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>L</mi><mi>K</mi></msub><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mi>−</mi><mi>M</mi><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mrow><mo form="prefix" stretchy="true">(</mo><mfrac><mn>1</mn><mi>K</mi></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover><msup><mi>e</mi><mrow><mi>−</mi><msub><mi>L</mi><mi>j</mi></msub><mi>/</mi><mi>M</mi></mrow></msup><mo form="postfix" stretchy="true">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Phi(L_1,\ldots,L_K)=-M\log\left(\frac{1}{K}\sum_{j=1}^K e^{-L_j/M}\right).
+</annotation></semantics></math></span></p>
+<p><strong>Claim.</strong> We can follow a proposed set of forecasts as closely as possible along a line segment while maintaining <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>≤</mo><mi mathvariant="normal">Φ</mi></mrow><annotation encoding="application/x-tex">L\le\Phi</annotation></semantics></math> at every batch end. Hence <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>−</mo><msub><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mi>j</mi></msub><msub><mi>L</mi><mi>j</mi></msub><mo>≤</mo><mi>M</mi><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">L-\min_j L_j\le M\log K</annotation></semantics></math>, regardless of the sequence of outcomes.</p>
+<p><strong>A feasible starting point.</strong> Take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>j</mi></msub><mo>∝</mo><msup><mi>e</mi><mrow><mi>−</mi><msub><mi>L</mi><mi>j</mi></msub><mi>/</mi><mi>M</mi></mrow></msup></mrow><annotation encoding="application/x-tex">w_j\propto e^{-L_j/M}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>w</mi><mi>j</mi></msub><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">s_i=\sum_j w_j p_{ij}</annotation></semantics></math> for match <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>. For any outcome vector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> of length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≤</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">m\le M</annotation></semantics></math>, the weighted geometric mean inequality gives</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>w</mi><mi>j</mi></msub><munderover><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><msup><mrow><mo form="prefix" stretchy="true">(</mo><mfrac><mrow><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo form="prefix" stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow><mrow><msub><mi>s</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow></mfrac><mo form="postfix" stretchy="true">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mi>M</mi></mrow></msup><mo>≤</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>w</mi><mi>j</mi></msub><mfrac><mrow><mi>M</mi><mo>−</mo><mi>m</mi><mo>+</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo form="prefix" stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo form="postfix" stretchy="false">)</mo><mi>/</mi><msub><mi>s</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow><mi>M</mi></mfrac><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sum_j w_j\prod_{i=1}^m
+\left(\frac{p_{ij}(y_i)}{s_i(y_i)}\right)^{1/M}
+\le \sum_j w_j\frac{M-m+\sum_i p_{ij}(y_i)/s_i(y_i)}{M}=1 .
+</annotation></semantics></math></span></p>
+<p>Take logs and multiply by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>. The loss of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> on this batch is at most the increase in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math>. Since both cumulative losses start at zero, induction gives a feasible forecast on any history. The upper bound on regret follows by retaining the term of the best expert in the sum for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math>.</p>
+<p><strong>Using the slack.</strong> Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>i</mi></msub><annotation encoding="application/x-tex">f_i</annotation></semantics></math> be the mixture with faster weights <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∝</mo><msup><mi>e</mi><mrow><mi>−</mi><msub><mi>L</mi><mi>j</mi></msub></mrow></msup></mrow><annotation encoding="application/x-tex">\propto e^{-L_j}</annotation></semantics></math>, and let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>γ</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>γ</mi><mo form="postfix" stretchy="false">)</mo><msub><mi>s</mi><mi>i</mi></msub><mo>+</mo><mi>γ</mi><msub><mi>f</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">q_i(\gamma)=(1-\gamma)s_i+\gamma f_i</annotation></semantics></math>. For each possible vector of results, compute the updated expert losses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>L</mi><mi>j</mi><mo>′</mo></msubsup><mo form="prefix" stretchy="false">(</mo><mi>y</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">L'_j(y)</annotation></semantics></math>. Choose the largest <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>∈</mo><mo form="prefix" stretchy="false">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">\gamma\in[0,1]</annotation></semantics></math> such that</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>−</mo><munder><mo>∑</mo><mi>i</mi></munder><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><msub><mi>q</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>γ</mi><mo form="postfix" stretchy="false">)</mo><mo form="prefix" stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo form="postfix" stretchy="false">)</mo><mo>≤</mo><mi mathvariant="normal">Φ</mi><mo form="prefix" stretchy="false">(</mo><msubsup><mi>L</mi><mn>1</mn><mo>′</mo></msubsup><mo form="prefix" stretchy="false">(</mo><mi>y</mi><mo form="postfix" stretchy="false">)</mo><mo>,</mo><mi>…</mi><mo>,</mo><msubsup><mi>L</mi><mi>K</mi><mo>′</mo></msubsup><mo form="prefix" stretchy="false">(</mo><mi>y</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mspace width="1.0em"></mspace><mrow><mtext mathvariant="normal">for every </mtext><mspace width="0.333em"></mspace></mrow><mi>y</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+L-\sum_i\log q_i(\gamma)(y_i)\le \Phi(L'_1(y),\ldots,L'_K(y))
+\quad\text{for every } y.
+</annotation></semantics></math></span></p>
+<p>Each left side is convex in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math>. Its feasible set contains zero, so the intersection is an interval containing zero. One bisection finds its right endpoint. The fast forecasts could come from any model available before the batch. Enumeration is practical here because each batch has at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>3</mn><mn>6</mn></msup><mo>=</mo><mn>729</mn></mrow><annotation encoding="application/x-tex">3^6=729</annotation></semantics></math> outcomes. Across these 82 dates the procedure inspects 5,730 possible result vectors for each configuration. It never enumerates full tournament histories.</p>
+<p><img alt="Largest feasible share of the fast model and the binding outcome constraint" loading="lazy" src="figures/guarded.png"/></p>
+<p>The second panel asks how much slack would remain under the least favourable result vector for each of the two choices, given the same history up to that date. The black curve respects the bound by construction. A negative grey value would remove that guarantee. The two-expert bound is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mn>2</mn><mo>=</mo><mn>4.159</mn></mrow><annotation encoding="application/x-tex">6\log 2=4.159</annotation></semantics></math> <strong>total</strong> log-loss units per tournament, with a largest observed end-of-date regret of 0.704. Resetting three times gives three separate guarantees.</p>
+</section>
+<section class="level2" id="what-the-choice-changes">
+<h2>What the choice changes</h2>
+<p>The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/apmcm2026-llm-a-worldcup/results/extension/e2_match_level_predictions.csv">first two models</a> refit the contest features alone and jointly with Elo. Their 50:50 average here is specific to this pair. All six archived forecasters enter the larger comparison. The target is the archived three-way score outcome. These are historical calculations with stable date ordering, no evidence of live forecasts or of when each input was posted.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Experts and history</th>
+<th style="text-align: right;">Fixed uniform</th>
+<th style="text-align: right;">Rate 1/6</th>
+<th style="text-align: right;">Full rate</th>
+<th style="text-align: right;">Largest feasible share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two, restart each cup</td>
+<td style="text-align: right;">0.92975</td>
+<td style="text-align: right;">0.92607</td>
+<td style="text-align: right;">0.92093</td>
+<td style="text-align: right;"><strong>0.92037</strong></td>
+</tr>
+<tr>
+<td>Two, carry history</td>
+<td style="text-align: right;">0.92975</td>
+<td style="text-align: right;">0.93240</td>
+<td style="text-align: right;">0.93914</td>
+<td style="text-align: right;">0.93876</td>
+</tr>
+<tr>
+<td>Six, restart each cup</td>
+<td style="text-align: right;">0.93198</td>
+<td style="text-align: right;"><strong>0.92917</strong></td>
+<td style="text-align: right;">0.93180</td>
+<td style="text-align: right;">0.93028</td>
+</tr>
+<tr>
+<td>Six, carry history</td>
+<td style="text-align: right;"><strong>0.93198</strong></td>
+<td style="text-align: right;">0.93217</td>
+<td style="text-align: right;">0.94255</td>
+<td style="text-align: right;">0.94203</td>
+</tr>
+</tbody>
+</table></div>
+<p>The entries are mean log losses across 232 matches in 2018, 2022 and 2026. With two experts, changing the restart decision moves the result much more than adding the daily constraint. With six experts, the slower fixed update wins after restarts. The loss difference of 0.00056 between two fast variants on three tournaments is too small to establish a general ranking. The pathwise bound follows from the argument above and does not depend on this ranking.</p>
+<p><strong>Why equal mixing is a strong fixed baseline.</strong> For two experts, each tournament's loss <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℓ</mi><mi>t</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>w</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\ell_t(w)</annotation></semantics></math> is convex in the Elo-model weight <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>. The individual minima are at 0.4944, 0 and 1. Subtract each tournament's own minimum and minimise the largest of these three regrets. The 2022 regret is increasing, the 2026 regret decreasing. They intersect at <strong>0.495165</strong> with regret 0.024008 per game. The 2018 regret there is below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2\times10^{-8}</annotation></semantics></math>. This proves minimax optimality for those three observed tournaments. It is a hindsight benchmark.</p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/daily_scores.csv">Other scoring rules</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/daily_weights.csv">Unconstrained weights</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/cup_regret.csv">Fixed mixtures</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/apmcm2026-llm-a-worldcup/README.md">Original study</a></p>
+<p>Run <code>python reanalysis/tournament.py</code> and <code>python reanalysis/guarded_forecast.py</code> from the portfolio root. Both use only NumPy, pandas and the archived probabilities and calendar. The history uses the recorded date as its time unit. Newly scheduled matches with more than six on a date require a larger bound or a different batching convention.</p>
+</section>
+<section class="level2" id="can-the-forecasts-set-their-own-bound">
+<h2>Can the forecasts set their own bound?</h2>
+<p>The largest number of simultaneous matches gives a bound in advance. The new rule asks how small that bound can be <strong>today</strong>, after earlier results and all today's predictions have been observed but before any of today's results arrive.</p>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> replace <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math>. Begin at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">T=1</annotation></semantics></math> and never decrease it within a run. For expert losses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo form="prefix" stretchy="false">(</mo><mi>y</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">a(y)</annotation></semantics></math> after hypothetical result vector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>, choose the smallest <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>≥</mo><msub><mi>T</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi></mrow></msub></mrow><annotation encoding="application/x-tex">T\ge T_{\mathrm{prev}}</annotation></semantics></math> for which triples <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_i</annotation></semantics></math> exist satisfying</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>−</mo><munder><mo>∑</mo><mi>i</mi></munder><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><msub><mi>q</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo form="postfix" stretchy="false">)</mo><mo>≤</mo><msub><mi mathvariant="normal">Φ</mi><mi>T</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>a</mi><mo form="prefix" stretchy="false">(</mo><mi>y</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mspace width="2.0em"></mspace><mrow><mtext mathvariant="normal">for all </mtext><mspace width="0.333em"></mspace></mrow><mi>y</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">L-\sum_i\log q_i(y_i)\le \Phi_T(a(y))\qquad\text{for all }y.</annotation></semantics></math></span></p>
+<p>This enlarges the search from one mixing line to all positive triples. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>j</mi></msub><mo>∝</mo><msup><mi>e</mi><mrow><mi>−</mi><msub><mi>a</mi><mi>j</mi></msub><mi>/</mi><mi>T</mi></mrow></msup></mrow><annotation encoding="application/x-tex">w_j\propto e^{-a_j/T}</annotation></semantics></math>, the derivative of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">Φ</mi><mi>T</mi></msub><annotation encoding="application/x-tex">\Phi_T</annotation></semantics></math> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mi>K</mi><mo>−</mo><mi>H</mi><mo form="prefix" stretchy="false">(</mo><mi>w</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\log K-H(w)</annotation></semantics></math>, and its second derivative is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mi>w</mi></msub><mo form="prefix" stretchy="false">(</mo><msub><mi>a</mi><mi>j</mi></msub><mo form="postfix" stretchy="false">)</mo><mi>/</mi><msup><mi>T</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">-\mathrm{Var}_w(a_j)/T^3</annotation></semantics></math>. Increasing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> preserves earlier feasibility. The arithmetic–geometric mean argument above still applies to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">(</mo><msub><mi>T</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi></mrow></msub><mo>,</mo><mi>m</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">T=\max(T_{\mathrm{prev}},m)</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> games by giving the unused weight <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>m</mi><mi>/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">1-m/T</annotation></semantics></math> to a factor of one. Induction proves that excess cumulative log loss is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">T\log K</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> cannot exceed the largest batch so far.</p>
+<p><strong>How close is today's choice to the minimum?</strong> For any probability law <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math> on joint outcomes, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo form="prefix" stretchy="false">(</mo><msub><mi>π</mi><mi>i</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">H(\pi_i)</annotation></semantics></math> denote the entropy of its marginal on game <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>. Expected log loss under <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math> is at least the sum of marginal entropies. Thus</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>π</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>T</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mi>L</mi><mo>+</mo><munder><mo>∑</mo><mi>i</mi></munder><mi>H</mi><mo form="prefix" stretchy="false">(</mo><msub><mi>π</mi><mi>i</mi></msub><mo form="postfix" stretchy="false">)</mo><mo>−</mo><msub><mi mathvariant="double-struck">𝔼</mi><mi>π</mi></msub><msub><mi mathvariant="normal">Φ</mi><mi>T</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>a</mi><mo form="prefix" stretchy="false">(</mo><mi>y</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g_\pi(T)=L+\sum_i H(\pi_i)-\mathbb{E}_\pi\Phi_T(a(y))\le0</annotation></semantics></math></span></p>
+<p>is necessary. The function is convex. A positive value at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> with negative derivative rules out all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>&lt;</mo><mi>s</mi><mo>−</mo><msub><mi>g</mi><mi>π</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>s</mi><mo form="postfix" stretchy="false">)</mo><mi>/</mi><msubsup><mi>g</mi><mi>π</mi><mo>′</mo></msubsup><mo form="prefix" stretchy="false">(</mo><mi>s</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">T&lt;s-g_\pi(s)/g'_\pi(s)</annotation></semantics></math>. A linear program minimises expected potential at fixed game marginals to find a useful law. Repeating this calculation raises the lower bound. The upper bound comes from checking all outcome combinations for the triples actually announced. A final move towards the fast forecast uses only slack in those inequalities.</p>
+<p><img alt="Cumulative bound and realised regret with a reset at each tournament" loading="lazy" src="figures/adaptive_bound.png"/></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Models</th>
+<th>History</th>
+<th style="text-align: right;">Fixed bound, fast adaptation, mean loss</th>
+<th style="text-align: right;">Adaptive bound, mean loss</th>
+<th style="text-align: right;">Largest multiplier</th>
+<th style="text-align: right;">Largest cumulative bound</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Restart</td>
+<td style="text-align: right;">0.92037</td>
+<td style="text-align: right;">0.91984</td>
+<td style="text-align: right;">2.220</td>
+<td style="text-align: right;">1.539</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Carry</td>
+<td style="text-align: right;">0.93876</td>
+<td style="text-align: right;">0.93851</td>
+<td style="text-align: right;">1.856</td>
+<td style="text-align: right;">1.286</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Restart</td>
+<td style="text-align: right;">0.93027</td>
+<td style="text-align: right;">0.92967</td>
+<td style="text-align: right;">2.098</td>
+<td style="text-align: right;">3.759</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Carry</td>
+<td style="text-align: right;">0.94203</td>
+<td style="text-align: right;">0.94205</td>
+<td style="text-align: right;">2.058</td>
+<td style="text-align: right;">3.688</td>
+</tr>
+</tbody>
+</table></div>
+<p>With two experts and tournament restarts the cumulative bound is at most 1.539 on the observed paths, compared with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mn>2</mn><mo>=</mo><mn>4.159</mn></mrow><annotation encoding="application/x-tex">6\log 2=4.159</annotation></semantics></math>. The smaller number depends on earlier results and cannot be promised before the tournament. The loss ranking changes slightly in either direction. The bounds apply separately after each restart. Optimisation concerns one date conditional on its history, with no claim of joint optimality across dates.</p>
+<p>Run <code>python reanalysis/adaptive_bound.py</code> with SciPy 1.15.3 in addition to NumPy and pandas. The code uses a convex epigraph problem with linear constraints in the game logits at fixed temperature. <code>python reanalysis/verify.py</code> checks all four saved histories without an optimisation package. It evaluates 5,730 possible result vectors per history, checks violation at tolerance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>9</mn></mrow></msup><annotation encoding="application/x-tex">10^{-9}</annotation></semantics></math> and compares the feasible multiplier with its necessary lower bound at tolerance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup><annotation encoding="application/x-tex">10^{-7}</annotation></semantics></math>. The sparse laws index outcomes in lexicographic order, using home, draw and away as 0, 1 and 2.</p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/adaptive_bound.py">Model</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/adaptive_scores.csv">Out-of-sample scores</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/adaptive_paths.csv">Daily bounds</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/adaptive_predictions.csv">Forecast triples</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/adaptive_witnesses.json">Outcome laws</a></p>
+</section>
+</section>
+
+</main>
+<footer>
+<p><a href="index.html">Research overview</a> · <a href="catalogue.html">Catalogue</a> ·
+<a href="collection.pdf">Collected papers</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/tournament.md">Source on GitHub</a></p>
+<p>langyao173 · <a href="record.html">Contributions and AI use</a> ·
+<a href="portfolio.txt">Plain text overview</a> · <a href="research.txt">Full research notes in plain text</a></p>
+</footer>
+</body>
+</html>

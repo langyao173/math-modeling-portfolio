@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locking a contact list before the message mix is known | langyao173</title>
+<meta name="author" content="langyao173">
+<meta name="description" content="A retailer must contact K K people. Tomorrow it learns how many copies k k of message A it has, with the remaining K − k K-k assigned to B. It can verify a larger pool today and choose the final list tomorrow, or lock exactly K K names today. How many extra names remove all predicted regret? How wel">
+<meta property="og:title" content="Locking a contact list before the message mix is known | langyao173">
+<meta property="og:description" content="A retailer must contact K K people. Tomorrow it learns how many copies k k of message A it has, with the remaining K − k K-k assigned to B. It can verify a larger pool today and choose the final list tomorrow, or lock exactly K K names today. How many extra names remove all predicted regret? How wel">
+<meta property="og:url" content="https://langyao173.github.io/math-modeling-portfolio/mailing.html">
+<link rel="canonical" href="https://langyao173.github.io/math-modeling-portfolio/mailing.html">
+<link rel="alternate" type="text/plain" href="portfolio.txt" title="Research overview">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Portfolio">
+<a href="index.html">langyao173</a>
+<a href="index.html#all-14-studies">14 studies</a>
+<a href="record.html">Author’s note</a>
+<a href="overview.pdf">Brief PDF</a>
+<a href="https://github.com/langyao173/math-modeling-portfolio">GitHub</a>
+</nav></header>
+<main id="main">
+<p class="links">In the collection &nbsp; <a href="collection.pdf#page=32">English paper, p. 32</a> · <a href="collection.pdf#page=134">Further work, p. 134</a></p>
+<section class="level1" id="locking-a-contact-list-before-the-message-mix-is-known">
+<h1>Locking a contact list before the message mix is known</h1>
+<p>A retailer must contact <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> people. Tomorrow it learns how many copies <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> of message A it has, with the remaining <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>−</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">K-k</annotation></semantics></math> assigned to B. It can verify a larger pool today and choose the final list tomorrow, or lock exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> names today. How many extra names remove all predicted regret? How well can a locked list do?</p>
+<p>In the Hillstrom email experiment, at a contact rate of 30% the first option needs about <strong>5,927 candidates under logistic regression and 6,031 under boosting</strong> for 3,840 contacts. For the second option we can lock 3,839 names and randomise the last place between two people. This attains the smallest worst expected loss in the fitted scores for every such fold. The gain from waiting looks different in actual visit estimates.</p>
+<p><img alt="Quota-specific predicted losses and held-out estimates of waiting" loading="lazy" src="figures/mailing.png"/></p>
+<p><em>A. Boosting at 30% contact. Both lists assign messages after the mix is known. B. Free selection minus the protected list, averaged uniformly over every integer quota. Bars span five estimates from different splits of the same trial. Positive values favour waiting.</em></p>
+<section class="level2" id="two-lists-that-cover-every-quota">
+<h2>Two lists that cover every quota</h2>
+<p>Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>,</mo><msub><mi>b</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">a_i,b_i</annotation></semantics></math> for predicted incremental visits relative to no email. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo form="prefix" stretchy="false">(</mo><mi>k</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V(k)</annotation></semantics></math> be the highest total when both the recipients and messages can wait. For a locked list <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>L</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>k</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V_L(k)</annotation></semantics></math> is the sum of its <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_i</annotation></semantics></math> plus its <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> largest differences <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>i</mi></msub><mo>=</mo><msub><mi>a</mi><mi>i</mi></msub><mo>−</mo><msub><mi>b</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">d_i=a_i-b_i</annotation></semantics></math>.</p>
+<p>Take a top-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> list for A and one for B. Their <strong>union is sufficient</strong> to achieve <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo form="prefix" stretchy="false">(</mo><mi>k</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V(k)</annotation></semantics></math> for every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>. If a solution uses an outsider for A, at least one of the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> preferred A recipients is uncontacted, so substitute that person. Apply the same argument to B until no outsiders remain. A pool that works for every quota must also support both extremes. Its minimum size is therefore the smallest possible union, including ties.</p>
+<p>To minimise that union, first include everyone strictly above each cutoff. Fill tie slots with people already required by the opposite arm, then use shared ties together before filling any remaining positions. These steps maximise the intersection because a match with a required name consumes one tie slot while a match between two optional names consumes two.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Learner</th>
+<th style="text-align: right;">Contact rate</th>
+<th style="text-align: right;">Contacts</th>
+<th style="text-align: right;">Minimum pool, mean</th>
+<th style="text-align: right;">Range across folds</th>
+<th style="text-align: right;">Mean recipient exchanges</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logit</td>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">1,280</td>
+<td style="text-align: right;">2,147.36</td>
+<td style="text-align: right;">1,777–2,505</td>
+<td style="text-align: right;">948.08</td>
+</tr>
+<tr>
+<td>Logit</td>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">3,840</td>
+<td style="text-align: right;">5,926.52</td>
+<td style="text-align: right;">5,261–6,733</td>
+<td style="text-align: right;">2,598.76</td>
+</tr>
+<tr>
+<td>Logit</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">6,400</td>
+<td style="text-align: right;">9,008.76</td>
+<td style="text-align: right;">7,713–10,332</td>
+<td style="text-align: right;">3,314.76</td>
+</tr>
+<tr>
+<td>Boosting</td>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">1,280</td>
+<td style="text-align: right;">2,092.60</td>
+<td style="text-align: right;">1,988–2,237</td>
+<td style="text-align: right;">900.44</td>
+</tr>
+<tr>
+<td>Boosting</td>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">3,840</td>
+<td style="text-align: right;">6,030.88</td>
+<td style="text-align: right;">5,802–6,313</td>
+<td style="text-align: right;">2,576.24</td>
+</tr>
+<tr>
+<td>Boosting</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">6,400</td>
+<td style="text-align: right;">9,110.36</td>
+<td style="text-align: right;">8,749–9,404</td>
+<td style="text-align: right;">3,642.72</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last column counts recipient substitutions as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> rises one unit at a time along one optimal path, starting from all B. It can exceed the number of extra candidates because someone can leave and return for the other message.</p>
+<p><strong>Computing every quota in one sweep.</strong> Regard no contact as a third assignment. From an optimum, change the required counts by one unit from B to A. The difference to any new optimum decomposes into a B-to-A path and cycles between assignment types. No cycle has positive gain because the old allocation is optimal for its counts. A simple path either switches one B to A or releases a B and moves an uncontacted person to A. Choose the more valuable of</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">max</mi><mrow><mi>i</mi><mo>∈</mo><mi>B</mi></mrow></munder><msub><mi>d</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><munder><mi mathvariant="normal">max</mi><mrow><mi>j</mi><mo>∈</mo><mi>U</mi></mrow></munder><msub><mi>a</mi><mi>j</mi></msub><mo>−</mo><munder><mi mathvariant="normal">min</mi><mrow><mi>i</mi><mo>∈</mo><mi>B</mi></mrow></munder><msub><mi>b</mi><mi>i</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\max_{i\in B}d_i,\qquad \max_{j\in U}a_j-\min_{i\in B}b_i,
+</annotation></semantics></math></span></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> is the uncontacted group. Heaps for these three extrema give all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">K+1</annotation></semantics></math> values and the held-out scores of one optimal path in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false">(</mo><mi>N</mi><mo>+</mo><mi>K</mi><mo form="postfix" stretchy="false">)</mo><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mi>N</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O((N+K)\log N)</annotation></semantics></math> time. Ties favour a direct switch and then the earlier source row. The first B list uses stable score order.</p>
+</section>
+<section class="level2" id="what-if-exactly-k-names-have-to-be-locked">
+<h2>What if exactly K names have to be locked?</h2>
+<p>Let a lottery over lists minimise</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mo>*</mo></msup><mo>=</mo><munder><mi mathvariant="normal">min</mi><mi mathvariant="script">ℒ</mi></munder><munder><mi mathvariant="normal">max</mi><mrow><mi>k</mi><mo>∈</mo><mi>Q</mi></mrow></munder><mo form="prefix" stretchy="false">{</mo><mi>V</mi><mo form="prefix" stretchy="false">(</mo><mi>k</mi><mo form="postfix" stretchy="false">)</mo><mo>−</mo><msub><mi mathvariant="double-struck">𝔼</mi><mrow><mi>L</mi><mo>∼</mo><mi mathvariant="script">ℒ</mi></mrow></msub><msub><mi>V</mi><mi>L</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>k</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+R^*=\min_{\mathcal L}\max_{k\in Q}\{V(k)-\mathbb E_{L\sim\mathcal L}V_L(k)\}.
+</annotation></semantics></math></span></p>
+<p>The quota can respond to the lottery law. The draw is private until the quota has been chosen. The realised list always has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> distinct names and each quota is met exactly. This is an optimisation of predicted visits. All decisions use features and training-fold estimates alone.</p>
+<section class="level3" id="full-range-of-quotas">
+<h3>Full range of quotas</h3>
+<p>The endpoints alone give a lower bound. Put weight <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> on the all-A quota and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">1-w</annotation></semantics></math> on all B. Every lottery has worst loss at least</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mi>V</mi><mo form="prefix" stretchy="false">(</mo><mi>K</mi><mo form="postfix" stretchy="false">)</mo><mo>+</mo><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>w</mi><mo form="postfix" stretchy="false">)</mo><mi>V</mi><mo form="prefix" stretchy="false">(</mo><mn>0</mn><mo form="postfix" stretchy="false">)</mo><mo>−</mo><msub><mrow><mi mathvariant="normal">TopSum</mi><mo>⁡</mo></mrow><mi>K</mi></msub><mo form="prefix" stretchy="false">{</mo><mi>w</mi><msub><mi>a</mi><mi>i</mi></msub><mo>+</mo><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>w</mi><mo form="postfix" stretchy="false">)</mo><msub><mi>b</mi><mi>i</mi></msub><mo form="postfix" stretchy="false">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+wV(K)+(1-w)V(0)-\operatorname{TopSum}_K\{w a_i+(1-w)b_i\}.
+</annotation></semantics></math></span></p>
+<p>The finite search in <a href="mailing.py.txt">E6</a> intersects the weighted value lines of two lists whose slopes straddle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo form="prefix" stretchy="false">(</mo><mi>K</mi><mo form="postfix" stretchy="false">)</mo><mo>−</mo><mi>V</mi><mo form="prefix" stretchy="false">(</mo><mn>0</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V(K)-V(0)</annotation></semantics></math>. A strictly better line at the intersection replaces one of the bounding lines. At equality both lists maximise weighted value. Every differing name is tied at the cutoff. Exchange those names one at a time until one exchange brackets the target slope. Mixing the two adjacent lists equalises endpoint regret and attains the lower bound there. A single list suffices if it already has the target slope.</p>
+<p>A separate calculation checks every interior quota against that same lower bound. In <strong>all 150 instances</strong>, equality holds with one random exchange. The evidence covers <strong>576,150</strong> integer quota values across instances. All optimisations in E6 use predicted uplifts rounded to the nearest millionth, integer heap keys and rational weights. A six-decimal score changes any plan's predicted value by at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>/</mi><mo form="prefix" stretchy="false">(</mo><mn>2</mn><mo>⋅</mo><msup><mn>10</mn><mn>6</mn></msup><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">K/(2\cdot10^6)</annotation></semantics></math> in either direction relative to unrounded scores for the same assignments. The worst observed cost of fixing the better of the two adjacent lists was 0.03521 predicted visits per fold of 12,800 people, about 0.00275 per thousand.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Learner</th>
+<th style="text-align: right;">Contact rate</th>
+<th style="text-align: right;">Equal-weight list</th>
+<th style="text-align: right;">Protected list</th>
+<th style="text-align: right;">Mean weight on all A</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logit</td>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">0.975</td>
+<td style="text-align: right;">0.658</td>
+<td style="text-align: right;">0.349</td>
+</tr>
+<tr>
+<td>Logit</td>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">1.008</td>
+<td style="text-align: right;">0.865</td>
+<td style="text-align: right;">0.551</td>
+</tr>
+<tr>
+<td>Logit</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">2.046</td>
+<td style="text-align: right;">1.496</td>
+<td style="text-align: right;">0.737</td>
+</tr>
+<tr>
+<td>Boosting</td>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">0.944</td>
+<td style="text-align: right;">0.787</td>
+<td style="text-align: right;">0.445</td>
+</tr>
+<tr>
+<td>Boosting</td>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">2.391</td>
+<td style="text-align: right;">1.885</td>
+<td style="text-align: right;">0.576</td>
+</tr>
+<tr>
+<td>Boosting</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">3.372</td>
+<td style="text-align: right;">2.430</td>
+<td style="text-align: right;">0.604</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Mean of fold-level worst predicted regrets per 1,000 eligible people. The equal-weight list ranks by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>+</mo><msub><mi>b</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">a_i+b_i</annotation></semantics></math> and then matches the messages to the quota. The last column is a dual weight on quota scenarios. It does not estimate the campaign's actual share of A.</em></p>
+</section>
+<section class="level3" id="why-the-interior-can-matter">
+<h3>Why the interior can matter</h3>
+<p>Consider <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">K=2</annotation></semantics></math> and four pairs of scores <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo form="postfix" stretchy="false">)</mo><mo>,</mo><mo form="prefix" stretchy="false">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo form="postfix" stretchy="false">)</mo><mo>,</mo><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>2</mn><mo form="postfix" stretchy="false">)</mo><mo>,</mo><mo form="prefix" stretchy="false">(</mo><mi>−</mi><mn>2</mn><mo>,</mo><mn>1</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,0),(0,0),(1,-2),(-2,1)</annotation></semantics></math> in tenths of a visit. The best response after the quota is revealed has values <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,2,1)</annotation></semantics></math> in these units. Choosing both neutral names gives endpoint regret one and interior regret two. It is uniquely best for the endpoint problem.</p>
+<p>The full game has value <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">4/3</annotation></semantics></math>. Choose the two neutral names with probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math>, and with probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math> each take one neutral and one of the two specialists. The three expected regrets all equal <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">4/3</annotation></semantics></math>. Uniform weights on the three quotas give a matching lower bound because the mean payoff of any fixed list is at most zero. This example also shows why a general solver should consider <strong>every allowed quota</strong>.</p>
+</section>
+</section>
+<section class="level2" id="a-general-game-for-any-quota-interval">
+<h2>A general game for any quota interval</h2>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>i</mi></msub><annotation encoding="application/x-tex">x_i</annotation></semantics></math> be the probability of including person <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><msub><mi>x</mi><mi>i</mi></msub><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le x_i\le1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">\sum x_i=K</annotation></semantics></math>. Sort by decreasing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>i</mi></msub><annotation encoding="application/x-tex">d_i</annotation></semantics></math>. For each prefix let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>j</mi></msub><mo>=</mo><msub><mo>∑</mo><mrow><mi>i</mi><mo>≤</mo><mi>j</mi></mrow></msub><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">X_j=\sum_{i\le j}x_i</annotation></semantics></math>. Draw one uniform offset <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">[0,1)</annotation></semantics></math> and include <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">[</mo><msub><mi>X</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>X</mi><mi>i</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">[X_{i-1},X_i)</annotation></semantics></math> contains an integer plus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>. Every prefix count <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>j</mi></msub><annotation encoding="application/x-tex">C_j</annotation></semantics></math> is either <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">⌊</mo><msub><mi>X</mi><mi>j</mi></msub><mo form="postfix" stretchy="false">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor X_j\rfloor</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">⌈</mo><msub><mi>X</mi><mi>j</mi></msub><mo form="postfix" stretchy="false">⌉</mo></mrow><annotation encoding="application/x-tex">\lceil X_j\rceil</annotation></semantics></math>, with expectation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>j</mi></msub><annotation encoding="application/x-tex">X_j</annotation></semantics></math>.</p>
+<p>For a realised list,</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>L</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>k</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>L</mi></mrow></munder><msub><mi>b</mi><mi>i</mi></msub><mo>+</mo><mi>k</mi><msub><mi>d</mi><mi>N</mi></msub><mo>+</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>&lt;</mo><mi>N</mi></mrow></munder><mo form="prefix" stretchy="false">(</mo><msub><mi>d</mi><mi>j</mi></msub><mo>−</mo><msub><mi>d</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo form="postfix" stretchy="false">)</mo><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">(</mo><mi>k</mi><mo>,</mo><msub><mi>C</mi><mi>j</mi></msub><mo form="postfix" stretchy="false">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+V_L(k)=\sum_{i\in L} b_i + k d_N +
+\sum_{j&lt;N}(d_j-d_{j+1})\min(k,C_j).
+</annotation></semantics></math></span></p>
+<p>Since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> is integer, the construction attains <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">𝔼</mi><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">(</mo><mi>k</mi><mo>,</mo><msub><mi>C</mi><mi>j</mi></msub><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">(</mo><mi>k</mi><mo>,</mo><msub><mi>X</mi><mi>j</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbb E\min(k,C_j)=\min(k,X_j)</annotation></semantics></math> for <strong>all</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>,</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">j,k</annotation></semantics></math>. Concavity makes this an upper bound for every lottery with the same inclusion probabilities. Thus one systematic draw implements the fractional optimum simultaneously at all quotas.</p>
+<p>For a price <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>, put <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>p</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo>−</mo><mi>p</mi><mo>,</mo><msub><mi>b</mi><mi>i</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h_i(p)=\max(a_i-p,b_i)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>Q</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>p</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><msub><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mrow><mi>k</mi><mo>∈</mo><mi>Q</mi></mrow></msub><mo form="prefix" stretchy="false">{</mo><mi>V</mi><mo form="prefix" stretchy="false">(</mo><mi>k</mi><mo form="postfix" stretchy="false">)</mo><mo>−</mo><mi>k</mi><mi>p</mi><mo form="postfix" stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">F_Q(p)=\max_{k\in Q}\{V(k)-kp\}</annotation></semantics></math>. The best fractional assignment at quota <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mi>p</mi></msub><mo form="prefix" stretchy="false">{</mo><mi>k</mi><mi>p</mi><mo>+</mo><msup><mi>x</mi><mi>⊤</mi></msup><mi>h</mi><mo form="prefix" stretchy="false">(</mo><mi>p</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\min_p \{kp+x^\top h(p)\}</annotation></semantics></math>, by filling the highest differences first. Maximising regret over the quota and price gives the linear program</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">min</mi><mrow><mi>x</mi><mo>,</mo><mi>R</mi></mrow></munder><mi>R</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>R</mi><mo>≥</mo><msub><mi>F</mi><mi>Q</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>p</mi><mo form="postfix" stretchy="false">)</mo><mo>−</mo><msup><mi>x</mi><mi>⊤</mi></msup><mi>h</mi><mo form="prefix" stretchy="false">(</mo><mi>p</mi><mo form="postfix" stretchy="false">)</mo><mspace width="1.0em"></mspace><mo form="prefix" stretchy="false">(</mo><mi>p</mi><mo>∈</mo><mo form="prefix" stretchy="false">{</mo><msub><mi>d</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>d</mi><mi>N</mi></msub><mo form="postfix" stretchy="false">}</mo><mo form="postfix" stretchy="false">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\min_{x,R} R,\qquad R\ge F_Q(p)-x^\top h(p)
+\quad (p\in\{d_1,\ldots,d_N\}).
+</annotation></semantics></math></span></p>
+<p>The bounds and total on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> still apply. A threshold at a difference always attains the inner minimum, including the two extreme quotas. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/meituan2026-coupon-uplift/extension/e7_bands.py">E7</a> adds violated prices using cumulative sums, starting with extreme and boundary prices. A distribution <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> over the prices gives a lower bound</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mi>p</mi></munder><msub><mi>λ</mi><mi>p</mi></msub><msub><mi>F</mi><mi>Q</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>p</mi><mo form="postfix" stretchy="false">)</mo><mo>−</mo><msub><mrow><mi mathvariant="normal">TopSum</mi><mo>⁡</mo></mrow><mi>K</mi></msub><mrow><mo form="prefix" stretchy="true">{</mo><munder><mo>∑</mo><mi>p</mi></munder><msub><mi>λ</mi><mi>p</mi></msub><msub><mi>h</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>p</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="true">}</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sum_p\lambda_p F_Q(p)-
+\operatorname{TopSum}_K\left\{\sum_p\lambda_p h_i(p)\right\}.
+</annotation></semantics></math></span></p>
+<p>We compare that bound with the actual weighted lists on every admissible integer quota. The real-valued linear solver uses tolerance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>9</mn></mrow></msup><annotation encoding="application/x-tex">10^{-9}</annotation></semantics></math> and the offset breakpoints use billionths. The largest observed gap between the lower bound and the realised upper bound is below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup><annotation encoding="application/x-tex">10^{-6}</annotation></semantics></math> predicted visits per fold.</p>
+<section class="level3" id="when-the-quota-setter-can-see-the-draw">
+<h3>When the quota setter can see the draw</h3>
+<p>Visibility changes the order of expectation and maximisation. Its extra expected cost under systematic sampling is at most</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>&lt;</mo><mi>N</mi></mrow></munder><mo form="prefix" stretchy="false">(</mo><msub><mi>d</mi><mi>j</mi></msub><mo>−</mo><msub><mi>d</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo form="postfix" stretchy="false">)</mo><msub><mi>f</mi><mi>j</mi></msub><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>f</mi><mi>j</mi></msub><mo form="postfix" stretchy="false">)</mo><mspace width="0.222em"></mspace><mo>≤</mo><mspace width="0.222em"></mspace><mfrac><mrow><munder><mi mathvariant="normal">max</mi><mi>i</mi></munder><msub><mi>d</mi><mi>i</mi></msub><mo>−</mo><munder><mi mathvariant="normal">min</mi><mi>i</mi></munder><msub><mi>d</mi><mi>i</mi></msub></mrow><mn>4</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>f</mi><mi>j</mi></msub><mo>=</mo><msub><mi>X</mi><mi>j</mi></msub><mo>−</mo><mo form="prefix" stretchy="false">⌊</mo><msub><mi>X</mi><mi>j</mi></msub><mo form="postfix" stretchy="false">⌋</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sum_{j&lt;N}(d_j-d_{j+1})f_j(1-f_j)
+\ \le\ \frac{\max_i d_i-\min_i d_i}{4},
+\qquad f_j=X_j-\lfloor X_j\rfloor .
+</annotation></semantics></math></span></p>
+<p>Indeed, relative to the fractional payoff, the random sum of B scores contributes a centred term independent of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>. For each prefix the loss in the truncated count is bounded above by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><msub><mi>X</mi><mi>j</mi></msub><mo>−</mo><msub><mi>C</mi><mi>j</mi></msub><msub><mo form="postfix" stretchy="false">)</mo><mo>+</mo></msub></mrow><annotation encoding="application/x-tex">(X_j-C_j)_+</annotation></semantics></math> simultaneously for all quotas. Its expectation is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>j</mi></msub><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>f</mi><mi>j</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f_j(1-f_j)</annotation></semantics></math>. Taking a maximum before averaging therefore adds at most the displayed bound. At least one deterministic list in the support meets the same guarantee.</p>
+<p>The constant is sharp. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">K=1</annotation></semantics></math> and the two score pairs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo form="postfix" stretchy="false">)</mo><mo>,</mo><mo form="prefix" stretchy="false">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,0),(0,1)</annotation></semantics></math>, a fair draw loses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math> in expectation against either fixed quota. A visible list lets the quota setter force loss one. The span of the two differences is two.</p>
+</section>
+</section>
+<section class="level2" id="what-is-advance-knowledge-of-a-quota-interval-worth">
+<h2>What is advance knowledge of a quota interval worth?</h2>
+<p>Fix 3,840 contacts. Use the same narrower interval twice. First keep the list optimised for all possible quotas, then optimise for the announced interval. The difference isolates the value of <strong>changing the list</strong>, with the same worst-case quotas on both sides.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Learner</th>
+<th style="text-align: right;">Share of A</th>
+<th style="text-align: right;">Original list</th>
+<th style="text-align: right;">Revised list</th>
+<th style="text-align: right;">Equal weights</th>
+<th style="text-align: right;">Mean held-out visits, original → revised</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logit</td>
+<td style="text-align: right;">25–75%</td>
+<td style="text-align: right;">0.548</td>
+<td style="text-align: right;">0.371</td>
+<td style="text-align: right;">0.539</td>
+<td style="text-align: right;">25.91 → 25.97</td>
+</tr>
+<tr>
+<td>Logit</td>
+<td style="text-align: right;">40–60%</td>
+<td style="text-align: right;">0.426</td>
+<td style="text-align: right;">0.113</td>
+<td style="text-align: right;">0.396</td>
+<td style="text-align: right;">26.03 → 25.36</td>
+</tr>
+<tr>
+<td>Boosting</td>
+<td style="text-align: right;">25–75%</td>
+<td style="text-align: right;">1.149</td>
+<td style="text-align: right;">0.755</td>
+<td style="text-align: right;">1.477</td>
+<td style="text-align: right;">25.44 → 24.23</td>
+</tr>
+<tr>
+<td>Boosting</td>
+<td style="text-align: right;">40–60%</td>
+<td style="text-align: right;">0.865</td>
+<td style="text-align: right;">0.185</td>
+<td style="text-align: right;">1.044</td>
+<td style="text-align: right;">25.48 → 24.10</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>The three middle columns report mean worst predicted regret per 1,000. The final column estimates additional visits per 1,000 over no email, averaging uniformly over the permitted integer quotas. These criteria need not rank lists alike.</em></p>
+<p>The revised lists reduce fitted worst regret on every one of the 100 instances, covering another 134,500 quota values. The offset rule uses two lists on 80 instances, three on 18 and four on two. The largest extra cost from revealing the draw in the implemented lotteries is 0.0164 predicted visits per fold. The interval experiments were motivated by the full-range results and reuse the same data.</p>
+</section>
+<section class="level2" id="estimating-the-value-of-waiting">
+<h2>Estimating the value of waiting</h2>
+<p>Use the <a href="pilots.html#estimated-visits-per-1000-eligible-customers">Hillstrom experiment and the same train-test assignments as E5</a>. The outcome is a visit in two weeks. Within five shuffled five-fold partitions of 64,000 people, fit separate models for men's email A, women's email B and no contact. Each evaluation fold has 12,800 eligible people. The five seeds are 20261227 through 20261231. Scores and list membership use no held-out treatments or outcomes. For each arm <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>, compute</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mover><mi>μ</mi><mo accent="true">̂</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>+</mo><mn>3</mn><mspace width="0.167em"></mspace><mn>1</mn><mo form="prefix" stretchy="false">{</mo><msub><mi>T</mi><mi>i</mi></msub><mo>=</mo><mi>j</mi><mo form="postfix" stretchy="false">}</mo><mo form="prefix" stretchy="false">(</mo><msub><mi>Y</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>μ</mi><mo accent="true">̂</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo form="postfix" stretchy="false">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+Z_{ij}=\hat\mu_{ij}+3\,1\{T_i=j\}(Y_i-\hat\mu_{ij}).
+</annotation></semantics></math></span></p>
+<p>Sum the assigned contrasts <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>−</mo><msub><mi>Z</mi><mrow><mi>i</mi><mn>0</mn></mrow></msub></mrow><annotation encoding="application/x-tex">Z_{ij}-Z_{i0}</annotation></semantics></math>, averaging over the list lottery where applicable, and divide by the entire eligible population in thousands. The factor three uses the original equal arm probabilities. The outcome correction uses the unrounded model estimates. An inverse probability estimate without outcome adjustment is also reported. For a single descriptive summary, weight every integer quota equally. This weighting is a design choice, independent of the original experiment.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Learner</th>
+<th style="text-align: right;">Contact rate</th>
+<th style="text-align: right;">Equal weights</th>
+<th style="text-align: right;">Protected</th>
+<th style="text-align: right;">Free to wait</th>
+<th style="text-align: right;">Predicted gain from waiting</th>
+<th style="text-align: right;">Estimated gain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logit</td>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">10.79</td>
+<td style="text-align: right;">10.64</td>
+<td style="text-align: right;">9.81</td>
+<td style="text-align: right;">0.32</td>
+<td style="text-align: right;">−0.84</td>
+</tr>
+<tr>
+<td>Logit</td>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">25.40</td>
+<td style="text-align: right;">25.31</td>
+<td style="text-align: right;">24.87</td>
+<td style="text-align: right;">0.49</td>
+<td style="text-align: right;">−0.44</td>
+</tr>
+<tr>
+<td>Logit</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">41.36</td>
+<td style="text-align: right;">40.47</td>
+<td style="text-align: right;">39.91</td>
+<td style="text-align: right;">0.86</td>
+<td style="text-align: right;">−0.56</td>
+</tr>
+<tr>
+<td>Boosting</td>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">9.80</td>
+<td style="text-align: right;">9.68</td>
+<td style="text-align: right;">9.25</td>
+<td style="text-align: right;">0.44</td>
+<td style="text-align: right;">−0.43</td>
+</tr>
+<tr>
+<td>Boosting</td>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">25.01</td>
+<td style="text-align: right;">24.86</td>
+<td style="text-align: right;">23.97</td>
+<td style="text-align: right;">1.14</td>
+<td style="text-align: right;">−0.90</td>
+</tr>
+<tr>
+<td>Boosting</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">38.96</td>
+<td style="text-align: right;">37.60</td>
+<td style="text-align: right;">38.90</td>
+<td style="text-align: right;">1.36</td>
+<td style="text-align: right;">1.30</td>
+</tr>
+</tbody>
+</table></div>
+<p>Values are additional visits per 1,000 eligible people. Gains compare free selection with the protected list and use unrounded means. At 30% contact with boosting the estimated gain is negative in each of five partitions. At 50% contact it is positive in each. The free rule improves the fitted objective at every quota by construction. A fitted score can misorder people on the margin, and the free rule can act on more of those comparisons. The equal-weight list has the highest visit estimate in all six uniform-quota summaries. This remains one email trial, with repeated use of the same people. The five partitions do not give five independent experiments, and the trial measures neither coupon profit nor the cost of keeping candidates available.</p>
+</section>
+<section class="level2" id="if-the-two-campaigns-face-different-quotas">
+<h2>If the two campaigns face different quotas</h2>
+<p><a href="quota-shift.html">How much can the message mix change?</a> considers all planned mixes at 30% and 50% reach. It gives a sharp lower bound when both campaigns face the same distribution, then constructs two distributions that erase the increase in the estimated value of waiting.</p>
+</section>
+<section class="level2" id="code-and-tables">
+<h2>Code and tables</h2>
+<p>Use the <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/meituan2026-coupon-uplift/extension/e1_hillstrom_rct.py">project data instructions</a> for the source CSV. The shared <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/meituan2026-coupon-uplift/extension/e5_message_mix.py">model fits</a> check the original file digest. The analysis requires NumPy, pandas, SciPy and scikit-learn. From this directory run</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="ex">python</span> extension/e6_list.py path/to/hillstrom.csv</span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="ex">python</span> extension/e7_bands.py path/to/hillstrom.csv</span></code></pre></div>
+<ul>
+<li><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/meituan2026-coupon-uplift/results/extension/e6_designs.csv">Exact full-range results</a> include rational endpoint weights and worst losses in millionths of an expected visit across the whole fold, the minimum pool size and the extra loss of fixing the better adjacent list.</li>
+<li><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/meituan2026-coupon-uplift/results/extension/e6_folds.csv">Fold estimates</a> and <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/meituan2026-coupon-uplift/results/extension/e6_summary.csv">summary</a> use <code>pct_A=-1</code> for the uniform mean across <strong>all</strong> integer quotas. Other rows give selected quotas five percentage points apart. <code>single</code> fixes the better adjacent list, <code>equal</code> ranks by the unweighted sum of uplifts and <code>free</code> can wait until the quota is known.</li>
+<li><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/meituan2026-coupon-uplift/results/extension/e7_bands.csv">Narrower ranges</a> give the lower bound, implemented upper bound, expected worst regret after observation, best supported single-list regret and the prefix bound in expected visits per fold. Policy columns use visits per 1,000 eligible people. <code>outer</code> retains the original full-range list, while <code>protected</code> uses the announced interval.</li>
+</ul>
+</section>
+</section>
+
+</main>
+<footer>
+<p><a href="index.html">Research overview</a> · <a href="catalogue.html">Catalogue</a> ·
+<a href="collection.pdf">Collected papers</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/meituan2026-coupon-uplift/commitment.md">Source on GitHub</a></p>
+<p>langyao173 · <a href="record.html">Contributions and AI use</a> ·
+<a href="portfolio.txt">Plain text overview</a> · <a href="research.txt">Full research notes in plain text</a></p>
+</footer>
+</body>
+</html>

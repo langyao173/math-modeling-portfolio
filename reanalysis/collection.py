@@ -6,9 +6,9 @@ import fitz
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-PROJECT = "https://github.com/langyao173/math-modeling-portfolio/tree/main/"
+PROJECT = "https://github.com/langyao173/math-modeling-portfolio/blob/main/"
 TITLE = "Mathematical modelling in competition"
-AUTHORS = "langyao173 and project collaborators"
+AUTHOR = "langyao173"
 
 SECTIONS = [
     ("Forecasts, experiments and decisions", [
@@ -124,7 +124,11 @@ def main():
     write(50, 50, TITLE, 24, "tibo")
     write(50, 70, "Fourteen papers and their follow-up studies", 12)
     write(545, 70, "December 2026", 11, right=True)
-    write(50, 87, AUTHORS, 11)
+    write(50, 87, AUTHOR, 11)
+    write(50, 101, "Independent competition work. I led the subsequent research with generative AI assistance.", 10)
+    write(545, 101, "Author's note", 10, "tiit", right=True)
+    p.insert_link({"kind": fitz.LINK_URI, "from": fitz.Rect(480, 91, 547, 104),
+                   "uri": PROJECT+"RESEARCH.md"})
     write(545, 87, "Select a page range or Code", 10, right=True)
     for entry in entries:
         if len(entry) == 2:
@@ -143,7 +147,7 @@ def main():
         write(545, top, f"{begin} to {end}", 11.5, right=True)
         jump((48, top-11, 448, top+16), first)
         jump((459, top-11, 547, top+1.9), begin)
-        code(top, PROJECT+Path(path).parent.parent.as_posix())
+        code(top, PROJECT+Path(path).parent.parent.as_posix()+"/README.md")
     assert top+16 < 717
     p.draw_line((50, 717), (545, 717), width=.45)
     write(50, 736, "Afterword. Common prices and local decisions", 12.5, "tibo")
@@ -151,22 +155,22 @@ def main():
     write(545, 736, f"{start} to {offset}", 11.5, right=True)
     jump((48, 723, 510, 753), start)
     jump((511, 723, 547, 737), start)
-    code(736, PROJECT.replace("/tree/", "/blob/")+"reanalysis/common_prices.py")
+    code(736, PROJECT+"reanalysis/common_prices.py")
     write(50, 773, "Decisions under changing constraints", 12.5, "tibo")
     write(50, 786, "Fourteen follow-up studies and an afterword on unreliable answers.", 10.4)
     write(545, 773, f"{offset+1} to {len(book)}", 11.5, right=True)
     jump((48, 760, 510, 790), offset+1)
     jump((511, 760, 547, 774), offset+1)
-    code(773, PROJECT+"reanalysis")
+    code(773, PROJECT+"reanalysis/README.md")
     write(50, 808, "Ranges refer to PDF pages. Each paper and the follow-up volume retain their own printed page numbers.", 10)
     book.set_toc(toc, collapse=2)
-    book.set_metadata({"title": TITLE, "author": AUTHORS,
+    book.set_metadata({"title": TITLE, "author": AUTHOR,
                        "subject": "Competition models, empirical results and subsequent research"})
     path = HERE / "collection.pdf"
     book.save(path, garbage=4, deflate=True)
     book.close()
     with fitz.open(path) as check:
-        assert len(check[0].get_links()) == 3*(number+2) == 48
+        assert len(check[0].get_links()) == 3*(number+2)+1 == 49
         assert len(check.get_toc()) == len(toc)
         assert not any(re.search(r"[\u3400-\u9fff]", p.get_text()) for p in check)
         print(len(check), "pages,", len(toc), "bookmarks")

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can the first score preserve an option that will matter next month? | langyao173</title>
+<meta name="author" content="langyao173">
+<meta name="description" content="The two-period frontier lets the first decision see the second batch. Here the first decision sees only the first scores, their stability flags, the required first list and a forecast interval calibrated on other development folds. The next list and its stability flags are hidden until the second de">
+<meta property="og:title" content="Can the first score preserve an option that will matter next month? | langyao173">
+<meta property="og:description" content="The two-period frontier lets the first decision see the second batch. Here the first decision sees only the first scores, their stability flags, the required first list and a forecast interval calibrated on other development folds. The next list and its stability flags are hidden until the second de">
+<meta property="og:url" content="https://langyao173.github.io/math-modeling-portfolio/credit.html">
+<link rel="canonical" href="https://langyao173.github.io/math-modeling-portfolio/credit.html">
+<link rel="alternate" type="text/plain" href="portfolio.txt" title="Research overview">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Portfolio">
+<a href="index.html">langyao173</a>
+<a href="index.html#all-14-studies">14 studies</a>
+<a href="record.html">Author’s note</a>
+<a href="overview.pdf">Brief PDF</a>
+<a href="https://github.com/langyao173/math-modeling-portfolio">GitHub</a>
+</nav></header>
+<main id="main">
+<p class="links">In the collection &nbsp; <a href="collection.pdf#page=28">English paper, p. 28</a> · <a href="collection.pdf#page=105">Further work, p. 105</a></p>
+<section class="level1" id="can-the-first-score-preserve-an-option-that-will-matter-next-month">
+<h1>Can the first score preserve an option that will matter next month?</h1>
+<p>The <a href="scores.html">two-period frontier</a> lets the first decision see the second batch. Here the first decision sees only the first scores, their stability flags, the required first list and a forecast interval calibrated on other development folds. The next list and its stability flags are hidden until the second decision.</p>
+<p>In the three Strong S development folds, a current-batch rule breaks <strong>49</strong> stability promises. A rule protecting both sides of a forecast interval attains the hindsight minimum of <strong>40</strong>, changing 347 first scores relative to the current-batch rule. An exploratory rule that learns which side to protect also reaches 40, changing <strong>26</strong>. Only the first of these two improvements has a guarantee for both sides of every cutoff in the interval.</p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/fintechathon2026-credit-score-stability/results/extension/e10_corridor.csv">Band experiment</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/fintechathon2026-credit-score-stability/results/extension/e11_insurance.csv">Every fold and exposure cap</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/fintechathon2026-credit-score-stability/results/extension/e12_pooled.csv">Pooled decisions</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/fintechathon2026-credit-score-stability/results/extension/e12_direction.csv">Directional comparison</a></p>
+<p><img alt="Width of the forecast interval, minimum number of rows changed and minimum total movement for Strong S" loading="lazy" src="figures/score_intervals.png"/></p>
+<section class="level2" id="e10-a-sufficient-condition-for-a-first-decision-to-match-hindsight">
+<h2>E10. A sufficient condition for a first decision to match hindsight</h2>
+<p>Use the original stable-flow gate, one percentage point radius <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> and a fixed top-decile list at each update. Outside the gate scores remain at their raw values. Inside the gate count a broken promise when the new score differs from the preceding score by more than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>. Scores are integer ticks of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup><annotation encoding="application/x-tex">10^{-12}</annotation></semantics></math>. A protected score must be at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>+</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">t+\delta</annotation></semantics></math> and any other score at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mn>1000</mn></mrow><annotation encoding="application/x-tex">\delta=1000</annotation></semantics></math> ticks. Each first row has at most one successor.</p>
+<p>Suppose fixed first scores allow cutoffs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>∈</mo><mo form="prefix" stretchy="false">[</mo><mi>l</mi><mo>,</mo><mi>h</mi><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">t\in[l,h]</annotation></semantics></math>. Momentarily let each row choose its own cutoff. Its possible rank interval is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">[</mo><mi>l</mi><mo>+</mo><mi>δ</mi><mo>,</mo><mn>1</mn><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[l+\delta,1]</annotation></semantics></math> on the top list or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">[</mo><mn>0</mn><mo>,</mo><mi>h</mi><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0,h]</annotation></semantics></math> elsewhere, writing 1 for the full score scale. For a gated row, intersect this with the previous score plus or minus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>. If empty, count a forced exception and restore its rank interval. For an ungated row keep the raw score alone. Denote the resulting interval by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>i</mi></msub><mo>=</mo><mo form="prefix" stretchy="false">[</mo><msub><mi>L</mi><mi>i</mi></msub><mo>,</mo><msub><mi>H</mi><mi>i</mi></msub><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">J_i=[L_i,H_i]</annotation></semantics></math>.</p>
+<p>At a given future cutoff <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>, a gated successor on the top list can keep its promise if the first score <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>i</mi></msub><annotation encoding="application/x-tex">x_i</annotation></semantics></math> is at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>+</mo><mi>δ</mi><mo>−</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">z+\delta-r</annotation></semantics></math>. A gated successor off the list requires <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>≤</mo><mi>z</mi><mo>+</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">x_i\le z+r</annotation></semantics></math>. If no point of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>J</mi><mi>i</mi></msub><annotation encoding="application/x-tex">J_i</annotation></semantics></math> can meet the requirement, the corresponding exception is unavoidable in the two-period count. Breaking an optional first promise can save at most one successor and costs one immediately.</p>
+<p><strong>The joint requirement.</strong> Choose one first score preserving every attainable successor promise for every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>∈</mo><mo form="prefix" stretchy="false">[</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">z\in[A,B]</annotation></semantics></math>. For a given row drop subscripts and tighten <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">[</mo><mi>P</mi><mo>,</mo><mi>Q</mi><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[P,Q]</annotation></semantics></math> where</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mrow><mo form="prefix" stretchy="true">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mi>L</mi></mtd><mtd columnalign="left" style="text-align: left"><mi>H</mi><mo>&lt;</mo><mi>A</mi><mo>+</mo><mi>δ</mi><mo>−</mo><mi>r</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">{</mo><mi>L</mi><mo>,</mo><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">(</mo><mi>H</mi><mo>,</mo><mi>B</mi><mo>+</mo><mi>δ</mi><mo>−</mo><mi>r</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">}</mo></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">otherwise</mtext><mo>,</mo></mtd></mtr></mtable></mrow><mspace width="2.0em"></mspace><mi>Q</mi><mo>=</mo><mrow><mo form="prefix" stretchy="true">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mi>H</mi></mtd><mtd columnalign="left" style="text-align: left"><mi>L</mi><mo>&gt;</mo><mi>B</mi><mo>+</mo><mi>r</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">{</mo><mi>H</mi><mo>,</mo><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">(</mo><mi>L</mi><mo>,</mo><mi>A</mi><mo>+</mo><mi>r</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">}</mo></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">otherwise</mtext><mi>.</mi></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
+P=\begin{cases}
+L &amp; H&lt;A+\delta-r,\\
+\max\{L,\min(H,B+\delta-r)\} &amp; \text{otherwise},
+\end{cases}
+\qquad
+Q=\begin{cases}
+H &amp; L&gt;B+r,\\
+\min\{H,\max(L,A+r)\} &amp; \text{otherwise}.
+\end{cases}
+</annotation></semantics></math></span></p>
+<p>For example, the hardest attainable top requirement is the smaller of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>+</mo><mi>δ</mi><mo>−</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">B+\delta-r</annotation></semantics></math>. When even the easiest is out of reach it imposes no restriction. The lower-list argument reverses the inequalities.</p>
+<p>Require all intervals to be nonempty and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub><msub><mi>P</mi><mi>i</mi></msub><mo>≤</mo><msub><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi></mrow></msub><msub><mi>Q</mi><mi>i</mi></msub><mo>−</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">\max_{\mathrm{off}} P_i\le\min_{\mathrm{top}} Q_i-\delta</annotation></semantics></math>, with endpoints clipped to the score scale. Choose a common first cutoff in this interval. Project each raw score onto its allowed interval and then enforce its side of the cutoff. The sum of absolute changes is minimised by clipping an order statistic to the common range. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> off-list rows, use the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>-th smallest projected score after subtracting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math> on the list. The slope of the objective starts at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">-m</annotation></semantics></math> and increases by one at each of these values.</p>
+<p>If all cutoffs allowed by the second fixed scores lie in the forecast interval, the first decision attains the individual lower bound at <strong>every</strong> such cutoff. After observing the second group, sweep the threshold crossings to minimise the remaining exceptions. This attains the joint hindsight optimum. Multiple successors of one row, unequal penalties or an empty common interval would require a new argument.</p>
+<section class="level3" id="what-was-known-when">
+<h3>What was known when</h3>
+<p>For each development fold, use the other two folds of that model. For the previously examined historical cohort use all three development folds. Record the interval of second cutoffs minus the first lower endpoint in each calibration fold. Centre the new forecast at the current first lower endpoint plus the integer midpoint of the extreme calibration shifts. Test half-widths 0, 0.25, 0.50, 0.75 and just under 1 percentage point. The final tick value is 9,999,999,500. E9 supplies the first list quotas. Each decision uses only its prescribed quota. The data split is by development fold, without a claim that the calibration folds chronologically precede it.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Strong S, development</th>
+<th style="text-align: right;">No band</th>
+<th style="text-align: right;">Point</th>
+<th style="text-align: right;">0.25 pp</th>
+<th style="text-align: right;">0.50 pp</th>
+<th style="text-align: right;">0.75 pp</th>
+<th style="text-align: right;">Almost 1 pp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exceptions, both sides</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr>
+<td>Changed first scores</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">132</td>
+<td style="text-align: right;">239</td>
+<td style="text-align: right;">347</td>
+<td style="text-align: right;">457</td>
+<td style="text-align: right;">618</td>
+</tr>
+<tr>
+<td>Exceptions, learned direction</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr>
+<td>Changed first scores</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">92</td>
+</tr>
+</tbody>
+</table></div>
+<p>At 0.50 pp the forecast contains the entire actual cutoff interval in all eight model-by-cohort cases. This width was examined alongside the others. It does not have a prospective coverage guarantee. All policies act on model scores, with no default outcomes or claims about the effects of credit decisions.</p>
+</section>
+</section>
+<section class="level2" id="e11-how-much-should-the-first-scores-move">
+<h2>E11. How much should the first scores move?</h2>
+<p>Consider a stress experiment at an arbitrary fixed second cutoff within the forecast band. Allow each current account at most one gated successor, assigned independently to either side or absent. Measure excess above the best two-period count at that cutoff. The shared first cutoff chosen above is also a current-batch minimiser on all eight cases. Keep it and the minimum number of first exceptions fixed.</p>
+<p>For a current score <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>J</mi></mrow><annotation encoding="application/x-tex">x\in J</annotation></semantics></math>, the cutoffs where it loses an attainable promise are the following closed integer intervals, intersected with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">[</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[A,B]</annotation></semantics></math>.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Future assignment</th>
+<th style="text-align: right;">Lower tick</th>
+<th style="text-align: right;">Upper tick</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>r</mi><mo>−</mo><mi>δ</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x+r-\delta+1</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>+</mo><mi>r</mi><mo>−</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">H+r-\delta</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>Off-list</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>−</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">L-r</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><mi>r</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x-r-1</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<p>When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>−</mo><mi>A</mi><mo>≤</mo><mn>2</mn><mi>r</mi><mo>−</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">B-A\le2r-\delta</annotation></semantics></math> at most one interval per row can be nonempty. At a given cutoff an adversary can assign every exposed row to its vulnerable side. Thus the largest overlap is exactly the worst excess in this stress experiment. A real second list need not admit all such assignments. With its cutoff also free to optimise within the band, overlap is an upper bound on excess over hindsight.</p>
+<p><strong>Optimising distance.</strong> A first score can be moved partway toward its fully protected value. This shortens its vulnerable interval from one end. Any movement past the fully protected value can be omitted. Movement away from protection only enlarges the original exposure. A retained interval saves its length in ticks relative to full protection, with a possible bonus for leaving the score untouched when the exposed interval was clipped by the forecast boundary.</p>
+<p>Represent intervals as half-open. It suffices to use their original endpoints. Within any cell between successive endpoints, sample a tick uniformly and assign its active set to the whole cell. This keeps the overlap cap and the prefix or suffix form, preserves expected retained length and never loses an untouched-row bonus. Some resulting endpoint solution is at least as good.</p>
+<p>Send <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> flow units through the sorted endpoints. Idle edges carry no cost. A shortcut retains a vulnerable interval and earns the saved movement. All variants for one row share a private unit-capacity edge at the fixed end. A family with overlap at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> can be assigned to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> paths by taking the next available path in start order. Conversely each path uses disjoint intervals. Integer minimum-cost flow therefore gives the <strong>least total absolute movement</strong> at each cap. To minimise changed rows first, add a bonus larger than the sum of all possible movements to each untouched row. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/fintechathon2026-credit-score-stability/extension/e11_insurance.py">Flow and exact integer costs</a></p>
+<p>Fold caps may differ. Minimise over splits of an aggregate cap by adding the separate curves, breaking ties by the vector of caps. At cap 20 on Strong S development, the fewest-row solution changes 278 scores and moves 250.85 percentage points in total. Minimising distance alone changes 324 and moves 246.17. They have the same stress allowance, yet produce 40 and 42 exceptions in the observed histories. The second batch plays no role in the tie break.</p>
+</section>
+<section class="level2" id="e12-is-one-direction-enough">
+<h2>E12. Is one direction enough?</h2>
+<p>On each completed calibration fold, use its actual second cutoff range to ask whether lowering first scores alone or raising them alone would reduce exceptions versus the current-batch rule. Retain each direction with a positive summed reduction. On a target fold use <strong>only</strong> those directions of its forecast-based adjustment. This chooses lowering for Strong S and neither direction for the reference model. We developed this comparison after inspecting the histories. The rule is exploratory, and the band theorem applies only to the directions retained.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Model and group, 0.50 pp</th>
+<th style="text-align: right;">Current exceptions</th>
+<th style="text-align: right;">Hindsight minimum</th>
+<th style="text-align: right;">Both sides, rows moved</th>
+<th style="text-align: right;">Learned direction, rows moved</th>
+<th style="text-align: right;">Learned exceptions</th>
+<th style="text-align: right;">Rows needed with foresight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strong S, three folds</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">347</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Strong S, historical</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">116</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Reference, three folds</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">243</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reference, historical</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The gap between 26 and 347 measures the cost of insuring both directions on these inputs. With one-sided protection, 239 promises can still be exposed across the three independent fold stresses. With full protection none are exposed. The nine-row comparator sees the future, holds the same first cutoff and minimum first-exception count, and sweeps endpoints with their adjacent ticks. Between crossings the counts are constant and movement is affine. The archived hindsight exception count is attained under these additional restrictions.</p>
+<section class="level3" id="run-the-study">
+<h3>Run the study</h3>
+<p>The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/fintechathon2026-credit-score-stability/extension/e11_example.py">public example</a> checks every successor assignment on five artificial rows at five cutoffs. It also enumerates 2,084 integer score vectors in four small movement problems. The full experiment reads the restricted tables described in <a href="scores.html#inputs">the earlier study</a> and publishes only aggregates.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="ex">python</span> extension/e11_example.py</span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="ex">python</span> extension/e10_corridor.py DEV_PRED DEV_EDGES HIST_PRED HIST_EDGES</span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="ex">python</span> extension/e11_insurance.py DEV_PRED DEV_EDGES HIST_PRED HIST_EDGES</span>
+<span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a><span class="ex">python</span> extension/e12_direction.py DEV_PRED DEV_EDGES HIST_PRED HIST_EDGES</span></code></pre></div>
+<p>Use Python with NumPy, pandas and a Parquet reader. DEV and HIST identify the development and previously examined historical tables. E10 reads the published E8 and E9 hindsight minima. E12 also uses the E11 aggregate file. Distance columns give sums of absolute differences in ticks, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>10</mn></msup><annotation encoding="application/x-tex">10^{10}</annotation></semantics></math> ticks per percentage point.</p>
+</section>
+</section>
+</section>
+
+</main>
+<footer>
+<p><a href="index.html">Research overview</a> · <a href="catalogue.html">Catalogue</a> ·
+<a href="collection.pdf">Collected papers</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/fintechathon2026-credit-score-stability/corridor.md">Source on GitHub</a></p>
+<p>langyao173 · <a href="record.html">Contributions and AI use</a> ·
+<a href="portfolio.txt">Plain text overview</a> · <a href="research.txt">Full research notes in plain text</a></p>
+</footer>
+</body>
+</html>

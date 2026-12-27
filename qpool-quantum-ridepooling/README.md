@@ -1,6 +1,6 @@
 # QPool — quantum–classical co-optimisation for dynamic ride-pooling
 
-**Competition:** 1st Quantum Computing Application Scenario Challenge, university track, 2026 · entry *Operations Research Center* (LZJS0013)
+**Competition:** Inaugural Quantum Computing Application Scenario Challenge, university track, 2026 · entry *Operations Research Center* (LZJS0013)
 
 **[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [Seat commitments, pp. 7–8](../reanalysis/decisions.pdf#page=7) · [All fourteen studies](../reanalysis/collection.pdf)
 

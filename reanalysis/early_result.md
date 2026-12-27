@@ -14,8 +14,7 @@ Record the experts' cumulative log likelihood ratio $x=\log(P_1^{\rm past}/P_0^{
 
 $$
 V_t(x)=\min_{q_i}\max_y\left[
-\log\frac{P_0(y)}{Q(y)}
-+ V_{t+1}\left(x+\log\frac{P_1(y)}{P_0(y)}\right)\right].
+\log\frac{P_0(y)}{Q(y)} + V_{t+1}\left(x+\log\frac{P_1(y)}{P_0(y)}\right)\right].
 $$
 
 The opening value $V_1(0)$ is the smallest attainable worst final regret to the better expert. There are $3^{232}$ full outcome sequences over the three tournaments. The recursion only needs one real state and at most 729 constraints at once. Each value is nondecreasing, convex and 1-Lipschitz. For convexity, the expression before minimisation is jointly convex in $x$ and the public triples. The lower bound $\max(0,x)$ follows by taking expectations under each expert's product law separately.

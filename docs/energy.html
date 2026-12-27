@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When should the investment rule change? | langyao173</title>
+<meta name="author" content="langyao173">
+<meta name="description" content="The earlier six-priority analysis found that a construction multiplier of 1.5 marked the end of a feasible range for a particular menu. The same boundary now has a different role. It tells the planner when to begin a two-year transition . With the new rule, the original supply and spending requireme">
+<meta property="og:title" content="When should the investment rule change? | langyao173">
+<meta property="og:description" content="The earlier six-priority analysis found that a construction multiplier of 1.5 marked the end of a feasible range for a particular menu. The same boundary now has a different role. It tells the planner when to begin a two-year transition . With the new rule, the original supply and spending requireme">
+<meta property="og:url" content="https://langyao173.github.io/math-modeling-portfolio/energy.html">
+<link rel="canonical" href="https://langyao173.github.io/math-modeling-portfolio/energy.html">
+<link rel="alternate" type="text/plain" href="portfolio.txt" title="Research overview">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Portfolio">
+<a href="index.html">langyao173</a>
+<a href="index.html#all-14-studies">14 studies</a>
+<a href="record.html">Author’s note</a>
+<a href="overview.pdf">Brief PDF</a>
+<a href="https://github.com/langyao173/math-modeling-portfolio">GitHub</a>
+</nav></header>
+<main id="main">
+<p class="links">In the collection &nbsp; <a href="collection.pdf#page=87">English paper, p. 87</a> · <a href="collection.pdf#page=107">Further work, p. 107</a></p>
+<section class="level1" id="when-should-the-investment-rule-change">
+<h1>When should the investment rule change?</h1>
+<p>The earlier <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/simulation-challenge2026-a-energy-transition/priorities.md">six-priority analysis</a> found that a construction multiplier of 1.5 marked the end of a feasible range for a particular menu. The same boundary now has a different role. It tells the planner <strong>when to begin a two-year transition</strong>. With the new rule, the original supply and spending requirements can be met through twice the normal construction time in the simulator. The rule also controls cumulative emissions and supply at intermediate dates.</p>
+<section class="level2" id="1-what-is-being-compared">
+<h2>1. What is being compared?</h2>
+<p>The reference has unit investment priorities. We match it at the same construction times, wind and solar extrapolations, scarcity pricing and observed initial pipeline. A priority multiplies desired orders before the annual build limit, feedstock limit and joint investment budget. A coefficient of two does not double installed capacity. Construction delay changes the year in which a decision affects the fleet.</p>
+<p>The original annual model applies a ceiling to each technology's lead time. Scaling the leads by any factor from 1 through 2 gives exactly <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/simulation-challenge2026-a-energy-transition/results/extension/e7_choices.csv">eleven distinct delay classes</a>. The renewable extrapolations each take 17 levels from 0 to 1. The smooth share in the scarcity price takes nine levels. This gives <strong>28,611 scenarios</strong>. The objective is the smallest 2025–2060 net CO₂ saving over these scenarios. The constraints are cumulative electricity shortfall, direct fuel shortfall and spending no greater than the reference. For positive delay we also require at least 1% lower cumulative electricity and direct fuel shortfalls by the endpoint. A shortfall is summed across years in TWh or Mtce. Direct fuel covers the sum for coal, oil and gas.</p>
+<p>The design is exploratory. We used earlier simulations and numerical searches over technology priorities to choose two rounded sets of levels, then solved the indicated finite problems. The independent scenario draws below probe interpolation. There is no claim of optimality over all real-valued priorities or all continuously varying scenarios.</p>
+</section>
+<section class="level2" id="2-is-it-the-investment-mix-or-its-timing">
+<h2>2. Is it the investment mix or its timing?</h2>
+<p>E18 gives each of eight technologies two possible priority levels. The levels in the first and second columns below are the endpoints of the search. Wind is fixed at 0.25 for this comparison. Biomass and the two storage technologies stay at 1. There are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>8</mn></msup><annotation encoding="application/x-tex">2^8</annotation></semantics></math> choices for the first 16 years and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>8</mn></msup><annotation encoding="application/x-tex">2^8</annotation></semantics></math> for the following 20 years. Compare each two-phase policy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a,b)</annotation></semantics></math> with its fixed counterpart <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mn>16</mn><mi>a</mi><mo>+</mo><mn>20</mn><mi>b</mi><mo form="postfix" stretchy="false">)</mo><mi>/</mi><mn>36</mn></mrow><annotation encoding="application/x-tex">(16a+20b)/36</annotation></semantics></math>. The two menus each have <strong>65,536</strong> policies. The matching holds for average priorities, with realised spending determined inside the model.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Technology</th>
+<th style="text-align: right;">Level A</th>
+<th style="text-align: right;">Level B</th>
+<th style="text-align: right;">Best fixed</th>
+<th style="text-align: right;">2025–2040</th>
+<th style="text-align: right;">2041–2060</th>
+<th style="text-align: right;">Opening rule in E20</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coal power</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.80</td>
+</tr>
+<tr>
+<td>Gas power</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.5</td>
+<td style="text-align: right;">3.5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.5</td>
+<td style="text-align: right;">0.60</td>
+</tr>
+<tr>
+<td>Nuclear</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.25</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.25</td>
+<td style="text-align: right;">0.25</td>
+</tr>
+<tr>
+<td>Hydro</td>
+<td style="text-align: right;">1.25</td>
+<td style="text-align: right;">3.75</td>
+<td style="text-align: right;">1.25</td>
+<td style="text-align: right;">1.25</td>
+<td style="text-align: right;">3.75</td>
+<td style="text-align: right;">1.75</td>
+</tr>
+<tr>
+<td>Wind</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.75</td>
+</tr>
+<tr>
+<td>Solar</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.675</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.675</td>
+<td style="text-align: right;">2.25</td>
+</tr>
+<tr>
+<td>Coal production</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.375</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.25</td>
+</tr>
+<tr>
+<td>Oil production</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.25</td>
+</tr>
+<tr>
+<td>Gas production</td>
+<td style="text-align: right;">3.5</td>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">3.5</td>
+<td style="text-align: right;">3.5</td>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">1.75</td>
+</tr>
+</tbody>
+</table></div>
+<p>The fixed winner saves at least <strong>3,337.99 Mt</strong> on the design grid. The two-phase winner saves at least <strong>13,722.83 Mt</strong>. For a proposed winner a full scan gives a feasible value. A single scenario for each rival suffices if it violates a constraint or its saving is no larger than the winner's minimum. Screening first at the 88 corners leaves 864 fixed and 721 two-phase policies. One full scan per family plus a further scenario for the other policies settles the comparison to numerical tolerance. A subsequent scan of the tied candidates finds three fixed winners (IDs 16448, 16449 and 16704) with identical four-outcome arrays on this grid. They differ only in gas production priority. The results below use the lowest ID. The two-phase winner is ID 249.</p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/simulation-challenge2026-a-energy-transition/extension/e18_timing.py">E18 program</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/simulation-challenge2026-a-energy-transition/results/extension/e18_policies.json">Selected priorities</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/simulation-challenge2026-a-energy-transition/results/extension/e18_grid.csv">Grid and reference</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/simulation-challenge2026-a-energy-transition/results/extension/e18_constant.npz">Fixed witnesses</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/simulation-challenge2026-a-energy-transition/results/extension/e18_staged.npz">Two-phase witnesses</a></p>
+<section class="level3" id="a-new-set-of-180224-scenarios">
+<h3>A new set of 180,224 scenarios</h3>
+<p>E19 evaluates 16,384 scrambled Sobol points per delay class. Each point gives the wind extrapolation, solar extrapolation and smooth share. The same points are used in all classes. The rows below report observed minima and numbers of scenarios. A failure in the middle column means higher electricity shortage, fuel shortage or spending. The last column also counts misses of the new 1% margin. Positive savings indicate lower emissions.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Policy through 2060</th>
+<th style="text-align: right;">Minimum saving (Mt)</th>
+<th style="text-align: right;">Supply or spending failures</th>
+<th style="text-align: right;">Including margin misses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Best matched fixed rule</td>
+<td style="text-align: right;">3,349.39</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Best two-phase rule</td>
+<td style="text-align: right;">13,715.70</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Separately tuned fixed rule outside the menu</td>
+<td style="text-align: right;">6,822.96</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Fixed mean of the two-phase winner</td>
+<td style="text-align: right;">7,657.16</td>
+<td style="text-align: right;">163,840</td>
+<td style="text-align: right;">163,840</td>
+</tr>
+<tr>
+<td>Same two blocks in reverse order</td>
+<td style="text-align: right;">23,547.76</td>
+<td style="text-align: right;">180,224</td>
+<td style="text-align: right;">180,224</td>
+</tr>
+<tr>
+<td>Earlier E15 rule over the enlarged domain</td>
+<td style="text-align: right;">−1,644.63</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">10</td>
+</tr>
+</tbody>
+</table></div>
+<p>The fixed comparator outside the matched menu illustrates the importance of the chosen levels. Reversing the two blocks gives the largest minimum saving in this table but also raises shortages. Its extra reduction cannot be interpreted as a clean gain in service efficiency. The mean and reversed policies keep the same time average of priorities as the two-phase winner. Their differences arise from the timing of orders and subsequent market, capacity and demand responses.</p>
+<p><img alt="Matched timing experiment and number of violations" loading="lazy" src="figures/energy_timing.png"/></p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/simulation-challenge2026-a-energy-transition/extension/e19_challenge.py">E19 program and seed</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/simulation-challenge2026-a-energy-transition/results/extension/e19_challenge.csv">Results by delay</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/simulation-challenge2026-a-energy-transition/results/extension/e19_extremes.csv">Extreme scenarios</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/simulation-challenge2026-a-energy-transition/results/extension/e19_paths.csv">Annual trajectories at the extrema</a></p>
+</section>
+</section>
+<section class="level2" id="3-can-the-transition-avoid-an-early-emissions-increase">
+<h2>3. Can the transition avoid an early emissions increase?</h2>
+<p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> equal to electricity shortfall, direct fuel shortfall, investment or net emissions, require</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mrow><mi>q</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>h</mi><mo>=</mo><mn>2025</mn></mrow><mi>t</mi></munderover><mo form="prefix" stretchy="false">(</mo><msubsup><mi>q</mi><mi>h</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">y</mi></mrow></msubsup><mo>−</mo><msubsup><mi>q</mi><mi>h</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">e</mi></mrow></msubsup><mo form="postfix" stretchy="false">)</mo><mo>≤</mo><mn>0</mn><mspace width="1.0em"></mspace><mrow><mtext mathvariant="normal">for each </mtext><mspace width="0.333em"></mspace></mrow><mi>t</mi><mo>=</mo><mn>2025</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>2060</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D_{q,t}=\sum_{h=2025}^t(q_h^{\mathrm{policy}}-q_h^{\mathrm{reference}})\le 0
+\quad\text{for each } t=2025,\ldots,2060.
+</annotation></semantics></math></span></p>
+<p>A lower shortfall in 2030 can offset a higher shortfall in 2031. A gain in 2060 cannot excuse a deficit in 2030. The two-phase winner meets the terminal requirements. It nevertheless increases cumulative net emissions at some earlier date in 5,063 design scenarios, reaching a maximum increase of 79.45 Mt.</p>
+<p>E20 allows two special opening years, then follows the two-phase winner on its original calendar. Seven technologies have three opening levels each, giving 2,187 opening vectors. The new rule uses one piece of information known at approval, the construction class. No future fuel shortage, electricity price or future emissions enter the rule.</p>
+<ul>
+<li><strong>Classes 0–5</strong> have multiplier at most 1.5. Use the opening column in 2025 and 2026, then the first phase through 2040.</li>
+<li><strong>Classes 6–10</strong> have multiplier strictly above 1.5. Keep the reference for 2025. Use the opening column in 2026 and 2027, then the first phase through 2040.</li>
+<li>From 2041 onward use the same second phase in both cases. For the 2070 extension keep the final priorities for another ten years.</li>
+</ul>
+<section class="level3" id="how-much-information-about-delays-is-necessary">
+<h3>How much information about delays is necessary?</h3>
+<p>Even with only the corners of the three continuous inputs, <strong>none</strong> of the 2,187 openings can start in 2026 in class 5. None can start in 2025 in class 6. A policy restricted to one of those start dates must distinguish the two classes. The shift corresponds to an increase from three to four years for technologies whose normal lead is two years. The calendar rule does not imply a universal economic threshold.</p>
+<p>E21 lets each opening vector use <strong>any</strong> binary start map over all eleven classes. This produces <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2187</mn><mo>×</mo><msup><mn>2</mn><mn>11</mn></msup><mo>=</mo><mn>4</mn><mo>,</mo><mn>478</mn><mo>,</mo><mn>976</mn></mrow><annotation encoding="application/x-tex">2187\times2^{11}=4,478,976</annotation></semantics></math> policies. Only 816 survive the corner constraints. To bound all start maps for one vector it suffices to exhibit one construction class and two adverse scenarios in it, one for each start. Each scenario either disqualifies that start or bounds its minimum saving by the incumbent value. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/simulation-challenge2026-a-energy-transition/results/extension/e21_choices.csv">4,374 paired rows</a> do this for all 2,187 vectors. The single split at 1.5 attains the optimum of the full family, <strong>13,515.06 Mt</strong> on the design grid.</p>
+<p><img alt="Opening-date choices and cumulative emissions at intermediate dates" loading="lazy" src="figures/energy_opening.png"/></p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/simulation-challenge2026-a-energy-transition/extension/e20_opening.py">Opening search</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/simulation-challenge2026-a-energy-transition/results/extension/e20_witnesses.csv">Witness per choice</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/simulation-challenge2026-a-energy-transition/extension/e21_start_map.py">Arbitrary start maps</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/simulation-challenge2026-a-energy-transition/results/extension/e21_starts.csv">Survivors by class</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/simulation-challenge2026-a-energy-transition/results/extension/e21_corners.npz">First corner failures</a></p>
+</section>
+<section class="level3" id="a-separate-challenge-over-360448-scenarios">
+<h3>A separate challenge over 360,448 scenarios</h3>
+<p>The second challenge uses a new scramble of 32,768 points per class. At each year-end from 2025 we compare the four cumulative quantities to their matched references. The 1% service margin applies at the stated endpoint under delayed construction.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th style="text-align: right;">Through</th>
+<th style="text-align: right;">Scenarios with an interim emissions excess</th>
+<th style="text-align: right;">Scenarios failing any test</th>
+<th style="text-align: right;">Minimum cumulative saving (Mt)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two phases</td>
+<td style="text-align: right;">2060</td>
+<td style="text-align: right;">58,269</td>
+<td style="text-align: right;">58,269</td>
+<td style="text-align: right;">13,702.08</td>
+</tr>
+<tr>
+<td>With opening rule</td>
+<td style="text-align: right;">2060</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">13,493.17</td>
+</tr>
+<tr>
+<td>Two phases</td>
+<td style="text-align: right;">2070</td>
+<td style="text-align: right;">58,269</td>
+<td style="text-align: right;">58,269</td>
+<td style="text-align: right;">35,729.67</td>
+</tr>
+<tr>
+<td>With opening rule</td>
+<td style="text-align: right;">2070</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">36,946.30</td>
+</tr>
+</tbody>
+</table></div>
+<p>Through 2060 the stronger service and emissions path sacrifices 208.91 Mt in the observed minimum saving. Extending the same decisions to 2070 reverses the ranking. The two horizons use the same scenario draws. A row counts a scenario once, however many times an excess occurs. These are numerical stresses of a model. The counts do not estimate real-world probabilities.</p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/simulation-challenge2026-a-energy-transition/results/extension/e20_summary.csv">E20 summaries</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/simulation-challenge2026-a-energy-transition/results/extension/e20_prefixes.csv">Cumulative differences on extreme paths</a></p>
+</section>
+</section>
+<section class="level2" id="4-where-does-the-carbon-saving-come-from">
+<h2>4. Where does the carbon saving come from?</h2>
+<p>Industrial emissions and the carbon sink cancel in the paired comparison. Multiply the changes in coal and gas generation by their model emission factors per TWh. The residual change is direct fuel use. The following entries average the 360,448 paired scenarios equally and are in Mt of cumulative CO₂. They decompose a mean, so they should not be added to the worst-case values above.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Rule and date</th>
+<th style="text-align: right;">Coal generation</th>
+<th style="text-align: right;">Gas generation</th>
+<th style="text-align: right;">Direct use</th>
+<th style="text-align: right;">Net change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two phases, 2032</td>
+<td style="text-align: right;">−625.6</td>
+<td style="text-align: right;">+29.2</td>
+<td style="text-align: right;">+271.4</td>
+<td style="text-align: right;">−325.0</td>
+</tr>
+<tr>
+<td>Opening, 2032</td>
+<td style="text-align: right;">−611.4</td>
+<td style="text-align: right;">+10.7</td>
+<td style="text-align: right;">+180.4</td>
+<td style="text-align: right;">−420.4</td>
+</tr>
+<tr>
+<td>Two phases, 2060</td>
+<td style="text-align: right;">−25,168.4</td>
+<td style="text-align: right;">+5,110.4</td>
+<td style="text-align: right;">+2,981.9</td>
+<td style="text-align: right;">−17,076.1</td>
+</tr>
+<tr>
+<td>Opening, 2060</td>
+<td style="text-align: right;">−24,912.7</td>
+<td style="text-align: right;">+4,869.9</td>
+<td style="text-align: right;">+2,667.6</td>
+<td style="text-align: right;">−17,375.2</td>
+</tr>
+</tbody>
+</table></div>
+<p>The opening rule actually displaces <strong>less</strong> coal on average through 2032. The lower net total comes from smaller increases in gas-fired generation and direct fuel emissions. This accounting identity cannot isolate a single causal driver because several order priorities change jointly. By 2032 even the largest cumulative emissions difference in the new sample is a reduction of 52.8 Mt. The maximum for the original two phases is an increase of 71.7 Mt. The two maxima can occur in different scenarios.</p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/simulation-challenge2026-a-energy-transition/extension/e22_profiles.py">Annual decomposition</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/simulation-challenge2026-a-energy-transition/results/extension/e22_profiles.csv">Class-by-year estimates</a></p>
+</section>
+<section class="level2" id="5-calculation-and-scope">
+<h2>5. Calculation and scope</h2>
+<p>Run these commands from the project folder. The inputs are the original simulator, its 2024 calibration, the 2025 commissioning observations and the E7 lead classes. E17 also compares all 15,606 archived E15 differences. Results were calculated with Python 3.13.5. Six Numba threads were used for the parallel loops. The ordering of scenarios is fixed.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-r</span> support_material/requirements.txt numba==0.65.0</span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="ex">python</span> extension/e17_annual.py</span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="ex">python</span> extension/e18_timing.py</span>
+<span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a><span class="ex">python</span> extension/e19_challenge.py</span>
+<span id="cb1-5"><a aria-hidden="true" href="#cb1-5" tabindex="-1"></a><span class="ex">python</span> extension/e20_opening.py</span>
+<span id="cb1-6"><a aria-hidden="true" href="#cb1-6" tabindex="-1"></a><span class="ex">python</span> extension/e21_start_map.py</span>
+<span id="cb1-7"><a aria-hidden="true" href="#cb1-7" tabindex="-1"></a><span class="ex">python</span> extension/e22_profiles.py</span></code></pre></div>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/simulation-challenge2026-a-energy-transition/extension/e17_annual.py">The numerical loop</a> specialises the <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/simulation-challenge2026-a-energy-transition/support_material/src/v6_annual.py">annual simulator</a> to the policy scenario. It retains the original 2025 commissioning queue, annual acceptance constraint, inventory, conditional thermal order, investment feedback and construction schedule. The largest absolute difference from any archived E15 net emissions contrast was below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup></mrow><annotation encoding="application/x-tex">5\times10^{-10}</annotation></semantics></math> Mt. The extreme paths in E19 and E20 also pass through the original annual transition. Feasibility tolerances are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup><annotation encoding="application/x-tex">10^{-6}</annotation></semantics></math> TWh for electricity, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup><annotation encoding="application/x-tex">10^{-6}</annotation></semantics></math> Mtce for fuel, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup><annotation encoding="application/x-tex">10^{-8}</annotation></semantics></math> trillion CNY for spending and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup><annotation encoding="application/x-tex">10^{-6}</annotation></semantics></math> Mt for interim carbon. Objective comparisons allow <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup><annotation encoding="application/x-tex">10^{-7}</annotation></semantics></math> Mt.</p>
+<p>In the E18 archives the policy ID is the array index. Integer division by 256 and the remainder index the two eight-bit masks in lexicographic order. The array named <strong>witness</strong> indexes the common scenario table starting from zero. <strong>delta</strong> gives the four paired differences there in the order electricity, direct fuel, spending, net CO₂. <strong>violation</strong> flags a disqualifying observation. <strong>winner_delta</strong> contains all scenarios for the selected policy. For E21 the corner array indexes opening ID, construction class and the decision to wait. An entry of −1 means all eight corners passed.</p>
+<p>The E19 and E20 sequences use SciPy's scrambled Sobol engine with seeds 1,209,147 and 879,421 respectively. They are separate numerical experiments. E22 reuses the latter scenarios to explain the results. Endpoint grids, corner tests and low-discrepancy draws cannot establish a bound over a continuous range with changing dispatch order. The one-bit rule assumes the construction class can be distinguished at approval. The reported optima apply to the stated menus, initial conditions, annual model and finite scenario grid.</p>
+</section>
+</section>
+
+</main>
+<footer>
+<p><a href="index.html">Research overview</a> · <a href="catalogue.html">Catalogue</a> ·
+<a href="collection.pdf">Collected papers</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/simulation-challenge2026-a-energy-transition/timing.md">Source on GitHub</a></p>
+<p>langyao173 · <a href="record.html">Contributions and AI use</a> ·
+<a href="portfolio.txt">Plain text overview</a> · <a href="research.txt">Full research notes in plain text</a></p>
+</footer>
+</body>
+</html>

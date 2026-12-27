@@ -10,7 +10,7 @@ Panel A counts simulations of a single rule on one seed and one case. Panel B us
 
 Which rule should a warehouse test first? Run all three static rules on three tasks under two common seeds. Stop if the same rule wins both rounds. Otherwise add a third seed and choose the best three-round mean. Across both environment pools and five duration mappings the rule spends **22.82 simulations per choice** on average. The highest mean regret across environments is **0.01016**, compared with 0.01043 for a fixed 27 simulations.
 
-[Original scheduling problem](../shuwei2026-c-restocking) · [Static vs pilot](../shuwei2026-c-restocking/extension/e6_policy_pilot.py) · [Stopping rule](../shuwei2026-c-restocking/extension/e7_stop_on_agreement.py) · [All ten conditions](../shuwei2026-c-restocking/results/extension/e7_details.csv)
+[Original scheduling problem](../shuwei2026-c-restocking/README.md) · [Static vs pilot](../shuwei2026-c-restocking/extension/e6_policy_pilot.py) · [Stopping rule](../shuwei2026-c-restocking/extension/e7_stop_on_agreement.py) · [All ten conditions](../shuwei2026-c-restocking/results/extension/e7_details.csv)
 
 ### How much can a fixed lottery guarantee?
 
@@ -94,7 +94,7 @@ lower-bounds the optimum. Each feasible lottery gives an upper bound. Mixtures i
 
 Who receives an email, and which one? With a fixed contact list and equal quotas, rank each recipient by the difference between the two response predictions. The common control prediction cancels. For both estimators at contact rates of 10%, 30% and 50%, retaining the uplift model’s list and matching messages gives higher estimated incremental response than letting that model make both decisions jointly. A joint allocation based directly on logistic response predictions does better still at 30% coverage.
 
-[Campaign project](../meituan2026-coupon-uplift) · [Allocator and evaluation](../meituan2026-coupon-uplift/extension/e5_message_mix.py) · [All quotas and budgets](../meituan2026-coupon-uplift/results/extension/e5_summary.csv) · [Fold scores](../meituan2026-coupon-uplift/results/extension/e5_folds.csv)
+[Campaign project](../meituan2026-coupon-uplift/README.md) · [Allocator and evaluation](../meituan2026-coupon-uplift/extension/e5_message_mix.py) · [All quotas and budgets](../meituan2026-coupon-uplift/results/extension/e5_summary.csv) · [Fold scores](../meituan2026-coupon-uplift/results/extension/e5_folds.csv)
 
 ### Exact allocation under two quotas
 

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which two beers should a panel taste? | langyao173</title>
+<meta name="author" content="langyao173">
+<meta name="description" content="First-round study · Two-tasting estimator · Pair assignments · 81-rating cards · All budgets">
+<meta property="og:title" content="Which two beers should a panel taste? | langyao173">
+<meta property="og:description" content="First-round study · Two-tasting estimator · Pair assignments · 81-rating cards · All budgets">
+<meta property="og:url" content="https://langyao173.github.io/math-modeling-portfolio/tasting.html">
+<link rel="canonical" href="https://langyao173.github.io/math-modeling-portfolio/tasting.html">
+<link rel="alternate" type="text/plain" href="portfolio.txt" title="Research overview">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Portfolio">
+<a href="index.html">langyao173</a>
+<a href="index.html#all-14-studies">14 studies</a>
+<a href="record.html">Author’s note</a>
+<a href="overview.pdf">Brief PDF</a>
+<a href="https://github.com/langyao173/math-modeling-portfolio">GitHub</a>
+</nav></header>
+<main id="main">
+<p class="links">In the collection &nbsp; <a href="collection.pdf#page=12">English paper, p. 12</a> · <a href="collection.pdf#page=117">Further work, p. 117</a></p>
+<section class="level1" id="which-two-beers-should-a-panel-taste">
+<h1>Which two beers should a panel taste?</h1>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/README.md">First-round study</a> · <a href="samples.html#two-tastings-for-a-new-beer-style">Two-tasting estimator</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/results/extension/pairing/partners_81.csv">Pair assignments</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/results/extension/pairing/card_81.csv">81-rating cards</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/results/extension/pairing/joint.csv">All budgets</a></p>
+<p>Give each beer in a new style the same chance of being tasted. Can the choice of its partner save sensory work? On 22 held-out styles, a learned rule uses <strong>81 individual attribute ratings on two beers</strong> and scores 0.830804. Uniformly choosing a pair and rating all 50 attributes on both scores 0.831643. These are mean squared prediction errors on the untouched beers, standardised by the training variance of each attribute. Both policies open two beers. A rating here means one recorded panel value for one attribute on one beer. The data do not establish the time or financial cost of collecting it.</p>
+<p><img alt="Pair selection at each rating budget and sensitivity to dropping one style" loading="lazy" src="figures/panel_pairs.png"/></p>
+<p>At 77 ratings the average first beats the complete random pair, by only 0.000008. <strong>81</strong> is the smallest budget from which the advantage persists at every larger budget even after deleting any single style from the final average with the fits held fixed. That envelope measures concentration of the result. It is not a confidence interval. At 81 the rule wins on 12 styles. At 100 it wins on 16, ties on Faro and loses on five. This is an exploratory budget comparison on one workbook.</p>
+<section class="level2" id="a-panel-card">
+<h2>A panel card</h2>
+<p>Draw the first beer uniformly within the style. Use the <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/results/extension/pairing/partners_81.csv">partner table</a> to select the second. Read the matching numbered style column of the <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/results/extension/pairing/card_81.csv">card</a>. A 2 requests that attribute for both, a 1 requests it on the first only and a 0 uses the unadjusted chemistry model. For example, in Low/No alcohol (13), beer 10 leads to beer 83. Rate bread aroma on beer 10 alone and 40 other attributes on both. Beer numbers use the <strong>beer</strong> column of the <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/data/external/ATTRIBUTION.md">source workbook</a>.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Individual ratings</th>
+<th style="text-align: right;">Uniform pair, learned allocation</th>
+<th style="text-align: right;">Learned pair, same allocation</th>
+<th style="text-align: right;">Styles beating 100 uniform ratings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">0.845680</td>
+<td style="text-align: right;">0.843598</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">0.840706</td>
+<td style="text-align: right;">0.837141</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">0.836005</td>
+<td style="text-align: right;">0.832010</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td style="text-align: right;">77</td>
+<td style="text-align: right;">0.835608</td>
+<td style="text-align: right;">0.831635</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td style="text-align: right;">81</td>
+<td style="text-align: right;">0.834906</td>
+<td style="text-align: right;">0.830804</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">0.833444</td>
+<td style="text-align: right;">0.829129</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0.831643</td>
+<td style="text-align: right;">0.827238</td>
+<td style="text-align: right;">16</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 81-rating card alone falls short with a uniform pair. It is the choice of partners that closes the gap. At equal style weight the learned rule first stays ahead from 75 onward. Ratings are reallocated separately at each budget. The realised curve need not be monotone.</p>
+</section>
+<section class="level2" id="what-an-equal-chance-design-can-change">
+<h2>What an equal-chance design can change</h2>
+<p>Hold a style of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> beers out of training. Draw the first index <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math> uniformly. A matrix <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> gives the conditional distribution of the second index <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>. Require zero diagonal and all row and column sums equal to one. Each beer then has probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">2/n</annotation></semantics></math> of being tasted. Every untasted beer is equally likely to be scored. The expected error compares like populations, even when the two tastes are highly dependent.</p>
+<p>For one attribute let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>i</mi></msub><annotation encoding="application/x-tex">r_i</annotation></semantics></math> be the standardised residual of the chemistry prediction. For two ratings add <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo form="prefix" stretchy="false">(</mo><msub><mi>r</mi><mi>J</mi></msub><mo>+</mo><msub><mi>r</mi><mi>K</mi></msub><mo form="postfix" stretchy="false">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\alpha(r_J+r_K)/2</annotation></semantics></math> to every remaining forecast. For one rating add <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><msub><mi>r</mi><mi>J</mi></msub></mrow><annotation encoding="application/x-tex">\alpha r_J</annotation></semantics></math> using its own one-rating coefficient. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>k</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>P</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">R_k(P)</annotation></semantics></math> be the expected average squared error over the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n-2</annotation></semantics></math> other beers. Under a uniform off-diagonal plan <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>, the other beers furnishing the correction to any target form a uniform sample. The earlier finite-sample estimator therefore supplies the same coefficients and reference loss.</p>
+<p>Expanding the squares, all terms involving only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math> or only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> have fixed expectations. With two ratings the coefficient of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>J</mi></msub><msub><mi>r</mi><mi>K</mi></msub></mrow><annotation encoding="application/x-tex">r_Jr_K</annotation></semantics></math> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>α</mi><mi>/</mi><mo form="prefix" stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo form="postfix" stretchy="false">)</mo><mo>+</mo><msup><mi>α</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">2\alpha/(n-2)+\alpha^2/2</annotation></semantics></math>. With one it is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>α</mi><mi>/</mi><mo form="prefix" stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2\alpha/(n-2)</annotation></semantics></math>. Hence</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>k</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>U</mi><mo form="postfix" stretchy="false">)</mo><mo>−</mo><msub><mi>R</mi><mi>k</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>P</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mo form="prefix" stretchy="false">(</mo><msub><mi mathvariant="double-struck">𝔼</mi><mi>P</mi></msub><mo>−</mo><msub><mi mathvariant="double-struck">𝔼</mi><mi>U</mi></msub><mo form="postfix" stretchy="false">)</mo><mrow><mo form="prefix" stretchy="true">[</mo><msub><mi>c</mi><mi>k</mi></msub><mo form="prefix" stretchy="false">(</mo><msub><mi>r</mi><mi>J</mi></msub><mo>−</mo><msub><mi>r</mi><mi>K</mi></msub><msup><mo form="postfix" stretchy="false">)</mo><mn>2</mn></msup><mo form="postfix" stretchy="true">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>c</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>c</mi><mn>1</mn></msub><mo>=</mo><mfrac><msub><mi>α</mi><mn>1</mn></msub><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></mfrac><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>c</mi><mn>2</mn></msub><mo>=</mo><mfrac><msub><mi>α</mi><mn>2</mn></msub><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></mfrac><mo>+</mo><mfrac><msubsup><mi>α</mi><mn>2</mn><mn>2</mn></msubsup><mn>4</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+R_k(U)-R_k(P)=(\mathbb E_P-\mathbb E_U)\left[c_k(r_J-r_K)^2\right],\qquad
+c_0=0,\quad c_1=\frac{\alpha_1}{n-2},\quad
+c_2=\frac{\alpha_2}{n-2}+\frac{\alpha_2^2}{4}.
+</annotation></semantics></math></span></p>
+<p>Even fields rated on just one beer are affected because the second beer leaves the evaluation pool. This is a design for predicting the rest of the style after setting aside two samples. A task that also scores missing fields on those samples has a different loss.</p>
+<p>Average the contrast over 50 attributes. A planner who knew all residuals would maximise this average over fair assignments. The optimum is a permutation without fixed points, found by linear assignment. To see why, the positive entries of a doubly stochastic matrix contain a perfect matching. Any set of rows sends mass equal to its size and each neighbouring column absorbs at most one. Subtract the minimum entry on the matching and repeat after rescaling. This decomposes the matrix into feasible permutations, one of which attains at least the average objective. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">n=3</annotation></semantics></math> each unordered pair must have probability one third, leaving no room to improve.</p>
+</section>
+<section class="level2" id="learning-the-missing-contrast">
+<h2>Learning the missing contrast</h2>
+<p>Residuals for a new style are unknown when the pair is chosen. Train a predictor of the contrast using only the other 21 styles. Their own residuals come from five inner folds split by whole style. Before fitting, remove every component of the form <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>j</mi></msub><mo>+</mo><msub><mi>u</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">u_j+u_k</annotation></semantics></math> from both the input distances and the training contrasts, separately by style. Such components cannot affect the choice of a fair assignment. For a symmetric zero-diagonal matrix <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>, solve the off-diagonal least-squares projection using its row sums <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>,</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>j</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>s</mi><mi>j</mi></msub><mo>−</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>s</mi><mi>i</mi></msub><mi>/</mi><mo form="prefix" stretchy="false">[</mo><mn>2</mn><mo form="prefix" stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">]</mo></mrow><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+u_j=\frac{s_j-\sum_i s_i/[2(n-1)]}{n-2}.
+</annotation></semantics></math></span></p>
+<p>Each projected row now sums to zero. Ridge regression on the upper triangles uses pair weight <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">1/n</annotation></semantics></math>. Four feature sets give squared differences in standardised chemistry, pooled chemical ranks, predicted sensory values in training standard deviation units, and the concatenation of ranks and predictions. Ranks use the whole known chemical inventory, including the unlabelled style. Median imputation and scaling use the outer training data. Each penalty in 0.01, 0.1, 1, 10 and 1000 multiplies the average Gram diagonal. Project each predicted matrix, divide by its root mean square where nonzero and average the 20 scores equally. Use that full-panel assignment at every field budget.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Pair objective at 100 ratings</th>
+<th style="text-align: right;">Error</th>
+<th style="text-align: right;">Styles ahead of uniform</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Largest squared distance in standardised chemistry</td>
+<td style="text-align: right;">0.831929</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Largest absolute rank distance</td>
+<td style="text-align: right;">0.829109</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Largest weighted predicted sensory distance</td>
+<td style="text-align: right;">0.829276</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>Uniform</td>
+<td style="text-align: right;">0.831643</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Fit without removing single-beer terms</td>
+<td style="text-align: right;">0.828599</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td>Projected fit</td>
+<td style="text-align: right;"><strong>0.827238</strong></td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td>Reverse the projected ordering</td>
+<td style="text-align: right;">0.835616</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Best assignment with all residuals known</td>
+<td style="text-align: right;">0.812831</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr>
+<td>Worst assignment with all residuals known</td>
+<td style="text-align: right;">0.856347</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The projected rule recovers about 23% of the available hindsight reduction. The result changes with the proxy. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/results/extension/pairing/summary.csv">entire comparison</a> includes all 40 single-model choices over squared and absolute differences and the combined ensemble (0.828104). These are development comparisons, with no independent replication cohort.</p>
+</section>
+<section class="level2" id="how-much-choice-can-the-panel-retain">
+<h2>How much choice can the panel retain?</h2>
+<p>Let each first beer have <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> possible partners, sampled uniformly, and require every beer to appear in exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> such lists. Maximising the score is a capacitated bipartite assignment with degree <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>. The incidence constraints are integral. In the directed version, multiplying the rows on one side by minus one gives a network matrix. At one option there are 250 directed choices across all styles. At least half the available partners per beer, rounding up, yields 1,879 choices and error <strong>0.828428</strong>. That retains 73.0% of the improvement over all 3,620 directed choices. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/results/extension/pairing/partners.csv">degree table</a> includes every feasible degree within each style and its own hindsight bound. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/results/extension/pairing/flexibility.csv">Pooled budgets</a> use the stated percentages of each style's available partners.</p>
+</section>
+<section class="level2" id="spending-a-fixed-number-of-ratings">
+<h2>Spending a fixed number of ratings</h2>
+<p>For each attribute and count <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>, the out-of-style training residuals give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>k</mi></msub><mo>=</mo><mi mathvariant="double-struck">𝔼</mi><mo form="prefix" stretchy="false">[</mo><msub><mi>r</mi><mi>i</mi></msub><msub><mover><mi>r</mi><mo accent="true">‾</mo></mover><mi>S</mi></msub><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">a_k=\mathbb E[r_i\bar r_S]</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>k</mi></msub><mo>=</mo><mi mathvariant="double-struck">𝔼</mi><mo form="prefix" stretchy="false">[</mo><msubsup><mover><mi>r</mi><mo accent="true">‾</mo></mover><mi>S</mi><mn>2</mn></msubsup><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">b_k=\mathbb E[\bar r_S^2]</annotation></semantics></math> for uniform samples of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> other beers. Compute these by finite-population moments. Fit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>α</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\alpha_k</annotation></semantics></math> by clipping <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>k</mi></msub><mi>/</mi><msub><mi>b</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">a_k/b_k</annotation></semantics></math> to the unit interval. The estimated reduction is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>α</mi><mi>k</mi></msub><msub><mi>a</mi><mi>k</mi></msub><mo>−</mo><msubsup><mi>α</mi><mi>k</mi><mn>2</mn></msubsup><msub><mi>b</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">2\alpha_k a_k-\alpha_k^2b_k</annotation></semantics></math>. For zero ratings use zero reduction. Sum over attributes by a dynamic program on attribute number and exact total cost. This optimises the uniform-pair training objective. The partner assignment uses the separate contrast criterion. The table isolates the effects of each step without claiming joint optimality for the unknown outcomes.</p>
+<p>A <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/results/extension/pairing/ratings.csv">separate experiment</a> allows random ratings on up to 2, 3, 4, 5, 6, 8, 10 or 16 other beers per target. Sample a uniform ordering of the other beers and use the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> for a field. With three available, 25 optimally allocated ratings score 0.845566 compared with 0.852846 for 25 distinct fields chosen uniformly. With 100 ratings the score is 0.829687. Raising the cap to 16 slightly worsens that result to 0.831759. The eligible version fits each count on all training styles that support it. The common version restricts all counts to styles supporting the effective cap. Each cap is reduced to the number of other beers when necessary. This experiment changes the sampling arrangement and cannot be added to the gains from choosing partners.</p>
+</section>
+<section class="level2" id="files-and-computation">
+<h2>Files and computation</h2>
+<ul>
+<li><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/extension/e5_pairing.py">Panel assignment</a> uses the <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/results/extension/pairing/predictions.npz">saved chemistry predictions</a> and <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/results/extension/e4_coefficients.csv">earlier coefficients</a>. The prediction array indexes outer style, workbook row and attribute. Divide the stored integers by ten million. Each outer slice combines one held-out-style fit with five inner fits. The 132 fits use the earlier Extra Trees settings.</li>
+<li><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/results/extension/pairing/pairs.csv">All 1,810 unordered pairs</a> use zero-based S1 data row positions. Forward and backward indicate the selected directions. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/results/extension/pairing/styles.csv">Style results</a> include all proxy choices. The hindsight scores use labels solely for evaluation.</li>
+<li><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/extension/e6_ratings.py">Rating allocation</a> exports <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/results/extension/pairing/joint_styles.csv">all style budgets</a>. The string after the leading k gives the counts in S4 order from A_malt_all through overall. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/results/extension/pairing/ratings_styles.csv">Alternative caps by style</a> and <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/results/extension/pairing/ratings_allocations.csv">attribute-level allocations</a> give the second experiment.</li>
+<li>Run with Python 3.13, NumPy 2.3.2, pandas 2.3.1, SciPy 1.15.3, scikit-learn 1.6.1 and openpyxl. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/data/external/ATTRIBUTION.md">Schreurs et al. workbook and attribution</a> accompany the project. Add the flag --refit to the first command to rebuild the chemistry predictions.</li>
+</ul>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="ex">python</span> extension/e5_pairing.py</span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="ex">python</span> extension/e6_ratings.py</span></code></pre></div>
+</section>
+</section>
+
+</main>
+<footer>
+<p><a href="index.html">Research overview</a> · <a href="catalogue.html">Catalogue</a> ·
+<a href="collection.pdf">Collected papers</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/pairing.md">Source on GitHub</a></p>
+<p>langyao173 · <a href="record.html">Contributions and AI use</a> ·
+<a href="portfolio.txt">Plain text overview</a> · <a href="research.txt">Full research notes in plain text</a></p>
+</footer>
+</body>
+</html>

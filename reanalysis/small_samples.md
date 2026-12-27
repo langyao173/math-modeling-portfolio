@@ -12,7 +12,7 @@ In A, each marker averages three forecast horizons and all series in the group. 
 
 Split seven annual observations into the first two changes and the last four. If the slopes disagree in sign or one is zero, the fit across all 1,088 series retains **11.5%** of the recent slope. For slowing and accelerating slopes with unchanged direction, the fitted shares are **61.1% and 61.6%**. Here a reversal matters more than a change in speed.
 
-The [pet-industry study](../apmcm2024-c-pet-industry) contains paired five- and seven-observation forecasts on the same 1,088 M4 demographic series. Write $x$ for the last level, and $d_5,d_7$ for endpoint drifts per year over the last four and six increments. The early two-increment slope is $(6d_7-4d_5)/2$. We classify a series by the sign of its product with $d_5$, then compare magnitudes for series with a positive product. This classification uses all seven past levels even when projecting the five-point drift.
+The [pet-industry study](../apmcm2024-c-pet-industry/README.md) contains paired five- and seven-observation forecasts on the same 1,088 M4 demographic series. Write $x$ for the last level, and $d_5,d_7$ for endpoint drifts per year over the last four and six increments. The early two-increment slope is $(6d_7-4d_5)/2$. We classify a series by the sign of its product with $d_5$, then compare magnitudes for series with a positive product. This classification uses all seven past levels even when projecting the five-point drift.
 
 For horizon $h=1,2,3$ let $D_h=\max(0,x+hd_5)-x$ and predict $x+\alpha D_h$. For a positive realised level $y_h$ and nonzero $D_h$,
 
@@ -38,7 +38,7 @@ Most of the difference versus full short drift occurs in the 373 turning or flat
 
 ## Two tastings for a new beer style
 
-[First-round paper](../mathorcup2026-bigdata-a-beer) · [Algorithm](../mathorcup2026-bigdata-a-beer/extension/e4_new_style.py) · [Scores](../mathorcup2026-bigdata-a-beer/results/extension/e4_summary.csv) · [Fitted correction factors](../mathorcup2026-bigdata-a-beer/results/extension/e4_coefficients.csv)
+[First-round paper](../mathorcup2026-bigdata-a-beer/README.md) · [Algorithm](../mathorcup2026-bigdata-a-beer/extension/e4_new_style.py) · [Scores](../mathorcup2026-bigdata-a-beer/results/extension/e4_summary.csv) · [Fitted correction factors](../mathorcup2026-bigdata-a-beer/results/extension/e4_coefficients.csv)
 
 A chemical model trained without the target style can be corrected by tasting two other beers from that style. Applying the entire average error risks overcorrection. Attribute-specific shrinkage improves the average score for **17 of 22 styles** and **42 of 50 attributes**. Alcohol sensation has the largest reduction in standardised mean square error. Floral ester and t2n still deteriorate slightly.
 
@@ -72,7 +72,7 @@ The variance term explains why a noisy two-beer offset should be attenuated even
 
 Cells average squared errors divided by each attribute's training variance, with equal weight per eligible target. At two tastings, using only the tastings gives 1.1994. With equal style weights, the learned correction yields 0.8739 versus 0.9145 for chemistry alone. Four tastings require at least five beers in a style, so compare rules within each column. The [style](../mathorcup2026-bigdata-a-beer/results/extension/e4_styles.csv) and [attribute](../mathorcup2026-bigdata-a-beer/results/extension/e4_attributes.csv) tables preserve the heterogeneity.
 
-Run `python reanalysis/trend.py` and `python mathorcup2026-bigdata-a-beer/extension/e4_new_style.py` from the portfolio root. The second command needs the [supplementary workbook](../mathorcup2026-bigdata-a-beer/README.md), scikit-learn and openpyxl in addition to NumPy and pandas. The [second round](../mathorcup2026-bigdata-a-beer/second_round) asks a different question about which chemical measurement to request next.
+Run `python reanalysis/trend.py` and `python mathorcup2026-bigdata-a-beer/extension/e4_new_style.py` from the portfolio root. The second command needs the [supplementary workbook](../mathorcup2026-bigdata-a-beer/README.md), scikit-learn and openpyxl in addition to NumPy and pandas. The [second round](../mathorcup2026-bigdata-a-beer/second_round/README.md) asks a different question about which chemical measurement to request next.
 
 ## A price for undersupply
 

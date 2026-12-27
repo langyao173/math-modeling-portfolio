@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keeping the same list over two score updates | langyao173</title>
+<meta name="author" content="langyao173">
+<meta name="description" content="Next study · How much of this frontier can be attained before the next batch is visible?">
+<meta property="og:title" content="Keeping the same list over two score updates | langyao173">
+<meta property="og:description" content="Next study · How much of this frontier can be attained before the next batch is visible?">
+<meta property="og:url" content="https://langyao173.github.io/math-modeling-portfolio/scores.html">
+<link rel="canonical" href="https://langyao173.github.io/math-modeling-portfolio/scores.html">
+<link rel="alternate" type="text/plain" href="portfolio.txt" title="Research overview">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Portfolio">
+<a href="index.html">langyao173</a>
+<a href="index.html#all-14-studies">14 studies</a>
+<a href="record.html">Author’s note</a>
+<a href="overview.pdf">Brief PDF</a>
+<a href="https://github.com/langyao173/math-modeling-portfolio">GitHub</a>
+</nav></header>
+<main id="main">
+
+<section class="level1" id="keeping-the-same-list-over-two-score-updates">
+<h1>Keeping the same list over two score updates</h1>
+<p><a href="credit.html">Next study</a> · How much of this frontier can be attained before the next batch is visible?</p>
+<p>Keep each period’s top decile unchanged and aim to limit movements for accounts with stable status to one percentage point. If scores outside this stability group must stay fixed at their current values, the reference model incurs at least <strong>14 exceptions</strong> across the two periods. Relaxing that restriction puts a price on avoiding each exception. Membership in the stability group and membership in the top decile are separate conditions.</p>
+<p>For the reference model, even knowing the second period in advance cannot reduce the 14 exceptions while keeping every ungated update fixed. Permitting changes to ungated scores changes the answer. An offline optimum can achieve 12 exceptions with two such changes, or ten exceptions with 40. Ten is the minimum over the two periods with unrestricted changes outside the gate. Counts alone do not measure how large those changes are.</p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/fintechathon2026-credit-score-stability/extension/e5_exception_budget.py">One-period inverse problem</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/fintechathon2026-credit-score-stability/extension/e6_boundary_trade.py">Exchange curve</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/fintechathon2026-credit-score-stability/extension/e7_two_periods.py">Two-period algorithm</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/fintechathon2026-credit-score-stability/results/extension/e7_two_periods.csv">Aggregate results</a></p>
+<section class="level2" id="1-how-wide-must-a-stability-band-be">
+<h2>1. How wide must a stability band be?</h2>
+<p>Use the previously examined historical batches (<code>legacy_final_previously_examined</code>), original scores and the original stable-flow gate <code>seven_05</code>. A <strong>protected</strong> row belongs to the top <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">⌈</mo><mn>0.1</mn><mi>N</mi><mo form="postfix" stretchy="false">⌉</mo></mrow><annotation encoding="application/x-tex">\lceil0.1N\rceil</annotation></semantics></math> by the current base scores and immutable ID tie break. A <strong>gated</strong> row is subject to the stability promise. These sets can overlap in any way. Maintain a separation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>9</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\delta=10^{-9}</annotation></semantics></math> between protected and other scores. For threshold <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>, protected scores must lie in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">[</mo><mi>t</mi><mo>+</mo><mi>δ</mi><mo>,</mo><mn>1</mn><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[t+\delta,1]</annotation></semantics></math> and the others in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">[</mo><mn>0</mn><mo>,</mo><mi>t</mi><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0,t]</annotation></semantics></math>.</p>
+<p>Freeze ungated scores at their current base values. Their constraints restrict <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">[</mo><mi>L</mi><mo>,</mo><mi>H</mi><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[L,H]</annotation></semantics></math>. In the absence of a lower or upper constraint use 0 or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">1-\delta</annotation></semantics></math>, respectively. Sort previous scores for gated protected rows ascending in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> and for gated unprotected rows descending in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>. Use zero-based indices and append sentinels 1 and 0.</p>
+<p><strong>For a budget of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> exceptions</strong>, first exempt <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> of the smallest <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">m-i</annotation></semantics></math> of the largest <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>. These are the hardest rows on their respective sides. Exchanging any other exemptions for these cannot tighten the remaining constraints. A radius <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> is feasible exactly when the threshold intervals intersect,</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">(</mo><mi>L</mi><mo>,</mo><msub><mi>B</mi><mrow><mi>m</mi><mo>−</mo><mi>i</mi></mrow></msub><mo>−</mo><mi>r</mi><mo form="postfix" stretchy="false">)</mo><mo>≤</mo><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">(</mo><mi>H</mi><mo>,</mo><msub><mi>A</mi><mi>i</mi></msub><mo>+</mo><mi>r</mi><mo>−</mo><mi>δ</mi><mo form="postfix" stretchy="false">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\max(L,B_{m-i}-r)\le \min(H,A_i+r-\delta).
+</annotation></semantics></math></span></p>
+<p>Solving the pairwise inequalities gives the inverse curve over admissible splits</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mo>*</mo></msup><mo form="prefix" stretchy="false">(</mo><mi>m</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><munder><mi mathvariant="normal">min</mi><mi>i</mi></munder><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mrow><mo form="prefix" stretchy="true">(</mo><mn>0</mn><mo>,</mo><mi>L</mi><mo>+</mo><mi>δ</mi><mo>−</mo><msub><mi>A</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>B</mi><mrow><mi>m</mi><mo>−</mo><mi>i</mi></mrow></msub><mo>−</mo><mi>H</mi><mo>,</mo><mspace width="0.222em"></mspace><mfrac><mrow><msub><mi>B</mi><mrow><mi>m</mi><mo>−</mo><mi>i</mi></mrow></msub><mo>+</mo><mi>δ</mi><mo>−</mo><msub><mi>A</mi><mi>i</mi></msub></mrow><mn>2</mn></mfrac><mo form="postfix" stretchy="true">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+r^*(m)=\min_i\max\left(0,L+\delta-A_i,\ B_{m-i}-H,\ \frac{B_{m-i}+\delta-A_i}{2}\right).
+</annotation></semantics></math></span></p>
+<p>Choose any point in the threshold intersection and project the scores into their allowed intervals. This attains the bound. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/fintechathon2026-credit-score-stability/results/extension/e5_radii.csv">published sample of the curve</a> omits individual score histories.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Model, period</th>
+<th style="text-align: right;">Rows</th>
+<th style="text-align: right;">Gated updates</th>
+<th style="text-align: right;">Minimum exceptions at 1 pp</th>
+<th style="text-align: right;">Radius for zero exceptions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reference, first</td>
+<td style="text-align: right;">2,907</td>
+<td style="text-align: right;">576</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">19.9433 pp</td>
+</tr>
+<tr>
+<td>Reference, second</td>
+<td style="text-align: right;">2,677</td>
+<td style="text-align: right;">438</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1.8265 pp</td>
+</tr>
+<tr>
+<td>Strong S, first</td>
+<td style="text-align: right;">2,907</td>
+<td style="text-align: right;">576</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">19.8183 pp</td>
+</tr>
+<tr>
+<td>Strong S, second</td>
+<td style="text-align: right;">2,677</td>
+<td style="text-align: right;">438</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2.8700 pp</td>
+</tr>
+</tbody>
+</table></div>
+<p>Here the previous score is the result of the original sequential procedure, held fixed within the comparison. See <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/fintechathon2026-credit-score-stability/results/extension/e5_exceptions.csv">all five radii and the all-row variant</a>. In the first reference batch expanding the radius to nearly 20 pp to cover every row would be a very different promise.</p>
+</section>
+<section class="level2" id="2-what-does-it-cost-to-save-another-promise">
+<h2>2. What does it cost to save another promise?</h2>
+<p>For a gated row, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">[</mo><msub><mi>l</mi><mi>i</mi></msub><mo>,</mo><msub><mi>h</mi><mi>i</mi></msub><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[l_i,h_i]</annotation></semantics></math> be the previous score plus or minus the radius, clipped to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>. For an ungated row this interval is the singleton containing its base score. At a fixed threshold, a protected row fails exactly when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&gt;</mo><msub><mi>h</mi><mi>i</mi></msub><mo>−</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">t&gt;h_i-\delta</annotation></semantics></math>, an unprotected row when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&lt;</mo><msub><mi>l</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">t&lt;l_i</annotation></semantics></math>. Count failures in each group separately. The endpoint inequalities are strict, so there is always an optimal threshold at an endpoint or a domain boundary. Sorting the endpoints and sweeping them gives the full nondominated trade-off in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo form="prefix" stretchy="false">(</mo><mi>N</mi><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mi>N</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(N\log N)</annotation></semantics></math> time.</p>
+<p>For the first reference batch and the 1 pp band, the <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/fintechathon2026-credit-score-stability/results/extension/e6_boundary_trade.csv">frontier</a> in (ungated edits, broken promises) is (0,12), (26,11), (38,10). The second batch remains at (0,2) for its fixed history. Allowing the <strong>earlier</strong> scores to change the second batch's starting point is a different decision.</p>
+</section>
+<section class="level2" id="3-when-both-batches-are-known">
+<h2>3. When both batches are known</h2>
+<p>This section measures the value of foresight. In the data, each first-period update has at most one successor. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>0</mn></msub><mo>,</mo><msub><mi>t</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">t_0,t_1</annotation></semantics></math> be the two thresholds. Start from the unmodified pre-period score. The cost is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>g</mi></msub><annotation encoding="application/x-tex">w_g</annotation></semantics></math> per broken promise and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>u</mi></msub><annotation encoding="application/x-tex">w_u</annotation></semantics></math> per altered ungated update. Base rankings stay fixed in both periods. No decision uses default labels.</p>
+<ul>
+<li>At a fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mn>0</mn></msub><annotation encoding="application/x-tex">t_0</annotation></semantics></math>, intersect each first-period rank interval with the interval that avoids a charge. If empty, pay the first charge and retain the whole rank interval. Otherwise retain the intersection.</li>
+<li>For a gated second row with retained parent interval <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">[</mo><mi>l</mi><mo>,</mo><mi>h</mi><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[l,h]</annotation></semantics></math>, a protected child can avoid its charge if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>1</mn></msub><mo>≤</mo><mi>h</mi><mo>+</mo><mi>r</mi><mo>−</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">t_1\le h+r-\delta</annotation></semantics></math>. An unprotected child requires <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>1</mn></msub><mo>≥</mo><mi>l</mi><mo>−</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">t_1\ge l-r</annotation></semantics></math>. For an ungated child use its fixed base score instead.</li>
+<li>A voluntary parent edit can help a gated child. If the parent's charge is cheaper, charge that smaller amount at the first crossing and the difference at the crossing obtained with the whole parent rank interval. If the child still fails there, simply pay for the child. With one successor per parent, the choices are separable at these thresholds.</li>
+<li>Sweep the resulting weighted endpoints for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mn>1</mn></msub><annotation encoding="application/x-tex">t_1</annotation></semantics></math>. To find the outer candidates, note that endpoints are constants or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>0</mn></msub><mo>±</mo><mo form="prefix" stretchy="false">(</mo><mi>r</mi><mo>−</mo><mi>δ</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">t_0\pm(r-\delta)</annotation></semantics></math>. Their ordering can change only at an intersection or where a first-period interval becomes infeasible. Include both domain boundaries. A feasible choice on an open cell stays feasible in its closure since all zero-charge constraints are weak. This gives an exact finite search, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo form="prefix" stretchy="false">(</mo><msup><mi>N</mi><mn>2</mn></msup><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mi>N</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(N^2\log N)</annotation></semantics></math> time and linear working memory.</li>
+</ul>
+<p>The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/fintechathon2026-credit-score-stability/extension/e7_two_periods.py">implementation</a> rounds base scores to integer multiples of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup><annotation encoding="application/x-tex">10^{-12}</annotation></semantics></math> and uses integer boundaries throughout. The 1 pp radius spans <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>10</mn></msup><annotation encoding="application/x-tex">10^{10}</annotation></semantics></math> ticks. Choosing a weight of 5,585 for one type of charge makes a single instance cost more than all 5,584 possible charges of the other type combined.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Priority</th>
+<th style="text-align: right;">Reference, exceptions / ungated edits</th>
+<th style="text-align: right;">Strong S, exceptions / ungated edits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keep ungated scores fixed first</td>
+<td style="text-align: right;">14 / 0</td>
+<td style="text-align: right;">21 / 0</td>
+</tr>
+<tr>
+<td>One exception costs five edits</td>
+<td style="text-align: right;">12 / 2</td>
+<td style="text-align: right;">20 / 4</td>
+</tr>
+<tr>
+<td>One exception costs ten edits</td>
+<td style="text-align: right;">12 / 2</td>
+<td style="text-align: right;">17 / 21</td>
+</tr>
+<tr>
+<td>One exception costs twenty edits</td>
+<td style="text-align: right;">10 / 40</td>
+<td style="text-align: right;">12 / 83</td>
+</tr>
+<tr>
+<td>Fewest exceptions first</td>
+<td style="text-align: right;">10 / 40</td>
+<td style="text-align: right;">12 / 83</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are optima for the listed weights. An unsupported trade-off can be missed by weighting. The earlier <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/fintechathon2026-credit-score-stability/README.md">online comparison</a> found 11 exceptions for its sequential fewest-breaks rule. The joint value of ten uses future batch membership and the future gate. It is a benchmark for that objective only. Calibration, change magnitudes and the order inside the selected list are separate objectives.</p>
+</section>
+<section class="level2" id="4-what-if-the-number-of-changes-is-a-hard-limit">
+<h2>4. What if the number of changes is a hard limit?</h2>
+<p>Pricing each exception can skip decisions that are necessary under an edit budget. The full two-period frontier for the historical reference model makes this explicit.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Gated exceptions</th>
+<th style="text-align: right;">Minimum ungated changes</th>
+<th>Prices per exception selecting this pair</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">0</td>
+<td>0 to 1</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">1</td>
+<td>1 only</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">2</td>
+<td>1 to 19</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">28</td>
+<td>None</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">40</td>
+<td>19 and above</td>
+</tr>
+</tbody>
+</table></div>
+<p>Minimise <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>+</mo><mi>λ</mi><mi>E</mi></mrow><annotation encoding="application/x-tex">U+\lambda E</annotation></semantics></math> for edits <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> and exceptions <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mi>E</mi><mo>,</mo><mi>U</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mo form="prefix" stretchy="false">(</mo><mn>11</mn><mo>,</mo><mn>28</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(E,U)=(11,28)</annotation></semantics></math> to beat <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mn>12</mn><mo>,</mo><mn>2</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(12,2)</annotation></semantics></math> one needs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>≥</mo><mn>26</mn></mrow><annotation encoding="application/x-tex">\lambda\ge26</annotation></semantics></math>. To beat <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mn>10</mn><mo>,</mo><mn>40</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(10,40)</annotation></semantics></math> one needs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>≤</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">\lambda\le12</annotation></semantics></math>. Yet with 28 edits, 11 is the smallest possible exception count. The historical curves contain seven such points across both models. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/fintechathon2026-credit-score-stability/results/extension/e8_frontier.csv">All historical budgets and prices</a></p>
+<p><strong>Derivation.</strong> Fix both thresholds. Count forced ungated edits <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> and all gated exceptions <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math> when no additional parent score is changed. If an ungated parent in period one can be changed to prevent a gated child exception in period two, it trades exactly one edit for one exception. A gated parent cannot improve the count by breaking its own promise to save a child's. A parent already forced to move can range over its entire permitted rank interval at no extra charge. Each parent has at most one child here. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> further exchanges are possible, all pairs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mi>E</mi><mo>−</mo><mi>j</mi><mo>,</mo><mi>U</mi><mo>+</mo><mi>j</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(E-j,U+j)</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>j</mi><mo>≤</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">0\le j\le C</annotation></semantics></math> are available and all other choices are weakly dominated. For an exception budget <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> the required edits are</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>+</mo><mo form="prefix" stretchy="false">(</mo><mi>E</mi><mo>−</mo><mi>b</mi><msub><mo form="postfix" stretchy="false">)</mo><mo>+</mo></msub><mspace width="1.0em"></mspace><mrow><mtext mathvariant="normal">when </mtext><mspace width="0.333em"></mspace></mrow><mi>E</mi><mo>−</mo><mi>C</mi><mo>≤</mo><mi>b</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+U+(E-b)_+\quad\text{when }E-C\le b.
+</annotation></semantics></math></span></p>
+<p>The same threshold events as in the weighted problem suffice. For any set of promises and unchanged scores one decides to retain, feasibility is a closed intersection of half-planes in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><msub><mi>t</mi><mn>0</mn></msub><mo>,</mo><msub><mi>t</mi><mn>1</mn></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(t_0,t_1)</annotation></semantics></math>. The boundaries are horizontal, vertical or of slope one, with integer intercepts in ticks. Every nonempty region within the bounded threshold square has an integer vertex. At an equality, retaining an additional promise can only improve a feasible pair. The sweep tests first coordinates of these vertices and all useful second-coordinate lower endpoints.</p>
+<p><strong>Development cohorts.</strong> In a separate calculation, allocate the top-decile slots over the three scored folds by the same largest-remainder rule as the original guard. The first-period allocations are 214, 214 and 214. The second-period allocations are 210, 211 and 210. Combine the three frontiers by adding independent counts and retaining only nondominated sums. The development comparison uses 6,411 first-period and 6,308 second-period updates. Rows reserved for calibration have no model scores and do not enter these lists.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Historical points</th>
+<th style="text-align: right;">Missed by all prices</th>
+<th style="text-align: right;">Development points</th>
+<th style="text-align: right;">Missed by all prices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reference</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Strong S</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">16</td>
+</tr>
+</tbody>
+</table></div>
+<p>A point obtainable at a single tied price counts as supported. At a development budget of 30 edits, the minimum numbers of exceptions are 23 and 32 respectively. These are hindsight results at fixed ranks. A smaller number of exceptions says nothing about the magnitudes of changes, default risk or the effects of lending decisions.</p>
+<p><img alt="Full historical and development edit frontiers. Hollow markers are unreachable by a linear price." loading="lazy" src="figures/exception_curves.png"/></p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/fintechathon2026-credit-score-stability/extension/e8_frontier.py">Complete algorithm</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/fintechathon2026-credit-score-stability/extension/e8_example.py">Public seven-account example</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/fintechathon2026-credit-score-stability/extension/e9_development.py">Three-fold combination</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/fintechathon2026-credit-score-stability/results/extension/e9_development.csv">Development results</a></p>
+</section>
+<section class="level2" id="which-price-needs-the-fewest-interventions">
+<h2>Which price needs the fewest interventions?</h2>
+<p>Consider the Strong S development point with 30 exceptions and 38 edits. Its unique split across the three folds is (8, 1), (6, 37) and (16, 0), where each pair gives exceptions and edits. At the price 38/9, the strongest lower bound on edits is 251/9. <strong>All three</strong> fold decisions require an override at this price. At 5/3 only the second decision requires one, although the lower bound falls to 46/3. The optimal split itself stays fixed. At targets 27, 28 and 29 the minimum number of overrides similarly falls from two to one when the price is allowed to change.</p>
+<p>An override here means a fold chooses a pair above its minimum priced cost. Exceptions count individual score updates. The <a href="common-prices.pdf#page=3">afterword</a> compares the two objectives. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/common_prices.py">calculation</a> enumerates the splits of each nondominated total and tests all nonnegative intersections of local cost lines. It uses only the aggregate results, so no individual records are needed. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/results/common_prices.csv">output</a> gives the strongest bound for each limit on the number of overrides.</p>
+</section>
+<section class="level2" id="inputs">
+<h2>Inputs</h2>
+<p>The public example uses only synthetic scores. The historical analyses E5–E8 use a directory containing the original <code>predictions.parquet</code> and <code>edges.parquet</code>. The repository publishes aggregate counts and the <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/fintechathon2026-credit-score-stability/package/code/capacity_guard.py">capacity guard</a>. Individual score histories are excluded. E9 accepts the separate paths to the development prediction and transition tables. From this project, with NumPy, pandas and a Parquet reader, run</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="ex">python</span> extension/e8_example.py</span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="ex">python</span> extension/e5_exception_budget.py PATH_TO_TABLES</span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="ex">python</span> extension/e6_boundary_trade.py PATH_TO_TABLES</span>
+<span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a><span class="ex">python</span> extension/e7_two_periods.py PATH_TO_TABLES</span>
+<span id="cb1-5"><a aria-hidden="true" href="#cb1-5" tabindex="-1"></a><span class="ex">python</span> extension/e8_frontier.py PATH_TO_TABLES</span>
+<span id="cb1-6"><a aria-hidden="true" href="#cb1-6" tabindex="-1"></a><span class="ex">python</span> extension/e9_development.py PATH_TO_PREDICTIONS PATH_TO_EDGES</span></code></pre></div>
+</section>
+</section>
+
+</main>
+<footer>
+<p><a href="index.html">Research overview</a> · <a href="catalogue.html">Catalogue</a> ·
+<a href="collection.pdf">Collected papers</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/fintechathon2026-credit-score-stability/thresholds.md">Source on GitHub</a></p>
+<p>langyao173 · <a href="record.html">Contributions and AI use</a> ·
+<a href="portfolio.txt">Plain text overview</a> · <a href="research.txt">Full research notes in plain text</a></p>
+</footer>
+</body>
+</html>

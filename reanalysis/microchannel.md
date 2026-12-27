@@ -1,6 +1,6 @@
 # What can six printed decimals identify?
 
-[Microchannel design](../apmcm2026-b-chip-microchannel) · [84 data rows](../apmcm2026-b-chip-microchannel/data/attachment2.tsv) · [Exact certificates](results/chip_rounding.json) · [All 891 decisions](results/chip_decision.csv)
+[Microchannel design](../apmcm2026-b-chip-microchannel/README.md) · [84 data rows](../apmcm2026-b-chip-microchannel/data/attachment2.tsv) · [Exact certificates](results/chip_rounding.json) · [All 891 decisions](results/chip_decision.csv)
 
 Can one cubic surface pass through all 84 rounding intervals if every response is recorded to six decimal places? Such a surface exists for thermal resistance. It cannot exist for pressure drop or temperature nonuniformity. Over every admissible thermal surface the original recommendation retains maximum coverage, with width ratios 0.2225 and 0.2200 tied. This conclusion concerns the 891 archived candidates. No new fluid simulations enter the calculation.
 
@@ -41,7 +41,7 @@ Set $q$ to the cubic basis at $(0.22,4.5,4)$. Minimise and maximise $q^\top b$ o
 | Competition cubic least-squares prediction | 0.741183212982 |
 | Competition Gaussian process prediction | 0.741295228876 |
 
-The last two predictions come from the [archived comparison](../apmcm2026-b-chip-microchannel/competition_code/代码/dual_proxy_check.csv). A prediction can fall inside the interval even when the fitted surface violates an interval elsewhere. The Gaussian process belongs to a different model class. A new CFD evaluation would be needed to compare the two predictions against an observed response.
+The last two predictions come from the [archived comparison](../apmcm2026-b-chip-microchannel/competition_code/%E4%BB%A3%E7%A0%81/dual_proxy_check.csv). A prediction can fall inside the interval even when the fitted surface violates an interval elsewhere. The Gaussian process belongs to a different model class. A new CFD evaluation would be needed to compare the two predictions against an observed response.
 
 There is also a simple counterexample to unconditional identification. Add any multiple of
 
@@ -53,7 +53,7 @@ to a compatible cubic. This fifth-degree term vanishes at all 84 observed geomet
 
 ## 3. Does the recommendation depend on that choice?
 
-Freeze the [891 candidates from the archived rerun](../apmcm2026-b-chip-microchannel/competition_code/代码/p3_pareto_front.csv), their pressure drops and their temperature scores. This archive differs in size from the 884 candidates reported for the original run. We use the [competition coverage rule](../apmcm2026-b-chip-microchannel/competition_code/代码/p4_weight_robust.py), with a separate min–max normalisation of each response over the frozen list. For each of the 2,556 weight triples in hundredths summing to one with each weight at least 0.10, a design counts if its weighted score is within 0.05 of the lowest score. The criterion maximises the number of such weights. It differs from minimising the largest regret.
+Freeze the [891 candidates from the archived rerun](../apmcm2026-b-chip-microchannel/competition_code/%E4%BB%A3%E7%A0%81/p3_pareto_front.csv), their pressure drops and their temperature scores. This archive differs in size from the 884 candidates reported for the original run. We use the [competition coverage rule](../apmcm2026-b-chip-microchannel/competition_code/%E4%BB%A3%E7%A0%81/p4_weight_robust.py), with a separate min–max normalisation of each response over the frozen list. For each of the 2,556 weight triples in hundredths summing to one with each weight at least 0.10, a design counts if its weighted score is within 0.05 of the lowest score. The criterion maximises the number of such weights. It differs from minimising the largest regret.
 
 | Zero-based row | Width ratio | Depth ratio | Pin rows | Original coverage count | Count over all compatible cubics |
 |---|---:|---:|---:|---:|---:|

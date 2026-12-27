@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choosing a rule with a limited trial budget | langyao173</title>
+<meta name="author" content="langyao173">
+<meta name="description" content="Restocking · Two messages · Credit score constraints">
+<meta property="og:title" content="Choosing a rule with a limited trial budget | langyao173">
+<meta property="og:description" content="Restocking · Two messages · Credit score constraints">
+<meta property="og:url" content="https://langyao173.github.io/math-modeling-portfolio/pilots.html">
+<link rel="canonical" href="https://langyao173.github.io/math-modeling-portfolio/pilots.html">
+<link rel="alternate" type="text/plain" href="portfolio.txt" title="Research overview">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Portfolio">
+<a href="index.html">langyao173</a>
+<a href="index.html#all-14-studies">14 studies</a>
+<a href="record.html">Author’s note</a>
+<a href="overview.pdf">Brief PDF</a>
+<a href="https://github.com/langyao173/math-modeling-portfolio">GitHub</a>
+</nav></header>
+<main id="main">
+
+<section class="level1" id="choosing-a-rule-with-a-limited-trial-budget">
+<h1>Choosing a rule with a limited trial budget</h1>
+<p><a href="#restocking">Restocking</a> · <a href="#two-messages">Two messages</a> · <a href="scores.html">Credit score constraints</a></p>
+<p><img alt="Worst average regret after small simulations and additional visits under equal message quotas" loading="lazy" src="figures/policy_choice.png"/></p>
+<p>Panel A counts simulations of a single rule on one seed and one case. Panel B uses a 30% contact rate. Whiskers span five estimates from different sample partitions on the same people.</p>
+<section class="level2" id="restocking">
+<h2>Restocking</h2>
+<p>Which rule should a warehouse test first? Run all three static rules on three tasks under two common seeds. Stop if the same rule wins both rounds. Otherwise add a third seed and choose the best three-round mean. Across both environment pools and five duration mappings the rule spends <strong>22.82 simulations per choice</strong> on average. The highest mean regret across environments is <strong>0.01016</strong>, compared with 0.01043 for a fixed 27 simulations.</p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/shuwei2026-c-restocking/README.md">Original scheduling problem</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/shuwei2026-c-restocking/extension/e6_policy_pilot.py">Static vs pilot</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/shuwei2026-c-restocking/extension/e7_stop_on_agreement.py">Stopping rule</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/shuwei2026-c-restocking/results/extension/e7_details.csv">All ten conditions</a></p>
+<section class="level3" id="how-much-can-a-fixed-lottery-guarantee">
+<h3>How much can a fixed lottery guarantee?</h3>
+<p>Each environment has 300 matched random seeds, three cases per seed and five deployable rules. Average a rule's utility across the three cases before doing anything else. The clairvoyant policy is excluded. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mrow><mi>e</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">U_{ej}</annotation></semantics></math> be the mean in environment <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math> for rule <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mrow><mi>e</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mi>k</mi></msub><msub><mi>U</mi><mrow><mi>e</mi><mi>k</mi></mrow></msub><mo>−</mo><msub><mi>U</mi><mrow><mi>e</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">D_{ej}=\max_k U_{ek}-U_{ej}</annotation></semantics></math>. The best lottery that must commit before observing pilot outcomes has value</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">min</mi><mrow><mi>x</mi><mo>∈</mo><msub><mi mathvariant="normal">Δ</mi><mn>5</mn></msub></mrow></munder><munder><mi mathvariant="normal">max</mi><mi>e</mi></munder><mo form="prefix" stretchy="false">(</mo><mi>D</mi><mi>x</mi><msub><mo form="postfix" stretchy="false">)</mo><mi>e</mi></msub><mo>=</mo><munder><mi mathvariant="normal">max</mi><mrow><mi>w</mi><mo>∈</mo><msub><mi mathvariant="normal">Δ</mi><mi>E</mi></msub></mrow></munder><munder><mi mathvariant="normal">min</mi><mi>j</mi></munder><mo form="prefix" stretchy="false">(</mo><msup><mi>w</mi><mi>T</mi></msup><mi>D</mi><msub><mo form="postfix" stretchy="false">)</mo><mi>j</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\min_{x\in\Delta_5}\max_e (Dx)_e=\max_{w\in\Delta_E}\min_j(w^TD)_j.
+</annotation></semantics></math></span></p>
+<p>A feasible mixture <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> upper-bounds the minimum regret and feasible environment weights <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> lower-bound it. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/shuwei2026-c-restocking/extension/e6_policy_pilot.py">linear program</a> checks both values. This uses all empirical means and gives a hindsight benchmark over the specified pools. A separate mixture fitted to 60 emulated training pools has worst regret 0.05804 on the two nominal environments, illustrating the cost of changing the design population.</p>
+</section>
+<section class="level3" id="paying-for-information">
+<h3>Paying for information</h3>
+<p>For a uniform subset <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> seeds, select the rule with greatest pilot mean among a specified menu. Ties follow the order in the source. Evaluate that rule only on the remaining seeds. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>j</mi></msub><annotation encoding="application/x-tex">T_j</annotation></semantics></math> is its sum over all 300 seeds, the remaining mean is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><msub><mi>T</mi><mi>j</mi></msub><mo>−</mo><msub><mo>∑</mo><mrow><mi>s</mi><mo>∈</mo><mi>S</mi></mrow></msub><msub><mi>U</mi><mrow><mi>s</mi><mi>j</mi></mrow></msub><mo form="postfix" stretchy="false">)</mo><mi>/</mi><mo form="prefix" stretchy="false">(</mo><mn>300</mn><mo>−</mo><mi>k</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(T_j-\sum_{s\in S}U_{sj})/(300-k)</annotation></semantics></math>. Compare its expectation to the best fixed rule's full-pool mean, which is also that fixed rule's expected remaining mean. Take the maximum <strong>after</strong> averaging over pilot draws within each environment.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Nominal durations, two environments</th>
+<th style="text-align: right;">Simulations per decision</th>
+<th style="text-align: right;">Worst mean regret</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Best single rule by worst regret, RO-bma-static</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.00756</td>
+</tr>
+<tr>
+<td>Best fixed lottery in hindsight</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.00705</td>
+</tr>
+<tr>
+<td>FROZEN vs RO-feat-static, two seeds</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0.00668</td>
+</tr>
+<tr>
+<td>Four rollout rules, two seeds</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0.00650</td>
+</tr>
+<tr>
+<td>Four rollout rules, three seeds</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">0.00571</td>
+</tr>
+<tr>
+<td>Add EDD-median to all four, three seeds</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">0.00931</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the two-rule trial, FROZEN wins 22.09% of the draws in one environment and 87.79% in the other. That responsiveness is how a pilot can outperform even the best precommitted randomisation. More rules can also increase the chance of a noisy early win. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/shuwei2026-c-restocking/results/extension/e6_summary.csv">All menus</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/shuwei2026-c-restocking/results/extension/e6_detail.csv">Selection frequencies</a></p>
+</section>
+<section class="level3" id="when-to-stop">
+<h3>When to stop</h3>
+<p>Vary the duration mapping across all five archived pairs of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mi>α</mi><mo>,</mo><mi>β</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(\alpha,\beta)</annotation></semantics></math>. This creates ten conditions from two pools. The three static rules are FROZEN, RO-bma-static and RO-feat-static. Consider every one of the 44,850 initial pairs. For each pair with a common winner, evaluate that winner on the other 298 seeds. For disagreeing pairs, reveal a third seed and use the pooled winner of all three. Its score uses the other 297 seeds.</p>
+<p>We can average the sequential decision exactly by visiting each of the 4,455,100 unordered triples just once. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo form="prefix" stretchy="false">(</mo><mi>T</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">d(T)</annotation></semantics></math> of a triple's three possible first pairs disagree, the triple's contribution is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo form="prefix" stretchy="false">(</mo><mi>T</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">d(T)</annotation></semantics></math> times its remaining-seed mean divided by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mrow><mo form="prefix" stretchy="true">(</mo><mfrac linethickness="0"><mn>300</mn><mn>3</mn></mfrac><mo form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">3\binom{300}{3}</annotation></semantics></math>. Add the agreeing pairs' means divided by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="true">(</mo><mfrac linethickness="0"><mn>300</mn><mn>2</mn></mfrac><mo form="postfix" stretchy="true">)</mo></mrow><annotation encoding="application/x-tex">\binom{300}{2}</annotation></semantics></math>. The identity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>T</mi></msub><mi>d</mi><mo form="prefix" stretchy="false">(</mo><mi>T</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mn>298</mn><msub><mi>N</mi><mtext mathvariant="normal">disagree</mtext></msub></mrow><annotation encoding="application/x-tex">\sum_T d(T)=298N_{\text{disagree}}</annotation></semantics></math> checks the stopping probabilities.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Three static rules across ten conditions</th>
+<th style="text-align: right;">Mean simulations</th>
+<th style="text-align: right;">Average regret</th>
+<th style="text-align: right;">Worst mean regret</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixed lottery over all five, hindsight</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.01271</td>
+<td style="text-align: right;">0.01964</td>
+</tr>
+<tr>
+<td>Two seeds</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">0.00644</td>
+<td style="text-align: right;">0.01365</td>
+</tr>
+<tr>
+<td>Three seeds</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">0.00533</td>
+<td style="text-align: right;">0.01043</td>
+</tr>
+<tr>
+<td>Stop on agreement</td>
+<td style="text-align: right;">22.82</td>
+<td style="text-align: right;">0.00530</td>
+<td style="text-align: right;">0.01016</td>
+</tr>
+</tbody>
+</table></div>
+<p>The agreement rule saves 15.5% of simulations relative to always using three seeds. Its small numerical advantage in regret is descriptive. These are <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/shuwei2026-c-restocking/results/extension/e7_summary.csv">exploratory menu comparisons</a> in a simulator. The repeated duration mappings share seeds. The rule needs access to a representative simulator before deployment, and the utility values do not deduct the trial cost.</p>
+</section>
+<section class="level3" id="how-much-can-we-spend-after-the-mix-of-winners-changes">
+<h3>How much can we spend after the mix of winners changes?</h3>
+<p><img alt="A hard cap on each deployment and a constraint on expected calls have different regret curves" loading="lazy" src="figures/stopping.png"/></p>
+<p>The value of an extra simulation depends on <strong>which</strong> two winners have appeared. Write 0 for <code>FROZEN</code>, 1 for <code>RO-bma-static</code> and 2 for <code>RO-feat-static</code>. The first two winners give an unordered pair, with ties awarded to the lower index. There are 64 ways to continue or stop after each of 00, 01, 02, 11, 12 and 22. The plan <code>011010</code> continues on disagreement. The five direct choices require no simulations. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/shuwei2026-c-restocking/results/extension/e8_plans.csv">plan table</a> gives each of these 69 choices a cost and a regret under each condition. Regret compares the best full-pool mean to the chosen rule on all seeds left after the pilot. No evaluation seed appears in its own pilot.</p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/shuwei2026-c-restocking/extension/e8_stopping_budget.py">The first calculation</a> averages utility over every pair and triple, retaining each of the three possible initial pairs of a triple. Its <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/shuwei2026-c-restocking/results/extension/e8_signals.csv">six contributions per condition</a> let us score any stopping plan without rerunning a simulator. For a lottery <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> over plans and budget <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> solve</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">min</mi><mrow><mi>x</mi><mo>∈</mo><msub><mi mathvariant="normal">Δ</mi><mn>69</mn></msub></mrow></munder><munder><mi mathvariant="normal">max</mi><mi>e</mi></munder><mo form="prefix" stretchy="false">(</mo><mi>R</mi><mi>x</mi><msub><mo form="postfix" stretchy="false">)</mo><mi>e</mi></msub><mspace width="1.0em"></mspace><mtext mathvariant="normal">subject to</mtext><mspace width="1.0em"></mspace><mi>C</mi><mi>x</mi><mo>≤</mo><mi>B</mi><mn mathvariant="bold">𝟏</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\min_{x\in\Delta_{69}} \max_e (Rx)_e
+\quad\text{subject to}\quad Cx\le B\mathbf 1 .
+</annotation></semantics></math></span></p>
+<p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> contains regrets in ten conditions. In the first design <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> measures expected calls on those same conditions. Holding out the two pools at one duration mapping at a time yields a maximum of <strong>25.0454</strong> calls when the allowance is 24. Omitting a whole environment pool is a stronger change. The fitted lottery then uses no simulations and reaches a worst <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/shuwei2026-c-restocking/results/extension/e8_transfer.csv">omitted regret</a> of 0.07127.</p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/shuwei2026-c-restocking/extension/e9_population_budget.py">The second design</a> exploits the fact that only the counts of winners determine expected spending. For counts <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>0</mn></msub><mo>+</mo><msub><mi>n</mi><mn>1</mn></msub><mo>+</mo><msub><mi>n</mi><mn>2</mn></msub><mo>=</mo><mn>300</mn></mrow><annotation encoding="application/x-tex">n_0+n_1+n_2=300</annotation></semantics></math> the pair probabilities are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">(</mo><msub><mi>n</mi><mi>i</mi></msub><mo>−</mo><mn>1</mn><mo form="postfix" stretchy="false">)</mo><mi>/</mi><mn>89700</mn></mrow><annotation encoding="application/x-tex">n_i(n_i-1)/89700</annotation></semantics></math> for a repeat and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>n</mi><mi>i</mi></msub><msub><mi>n</mi><mi>j</mi></msub><mi>/</mi><mn>89700</mn></mrow><annotation encoding="application/x-tex">2n_i n_j/89700</annotation></semantics></math> for two different labels. A pilot with continuation bits <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> therefore costs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><mo>+</mo><mn>9</mn><msup><mi>p</mi><mi>T</mi></msup><mi>d</mi></mrow><annotation encoding="application/x-tex">18+9p^T d</annotation></semantics></math> in expectation. Generate the 45,451 possible cost rows, begin with the pure compositions and a balanced one, then add the worst violating composition until all rows fit. The utility matrix still describes the ten observed conditions.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Budget</th>
+<th style="text-align: right;">Worst regret, ten cost rows</th>
+<th style="text-align: right;">Maximum calls over all compositions for that fit</th>
+<th style="text-align: right;">Worst regret, all cost rows</th>
+<th style="text-align: right;">Worst regret, individual cap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.019637</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.019637</td>
+<td style="text-align: right;">0.019637</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0.013924</td>
+<td style="text-align: right;">12.000</td>
+<td style="text-align: right;">0.013924</td>
+<td style="text-align: right;">0.019637</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">0.011281</td>
+<td style="text-align: right;">18.788</td>
+<td style="text-align: right;">0.011407</td>
+<td style="text-align: right;">0.012065</td>
+</tr>
+<tr>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0.010333</td>
+<td style="text-align: right;">22.316</td>
+<td style="text-align: right;">0.010466</td>
+<td style="text-align: right;">0.012065</td>
+</tr>
+<tr>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0.009749</td>
+<td style="text-align: right;">24.215</td>
+<td style="text-align: right;">0.009776</td>
+<td style="text-align: right;">0.012065</td>
+</tr>
+<tr>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">0.009495</td>
+<td style="text-align: right;">27.000</td>
+<td style="text-align: right;">0.009495</td>
+<td style="text-align: right;">0.009495</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 24.215 and 25.0454 figures refer to different lotteries. The first uses all ten conditions at fitting time. The second comes from omitting one mapping before fitting. Under the population constraint the corresponding figures are 24.000 and 23.8283. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/shuwei2026-c-restocking/results/extension/e9_scores.csv">Budget comparison</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/shuwei2026-c-restocking/results/extension/e9_transfer.csv">Omitted mappings</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/shuwei2026-c-restocking/results/extension/e9_hard.csv">Individual caps</a>.</p>
+<p><strong>How to use a budget of 24.</strong> With probability 0.021487 use <code>FROZEN</code> immediately. Otherwise run two rounds. Continue for any disagreement and with probability 0.380798 for 11. Stop on 00 and 22. In each pilot choose the rule with the largest mean over the rounds sampled. This plan can use 27 individual calls. With a hard ceiling of 24, take <code>FROZEN</code> immediately with probability 0.116327 and otherwise stop after two rounds. Only budgets 0, 18 and 27 can change the set of individually feasible plans. This statement is specific to the three-rule pilot family.</p>
+<p><strong>Why the full curve is available.</strong> For any probability vector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> over environments and nonnegative spending multipliers <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>, the function</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo form="prefix" stretchy="false">(</mo><mi>B</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><munder><mi mathvariant="normal">min</mi><mi>j</mi></munder><mo form="prefix" stretchy="false">(</mo><msup><mi>w</mi><mi>T</mi></msup><mi>R</mi><mo>+</mo><msup><mi>v</mi><mi>T</mi></msup><mi>C</mi><msub><mo form="postfix" stretchy="false">)</mo><mi>j</mi></msub><mo>−</mo><mi>B</mi><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>v</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">
+\ell(B)=\min_j (w^T R+v^T C)_j -B\sum_i v_i
+</annotation></semantics></math></span></p>
+<p>lower-bounds the optimum. Each feasible lottery gives an upper bound. Mixtures interpolate budgets linearly. At the intersection of two bounding lines, solve again. If the new upper bound touches the lines, the neighbouring intervals close by interpolation. Otherwise repeat on each side. The numerical tolerance is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>9</mn></mrow></msup><annotation encoding="application/x-tex">10^{-9}</annotation></semantics></math>. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/shuwei2026-c-restocking/results/extension/e9_frontier.csv">frontier</a>, <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/shuwei2026-c-restocking/results/extension/e9_choices.csv">primal lotteries</a> and <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/shuwei2026-c-restocking/results/extension/e9_dual.csv">dual weights</a> record these calculations. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/shuwei2026-c-restocking/extension/e10_trial.py">policy calculator</a> uses just the Python standard library and the stored lotteries. It marginalises the decision bits because only one pair is ever observed.</p>
+</section>
+</section>
+<section class="level2" id="two-messages">
+<h2>Two messages</h2>
+<p>Who receives an email, and which one? With a fixed contact list and equal quotas, rank each recipient by the difference between the two response predictions. The common control prediction cancels. For both estimators at contact rates of 10%, 30% and 50%, retaining the uplift model’s list and matching messages gives higher estimated incremental response than letting that model make both decisions jointly. A joint allocation based directly on logistic response predictions does better still at 30% coverage.</p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/meituan2026-coupon-uplift/README.md">Campaign project</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/meituan2026-coupon-uplift/extension/e5_message_mix.py">Allocator and evaluation</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/meituan2026-coupon-uplift/results/extension/e5_summary.csv">All quotas and budgets</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/meituan2026-coupon-uplift/results/extension/e5_folds.csv">Fold scores</a></p>
+<section class="level3" id="exact-allocation-under-two-quotas">
+<h3>Exact allocation under two quotas</h3>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>,</mo><msub><mi>b</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">a_i,b_i</annotation></semantics></math> be predicted incremental visit probabilities relative to no message. We must assign message A to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> people and B to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> others, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>+</mo><mi>n</mi><mo>≤</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">m+n\le N</annotation></semantics></math>. Sort by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>−</mo><msub><mi>b</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">a_i-b_i</annotation></semantics></math> descending. If an earlier B and a later A are exchanged, the gain is the difference of their sorted keys and is nonnegative. Repeating exchanges yields an optimum with every A ahead of every B, allowing uncontacted people anywhere. Therefore the exact optimum is</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">max</mi><mrow><mi>m</mi><mo>≤</mo><mi>j</mi><mo>≤</mo><mi>N</mi><mo>−</mo><mi>n</mi></mrow></munder><mo form="prefix" maxsize="120%" minsize="120%" stretchy="true">{</mo><msub><mrow><mi mathvariant="normal">TopSum</mi><mo>⁡</mo></mrow><mi>m</mi></msub><mo form="prefix" stretchy="false">(</mo><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>a</mi><mi>j</mi></msub><mo form="postfix" stretchy="false">)</mo><mo>+</mo><msub><mrow><mi mathvariant="normal">TopSum</mi><mo>⁡</mo></mrow><mi>n</mi></msub><mo form="prefix" stretchy="false">(</mo><msub><mi>b</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>b</mi><mi>N</mi></msub><mo form="postfix" stretchy="false">)</mo><mo form="postfix" maxsize="120%" minsize="120%" stretchy="true">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\max_{m\le j\le N-n}
+\big\{\operatorname{TopSum}_m(a_1,\ldots,a_j)
++\operatorname{TopSum}_n(b_{j+1},\ldots,b_N)\big\}.
+</annotation></semantics></math></span></p>
+<p>Two heap passes supply all prefix and suffix sums. Sorting and reconstructing the best split give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo form="prefix" stretchy="false">(</mo><mi>N</mi><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mi>N</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(N\log N)</annotation></semantics></math> time and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo form="prefix" stretchy="false">(</mo><mi>N</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(N)</annotation></semantics></math> space. No treatment-outcome data are needed at allocation time. With the same list fixed, select the top <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> keys on the list. This depends only on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>μ</mi><mo accent="true">̂</mo></mover><mi>A</mi></msub><mo>−</mo><msub><mover><mi>μ</mi><mo accent="true">̂</mo></mover><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">\hat\mu_A-\hat\mu_B</annotation></semantics></math>, so an error in a common baseline cannot change the message assigned within that list.</p>
+</section>
+<section class="level3" id="estimated-visits-per-1000-eligible-customers">
+<h3>Estimated visits per 1,000 eligible customers</h3>
+<p>The <a href="https://blog.minethatdata.com/2008/03/minethatdata-e-mail-analytics-and-data.html">Hillstrom experiment</a> randomly allocated 64,000 customers to men's apparel email A, women's apparel email B or no email. Use the two-week visit indicator. Each training fold fits separate outcome models per arm. Each held-out group of 12,800 people receives quotas computed from covariates and fitted models only. Five repeats use seeds 20261227–20261231 with five shuffled folds per repeat. The estimand covers <strong>all eligible people</strong>, including those left uncontacted.</p>
+<p>For arm <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> form <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mrow><mi>i</mi><mi>a</mi></mrow></msub><mo>=</mo><msub><mover><mi>μ</mi><mo accent="true">̂</mo></mover><mrow><mi>i</mi><mi>a</mi></mrow></msub><mo>+</mo><mn>3</mn><mspace width="0.167em"></mspace><mn>1</mn><mo form="prefix" stretchy="false">{</mo><msub><mi>T</mi><mi>i</mi></msub><mo>=</mo><mi>a</mi><mo form="postfix" stretchy="false">}</mo><mo form="prefix" stretchy="false">(</mo><msub><mi>Y</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>μ</mi><mo accent="true">̂</mo></mover><mrow><mi>i</mi><mi>a</mi></mrow></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Z_{ia}=\hat\mu_{ia}+3\,1\{T_i=a\}(Y_i-\hat\mu_{ia})</annotation></semantics></math> using the design probability of one third. Estimate the change per thousand by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1000</mn><mspace width="0.167em"></mspace><msup><mi>N</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msub><mo>∑</mo><mrow><mi>i</mi><mo>,</mo><mi>a</mi><mo>∈</mo><mo form="prefix" stretchy="false">{</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo form="postfix" stretchy="false">}</mo></mrow></msub><msub><mi>π</mi><mrow><mi>i</mi><mi>a</mi></mrow></msub><mo form="prefix" stretchy="false">(</mo><msub><mi>Z</mi><mrow><mi>i</mi><mi>a</mi></mrow></msub><mo>−</mo><msub><mi>Z</mi><mrow><mi>i</mi><mn>0</mn></mrow></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">1000\,N^{-1}\sum_{i,a\in\{A,B\}}\pi_{ia}(Z_{ia}-Z_{i0})</annotation></semantics></math>. Fractional plans give the exact expected value of randomising over the specified quotas. The tables also give unadjusted inverse-probability estimates and the in-model predictions.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Contact 30%, equal message quotas</th>
+<th style="text-align: right;">Logistic</th>
+<th style="text-align: right;">Boosting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Random list and random message</td>
+<td style="text-align: right;">18.21</td>
+<td style="text-align: right;">18.25</td>
+</tr>
+<tr>
+<td>Rank by mean response, random message</td>
+<td style="text-align: right;">22.22</td>
+<td style="text-align: right;">21.99</td>
+</tr>
+<tr>
+<td>Rank by mean uplift, random message</td>
+<td style="text-align: right;">23.83</td>
+<td style="text-align: right;">23.75</td>
+</tr>
+<tr>
+<td>Same uplift list, match the messages</td>
+<td style="text-align: right;">26.22</td>
+<td style="text-align: right;"><strong>25.69</strong></td>
+</tr>
+<tr>
+<td>Jointly optimise predicted uplift</td>
+<td style="text-align: right;">25.57</td>
+<td style="text-align: right;">24.23</td>
+</tr>
+<tr>
+<td>Jointly optimise predicted response</td>
+<td style="text-align: right;"><strong>27.16</strong></td>
+<td style="text-align: right;">24.82</td>
+</tr>
+</tbody>
+</table></div>
+<p>Joint uplift optimisation replaces 17.2% and 19.4% of the original uplift lists. It must weakly improve the predicted objective. For boosting it raises the model estimate from 32.45 to 33.27 relative to matching on the fixed list, but the held-out estimate falls from 25.69 to 24.23. Optimisation can exploit prediction error. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/meituan2026-coupon-uplift/results/extension/e5_repeats.csv">five partitions</a> reuse the same trial. Their spread describes sensitivity to splitting, and cannot establish that small differences will persist in a new campaign. The outcome concerns email visits, with no observed coupon revenue in this experiment.</p>
+</section>
+</section>
+<section class="level2" id="commands">
+<h2>Commands</h2>
+<p>From the portfolio root use NumPy, pandas and SciPy for the restocking calculations. The campaign also needs scikit-learn and the original CSV obtained through the project's <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/meituan2026-coupon-uplift/extension/e1_hillstrom_rct.py">Hillstrom data instructions</a>. Its SHA-256 digest is <code>0e5893329d8b93cefecc571777672028290ab69865718020c78c7284f291aece</code>.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="ex">python</span> shuwei2026-c-restocking/extension/e6_policy_pilot.py</span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="ex">python</span> shuwei2026-c-restocking/extension/e7_stop_on_agreement.py</span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="ex">python</span> shuwei2026-c-restocking/extension/e8_stopping_budget.py</span>
+<span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a><span class="ex">python</span> shuwei2026-c-restocking/extension/e9_population_budget.py</span>
+<span id="cb1-5"><a aria-hidden="true" href="#cb1-5" tabindex="-1"></a><span class="ex">python</span> shuwei2026-c-restocking/extension/e10_trial.py 24</span>
+<span id="cb1-6"><a aria-hidden="true" href="#cb1-6" tabindex="-1"></a><span class="ex">python</span> shuwei2026-c-restocking/extension/e10_trial.py 24 <span class="at">--hard</span></span>
+<span id="cb1-7"><a aria-hidden="true" href="#cb1-7" tabindex="-1"></a><span class="ex">python</span> meituan2026-coupon-uplift/extension/e5_message_mix.py path/to/hillstrom.csv</span></code></pre></div>
+</section>
+</section>
+
+</main>
+<footer>
+<p><a href="index.html">Research overview</a> · <a href="catalogue.html">Catalogue</a> ·
+<a href="collection.pdf">Collected papers</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/reanalysis/pilots.md">Source on GitHub</a></p>
+<p>langyao173 · <a href="record.html">Contributions and AI use</a> ·
+<a href="portfolio.txt">Plain text overview</a> · <a href="research.txt">Full research notes in plain text</a></p>
+</footer>
+</body>
+</html>

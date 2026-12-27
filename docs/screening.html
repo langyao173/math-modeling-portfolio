@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which conclusions depend on the grouping of styles? | langyao173</title>
+<meta name="author" content="langyao173">
+<meta name="description" content="Beer review · Inventory model · All 240 policies · Histograms · Exact decisions and bounds">
+<meta property="og:title" content="Which conclusions depend on the grouping of styles? | langyao173">
+<meta property="og:description" content="Beer review · Inventory model · All 240 policies · Histograms · Exact decisions and bounds">
+<meta property="og:url" content="https://langyao173.github.io/math-modeling-portfolio/screening.html">
+<link rel="canonical" href="https://langyao173.github.io/math-modeling-portfolio/screening.html">
+<link rel="alternate" type="text/plain" href="portfolio.txt" title="Research overview">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Portfolio">
+<a href="index.html">langyao173</a>
+<a href="index.html#all-14-studies">14 studies</a>
+<a href="record.html">Author’s note</a>
+<a href="overview.pdf">Brief PDF</a>
+<a href="https://github.com/langyao173/math-modeling-portfolio">GitHub</a>
+</nav></header>
+<main id="main">
+<p class="links">In the collection &nbsp; <a href="collection.pdf#page=15">English paper, p. 15</a> · <a href="collection.pdf#page=119">Further work, p. 119</a></p>
+<section class="level1" id="which-conclusions-depend-on-the-grouping-of-styles">
+<h1>Which conclusions depend on the grouping of styles?</h1>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/README.md">Beer review</a> · <a href="laboratory.html">Inventory model</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/results/extension/stock/partition_scores.csv">All 240 policies</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/results/extension/stock/partition_counts.csv">Histograms</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/results/extension/stock/trade.json">Exact decisions and bounds</a></p>
+<p>There are <strong>1,362,350</strong> ways to divide these 250 beers into five unordered batches of 50 without splitting any of the 22 styles. We evaluated all of them. With 25 additional requests per batch and ten reviews, the largest mean number of sensory flags comes from repeatedly requesting one assay, eugenol, on different beers. It averages 13.972 detections per 50 reviews. Updating the choice of both beer and assay after each result averages 13.041.</p>
+<p>The choice of eugenol is the result of screening 47 assays on the same archive. A laboratory facing a genuinely new collection of styles has no guarantee of this ordering. The calculation removes variation from picking just a few partitions of this workbook. It does not remove variation from sampling a different population.</p>
+<p><img alt="Detection distributions and exact trade between the mean and worst expected number detected" loading="lazy" src="figures/partition_games.png"/></p>
+<section class="level2" id="a-paired-comparison-on-every-partition">
+<h2>A paired comparison on every partition</h2>
+<p>All policies begin with the same 23 routine fields and the same six-class descriptor model fitted on the other 200 beers. Each review is a place in the top ten of a batch. The primary event is a trained-panel mean of at least 1.5 on any of the five designated descriptors. Fifty-nine beers meet this definition. Each partition has exactly 50 review places. The assay budget below is <strong>per batch</strong>.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th style="text-align: right;">Requests</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">5th percentile</th>
+<th style="text-align: right;">Median</th>
+<th style="text-align: right;">95th percentile</th>
+<th style="text-align: right;">Full range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Routine only</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">11.584</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">1–22</td>
+</tr>
+<tr>
+<td>Sequential choice</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">13.041</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">2–25</td>
+</tr>
+<tr>
+<td>Five shared plates</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">12.930</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">2–24</td>
+</tr>
+<tr>
+<td>Shared plates, local order</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">12.604</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">2–22</td>
+</tr>
+<tr>
+<td>Shared plates, robust triple</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">12.890</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">3–23</td>
+</tr>
+<tr>
+<td>Eugenol</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">13.300</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">3–24</td>
+</tr>
+<tr>
+<td>Eugenol</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">13.755</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">3–27</td>
+</tr>
+<tr>
+<td>Eugenol</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">13.949</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">3–25</td>
+</tr>
+<tr>
+<td>Eugenol</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;"><strong>13.972</strong></td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">4–24</td>
+</tr>
+</tbody>
+</table></div>
+<p>Fixed-assay policies choose five still-untested beers at a time using current one-step gains. The returns from a plate update the review cutoff before the next five are chosen. Each beer receives at most one extra test under a fixed assay. The unrestricted rules permit three distinct tests and use the same gain calculation. A nonreturn still counts. Local and robust triples are <a href="laboratory.html#does-the-order-help-in-the-review-queue">chosen on the training set</a>. No cross-fit inventory is used to dispatch these requests.</p>
+<p>Eugenol at 25 beats the sequential policy on 805,939 partitions, ties it on 254,059 and loses on 302,352. Its last five requests add only 0.024 detections to the mean. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/README.md">earlier three style partitions</a> gave the sequential policy 16.67. Only 8.60% of all partitions give it 17 or more. These overlapping splits reuse the same observations and do not supply independent replications.</p>
+</section>
+<section class="level2" id="counting-without-resampling">
+<h2>Counting without resampling</h2>
+<ol type="1">
+<li>Enumerate all subsets of styles containing exactly 50 beers. There are 2,805. Exactly two cannot be completed to a partition. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/results/extension/stock/style_batches.csv">batch list</a> gives both of them ID −1 and weight zero.</li>
+<li>Among the remaining styles, pick a pivot with the fewest candidate batches in the original list, breaking ties by style index. Branch over every feasible batch containing it. Remove those styles and repeat. Every partition contains one and only one such batch at each step. This counts an unordered partition once.</li>
+<li>Fit each extendible batch once. Its complement is fixed, so the same policy gives the same decisions regardless of how that complement is divided. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/results/extension/stock/holdout_hits.csv.gz">2,803 by 240 count table</a> holds routine, sequential, three shared-plate policies and 47 fixed assays at five budgets. Add five counts for a partition. Each batch occurs in 33 to 87,264 partitions. Averaging batches equally would answer a different question.</li>
+</ol>
+<p>An inventory guarantee can change too. Re-evaluating the binary information model on all 2,803 training sets, the unrestricted three-step order attains every prefix maximum on 2,254 sets. Its smallest retained fraction is 91.93%. The three-type stock selected on the original fits falls from 74.34% to 53.04% in the least favourable new fit. The original nine-type stock reaches at least 70.06%. These <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/results/extension/stock/holdout_information.csv">additional scenarios</a> leave the earlier finite optimum intact but show why the set of possible fits belongs in a procurement specification.</p>
+</section>
+<section class="level2" id="one-assay-before-the-grouping-is-known">
+<h2>One assay before the grouping is known</h2>
+<p>Now suppose the laboratory chooses a probability vector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> over 47 assay types before learning the grouping. The grouping may depend on that vector but must be fixed before the random draw. Draw <strong>one</strong> type for the entire partition. Use it for 25 requests in each batch. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mrow><mi>s</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">A_{sj}</annotation></semantics></math> for total hits under partition <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> and assay <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>j</mi></msub><annotation encoding="application/x-tex">m_j</annotation></semantics></math> for the uniform partition mean.</p>
+<p>The objective is to maximise <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>m</mi><mi>⊤</mi></msup><mi>x</mi></mrow><annotation encoding="application/x-tex">m^\top x</annotation></semantics></math> subject to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi><mo>≥</mo><mi>g</mi><mn mathvariant="bold">𝟏</mn></mrow><annotation encoding="application/x-tex">Ax\ge g\mathbf1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> in the simplex. The floor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> applies to expected hits over the laboratory's draw for each partition. It makes no promise about an individual draw. Randomisation trades average detections for protection against grouping.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Required floor</th>
+<th style="text-align: right;">Largest mean</th>
+<th>One attaining draw, in field-number order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td style="text-align: right;">13.972434</td>
+<td>Eugenol alone</td>
+</tr>
+<tr>
+<td>14/3</td>
+<td style="text-align: right;">13.828281</td>
+<td>138 and 145 in proportions 2, 1</td>
+</tr>
+<tr>
+<td>93/19</td>
+<td style="text-align: right;">13.650344</td>
+<td>20, 53, 138, 145 in proportions 3, 1, 8, 7</td>
+</tr>
+<tr>
+<td>5</td>
+<td style="text-align: right;">13.523840</td>
+<td>20, 38, 53, 108, 138, 145 in proportions 12, 9, 8, 11, 49, 37</td>
+</tr>
+<tr>
+<td>717/143</td>
+<td style="text-align: right;">13.487623</td>
+<td>17, 20, 38, 53, 108, 138, 145 in proportions 7, 30, 25, 9, 29, 110, 76</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Six possible assays are necessary to reach five. Seven are necessary to attain the maximum of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>717</mn><mi>/</mi><mn>143</mn></mrow><annotation encoding="application/x-tex">717/143</annotation></semantics></math></strong>, about 5.014. Neither the highest mean nor the greatest protection makes every partition better than routine screening. In a separate game that maximises worst gain over routine, the optimal value is still negative, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>38132</mn><mi>/</mi><mn>15349</mn></mrow><annotation encoding="application/x-tex">-38132/15349</annotation></semantics></math>, when exactly 25 requests must be made. Permitting the laboratory to decline all tests would secure zero.</p>
+<section class="level3" id="a-short-proof-using-seven-partitions">
+<h3>A short proof using seven partitions</h3>
+<p>The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/results/extension/stock/games.json">game file</a> supplies a lottery over seven adverse partitions. Under those weights, every assay except the seven in the final row scores strictly below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>717</mn><mi>/</mi><mn>143</mn></mrow><annotation encoding="application/x-tex">717/143</annotation></semantics></math>. The seven remaining columns and the seven supporting partitions give an integer matrix of determinant 15,774. The exhibited seven-assay draw attains at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>717</mn><mi>/</mi><mn>143</mn></mrow><annotation encoding="application/x-tex">717/143</annotation></semantics></math> on every partition. Equality forces every supporting partition to tie at that value and all other assay weights to vanish. The nonsingular matrix then determines the lottery uniquely.</p>
+<p>To prove the six-assay minimum, call that same set of seven rows <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>, now retaining all 47 columns. For each of fields 20, 38, 53, 108, 138 and 145 the <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/results/extension/stock/trade.json">certificate</a> gives nonnegative weights <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> and an intercept <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>B</mi><mi>⊤</mi></msup><mi>u</mi><mo>+</mo><mi>b</mi><mn mathvariant="bold">𝟏</mn><mo>≤</mo><msub><mi>e</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">B^\top u+b\mathbf1\le e_j</annotation></semantics></math>. Hence <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>j</mi></msub><mo>≥</mo><mn>5</mn><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>u</mi><mi>i</mi></msub><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">x_j\ge 5\sum_i u_i+b</annotation></semantics></math> for any policy guaranteeing five. The six lower bounds are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">1/16</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>89</mn></mrow><annotation encoding="application/x-tex">4/89</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>358</mn></mrow><annotation encoding="application/x-tex">3/358</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>11</mn><mi>/</mi><mn>203</mn></mrow><annotation encoding="application/x-tex">11/203</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>37</mn><mi>/</mi><mn>114</mn></mrow><annotation encoding="application/x-tex">37/114</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>40</mn><mi>/</mi><mn>171</mn></mrow><annotation encoding="application/x-tex">40/171</annotation></semantics></math>. All are positive. The six-field policy above attains the floor, closing the bound.</p>
+<p>The exact frontier has seven vertices and six segments. For each segment the code produces a price <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> and a nonnegative vector of partition weights <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> summing to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>. The inequality <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>+</mo><msup><mi>A</mi><mi>⊤</mi></msup><mi>w</mi><mo>≤</mo><mi>c</mi><mn mathvariant="bold">𝟏</mn></mrow><annotation encoding="application/x-tex">m+A^\top w\le c\mathbf1</annotation></semantics></math> gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>m</mi><mi>⊤</mi></msup><mi>x</mi><mo>≤</mo><mi>c</mi><mo>−</mo><mi>λ</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">m^\top x\le c-\lambda g</annotation></semantics></math>. Both endpoints attain this bound. Mixtures attain every intermediate value. The optimiser locates the active inequalities, then rational arithmetic checks both sides on the saved integer outcomes. The underlying fitted model and measurement quadrature use floating point.</p>
+</section>
+</section>
+<section class="level2" id="running-the-calculations">
+<h2>Running the calculations</h2>
+<p>From this folder, with the <a href="laboratory.html#does-the-order-help-in-the-review-queue">public inputs and dependencies</a> and SymPy installed, run the following. The last two commands use the saved hit counts and need no model refits.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="ex">python</span> extension/style_partitions.py <span class="at">--fit</span> <span class="at">--jobs</span> 4</span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="ex">python</span> extension/style_game.py</span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="ex">python</span> extension/style_frontier.py</span></code></pre></div>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/extension/style_partitions.py">Batch and partition enumeration</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/extension/style_game.py">Exact games at five budgets</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/extension/style_frontier.py">Full mean versus minimum frontier</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/results/extension/stock/fields.csv">Field names</a></p>
+</section>
+</section>
+
+</main>
+<footer>
+<p><a href="index.html">Research overview</a> · <a href="catalogue.html">Catalogue</a> ·
+<a href="collection.pdf">Collected papers</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/mathorcup2026-bigdata-a-beer/second_round/partitions.md">Source on GitHub</a></p>
+<p>langyao173 · <a href="record.html">Contributions and AI use</a> ·
+<a href="portfolio.txt">Plain text overview</a> · <a href="research.txt">Full research notes in plain text</a></p>
+</footer>
+</body>
+</html>

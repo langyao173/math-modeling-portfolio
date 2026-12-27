@@ -1,6 +1,6 @@
 # One question for thermal design
 
-[Microchannel cooling](../apmcm2026-b-chip-microchannel) · [Polynomial model and archive](microchannel.md) · [Calculation](chip_menu.py) · [Menus, exact intervals and supporting surfaces](results/chip_menu.json)
+[Microchannel cooling](../apmcm2026-b-chip-microchannel/README.md) · [Polynomial model and archive](microchannel.md) · [Calculation](chip_menu.py) · [Menus, exact intervals and supporting surfaces](results/chip_menu.json)
 
 A buyer assigns at least 10% weight to each of thermal resistance, pressure drop and temperature nonuniformity. How few geometries can a supplier offer so the buyer always comes within 0.05 of the best weighted score among 891 archived designs?
 

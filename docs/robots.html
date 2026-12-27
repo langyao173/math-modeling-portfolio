@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a better funded city keep every earlier promise? | langyao173</title>
+<meta name="author" content="langyao173">
+<meta name="description" content="Suppose the city has to publish one schedule of service guarantees before it knows the final budget. Funding can rise during negotiations. A published percentage for any of the seven sectors can only rise. The city can still redesign the order before purchase.">
+<meta property="og:title" content="Can a better funded city keep every earlier promise? | langyao173">
+<meta property="og:description" content="Suppose the city has to publish one schedule of service guarantees before it knows the final budget. Funding can rise during negotiations. A published percentage for any of the seven sectors can only rise. The city can still redesign the order before purchase.">
+<meta property="og:url" content="https://langyao173.github.io/math-modeling-portfolio/robots.html">
+<link rel="canonical" href="https://langyao173.github.io/math-modeling-portfolio/robots.html">
+<link rel="alternate" type="text/plain" href="portfolio.txt" title="Research overview">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Portfolio">
+<a href="index.html">langyao173</a>
+<a href="index.html#all-14-studies">14 studies</a>
+<a href="record.html">Author’s note</a>
+<a href="overview.pdf">Brief PDF</a>
+<a href="https://github.com/langyao173/math-modeling-portfolio">GitHub</a>
+</nav></header>
+<main id="main">
+<p class="links">In the collection &nbsp; <a href="collection.pdf#page=35">English paper, p. 35</a> · <a href="collection.pdf#page=99">Further work, p. 99</a></p>
+<section class="level1" id="can-a-better-funded-city-keep-every-earlier-promise">
+<h1>Can a better funded city keep every earlier promise?</h1>
+<p>Suppose the city has to publish one schedule of service guarantees before it knows the final budget. Funding can rise during negotiations. A published percentage for any of the seven sectors can only rise. The city can still redesign the order before purchase.</p>
+<p>At each loss limit the benchmark maximises the seven whole percentages in ascending order, comparing the lowest first. This is leximin. We ask for the smallest extra allowance that lets the city <strong>match or exceed every benchmark in this order</strong>, while keeping each named sector's promise nondecreasing. The allowance measures forgone normal net present value. All shared procurement limits still apply.</p>
+<p><a href="procurement.html">Offline calculator</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/math-weekly2026-robot-deployment/results/extension/fair_prices.csv">All benchmark allocations</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/math-weekly2026-robot-deployment/results/extension/pledges.csv">Stable allocations</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/math-weekly2026-robot-deployment/results/extension/upgrades.csv">Upgrade paths</a></p>
+<section class="level2" id="results">
+<h2>Results</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Suppliers lost</th>
+<th style="text-align: right;">Benchmarks</th>
+<th style="text-align: right;">Least fixed allowance, CNY million</th>
+<th style="text-align: right;">Least proportional allowance above each positive limit</th>
+<th style="text-align: right;">Fixed allowance for taking every past sector maximum, CNY million</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One</td>
+<td style="text-align: right;">843</td>
+<td style="text-align: right;">1.470333</td>
+<td style="text-align: right;">90.318%</td>
+<td style="text-align: right;">2.500810</td>
+</tr>
+<tr>
+<td>Two</td>
+<td style="text-align: right;">658</td>
+<td style="text-align: right;">1.805171</td>
+<td style="text-align: right;">55.913%</td>
+<td style="text-align: right;">3.265998</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each optimum is uniform over <strong>all</strong> budgets, including values between benchmark records. The benchmark stays constant between records, so its first price is the hardest to match. The two columns optimise different objectives. With one outage, the path minimising the largest cash increase can require a 111.0% increase at a small budget. The proportional solution brings this down to 90.3% but its largest cash increase rises to CNY 1.578 million. Under two outages one path attains both optima.</p>
+<p>The final column takes the running componentwise maximum of the <em>particular</em> unrestricted allocations stored in the benchmark file, with the original tie breaking. The city can do better by planning which sector to promote earlier. This comparison concerns promises. Installed units, site assignments and supplier identities can change between two proposed orders.</p>
+<p><strong>Example with two outages.</strong> The calculator uses units of CNY 10,000 and accepts limits in steps of 0.01. At 153 the unconstrained and cash-stable paths differ.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Rule and limit</th>
+<th style="text-align: right;">Inspection</th>
+<th style="text-align: right;">Hotels and retail</th>
+<th style="text-align: right;">Care</th>
+<th style="text-align: right;">Medical</th>
+<th style="text-align: right;">Reception</th>
+<th style="text-align: right;">Emergency</th>
+<th style="text-align: right;">Education</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unrestricted at 153</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">36</td>
+</tr>
+<tr>
+<td>Cash-stable at 153</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">36</td>
+</tr>
+<tr>
+<td>Cash-stable at 154.59</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">36</td>
+</tr>
+<tr>
+<td>Cash-stable at 154.60</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">36</td>
+</tr>
+</tbody>
+</table></div>
+<p>At 154.59 the minimum already reaches 30%. At 154.60 the entire sorted vector first matches or beats the unrestricted vector at 153 on this path. Locking a previously negotiated vector is a different problem, available separately in the calculator.</p>
+<p><img alt="Premium across caps and a seven-budget obstruction" loading="lazy" src="figures/stable_service.png"/></p>
+</section>
+<section class="level2" id="a-bottleneck-path-through-the-procurement-menu">
+<h2>A bottleneck path through the procurement menu</h2>
+<p>Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">c(x)</annotation></semantics></math> for the sum of the seven sector costs and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">r(x)</annotation></semantics></math> for the sorted guarantee vector. The <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/math-weekly2026-robot-deployment/README.md">sector decomposition</a> makes this exact for the published one-percentage-point menu. Round each request up to the end of its equal-price interval. This preserves the order of promises at all dates and weakly improves each rank. Combine equal-cost increments. The remaining product has 16,193,520 states with one outage and 82,978,560 with two.</p>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix" stretchy="false">(</mo><msub><mi>b</mi><mi>i</mi></msub><mo>,</mo><msub><mi>r</mi><mi>i</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(b_i,r_i)</annotation></semantics></math> be the records of the unrestricted frontier in increasing order. For any non-terminal vector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> define</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">{</mo><mi>i</mi><mo>:</mo><msub><mi>r</mi><mi>i</mi></msub><msub><mo>&gt;</mo><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi></mrow></msub><mi>r</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+i(x)=\min\{i:r_i&gt;_{\mathrm{lex}}r(x)\}.
+</annotation></semantics></math></span></p>
+<p>A move from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> to its next level in one sector gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>. Charge the edge <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo form="prefix" stretchy="false">(</mo><mi>y</mi><mo form="postfix" stretchy="false">)</mo><mo>−</mo><msub><mi>b</mi><mrow><mi>i</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo></mrow></msub></mrow><annotation encoding="application/x-tex">c(y)-b_{i(x)}</annotation></semantics></math> for the cash problem, or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo form="prefix" stretchy="false">(</mo><mi>y</mi><mo form="postfix" stretchy="false">)</mo><mi>/</mi><msub><mi>b</mi><mrow><mi>i</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo></mrow></msub></mrow><annotation encoding="application/x-tex">c(y)/b_{i(x)}</annotation></semantics></math> for the multiplicative factor. The initial vector is free and its rank meets the zero-budget benchmark. The denominator of every edge is therefore positive.</p>
+<ul>
+<li>Any stable sequence can be refined into a chain of these elementary moves. Every intermediate step costs at most the destination. Until it is taken, the first benchmark that exceeds the current rank is at least the benchmark the sequence is trying to serve. The refinement preserves the allowance.</li>
+<li>Conversely, for each benchmark stop at the first point along the chain with adequate rank. The entering edge bounds the cost of that point against the earliest newly covered benchmark. All other benchmarks crossed on that edge have at least as much funding.</li>
+</ul>
+<p>It follows that the least uniform allowance solves</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><munder><mi mathvariant="normal">min</mi><mrow><mi>y</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> next to </mtext><mspace width="0.333em"></mspace></mrow><mi>x</mi></mrow></munder><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo form="prefix" stretchy="false">{</mo><mi>w</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo form="postfix" stretchy="false">)</mo><mo>,</mo><mi>V</mi><mo form="prefix" stretchy="false">(</mo><mi>y</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">}</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>V</mi><mo form="prefix" stretchy="false">(</mo><msub><mi>x</mi><mi mathvariant="normal">max</mi></msub><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+V(x)=\min_{y\text{ next to }x}\max\{w(x,y),V(y)\},\qquad V(x_{\max})=0.
+</annotation></semantics></math></span></p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/math-weekly2026-robot-deployment/extension/pledges.py">The dynamic program</a> represents each cost as integer multiples of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup><annotation encoding="application/x-tex">10^{-12}</annotation></semantics></math> menu units. The proportional search proposes a path using floating point. Its largest ratio is then formed exactly from integers. A second pass tests the exact ceiling and its strict predecessor at every record, and minimises total cost over the benchmark records subject to the optimal ceiling. Each record gets equal weight only in this secondary objective. A displayed currency number is rounded.</p>
+</section>
+<section class="level2" id="why-seven-budget-limits-already-force-the-full-cash-reserve">
+<h2>Why seven budget limits already force the full cash reserve</h2>
+<p>For two outages consider benchmark records 564, 565, 568, 570, 573, 575 and 581, numbered from zero. Try to give the city <strong>strictly less</strong> than 180.5171371214 extra menu units at each. The table uses rounded limits. The argument uses their exact values.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Benchmark</th>
+<th style="text-align: right;">Unrestricted loss</th>
+<th style="text-align: right;">Minimal allocations in isolation</th>
+<th style="text-align: right;">Minimal surviving histories</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">564</td>
+<td style="text-align: right;">2,690.6945</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">565</td>
+<td style="text-align: right;">2,758.3429</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: right;">568</td>
+<td style="text-align: right;">2,774.8185</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td style="text-align: right;">570</td>
+<td style="text-align: right;">2,835.4031</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">573</td>
+<td style="text-align: right;">2,851.8787</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: right;">575</td>
+<td style="text-align: right;">2,916.2839</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td style="text-align: right;">581</td>
+<td style="text-align: right;">2,938.8600</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Here a surviving history is represented by its current promises. One can check the counts using only these seven ranks and the sector prices.</p>
+<p>For target <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> in ascending order, a sufficient rank either meets <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> componentwise or first exceeds it at position <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>. In the latter case the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">j-1</annotation></semantics></math> levels equal their targets and every remaining level is at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>j</mi></msub><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t_j+1</annotation></semantics></math>. Enumerate these lower vectors, permute the entries among sectors and round each up to its first adequate menu level. These candidates cover every adequate vector from below. Retain affordable componentwise minima. Combine each surviving earlier allocation with each new candidate by taking the componentwise maximum and apply the same filter. A discarded larger vector can never have a cheaper continuation.</p>
+<p>The final set is empty. Removing <strong>any one</strong> of the seven records restores feasibility under the strict bound. Thus all pairs, triples and even six-record subsets of this example miss the obstruction. This is an inclusion-minimal example. The calculation does not assert that every obstruction needs seven records. At the exact optimum, the cash path raises inspection to 90% at record 565 and can keep the same vector through 581.</p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/math-weekly2026-robot-deployment/extension/obstruction.py">Short proof for all four bounds</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/math-weekly2026-robot-deployment/results/extension/obstructions.csv">Exact limits and surviving vectors</a></p>
+</section>
+<section class="level2" id="run">
+<h2>Run</h2>
+<p>From this project, the short proof uses the Python standard library and the checked-in menus and allocations. It checks the upper bounds at all records and the lower bounds on small subsets. The full search uses Python 3.13.5, NumPy 2.3.2 and Numba 0.65.0. The calculator builder also uses pandas and the original project dependencies.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="ex">python</span> extension/obstruction.py</span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="ex">python</span> extension/pledges.py</span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="ex">python</span> extension/obstruction.py</span>
+<span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a><span class="ex">python</span> extension/calculator.py</span></code></pre></div>
+<p>In the calculator, choose a stable rule and enter the <strong>actual</strong> limit. It returns the last affordable point along the path and displays the extra amount that would match the unrestricted rank. The stable guarantee applies as the limit increases with the same outage count and rule.</p>
+</section>
+</section>
+
+</main>
+<footer>
+<p><a href="index.html">Research overview</a> · <a href="catalogue.html">Catalogue</a> ·
+<a href="collection.pdf">Collected papers</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/math-weekly2026-robot-deployment/pledges.md">Source on GitHub</a></p>
+<p>langyao173 · <a href="record.html">Contributions and AI use</a> ·
+<a href="portfolio.txt">Plain text overview</a> · <a href="research.txt">Full research notes in plain text</a></p>
+</footer>
+</body>
+</html>

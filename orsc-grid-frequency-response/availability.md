@@ -108,7 +108,7 @@ The tail allows unit input forever. A gap can only remove terms. If the uncontro
 
 ### Run from this directory
 
-Use the existing Python environment for the grid project. The runs used Python 3.13.5, NumPy 2.3.2, pandas 2.3.1 and Numba 0.65.0. The [selected minute series](data/selected) and [split dates](results/extension/chronology.csv) are already included. Use one BLAS thread for the small regression systems. The scripts run six control simulations at a time.
+Use the existing Python environment for the grid project. The runs used Python 3.13.5, NumPy 2.3.2, pandas 2.3.1 and Numba 0.65.0. The selected minute series in `data/selected` ([six sources](extension/sources.csv)) and [split dates](results/extension/chronology.csv) are already included. Use one BLAS thread for the small regression systems. The scripts run six control simulations at a time.
 
 ~~~sh
 python extension/tail_experiment.py

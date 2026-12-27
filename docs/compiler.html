@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where should the compiler spend its second bit? | langyao173</title>
+<meta name="author" content="langyao173">
+<meta name="description" content="A compiler has already generated routes using yesterday&#x27;s hardware calibration. Gate errors remain fixed, but readout errors may have moved. The compiler can ask two questions of the form “is this wire&#x27;s readout error below this threshold?” It must then return one route from the frozen pool. Which w">
+<meta property="og:title" content="Where should the compiler spend its second bit? | langyao173">
+<meta property="og:description" content="A compiler has already generated routes using yesterday&#x27;s hardware calibration. Gate errors remain fixed, but readout errors may have moved. The compiler can ask two questions of the form “is this wire&#x27;s readout error below this threshold?” It must then return one route from the frozen pool. Which w">
+<meta property="og:url" content="https://langyao173.github.io/math-modeling-portfolio/compiler.html">
+<link rel="canonical" href="https://langyao173.github.io/math-modeling-portfolio/compiler.html">
+<link rel="alternate" type="text/plain" href="portfolio.txt" title="Research overview">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Portfolio">
+<a href="index.html">langyao173</a>
+<a href="index.html#all-14-studies">14 studies</a>
+<a href="record.html">Author’s note</a>
+<a href="overview.pdf">Brief PDF</a>
+<a href="https://github.com/langyao173/math-modeling-portfolio">GitHub</a>
+</nav></header>
+<main id="main">
+<p class="links">In the collection &nbsp; <a href="collection.pdf#page=61">English paper, p. 61</a> · <a href="collection.pdf#page=125">Further work, p. 125</a></p>
+<section class="level1" id="where-should-the-compiler-spend-its-second-bit">
+<h1>Where should the compiler spend its second bit?</h1>
+<p>A compiler has already generated routes using yesterday's hardware calibration. Gate errors remain fixed, but readout errors may have moved. The compiler can ask two questions of the form “is this wire's readout error below this threshold?” It must then return <strong>one route</strong> from the frozen pool. Which wire should it check first, and should the second location depend on the answer?</p>
+<p><strong>Changing location usually helps more than refining the first reading.</strong> Across 264 simulated program–map pairs, two alarms at locations chosen in advance reduce worst regret relative to an exact reading of the best single wire in 224 cases. Choosing the second location after the first answer improves on fixed locations in 101. On 38 instances, even a perfect reading of any one wire is worthless for worst regret, yet two alarms help.</p>
+<p><img alt="Complementary readings and the trade between mean success and worst regret" loading="lazy" src="figures/calibration.png"/></p>
+<p><em>Left. Each point is a frozen pool. The horizontal gain compares no reading with the best exact single reading. The vertical gain compares that reading with two alarms at preselected locations. Filled points mark the 38 cases of strict complementarity. Right. Each point averages the same 264 pools. Labels 0, 1 and 2 count alarms. Two permits a branch-dependent second location. The vertical axis averages over uniformly permuted errors. The horizontal axis uses the worst regret over a continuous box.</em></p>
+<section class="level2" id="two-different-promises">
+<h2>Two different promises</h2>
+<p>The <a href="simulation.html">earlier timing study</a> asked how many candidates fit a scoring budget given a complete snapshot. Here we amortise preprocessing over repeated readout changes and constrain <strong>information</strong>. No hardware results or assumptions about the duration of a calibration experiment enter these calculations.</p>
+<ol type="1">
+<li><strong>Continuous box.</strong> Each of 16 physical readout errors can independently take any value from 0.44% to 6.00%, the minimum and maximum in the supplied medium snapshot. For each vector, loss is the highest success probability in the frozen pool minus that of the returned circuit. Minimise the largest loss over the entire box. This allows many more bad wires at once than the original snapshot contained.</li>
+<li><strong>Known histogram.</strong> Keep all 16 error values and assign them uniformly without replacement to wire locations. Maximise the mean probability of an accepted output over all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16</mn><mi>!</mi></mrow><annotation encoding="application/x-tex">16!</annotation></semantics></math> labelled permutations, preserving ties. This is a second decision problem. It gives probability zero to many states allowed by the first.</li>
+</ol>
+<p>Each problem uses the same 11 QASMBench programs as before. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/extension/e18_readout.py">E18</a> draws 24 further historical maps using seeds 1345–1368, independently permuting the two-qubit and readout tables as in <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/extension/e9_calibrations.py">E9</a>. For each program and historical map, run the original candidate generator with seed 7 and rank by its proxy. Now freeze all 5,819 generated candidates in their respective pools. Only readout can change. Each policy knows the program, pool and gate errors. The action space excludes generating fresh routes or randomising among candidates at deployment.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Information</th>
+<th style="text-align: right;">Worst regret, box policy</th>
+<th style="text-align: right;">Mean success, box policy</th>
+<th style="text-align: right;">Worst regret, histogram policy</th>
+<th style="text-align: right;">Mean success, histogram policy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No reading</td>
+<td style="text-align: right;">11.0862</td>
+<td style="text-align: right;">79.0687</td>
+<td style="text-align: right;">11.6715</td>
+<td style="text-align: right;">79.3212</td>
+</tr>
+<tr>
+<td>One threshold</td>
+<td style="text-align: right;">10.3660</td>
+<td style="text-align: right;">79.2261</td>
+<td style="text-align: right;">11.7690</td>
+<td style="text-align: right;">79.6563</td>
+</tr>
+<tr>
+<td>Two thresholds on one wire</td>
+<td style="text-align: right;">10.3658</td>
+<td style="text-align: right;">79.2363</td>
+<td style="text-align: right;">11.7690</td>
+<td style="text-align: right;">79.6563</td>
+</tr>
+<tr>
+<td>One precise reading</td>
+<td style="text-align: right;">10.3658</td>
+<td style="text-align: right;">79.2363</td>
+<td style="text-align: right;">11.7690</td>
+<td style="text-align: right;">79.6563</td>
+</tr>
+<tr>
+<td>Two fixed locations</td>
+<td style="text-align: right;">9.5551</td>
+<td style="text-align: right;">79.2576</td>
+<td style="text-align: right;">11.9184</td>
+<td style="text-align: right;">79.9253</td>
+</tr>
+<tr>
+<td>Two adaptive locations</td>
+<td style="text-align: right;"><strong>9.5097</strong></td>
+<td style="text-align: right;">79.3171</td>
+<td style="text-align: right;">11.9354</td>
+<td style="text-align: right;"><strong>79.9429</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Regret is in percentage points and success in percent. Each entry is the mean of 264 separate decision problems. The two-threshold rule can split each branch of the first threshold at a different level, giving up to four intervals. Fixed locations commit to an ordered pair before either answer, while the second threshold may depend on the first answer. Repeating a location is allowed. Both columns for a policy evaluate the same returned rule.</em></p>
+<p>Choosing the top proxy without further calculation gives mean worst regret 11.9634 points. Choosing the best circuit for the stale snapshot gives 11.9560. For the two-alarm adaptive policy the box guarantee costs 0.626 percentage points of mean success relative to the histogram policy. The histogram policy incurs an additional 2.426 points of mean worst regret. These differences depend on the choice of uncertainty model.</p>
+</section>
+<section class="level2" id="a-concrete-pair-of-questions">
+<h2>A concrete pair of questions</h2>
+<p>On HS4, map 1363, any one precise reading still leaves worst regret 13.4146 points. Two fixed locations reduce it to 12.1725. The following policy reaches 11.8200.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>First alarm on wire 9</th>
+<th>Second alarm</th>
+<th style="text-align: right;">Below the second threshold</th>
+<th style="text-align: right;">At or above it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Below 2.170469%</td>
+<td>Wire 5, 4.095597%</td>
+<td style="text-align: right;">Rank 13</td>
+<td style="text-align: right;">Rank 15</td>
+</tr>
+<tr>
+<td>At or above 2.170469%</td>
+<td>Wire 7, 4.369801%</td>
+<td style="text-align: right;">Rank 13</td>
+<td style="text-align: right;">Rank 4</td>
+</tr>
+</tbody>
+</table></div>
+<p>The wire indices begin at zero and ranks begin at one. Thresholds here are rounded for reading. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e19_leaves.csv">Full decisions and worst cases</a> give the numerical limits. A single screening score that ranks wires by their individual benefit would see zero benefit for every wire on this instance.</p>
+</section>
+<section class="level2" id="compute-probabilities-once-then-vary-the-readout">
+<h2>Compute probabilities once, then vary the readout</h2>
+<p>A bit-flip measurement with error <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> is affine in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>. Each physical output is measured once, so the acceptance probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>i</mi></msub><annotation encoding="application/x-tex">S_i</annotation></semantics></math> of any fixed circuit is affine in each coordinate with the others held fixed. The difference <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>j</mi></msub><mo>−</mo><msub><mi>S</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">S_j-S_i</annotation></semantics></math> shares this property. Its maximum on any rectangular cell occurs at a vertex, by moving one coordinate at a time to an endpoint. This also gives the supremum for half-open cells, by continuity.</p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/extension/pauli_score.py">Pauli channel contraction</a> leaves one open binary index per active readout wire. Each end of an index uses one of the two error limits. The resulting tensor holds the corner probabilities, with axes in increasing physical wire order. Linear interpolation along an axis gives the exact channel model at any intermediate error up to floating-point arithmetic. A program that ignores some measured outputs needs no axes for those bits.</p>
+<p>The archive holds 832,928 corner probabilities. The initial greedy order would have required a largest intermediate of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>32</mn></msup><annotation encoding="application/x-tex">2^{32}</annotation></semantics></math> doubles on two routes. Whenever it exceeds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>22</mn></msup><annotation encoding="application/x-tex">2^{22}</annotation></semantics></math> entries we compare 12 greedy trials using their trial numbers as seeds. This changes the order for 56 routes and brings every planned intermediate within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>22</mn></msup><annotation encoding="application/x-tex">2^{22}</annotation></semantics></math> entries. This is a bound on individual tensors. Total process memory includes other operands. The maximum absolute difference at the historical snapshot is below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">7\times10^{-16}</annotation></semantics></math> against a scalar Pauli contraction on all routes and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.5</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>14</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3.5\times10^{-14}</annotation></semantics></math> against the earlier complex network on the first and last of each pool.</p>
+<p>If one circuit weakly dominates another at every full-box vertex, it does so throughout the box. Retain just the first representative of an exact tie. This leaves <strong>2,175</strong> candidates for the decision calculations. A circuit need not win at any vertex to be a good compromise, so we keep every undominated candidate.</p>
+</section>
+<section class="level2" id="one-wire-is-an-interval-problem">
+<h2>One wire is an interval problem</h2>
+<p>Normalise each error to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mo form="prefix" stretchy="false">(</mo><mi>p</mi><mo>−</mo><mn>0.0044</mn><mo form="postfix" stretchy="false">)</mo><mi>/</mi><mn>0.0556</mn></mrow><annotation encoding="application/x-tex">t=(p-0.0044)/0.0556</annotation></semantics></math>. For a proposed wire and a candidate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>, let</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>t</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><munder><mi mathvariant="normal">max</mi><mrow><mi>j</mi><mo>,</mo><mi>v</mi></mrow></munder><mo form="prefix" stretchy="false">{</mo><msub><mi>S</mi><mi>j</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>v</mi><mo form="postfix" stretchy="false">)</mo><mo>−</mo><msub><mi>S</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>v</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+g_i(t)=\max_{j,v} \{S_j(t,v)-S_i(t,v)\},
+</annotation></semantics></math></span></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> ranges over vertices on the unmeasured wires. Each term is affine in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>. The safe set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">(</mo><mi>t</mi><mo form="postfix" stretchy="false">)</mo><mo>≤</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">g_i(t)\le R</annotation></semantics></math> is therefore an interval, possibly empty. For any proposed regret <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>, start at zero, choose the interval reaching farthest among those covering the current point, and continue. Replacing the first choice of any cover by this farthest one never shortens its reach. Repeating proves minimum cardinality.</p>
+<p>Two intervals implement one alarm and four allow two successive alarms on the same wire. An unlimited number of intervals is equivalent to observing that wire precisely. A monotone <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>i</mi></msub><annotation encoding="application/x-tex">g_i</annotation></semantics></math> gives a prefix or suffix, so two intervals suffice if every candidate's curve is monotone. Nonmonotonicity permits a useful interior interval, though it need not force one.</p>
+<p><img alt="Two cases where three routes are needed to use one precise reading" loading="lazy" src="figures/third_route.png"/></p>
+<p><em>Dashed curves give the worst loss for the three selected ranks conditional on the reading. The solid curve is the lowest loss across all routes. The horizontal rule marks the optimal guarantee. The selected intervals only have to stay below that rule. They need not track the pointwise optimum.</em></p>
+<p>Across 3,115 active wire choices, 750 contain a route with an interior minimum detected by the one-sided slopes. Just eight improve by more than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup><annotation encoding="application/x-tex">10^{-8}</annotation></semantics></math> in probability when a precise reading replaces a single bit at that wire. After optimising the wire itself, <strong>two</strong> of the 264 problems still improve.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Program and map</th>
+<th style="text-align: right;">Best binary location</th>
+<th style="text-align: right;">Best precise location</th>
+<th>Ranks from low to high</th>
+<th style="text-align: right;">Worst regret, one bit → precise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toffoli, 1354</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td>1, 10, 6</td>
+<td style="text-align: right;">11.7543 → 11.7232</td>
+</tr>
+<tr>
+<td>SAT, 1363</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">11</td>
+<td>1, 2, 3</td>
+<td style="text-align: right;">2.2095 → 2.1866</td>
+</tr>
+</tbody>
+</table></div>
+<p>For Toffoli the switches on wire 6 are near 2.044688% and 2.782793%. For SAT they are near 1.419111% and 5.303489% on wire 11. In all 264 cases two questions about one wire attain the value of its best precise measurement. The table is a finite finding. More than three intervals can be needed for other families of affine scores.</p>
+</section>
+<section class="level2" id="a-direct-test-of-diminishing-returns">
+<h2>A direct test of diminishing returns</h2>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo form="prefix" stretchy="false">(</mo><mi>S</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">R(S)</annotation></semantics></math> denote the smallest worst regret if the precise readings of all wires in a set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> are known before choosing a route. Define the gain <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo form="prefix" stretchy="false">(</mo><mi>S</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mi>R</mi><mo form="prefix" stretchy="false">(</mo><mi>⌀</mi><mo form="postfix" stretchy="false">)</mo><mo>−</mo><mi>R</mi><mo form="prefix" stretchy="false">(</mo><mi>S</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">G(S)=R(\varnothing)-R(S)</annotation></semantics></math>. The 38 complementary cases disprove diminishing returns for this gain function on the specified models.</p>
+<p>For each wire <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>, exhibit just one reading <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>r</mi></msub><annotation encoding="application/x-tex">t_r</annotation></semantics></math> such that</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">min</mi><mi>i</mi></munder><munder><mi mathvariant="normal">max</mi><mrow><mi>v</mi><mo>,</mo><mi>j</mi></mrow></munder><mo form="prefix" stretchy="false">{</mo><msub><mi>S</mi><mi>j</mi></msub><mo form="prefix" stretchy="false">(</mo><msub><mi>t</mi><mi>r</mi></msub><mo>,</mo><mi>v</mi><mo form="postfix" stretchy="false">)</mo><mo>−</mo><msub><mi>S</mi><mi>i</mi></msub><mo form="prefix" stretchy="false">(</mo><msub><mi>t</mi><mi>r</mi></msub><mo>,</mo><mi>v</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">}</mo><mo>=</mo><mi>R</mi><mo form="prefix" stretchy="false">(</mo><mi>⌀</mi><mo form="postfix" stretchy="false">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\min_i\max_{v,j}\{S_j(t_r,v)-S_i(t_r,v)\}=R(\varnothing).
+</annotation></semantics></math></span></p>
+<p>The reading is fixed before choosing the route, and the completion <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> of the unobserved wires can depend on the choice. This proves that even a perfect reading cannot reduce worst regret. For a pair, the policy using one alarm per wire is available to a decision maker who knows both readings exactly. A strict improvement with the alarms therefore proves <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false">{</mo><mi>r</mi><mo>,</mo><mi>s</mi><mo form="postfix" stretchy="false">}</mo><mo form="postfix" stretchy="false">)</mo><mo>&gt;</mo><mi>G</mi><mo form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false">{</mo><mi>r</mi><mo form="postfix" stretchy="false">}</mo><mo form="postfix" stretchy="false">)</mo><mo>+</mo><mi>G</mi><mo form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false">{</mo><mi>s</mi><mo form="postfix" stretchy="false">}</mo><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">G(\{r,s\})&gt;G(\{r\})+G(\{s\})=0</annotation></semantics></math>.</p>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/extension/e21_complements.py">E21</a> tests only the two endpoints and the midpoint for the required adverse readings. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e21_complements.csv">All 38 witnesses</a> work with those three choices. In 37, endpoints alone suffice. For each wire take the upper endpoint if its bit is set in <code>high</code>, the midpoint if set in <code>middle</code> and the lower endpoint otherwise. Each bit specifies a separate one-wire test. There is no requirement that the same completion be worst for all actions.</p>
+<p>For HS4 on map 1351, no single reading can reduce the loss from 11.7319 percentage points, while wires 6 and 15 reduce it to at most 10.3395. Over the 38 cases, the certified pair gains range from 0.0544 to 1.3924 points. This comparison uses the full continuous box and deterministic policies. The histogram objective is different.</p>
+</section>
+<section class="level2" id="two-wires-give-a-search-over-strips">
+<h2>Two wires give a search over strips</h2>
+<p>For a root wire <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> and second wire <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>, hold all other coordinates at a vertex. Each regret inequality on these two axes is bilinear. Store its four endpoints. A second inequality with larger values at all four corners implies the first everywhere, so only undominated rows are needed.</p>
+<p>Consider a low first answer, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><msub><mi>t</mi><mi>r</mi></msub><mo>≤</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">0\le t_r\le u</annotation></semantics></math>. On the second wire the safe interval of route <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> must satisfy all inequalities at <strong>both</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>r</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t_r=0</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>r</mi></msub><mo>=</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">t_r=u</annotation></semantics></math>. One more alarm suffices if the farthest safe prefix reaches the earliest safe suffix. As <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> grows this test can only get harder. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mrow><mi>r</mi><mi>s</mi></mrow></msub><annotation encoding="application/x-tex">L_{rs}</annotation></semantics></math> be the maximum low strip width that passes. Define <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mrow><mi>r</mi><mi>s</mi></mrow></msub><annotation encoding="application/x-tex">H_{rs}</annotation></semantics></math> from the high end. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">s=r</annotation></semantics></math> use the two-interval cover directly. A proposed risk is feasible if</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><munder><mi mathvariant="normal">max</mi><mrow><mi>r</mi><mo>,</mo><mi>s</mi></mrow></munder><mo form="prefix" stretchy="false">{</mo><msub><mi>L</mi><mrow><mi>r</mi><mi>s</mi></mrow></msub><mo>+</mo><msub><mi>H</mi><mrow><mi>r</mi><mi>s</mi></mrow></msub><mo form="postfix" stretchy="false">}</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>≥</mo><mn>1</mn></mtd><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mtext mathvariant="normal">for fixed locations</mtext><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><munder><mi mathvariant="normal">max</mi><mi>r</mi></munder><mo form="prefix" stretchy="false">{</mo><munder><mi mathvariant="normal">max</mi><mi>s</mi></munder><msub><mi>L</mi><mrow><mi>r</mi><mi>s</mi></mrow></msub><mo>+</mo><munder><mi mathvariant="normal">max</mi><mi>s</mi></munder><msub><mi>H</mi><mrow><mi>r</mi><mi>s</mi></mrow></msub><mo form="postfix" stretchy="false">}</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>≥</mo><mn>1</mn></mtd><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mtext mathvariant="normal">for adaptive locations</mtext><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\max_{r,s}\{L_{rs}+H_{rs}\}&amp;\ge 1 &amp;&amp;\text{for fixed locations},\\
+\max_r\{\max_s L_{rs}+\max_s H_{rs}\}&amp;\ge 1 &amp;&amp;\text{for adaptive locations}.
+\end{aligned}
+</annotation></semantics></math></span></p>
+<p>The sum condition means the first threshold can be placed where the two strips meet. The two maximisations inside the second line allow different locations in the two branches. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/extension/e19_alarms.py">E19</a> bisects the strip widths and then the risk. The search uses a grid step of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>−</mi><mn>34</mn></mrow></msup><annotation encoding="application/x-tex">2^{-34}</annotation></semantics></math> for the root threshold and risk. The second threshold comes from the interval endpoints.</p>
+<p>In exact arithmetic a grid for the first threshold costs at most one grid step in risk. Moving that threshold to the nearest grid point changes a branch only in the intervening strip. Its old action is safe at the old boundary, and the slope of a difference of probabilities in one normalised coordinate has magnitude at most two. Rounding risk upwards adds at most another step. We use double precision, re-evaluate every leaf on its own vertices and count differences above <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup><annotation encoding="application/x-tex">10^{-8}</annotation></semantics></math> as improvements. The largest difference between the reported bound and a policy's realised worst loss is below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.9</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>11</mn></mrow></msup></mrow><annotation encoding="application/x-tex">5.9\times10^{-11}</annotation></semantics></math>. The calculation is numerical and does not use directed interval arithmetic.</p>
+</section>
+<section class="level2" id="average-over-every-permutation-without-drawing-any">
+<h2>Average over every permutation without drawing any</h2>
+<p><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/extension/e20_permutations.py">E20</a> converts the corner values to coefficients <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>T</mi></msub><annotation encoding="application/x-tex">c_T</annotation></semantics></math> of the multilinear polynomial <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>T</mi></msub><msub><mi>c</mi><mi>T</mi></msub><msub><mo>∏</mo><mrow><mi>u</mi><mo>∈</mo><mi>T</mi></mrow></msub><msub><mi>t</mi><mi>u</mi></msub></mrow><annotation encoding="application/x-tex">\sum_T c_T\prod_{u\in T}t_u</annotation></semantics></math> by successive differences along each binary axis. Suppose two distinct locations reveal two specific labels with values <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math>. The remaining 14 labels are uniformly permuted. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> unobserved distinct coordinates the expected product is</p>
+<p><span class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>k</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>e</mi><mi>k</mi></msub><mo form="prefix" stretchy="false">(</mo><mtext mathvariant="normal">remaining labels</mtext><mo form="postfix" stretchy="false">)</mo></mrow><mrow><mo form="prefix" stretchy="true">(</mo><mfrac linethickness="0"><mn>14</mn><mi>k</mi></mfrac><mo form="postfix" stretchy="true">)</mo></mrow></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">
+m_k=\frac{e_k(\text{remaining labels})}{\binom{14}{k}},
+</annotation></semantics></math></span></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>k</mi></msub><annotation encoding="application/x-tex">e_k</annotation></semantics></math> is the elementary symmetric polynomial. Each monomial contributes this mean times the values of the observed locations it contains. Summing coefficients by degree and by membership of the two queried locations gives the whole conditional table. Equal numerical values are distinct labels for averaging. Thresholds cannot split a tie.</p>
+<p>An ordered pair of distinct labels has probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo form="prefix" stretchy="false">(</mo><mn>16</mn><mo>⋅</mo><mn>15</mn><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">1/(16\cdot15)</annotation></semantics></math>. When the same wire is queried twice the label repeats, so use the corresponding one-wire marginal. Two-dimensional prefix sums now price every rectangle of labels. Choose the route with the largest probability-weighted contribution in each leaf, maximise over second thresholds within each branch, then compare locations and first thresholds. We include all 16 locations. Even a wire absent from the circuit can convey information through sampling without replacement.</p>
+<p>The histogram calculation covers every permutation by summation, up to numerical precision. Cut points use the midpoint of adjacent distinct values. At a tie within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>13</mn></mrow></msup><annotation encoding="application/x-tex">10^{-13}</annotation></semantics></math> in a leaf's contribution the rule minimises worst regret there. This also completes the policy on zero-mass cells for the box comparison. Other extensions away from the observed values can have different worst-case performance.</p>
+<p>For this mean objective two preselected locations improve on one precise location in 254 cases. Choosing the second adaptively adds more than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup><annotation encoding="application/x-tex">10^{-8}</annotation></semantics></math> in 221. A precise single reading improves on the best single alarm by more than that tolerance in only 11, with maximum improvement below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup><annotation encoding="application/x-tex">10^{-7}</annotation></semantics></math>. The mean effect of a second location is much larger. As with the box, these are comparisons on frozen simulated programs.</p>
+</section>
+<section class="level2" id="an-unreliable-alarm">
+<h2>An unreliable alarm</h2>
+<p>For 224 of these policies, preserving the selected route when one binary reply may be wrong requires exactly five questions. The <a href="questions.html">comparison theorem and command-line procedure</a> give both the questioning rule and its lower bound. The readings must remain fixed during the questions.</p>
+<p>What if the compiler can substitute any route meeting the loss limit? With only one guaranteed truthful reply, two comparisons improve on a constant route in ten cases. Three comparisons and up to two errors help in none. A <a href="routes.html">general counting argument and a continuous calculation</a> explain the difference. With a fixed error allowance the same study gives the exact number of comparisons on each panel for every error budget. <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/extension/use_panel.py">Try a decision</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e23_trees.json">All policies</a></p>
+</section>
+<section class="level2" id="files-and-execution">
+<h2>Files and execution</h2>
+<p>The routing and contraction stage uses the <a href="simulation.html">original environment and public suite construction</a>. Run from this project with the package installed or its <code>src</code> directory on <code>PYTHONPATH</code>, the portfolio's <code>reanalysis</code> modules available, and <code>PYTHONHASHSEED=0</code> set before Python starts. Use the suite root containing <code>S2_qasmbench</code>.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="ex">python</span> extension/e18_readout.py path/to/suites</span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="ex">python</span> extension/e19_alarms.py</span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="ex">python</span> extension/e20_permutations.py</span>
+<span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a><span class="ex">python</span> extension/e21_complements.py</span></code></pre></div>
+<p>The last three commands run directly on the committed corner tables with NumPy, pandas and Numba. We used Python 3.13.5, NumPy 2.3.2, pandas 2.3.1 and Numba 0.65.0 for the decision calculations.</p>
+<ul>
+<li><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e18_roster.csv">Roster and peak sizes</a>. Six compressed archives, <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e18_1345.npz">1345</a>, <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e18_1349.npz">1349</a>, <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e18_1353.npz">1353</a>, <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e18_1357.npz">1357</a>, <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e18_1361.npz">1361</a> and <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e18_1365.npz">1365</a>, each hold four consecutive maps. Keys end in <code>_wires</code> and <code>_corners</code>. The leading axis follows the original proxy ranking.</li>
+<li><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e19_alarms.csv">Continuous results</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e19_resolution.csv">Per-wire resolution</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e19_policies.csv">Bounds</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e19_leaves.csv">Decisions and witnesses</a>. In a witness mask, bit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> selects the upper endpoint for wire <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> if set, otherwise the lower endpoint. Use the leaf's own bounds for tested wires and zero to one elsewhere.</li>
+<li><a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e20_permutations.csv">Permutation results</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e20_resolution.csv">Per-wire means</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/results/extension/e20_leaves.csv">Mean-optimal policies</a>. In both sets of leaves, intervals use normalised errors, include the lower endpoint and exclude the upper except at one. The columns <code>mean</code> and <code>worst</code> evaluate policies optimised for the histogram. Columns prefixed <code>robust_</code> evaluate those optimised for the box. All CSV scores use probabilities.</li>
+</ul>
+</section>
+</section>
+
+</main>
+<footer>
+<p><a href="index.html">Research overview</a> · <a href="catalogue.html">Catalogue</a> ·
+<a href="collection.pdf">Collected papers</a> · <a href="https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/alarms.md">Source on GitHub</a></p>
+<p>langyao173 · <a href="record.html">Contributions and AI use</a> ·
+<a href="portfolio.txt">Plain text overview</a> · <a href="research.txt">Full research notes in plain text</a></p>
+</footer>
+</body>
+</html>
