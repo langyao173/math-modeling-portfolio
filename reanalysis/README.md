@@ -1,8 +1,8 @@
 # Models and decisions after the competitions
 
-**[Decisions under changing constraints, 42 pages](decisions.pdf)** · [Complete English collection, 138 pages](collection.pdf) · [Earlier overview, 23 pages](studies.pdf) · [Portfolio](../README.md)
+**[Decisions under changing constraints, 46 pages](decisions.pdf)** · [Complete English collection, 142 pages](collection.pdf) · [Earlier overview, 23 pages](studies.pdf) · [Portfolio](../README.md)
 
-The collection opens with two page ranges per project. Select a page range under **Paper** for the earlier English treatment or **Further work** for the new study. Pages 2–96 keep their earlier positions. The new volume occupies PDF pages 97–138 and has its own linked contents, page numbers and methods. [Volume source](decisions.tex) · [Chapters](chapters) · [Figures](policy_figures.py) · [Earlier overview source](studies.tex)
+The collection opens with two page ranges per project. Select a page range under **Paper** for the earlier English treatment or **Further work** for the new study. Pages 2–96 keep their earlier positions. The new volume occupies PDF pages 97–142 and has its own linked contents, page numbers and methods. [Volume source](decisions.tex) · [Chapters](chapters) · [Figures](policy_figures.py) · [Earlier overview source](studies.tex)
 
 ## Decisions under changing constraints
 
@@ -23,10 +23,10 @@ These page numbers refer to the standalone volume. Each study links to the model
 | [23–26](decisions.pdf#page=23) | [Laboratory stock](../mathorcup2026-bigdata-a-beer/second_round/stock.md) and [all whole-style partitions](../mathorcup2026-bigdata-a-beer/second_round/partitions.md) | [Kit losses](../mathorcup2026-bigdata-a-beer/second_round/results/extension/stock/outages.csv) · [Assay lotteries](../mathorcup2026-bigdata-a-beer/second_round/results/extension/stock/games.json) |
 | [27–28](decisions.pdf#page=27) | [Choosing a warehouse trial](../shuwei2026-c-restocking/comparisons.md) | [85-row card](../shuwei2026-c-restocking/results/extension/comparisons/card.csv) · [Exact solution](../shuwei2026-c-restocking/results/extension/comparisons/exact.json) |
 | [29–31](decisions.pdf#page=29) | [Two readout alarms for a compiler](../lxb-noise-adaptive-quantum-compiler/alarms.md) | [Worst losses](../lxb-noise-adaptive-quantum-compiler/results/extension/e19_alarms.csv) · [Permutation means](../lxb-noise-adaptive-quantum-compiler/results/extension/e20_permutations.csv) |
-| [32–33](decisions.pdf#page=32) | [Shared production with unpaired demand errors](capacity.md) | [Reserves](results/capacity.csv) · [Last saving](results/capacity_switch.csv) |
-| [34–36](decisions.pdf#page=34) | [Choose recipients before offer quotas arrive](../meituan2026-coupon-uplift/commitment.md) | [All quotas](../meituan2026-coupon-uplift/results/extension/e6_summary.csv) · [Narrower ranges](../meituan2026-coupon-uplift/results/extension/e7_bands.csv) |
-| [37–38](decisions.pdf#page=37) | [Preserve a specified decision after false replies](reliable_answers.md) | [268 decisions](results/reliable_answers.csv) · [Question procedure](reliable_answers.py) |
-| [39–42](decisions.pdf#page=39) | [Substitute actions under a loss limit](one_truth.md) | [Continuous limits](../lxb-noise-adaptive-quantum-compiler/results/extension/e22_limits.csv) · [Question panels](../lxb-noise-adaptive-quantum-compiler/results/extension/e23_panel.csv) · [Decoder](../lxb-noise-adaptive-quantum-compiler/extension/use_panel.py) |
+| [32–37](decisions.pdf#page=32) | [Shared production with unpaired demand errors](capacity.md) | [Offline calculator](results/reserve.html) · [All reserves](results/capacity_shared.csv) · [Five examples](results/capacity_windows.csv) · [29 switches](results/capacity_excess.csv) |
+| [38–40](decisions.pdf#page=38) | [Choose recipients before offer quotas arrive](../meituan2026-coupon-uplift/commitment.md) | [All quotas](../meituan2026-coupon-uplift/results/extension/e6_summary.csv) · [Narrower ranges](../meituan2026-coupon-uplift/results/extension/e7_bands.csv) |
+| [41–42](decisions.pdf#page=41) | [Preserve a specified decision after false replies](reliable_answers.md) | [268 decisions](results/reliable_answers.csv) · [Question procedure](reliable_answers.py) |
+| [43–46](decisions.pdf#page=43) | [Substitute actions under a loss limit](one_truth.md) | [Continuous limits](../lxb-noise-adaptive-quantum-compiler/results/extension/e22_limits.csv) · [Question panels](../lxb-noise-adaptive-quantum-compiler/results/extension/e23_panel.csv) · [Decoder](../lxb-noise-adaptive-quantum-compiler/extension/use_panel.py) |
 
 The contact and tasting studies use repeated splits of existing samples. The energy, grid and compiler results concern specified simulations. The credit release contains aggregate results and a public example. The finite optima apply to their stated actions, observations and objectives.
 
@@ -157,6 +157,8 @@ python ising-challenge2026-datacenter-qubo/extension/e14_revisions.py
 
 For the first group the development environment used Python 3.13.5, NumPy 2.3.2 and pandas 2.3.1. The [microchannel certificates](microchannel.md#reproduce), [pilot comparisons](pilots.md#commands), [beer model](small_samples.md#two-tastings-for-a-new-beer-style), [credit batches](../fintechathon2026-credit-score-stability/thresholds.md#inputs), [circuit timing experiments](../lxb-noise-adaptive-quantum-compiler/evaluation.md#commands-and-scope) and [energy simulations](../simulation-challenge2026-a-energy-transition/priorities.md#commands) have separate regeneration commands. The heavier studies specify their own environments. The original competition papers and all earlier models remain in the corresponding project folders.
 
+The [production reserve study](capacity.md#computation) calculates all pair probability caps, then compares the resulting choices to the ones obtained by counting shortage pairs alone. With the supplied tables, `python reanalysis/reserve_tool.py` builds the calculator using only the standard library.
+
 For the graphics and English papers, install Matplotlib, PyMuPDF and pdfLaTeX with Latin Modern. The figures were drawn with Matplotlib 3.10.5. Build the figures before compiling the papers.
 
 ```sh
@@ -176,4 +178,4 @@ pdflatex -halt-on-error studies.tex
 pdflatex -halt-on-error studies.tex
 ```
 
-The three `build_edition.py` commands compile the new projects. `build_studies.py` combines the project-specific TeX files with sections of `studies.tex` for the other eleven papers and also builds the afterword. `policy_figures.py` draws the 19 figures of the new volume from the published results. Compile `decisions.tex` twice to resolve page references. The final assembly in `collection.py` combines the fourteen papers, the common-price afterword and the new volume. It links the original and later studies in the contents and preserves internal navigation. The original submissions remain separate archival documents. The cross-project volume links directly to the methods. Rebuilding can change PDF metadata. New analysis code is [MIT licensed](LICENSE). New text and figures follow CC BY 4.0. Source data retain their original terms.
+The three `build_edition.py` commands compile the new projects. `build_studies.py` combines the project-specific TeX files with sections of `studies.tex` for the other eleven papers and also builds the afterword. `policy_figures.py` draws the 21 figures of the new volume from the published results. Compile `decisions.tex` twice to resolve page references. The final assembly in `collection.py` combines the fourteen papers, the common-price afterword and the new volume. It links the original and later studies in the contents and preserves internal navigation. The original submissions remain separate archival documents. The cross-project volume links directly to the methods. Rebuilding can change PDF metadata. New analysis code is [MIT licensed](LICENSE). New text and figures follow CC BY 4.0. Source data retain their original terms.

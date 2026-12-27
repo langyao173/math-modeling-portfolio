@@ -2,7 +2,7 @@
 
 **Competition:** 2024 APMCM Asia-Pacific Mathematical Contest in Modeling, Problem C · entry apmcm24201771 · **Third Prize**
 
-**[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [Shared capacity, pp. 32–33](../reanalysis/decisions.pdf#page=32) · [All fourteen studies](../reanalysis/collection.pdf)
+**[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [Shared capacity, pp. 32–37](../reanalysis/decisions.pdf#page=32) · [All fourteen studies](../reanalysis/collection.pdf)
 
 **Earlier editions.** [`paper/Capmcm24201771_paper_en_extended.pdf`](paper/Capmcm24201771_paper_en_extended.pdf) — the extended edition: the submitted document, unchanged (Part I), followed by the post-competition extensions written up as Part II (pages E-1 to E-5). The file as submitted, `paper/Capmcm24201771_paper_en.pdf`, is kept as handed in.
 

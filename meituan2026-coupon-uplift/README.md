@@ -2,7 +2,7 @@
 
 **Competition:** 6th Meituan Business Analytics Elite Contest, business topic 14 · entry 1514
 
-**[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [Committing the list, pp. 34–36](../reanalysis/decisions.pdf#page=34) · [All fourteen studies](../reanalysis/collection.pdf)
+**[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [Committing the list, pp. 38–40](../reanalysis/decisions.pdf#page=38) · [All fourteen studies](../reanalysis/collection.pdf)
 
 **Earlier editions.** [`paper/who_buys_because_of_the_coupon_proposal_zh_extended.pdf`](paper/who_buys_because_of_the_coupon_proposal_zh_extended.pdf) — the extended edition: the submitted document, unchanged (Part I, in Chinese), followed by the post-competition extensions written up in English as Part II (pages E-1 to E-4). The file as submitted, `paper/who_buys_because_of_the_coupon_proposal_zh.pdf`, is kept as handed in.
 

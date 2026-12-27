@@ -6,7 +6,7 @@ A producer can commit three annual capacities now and wait until orders arrive t
 The cat and dog forecasts start from 2025. To estimate errors, match each to demographic series with similarly slowing trends. There are 277 rising and 128 falling three-year paths. Both sets have empirical frequencies. Nothing says which pairs of paths should occur together.
 
 \pic{capacity}
-\captext{A. Percentage saving over separate reserves for the same dependence assumption. One cat uses one unit. The three curves vary units per dog. B. Failure on at least one year for the optimised shared line with two units per dog, evaluated under two different pairing laws. Lines join calculated points.}
+\captext{A. Reserve saved by sharing across all price intervals. One cat uses one unit. B. With two units per dog, each point evaluates a plan chosen at the indicated cap under a different pairing law. Lines join selected plans.}
 
 \subt{The cost of assuming independence}
 Limit each pair's probability to $\kappa$ times its probability under independence. With two units per dog and $\kappa=1$, the shared line needs 88.648 million reserve units across three years, compared with 146.476 million for separate lines. At $\kappa=2$ it requires 98.425 million, still a saving of 33.72\%.
@@ -39,7 +39,9 @@ The left side is the maximum flow through bad cells alone, by a minimum cut. Suc
 \[
  x(A^c,B^c)\le 1-a-b+\kappa ab .
 \]
-If $a\ge1/\kappa$ the right side is at least $1-a$. The analogous bound holds for $b$. Otherwise the right side is at least $1-1/\kappa\ge1/2$. Hence any partial violation above 10\% can be trimmed to a still violating mass at most $1/2$ and completed.
+Indeed, after crediting the assigned mass, the remaining supply in $A$ less the remaining demand outside $B$ must fit the remaining capacity of $A\times B$. Cancelling common terms gives the displayed inequality.
+
+If $a\ge1/\kappa$ the right side is at least $1-a$. The analogous bound holds for $b$. Otherwise the right side is at least $1-1/\kappa\ge1/2$. Hence any partial violation above 10\% can be trimmed to a still violating mass at most $1/2$ and completed. Page~\pageref{capacity-window} sharpens the condition on $\kappa$.
 
 \subt{When the last saving disappears}
 Without a cell limit a feasible cut leaves an entirely good rectangle. The two annual maxima on this rectangle are positive at the retained sample sizes. They add to at most $r$ in every year. Thus separate lines match the optimum. Any strictly cheaper plan needs a cut leaving at least one bad cell. Its last admissible $\kappa$ is a ratio of remaining failure allowance to the count of such cells.
@@ -58,6 +60,120 @@ Units per dog & Rows & Columns & Cells & Last $\kappa$ & Saving there \\
 With two units per dog, the remaining failure allowance is $3545.6-7(128)-8(277)=433.6$. Dividing it over seven cells gives $2168/35$. Each entry is feasible at equality. Any larger cap eliminates all savings for that conversion factor.
 
 \subt{Searching over all annual shapes}
-Only observed annual sums need be considered. Take any rectangle of first- and second-year thresholds. A cheaper plan must leave at most the incumbent total less the two lowest thresholds and one integer unit for the third year. Combine that third-year upper bound with the two highest thresholds. If even this optimistic triple fails, discard the rectangle. Otherwise subdivide it, or find the cheapest third year by bisection for a single pair. Running the search at the next possible cut ratio establishes that no cheaper plan remains.
+The minimum reserve in each year is positive here. Only observed annual sums need be considered. Take any rectangle of first- and second-year thresholds. A cheaper plan must leave at most the incumbent total less the two lowest thresholds and one integer unit for the third year. Combine that third-year upper bound with the two highest thresholds. If even this optimistic triple fails, discard the rectangle. Otherwise subdivide it, or find the cheapest third year by bisection for a single pair. Running the search at the next possible cut ratio establishes that no cheaper plan remains.
 
 \source{reanalysis/capacity.md}{Error paths, integer search, cuts and annual decisions.}
+
+\topic{Why the saving can rise with uncertainty}{capacity-peaks}
+A looser limit on the probability of each pair can never reduce the minimum reserve. Yet it can make a shared line \emph{more} attractive. The two designs rarely change at the same time.
+
+\subt{The first two increases}
+Let $C_S$ and $C_D$ denote the minimum shared and dedicated reserves. As long as $C_D$ stays fixed, the saving $1-C_S/C_D$ can only fall or remain constant. To find its maximum we only need the first shared price in each interval of constant dedicated price.
+
+\pic{near_independence}
+\captext{Two units per dog. A. Reoptimise both plans. A filled point gives the saving at the threshold. An open point gives the saving just above it. B. Keep the original shared plan and find the worst pairing at each cap.}
+
+At $\kappa=277/275$, separate lines still cost 146.476 million units. Just above that cap they cost 147.891 million. The shared plan needs 88.850 million in both cases. Its saving rises from 39.342\% to 39.922\%. The second jump, at $8033/7865$, falls just short of the first.
+
+\begin{center}
+\begin{tabular}{rrrrl}
+\toprule
+Units per dog & Shared totals & At $\kappa=1$ & Peak saving & All caps at the peak\\
+\midrule
+1 & 788 & 36.879\% & 38.084\% & $8033/7865<\kappa\le3601/3525$\\
+2 & 1,198 & 39.479\% & 39.922\% & $277/275<\kappa\le10058/9985$\\
+4 & 708 & 33.619\% & 33.619\% & $1\le\kappa\le2891/2890$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{The second column counts distinct optimal totals as the cap varies continuously from 1 to 128. The third and fourth columns give the percentage saved relative to separate lines.}
+
+\subt{Why separate lines cost more}
+Let $h$ and $\ell$ be the larger and smaller probabilities of shortage on the separate lines. At most $\min\{\ell,\kappa(1-h)\ell\}$ of the smaller event can lie outside the larger event. Fill that block to the limit, then distribute mass uniformly in each of the four blocks. This attains the bound. For two units per dog the first increase in cost changes the numbers of omitted paths from 11 rising and eight falling to 13 rising and seven falling.
+
+\source{reanalysis/results/reserve.html}{Download the calculator to compare plans on either side of a jump.}
+
+\topic{When does a reserve first become too small?}{capacity-risk}
+The initial plan with two units per dog fails on 3,545 of 35,456 equally likely pairs. The allowance is 3,545.6 in these units. How much can the probability of a pair rise before we have to change the plan?
+
+\subt{Reverse the question}
+Let $B$ be the set of pairs with a shortage and let $D(\kappa)$ be the largest possible mass on $B$, scaled by $N=nm$. For $\kappa>1$ write the joint table $P$ in terms of the independent table $U$ and another coupling $Q$,
+\[
+ P=\kappa U-(\kappa-1)Q.
+\]
+Both $P$ and $Q$ have the specified margins. The cap on $Q$ is $\kappa/(\kappa-1)$. Up to $\kappa=128/127$ this permits every pairing. Maximising $P(B)$ then amounts to making $Q(B)$ as small as possible.
+
+The bad cells contain a rectangle of 276 rows by six columns. Its margins force at least $276(128)+6(277)-35456=1534$ units into that rectangle. A flow on the good cells attains the complementary mass. Hence the first part of the curve on page~\pageref{capacity-peaks} is exactly
+\[
+ D(\kappa)=3545\kappa-1534(\kappa-1)=1534+2011\kappa.
+\]
+It reaches 3545.6 at $\kappa=10058/10055$. A 0.030\% increase above independence already exceeds that first limit. If the same plan is retained all the way to $\kappa=2$, the worst failure probability reaches 12.692\%.
+
+\subt{An exact stopping rule for any fixed plan}
+Send both margins in full. A good cell costs $g_{ij}=1$, a bad cell zero. Minimising this cost maximises the mass on bad cells. For any row and column prices $u_i,v_j$, the margins and cell limits imply
+\[
+ D(\kappa)\le N+m\sum_i u_i-n\sum_j v_j
+    +\kappa\sum_{i,j}(v_j-u_i-g_{ij})_+ .
+\]
+To obtain the bound, subtract the cost from $N$ and substitute the row and column sums. Each positive coefficient multiplies at most $\kappa$ units. The optimal prices give equality. The upper line therefore tells us how far we can safely advance. Intersect it with the budget and optimise again there. Continue until equality with the budget or unrestricted pairing. A flat segment at 3545.6 would have to continue to the end by concavity and monotonicity. The final value is integral, so equality ends the feasible interval.
+
+\subt{Finding every change in the plan}
+Order boxes of annual triples by the cost at their lower corner. Once a cheaper plan covers all caps through $k$, a box can improve the answer only if its upper corner works beyond $k$. Split surviving boxes until a single triple remains, then apply the stopping rule. This gives the entire sequence without choosing a grid of cap values.
+
+\source{reanalysis/dependence.py}{The transport calculation and the search over annual shapes.}
+
+\topic{When is counting only shortages enough?}{capacity-window}
+A fast calculation fills the bad cells as far as their margins and cell caps allow. Some of these partial flows leave no way to distribute the remaining probability. Could this make us buy too much capacity?
+
+\subt{A sharp bound across sample sizes}
+Let $\delta$ be the failure allowance, with $0<\delta\le 1/2$. For any finite samples the fast test gives the correct service decision for every shortage event once $\kappa\ge 1/(1-\delta)$. For 90\% service this means $10/9$.
+
+To prove it, let $X,Y$ be sets of rows and columns with marginal probabilities $a,b$. In probability units, a partial table $x$ can be completed precisely when all residual cuts pass,
+\[
+ x(X,Y)\le c_\kappa(a,b)=a+b-1+\kappa(1-a)(1-b).
+\]
+For $\min(a,b)\le1-1/\kappa$ the smaller margin suffices. Otherwise the right side exceeds $1-1/\kappa\ge\delta$. With only finitely many cuts, we can trim any violating flow to just above $\delta$ and complete it.
+
+For $1<\kappa<1/(1-\delta)$, take a single bad rectangle with $a=\delta$ and $b=1/\kappa$. Then $c_\kappa<\delta=\kappa ab$ since $a+b>1$. Increase $a$ slightly and choose nearby rational sizes. A partial flow can exceed $\delta$ since $\min(a,b,\kappa ab)>\delta$, yet every complete table stays below it.
+
+\subt{The exact interval for these two sample sizes}
+With 277 rows and 128 columns, there exists a shortage event for which the fast test gives the wrong decision \emph{if and only if}
+\[
+  17728/17725<\kappa\le17068/15405 .
+\]
+At the lower endpoint, 3,545 bad cells can carry at most 3,545.6 units. Any larger count already violates the target under independence. To cover the interval, give 27 rows their first $128-j$ cells as shortages and one more row its first $e$ cells. A single year can realise this pattern by comparing row levels $128-j,e,0$ to column indices starting at zero.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Excluded columns $j$ & Extra cells $e$ & Lower, excluded & Upper, included\\
+\midrule
+1 & 116 & $17728/17725$ & $611/610$\\
+1 & 111 & $4432/4425$ & $1833/1805$\\
+2 & 90 & $4432/4365$ & $1609/1475$\\
+10 & 83 & $17728/16345$ & $4766/4305$\\
+12 & 81 & $448/405$ & $17068/15405$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each interval has partial flow $27\min(128,(128-j)\kappa)+e\kappa>3545.6$. The rectangle bound limits every complete table to $3456-277j+(250j+e)\kappa\le3545.6$. These five overlapping intervals cover the entire stated range.
+
+\topic{Why the upper endpoint is exact}{capacity-endpoint}
+Put $K=17068/15405$ and fix $\kappa>K$. Suppose a partial flow on shortage cells exceeds $T=3545.6$. Trim it to $T+\epsilon$ for sufficiently small $\epsilon>0$. We show how to complete a violation.
+
+\subt{Only 27 rows can obstruct completion}
+With the notation on page~\pageref{capacity-window}, if $a+b\le1$ the cell caps give $\kappa ab\le c_\kappa(a,b)$. We can also dismiss $u=\min(a,b)\le1-1/\kappa$ by the margin bound. For $28/277\le u\le1/2$ the cut limit increases with the larger side and is at least $\kappa u(1-u)>0.1$. For $u>1/2$ it is at least $ab>1/4$.
+
+The only possible $u$ between $1-1/K$ and $28/277$ is $27/277$. A failed cut therefore has 27 rows and all but $j$ columns, $1\le j\le12$, and requires $\kappa<277/250$. All these cuts allow at least $L=3456-12(277-250\kappa)$ units.
+
+\subt{Move the exterior mass}
+If all cuts pass, the violation can already be completed. Otherwise fix 27 rows from a failed cut. More than 89.6 units lie outside these rows. This requires at least 81 bad cells since $80\kappa<89.6$. Put $\kappa$ on any 81 of them and trim the interior to $T+\epsilon-81\kappa$. This is possible because the failed cut had more than $L$ inside and $L+81\kappa>T$ exactly above $K$.
+
+Every exterior row now has at most $81\kappa<128$ and every column at most $108\kappa<277$. Any other 27 rows carry at most $26(128)+81\kappa<L$. All cuts pass. Completing the flow preserves the violation.
+
+\pic{excess_reserve}
+\captext{Extra capacity from using the fast test on the actual reference paths. Each bar spans the caps on which the test changes the optimum. With one unit per dog there is no excess.}
+
+Across all three scenarios the fast test preserves the order of the stored plans but moves 29 switches earlier. With two units per dog it puts the first peak at 39.90734\%, below the second at 39.90775\%. Completing the table removes 21,475 units at the first peak. The saving rises to 39.92186\%, reversing the ranking.
+
+\source{reanalysis/completion.py}{Five examples, residual cuts and all 29 intervals.}

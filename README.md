@@ -1,6 +1,6 @@
 # Mathematical modelling portfolio
 
-**[Decisions under changing constraints, 42 pages](reanalysis/decisions.pdf)** · [Complete English collection, 138 pages](reanalysis/collection.pdf) · [Methods, data and code](reanalysis/README.md)
+**[Decisions under changing constraints, 46 pages](reanalysis/decisions.pdf)** · [Complete English collection, 142 pages](reanalysis/collection.pdf) · [Methods, data and code](reanalysis/README.md)
 
 Competition projects by **langyao173** and collaborators, University of Southampton / Jiangxi University of Finance and Economics. There are **14 studies in 13 project folders**. The two MathorCup rounds share a directory. Each folder distinguishes the competition submission from later work.
 
