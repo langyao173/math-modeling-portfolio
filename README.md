@@ -15,6 +15,8 @@ A choice can be optimal at each budget and impossible to maintain across budgets
 | [Energy investment](simulation-challenge2026-a-energy-transition/timing.md) | Choose when to change investment priorities | One construction threshold attains the best of 4,478,976 timing policies on the model grid. In a separate 360,448-scenario challenge it avoids an increase in four cumulative quantities at each year-end through 2070. |
 | [Ride admission](qpool-quantum-ridepooling/commitments.md) | Raise service quotas without repeatedly withdrawing places | With one withdrawal and one extra minute allowed per step, 19 exact trade-offs run from 93 withdrawals at six extra minutes to 75 at 25. |
 | [Score stability](fintechathon2026-credit-score-stability/corridor.md) | Preserve the next review list before seeing it | A band for the future cutoff matches the Strong S hindsight minimum of 40 exceptions across three folds. Learning which side to protect changes 26 first scores instead of 347 on these histories. |
+| [Grid response](orsc-grid-frequency-response/availability.md) | Choose which half hour can use the actuator | At gain 14 the historical choice incurs 4,399 violations. A window starting on the hour forces at least 5,473 even with foresight. |
+| [Forecast timing](reanalysis/early_result.md) | Settle one match before the other forecasts on its date are due | On fixed expert boards, the best choices are Colombia vs Japan, Cameroon vs Serbia and Canada vs Qatar. A local covariance calculation explains why the other matches matter. |
 
 ## When does a common price work?
 

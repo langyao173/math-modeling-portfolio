@@ -1,5 +1,7 @@
 # How fast can a forecaster learn between match days?
 
+[Next study](early_result.md) · When does it matter which result arrives first?
+
 At the end of the 2022 World Cup the model including Elo retained just 0.70% of the weight. It then had lower loss in 2026. We separate two decisions. Should a new tournament reset the weights? How fast can they move between match days?
 
 Before kickoff we limit the daily update using every possible set of outcomes. Six matches on 27 June 2026 allow 729 win, draw and loss combinations. The largest share of the fast forecast consistent with the cumulative loss bound is about **60.16%** that day. In an offline study of 82 match days the full fast forecast is admissible on 63.

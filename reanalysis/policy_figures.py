@@ -161,6 +161,98 @@ def score_intervals():
     finish(fig, HERE/"figures/score_intervals")
 
 
+def dispatch_clock():
+    folder = ROOT/"orsc-grid-frequency-response/results/extension"
+    z = pd.read_csv(folder/"tail_clock.csv").groupby(["rule", "minute"]).sum(numeric_only=True)
+    q = pd.read_csv(folder/"tail_duty_test.csv").query("gain==14")
+    d = q.groupby("start")[["minutes", "floor"]].sum()
+    full = int(q[q.start == q.selected].minutes.sum())
+    fig, (a, b) = pair(3.55)
+    x = np.arange(-10, 13)
+    for method, column, ls, color, name in [
+            ("full", "uncontrolled", ":", "0.55", "No response"),
+            ("no_cross", "minutes", "--", GREY, "Stop forecast at hour"),
+            ("full", "minutes", "-", INK, "Forecast across hour")]:
+        y = z.loc[method, column].reindex(x % 60)
+        a.plot(x, y, lw=1.6, ls=ls, color=color, label=name)
+    a.set(title="A   Where violations occur", xlabel="Reading relative to the hour (min)",
+          ylabel="Violation minutes", ylim=(0, 2350), xticks=[-10, -5, 0, 5, 10], xlim=(-10, 12))
+    a.legend(loc="upper left", borderaxespad=0, fontsize=7.8)
+    b.plot(d.index, d.minutes/1000, color=INK, lw=1.35, label="Tail controller")
+    b.plot(d.index, d.floor/1000, color=GREY, lw=1.35, ls="--", label="Physical lower bound")
+    b.axhline(full/1000, ls=":", color=INK, lw=1.1, label="Historical choice")
+    b.set(title="B   A 30-minute dispatch window", xlabel="Starting minute of the window",
+          ylabel="Violation minutes (thousands)", xticks=[0, 10, 20, 30, 40, 50, 59], xlim=(-1, 60), ylim=(0, 12.7))
+    b.legend(loc="upper right", borderaxespad=0, fontsize=7.8)
+    b.scatter(0, d.floor.iloc[0]/1000, marker="o", s=18, color=INK)
+    b.annotate("5,473", (0, 5.473), (4, 2.1), arrowprops=dict(arrowstyle="-", lw=.7, color=INK))
+    finish(fig, HERE/"figures/dispatch_clock")
+
+
+def match_access():
+    folder = HERE/"results"
+    table = pd.read_csv(folder/"minimax_bounds.csv").groupby("year").first()
+    hourly = pd.read_csv(folder/"minimax_continuation.csv").query("year==2026")
+    release = pd.read_csv(folder/"release.csv").query("contender").set_index("year")
+    seq = pd.read_csv(folder/"sequential.csv").set_index("year")
+    fig, (a, b) = pair(3.45)
+    for y in range(3):
+        a.plot([seq.iloc[y].lower, table.iloc[y].upper], [y, y], lw=1.05, color="0.65")
+    for d, label, marker, fill in [(seq, "Every result", "o", "white"), (release, "One early match", "s", GREY),
+                                    (table, "All at once each day", "|", INK)]:
+        a.plot((d.lower+d.upper)/2, range(3), ls="none", marker=marker, ms=10 if marker == "|" else 6,
+               mfc=fill, mec=INK, mew=1.3, label=label)
+    a.set(title="A   Both expert boards fixed", yticks=range(3), yticklabels=table.index, ylim=(-1.3, 2.5),
+          xlabel="Minimax regret (nats)", xlim=(.4, 1.45), xticks=[.5, .7, .9, 1.1, 1.3])
+    a.legend(loc="lower left", borderaxespad=0)
+    days = np.arange(1, len(hourly)+1)
+    b.plot(days, hourly.upper, color=INK, lw=1.45, label="Before results")
+    b.plot(days, hourly.regret, color=GREY, ls="--", lw=1.2, label="Realised regret")
+    b.set(title="B   Future forecasts unknown, 2026", xlabel="Match day", ylabel="Cumulative regret (nats)",
+          xlim=(1, 34), xticks=[1, 8, 17, 25, 34], ylim=(-1, 4.7))
+    b.annotate("Last six-match day", (17, 1.29), (33, 3.4), ha="right",
+               arrowprops=dict(arrowstyle="->", color=GREY, lw=.85))
+    b.legend(loc="lower right", ncols=2, columnspacing=.8, fontsize=7.5, borderaxespad=0)
+    finish(fig, HERE/"figures/match_access")
+
+
+def early_information():
+    folder = HERE/"results"
+    c = pd.read_csv(folder/"small_disagreements.csv")
+    e = np.maximum(abs(c.lower-c.quadratic), abs(c.upper-c.quadratic))/c.quadratic
+    errors = e.groupby(c.epsilon).agg(["median", "max"])
+    q = pd.read_csv(folder/"within_day.csv")
+    dates = q.groupby("date")
+    gaps = (q.lower+q.upper)/2
+    saves = gaps.groupby(q.date).transform("max")-gaps
+    fig, (a, b) = pair(3.4)
+    for column, label, ls, fill in [("max", "Maximum", "--", "white"), ("median", "Median", "-", INK)]:
+        a.plot(errors.index, 100*errors[column], color=INK, lw=1.2, ls=ls, marker="o",
+               ms=4.5, mfc=fill, label=label)
+    a.set_xscale("log", base=2)
+    a.set_yscale("log")
+    a.set(title="A   Controlled disagreement", xlabel="Fraction of original disagreement",
+          ylabel="Relative error bound (%)", xticks=errors.index, xticklabels=["1/32", "1/16", "1/8", "1/4", "1/2", "1"],
+          yticks=[.001, .01, .1, 1., 10., 100.], yticklabels=["0.001", "0.01", "0.1", "1", "10", "100"])
+    a.legend(loc="upper left")
+    match = dates.optimal.sum()
+    assert match.eq(1).all()
+    for name, marker, w, label in [("largest_tv", "s", -0.11, "Individual disagreement"),
+                                     ("largest_covariance", "o", 0.11, "Covariance score")]:
+        chosen = q[q[name]]
+        best = saves.groupby(q.date).transform("max")
+        regret = ((best-saves)[chosen.index]*1000).to_numpy()
+        rank = pd.Series(regret).sort_values(ascending=False).to_numpy()
+        b.plot(np.arange(1, len(rank)+1)[:10]+w, rank[:10], ls="none", marker=marker, markersize=5.2,
+               markeredgecolor=INK, markerfacecolor=INK if w > 0 else "white", label=label)
+    b.set(title="B   Cost of a different early choice", xlabel="Dates ranked by loss for each rule",
+          ylabel="Gap to best choice (nats × 1,000)", xticks=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+    b.legend(loc="upper right", fontsize=8)
+    b.annotate("One miss in 46 dates", (1.11, .004), (3.3, 3.5),
+               arrowprops=dict(arrowstyle="->", color=GREY, lw=.85))
+    finish(fig, HERE/"figures/early_information")
+
+
 if __name__ == "__main__":
     stable_service()
     dispatch_steps()
@@ -168,3 +260,6 @@ if __name__ == "__main__":
     opening()
     admission()
     score_intervals()
+    dispatch_clock()
+    match_access()
+    early_information()

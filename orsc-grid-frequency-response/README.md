@@ -4,6 +4,8 @@
 
 [Research paper](paper/grid_frequency.pdf) · [Archived submission](paper/grid_frequency_zh.pdf) · [Controller](extension/feedback.py) · [Periods](results/extension/by_period.csv) · [Totals](results/extension/overall.csv)
 
+**[When must a storage controller be available?](availability.md)** A forecast across the clock hour reduces violations from 4,780 to 3,127 minutes. Even with access restricted to 30 minutes, a start chosen on history beats a physical lower bound for a window starting on the hour at all three simulated gains.
+
 How much of an hourly storage plan should survive the next minute’s frequency reading? In four successive 90-day periods, both German series and the French series always select 75% plan weight. The British series always selects 25%. The choice uses past performance. Forecast and physical constraints then modify the blend, so these weights differ from the realised shares of dispatch.
 
 At the reference response gain the deadband droop rule yields 6,794 violation minutes. A fixed equal blend gives 4,260 and historical selection gives 3,761. A lower-effort alternative gives 6,616 minutes while using 10.8% less absolute input than droop. Each threshold is the training 99.5th percentile of absolute deviation. These simulations cannot establish incident rates or financial savings on a live grid.

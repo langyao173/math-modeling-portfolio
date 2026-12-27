@@ -6,6 +6,8 @@
 
 **Earlier editions.** [`paper/contest_program_notes_zh_extended.pdf`](paper/contest_program_notes_zh_extended.pdf) — the extended edition: the submitted document, unchanged (Part I, in Chinese), followed by the post-competition extensions written up in English as Part II (pages E-1 to E-3). The file as submitted, `paper/contest_program_notes_zh.pdf`, is kept as handed in.
 
+**[What is one early result worth?](../reanalysis/early_result.md)** Moving Canada vs Qatar forward reduces worst log-loss regret by over 0.068 nats on the fixed 2026 board. The real-time variant sees only today’s expert forecasts and the remaining batch sizes.
+
 **December 2026.** Across 232 matches, updating the temperature before each match day cuts the largest observed two-model bound per tournament from 4.159 to 1.539 log-loss units. [Method and results](../reanalysis/tournament.md) · [Research volume, p. 7](../reanalysis/studies.pdf#page=7)
 
 The problem asks for a fully automated Python pipeline on the 1930–2014 World Cup tables: descriptive
