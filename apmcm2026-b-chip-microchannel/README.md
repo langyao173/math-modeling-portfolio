@@ -4,6 +4,8 @@
 
 **[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [All fourteen studies](../reanalysis/collection.pdf)
 
+**[One question for thermal design](../reanalysis/chip_menu.md)** · Three geometries with a common width cover every admissible preference if the buyer reports the thermal weight to the nearest five percentage points. A form with 12 ticks works, 13 fails even with all 891 geometries and 14 works again.
+
 **Earlier editions.** [`paper/Bapmcm26202913_paper_zh_extended.pdf`](paper/Bapmcm26202913_paper_zh_extended.pdf) — the extended edition: the submitted document, unchanged (Part I, in Chinese), followed by the post-competition extensions written up in English as Part II (pages E-1 to E-4). The file as submitted, `paper/Bapmcm26202913_paper_zh.pdf`, is kept as handed in.
 
 **December 2026.** Two widths tie on a grid of 2,556 preferences. Over continuous weights, the width ratio 0.2225 covers more area for every compatible thermal cubic on the fixed shortlist. [Method and results](../reanalysis/microchannel.md) · [Research volume, p. 14](../reanalysis/studies.pdf#page=14)

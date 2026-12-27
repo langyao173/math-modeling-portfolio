@@ -17,6 +17,7 @@ A choice can be optimal at each budget and impossible to maintain across budgets
 | [Score stability](fintechathon2026-credit-score-stability/corridor.md) | Preserve the next review list before seeing it | A band for the future cutoff matches the Strong S hindsight minimum of 40 exceptions across three folds. Learning which side to protect changes 26 first scores instead of 347 on these histories. |
 | [Grid response](orsc-grid-frequency-response/availability.md) | Choose which half hour can use the actuator | At gain 14 the historical choice incurs 4,399 violations. A window starting on the hour forces at least 5,473 even with foresight. |
 | [Forecast timing](reanalysis/early_result.md) | Settle one match before the other forecasts on its date are due | On fixed expert boards, the best choices are Colombia vs Japan, Cameroon vs Serbia and Canada vs Qatar. A local covariance calculation explains why the other matches matter. |
+| [Chip cooling](reanalysis/chip_menu.md) | Ask only the thermal weight | Three geometries with one width ratio suffice on a scale of 12 or 14 ticks. With 13 ticks even 891 geometries fail. |
 
 ## When does a common price work?
 

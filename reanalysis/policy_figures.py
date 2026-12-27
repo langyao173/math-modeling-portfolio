@@ -253,6 +253,40 @@ def early_information():
     finish(fig, HERE/"figures/early_information")
 
 
+def chip_menu():
+    import json
+    from fractions import Fraction
+    r = json.loads((HERE/"results/chip_menu.json").read_text())
+    fig, (a, b) = pair(height=3.06, widths=(1.04, 1))
+    for y, i in enumerate([558, 93, 312]):
+        lo, hi = [100*float(Fraction(r["intervals"][str(i)][k])) for k in ("low", "high")]
+        a.plot([lo, hi], [y]*2, color="0.72", lw=7, solid_capstyle="butt")
+        a.plot([lo+2, hi-2], [y]*2, color=INK, lw=2, solid_capstyle="butt")
+    for x in [57.8, 62.7]:
+        a.axvline(x, lw=.8, ls="--", color=GREY)
+        a.text(x, 2.32, str(x), ha="center", fontsize=8)
+    a.plot([], [], color="0.72", lw=5, label="Exact weight")
+    a.plot([], [], color=INK, lw=2, label="Up to 2 points of error")
+    a.legend(loc="lower left", ncol=2, borderaxespad=0)
+    a.set(title="A   Where each design works", xlabel="Reported thermal weight (%)",
+          xlim=(52, 70), ylim=(-.78, 2.66), xticks=range(52, 71, 3),
+          yticks=[0, 1, 2], yticklabels=["Row 558", "Row 93", "Row 312"])
+    for ticks in range(11, 16):
+        step = 70/(ticks-1)
+        j = round((60-10)/step)
+        x = 10+step*j
+        policy = r["ticks"]["common_width"]["finite_cases"][str(ticks)]
+        b.plot([x-step/2, x+step/2], [ticks]*2, color=INK,
+               lw=1.3, marker="|", ms=9, ls="-" if policy else "--")
+        b.plot(x, ticks, marker="o" if policy else "x", ms=4.5, color=INK)
+        b.text(x+step/2+.4, ticks, f"Row {policy[j]}" if policy else "None",
+               va="center", fontsize=8)
+    b.set(title="B   The cell containing 60%", xlabel="True thermal weight (%)",
+          xlim=(54, 68.5), ylim=(15.55, 10.45), xticks=range(54, 69, 2),
+          yticks=range(11, 16), ylabel="Equally spaced ticks")
+    finish(fig, HERE/"figures/chip_menu")
+
+
 if __name__ == "__main__":
     stable_service()
     dispatch_steps()
@@ -263,3 +297,4 @@ if __name__ == "__main__":
     dispatch_clock()
     match_access()
     early_information()
+    chip_menu()
