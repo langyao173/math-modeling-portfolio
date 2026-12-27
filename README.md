@@ -19,6 +19,7 @@ A choice can be optimal at each budget and impossible to maintain across budgets
 | [Forecast timing](reanalysis/early_result.md) | Settle one match before the other forecasts on its date are due | On fixed expert boards, the best choices are Colombia vs Japan, Cameroon vs Serbia and Canada vs Qatar. A local covariance calculation explains why the other matches matter. |
 | [Chip cooling](reanalysis/chip_menu.md) | Ask only the thermal weight | Three geometries with one width ratio suffice on a scale of 12 or 14 ticks. With 13 ticks even 891 geometries fail. |
 | [Sensory panels](mathorcup2026-bigdata-a-beer/pairing.md) | Give every beer an equal chance of being tasted | With a learned partner and 81 ratings, average error on untouched beers is 0.8308. Two beers chosen uniformly with 100 ratings score 0.8316. |
+| [Laboratory screening](mathorcup2026-bigdata-a-beer/second_round/partitions.md) | Choose one assay before the styles are grouped | Across all 1,362,350 partitions, eugenol gives the highest mean. Six options are necessary to guarantee five expected detections, seven to maximise that floor. [Kit inventory](mathorcup2026-bigdata-a-beer/second_round/stock.md) |
 
 ## When does a common price work?
 

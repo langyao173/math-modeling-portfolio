@@ -312,6 +312,64 @@ def panel_pairs():
     finish(fig, HERE/"figures/panel_pairs")
 
 
+def assay_stock():
+    folder = ROOT/"mathorcup2026-bigdata-a-beer/second_round/results/extension/stock"
+    q = pd.read_csv(folder/"frontier.csv")
+    fig, (a, b) = pair(height=3.06, widths=(1.22, 1))
+    for scenario, label, color, style in [("intact", "Intact", GREY, "--"),
+                                           ("single_loss", "One lost kit", INK, "-")]:
+        g = q[q.scenario == scenario]
+        xx = np.arange(g.capacity.min(), 19)
+        yy = np.interp(xx, g.capacity, g.guaranteed)*100
+        a.step(xx, yy, where="post", lw=1.3, color=color, ls=style, label=label)
+        a.plot(xx, yy, "o", color=color, ms=3)
+    low = q[q.scenario == "all_types_no_spares"].guaranteed.iloc[0]*100
+    a.axhline(low, color=GREY, lw=1, ls=":")
+    a.text(17.9, low+1.7, "All 47, one loss, no spares", ha="right", fontsize=8)
+    a.set(title="A   Worst retained information", xlabel="Number of kits", ylabel="Share of full maximum (%)",
+          xlim=(2.7, 18.3), xticks=[3, 4, 6, 8, 10, 12, 14, 16, 18], ylim=(33, 103))
+    a.legend(loc="lower right", bbox_to_anchor=(1, .19))
+    f = pd.read_csv(folder/"outages.csv").nsmallest(6, "after_loss")
+    y = np.arange(len(f))
+    b.plot(f.after_loss*100, y, "o", ms=4, color=INK)
+    for r, v in zip(y, f.after_loss):
+        b.text(v*100+1.8, r, f"{v*100:.1f}", va="center", fontsize=8)
+    b.set(title="B   Losing one of 47 types", xlabel="Share of full maximum (%)",
+          yticks=y, yticklabels=["Eugenol", "Decadienal", "Cis-3-hexenol", "4-Vinylguaiacol",
+                                 "E-2-nonenal", "Furfural"], xlim=(33, 103), ylim=(5.55, -.55))
+    finish(fig, HERE/"figures/assay_stock")
+
+
+def partition_games():
+    import json
+    folder = ROOT/"mathorcup2026-bigdata-a-beer/second_round/results/extension/stock"
+    counts = pd.read_csv(folder/"partition_counts.csv")
+    results = json.loads((folder/"trade.json").read_text())
+    fig, (a, b) = pair(height=3.35, widths=(1.03, 1))
+    for k, label, ls, colour in [("routine", "Routine fields", ":", "0.4"),
+                                 ("sequential", "Sequential", "--", "0.2"),
+                                 ("field145_25", "Eugenol", "-", INK)]:
+        w = counts[counts.policy == k]
+        a.plot(w.hits, 100*w.partitions/w.partitions.sum(), ls=ls, lw=1.4, color=colour, label=label)
+    a.set(title="A   All 1,362,350 partitions", xlabel="Flags found in 50 reviews",
+          ylabel="Share of partitions (%)", xticks=[2, 6, 10, 14, 18, 22, 26],
+          xlim=(0, 27), ylim=(0, 17.5))
+    a.legend(loc="upper left", borderaxespad=0)
+    pts = pd.DataFrame(results["vertices"])
+    b.plot(pts.lower, pts.expected, color=INK, lw=1.3, marker="o", ms=4)
+    b.set(title="B   One assay chosen before grouping", xlabel="Minimum expected hits across partitions",
+          ylabel="Mean hits", xlim=(3.96, 5.08), ylim=(13.41, 14.03), xticks=[4, 4.25, 4.5, 4.75, 5])
+    for i, label, xx, yy in [(0, "Eugenol", 4.16, 13.983),
+                             (1, "Two assays", 4.22, 13.736),
+                             (6, "Seven assays", 4.32, 13.47)]:
+        b.annotate(label, xy=(pts.lower[i], pts.expected[i]), xytext=(xx, yy),
+                   va="center", arrowprops=dict(arrowstyle="-", color=GREY, lw=.75), fontsize=8.5)
+    b.plot(5, 13.5238401082, marker="o", ms=5, mfc="white", mec=INK)
+    b.annotate("Six required for 5", xy=(5, 13.5238401082), xytext=(4.23, 13.60),
+               arrowprops=dict(arrowstyle="-", color=GREY, lw=.75), fontsize=8.5)
+    finish(fig, HERE/"figures/partition_games")
+
+
 if __name__ == "__main__":
     stable_service()
     dispatch_steps()
@@ -324,3 +382,5 @@ if __name__ == "__main__":
     early_information()
     chip_menu()
     panel_pairs()
+    assay_stock()
+    partition_games()

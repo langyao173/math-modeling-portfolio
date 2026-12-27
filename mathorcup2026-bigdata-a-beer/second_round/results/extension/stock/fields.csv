@@ -1,0 +1,48 @@
+index_file1,field,chemical_name_short,missing_n
+4,ethyl_2.methyl_butyrate,Ethyl 2-methylbutyrate,0
+6,ethyl_decanoate,Ethyl decanoate,0
+7,ethyl_hexanoate,Ethyl hexanoate,0
+8,ethyl_isovalerate,Ethyl 3-methylbutyrate,0
+9,ethyl_octanoate,Ethyl octanoate,0
+10,ethyl_propionate,Ethyl propionate,0
+12,isoamyl_alcohol,Isoamyl alcohol,0
+13,isobutanol,Isobutanol,0
+14,isobutyl_acetate,Isobutyl acetate,0
+15,isopentyl_acetate,Isoamyl acetate,0
+17,octyl_acetate,Octyl acetate,0
+18,phenethyl_acetate,Phenethyl acetate,0
+19,phenethyl_alcohol,Phenethyl alcohol,0
+20,X4VG,4-vinylguaiacol,0
+38,X2.3.butanedione,Diacetyl,9
+39,X3.methylbutanal,3-methylbutanal,7
+45,ethyl.isobutyrate,Ethyl isobutyrate,1
+47,X2.methyltetrahydrofuran.3.one,2-methyltetrahydrofuran-3-one,0
+48,ethyl.butyrate,Ethyl butyrate,0
+50,methylpyrazine,Methylpyrazine,12
+51,furfural,Furfural,1
+53,X3Z.hexenol,Cis-3-hexenol,0
+54,n.hexanol,N-hexanol,0
+55,styrene,Styrene,0
+61,amyl.acetate,Amyl acetate,27
+63,benzaldehyde,Benzaldehyde,0
+64,X5.methylfurfural,5-methylfurfural,0
+74,hexyl.acetate,Hexyl acetate,0
+80,benzyl.alcohol,Benzyl alcohol,0
+82,phenylacetaldehyde,Phenylacetaldehyde,1
+83,X.E..beta.ocimene,E-Î²-ocimene,0
+94,linalool,Linalool,0
+108,X.E..2.nonenal,E-2-nonenal,0
+115,diethyl.succinate,Diethyl succinate,0
+117,X1.alpha.terpineol,Î±-terpineol,0
+119,ethyl.nicotinate,Ethyl nicotinate,2
+120,citronellol,Citronellol,0
+127,geraniol,Geraniol,0
+138,X.E.E..2.4.decadienal,"E,E-2,4-decadienal",0
+145,eugenol,Eugenol,0
+146,gamma.nonalactone,Gamma-nonalactone,0
+148,X.E..beta.damascenone,E-Î²-damascenone,0
+154,E.caryophyllene,Caryophyllene,0
+163,alpha.humulene,Î±-humulene,0
+178,Z.nerolidol,Z-nerolidol,0
+225,ethyl.pentanoate,Ethyl pentanoate,0
+226,X2.ethyl.3.methylpyrazine,2-ethyl-3-methylpyrazine,0

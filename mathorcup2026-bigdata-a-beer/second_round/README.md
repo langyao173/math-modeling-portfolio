@@ -6,6 +6,10 @@
 
 A laboratory can review ten beers in a batch of 50. After 23 routine measurements per beer it has 25 more individual tests to allocate. Which sample and which assay should come next? We estimate the expected change in detections across the entire review list. A likely outlier may keep its place regardless of the result, while one informative test near the cutoff can change who gets a review.
 
+**[Every whole-style partition](partitions.md)** · There are 1,362,350 ways to split 22 whole styles into five equal batches. Across this archive the highest mean comes from eugenol alone, with 13.97 detections versus 13.04 for sequential test selection. A lottery over six assay types is necessary and sufficient to guarantee five expected detections on every partition under the one-assay rule.
+
+**[What to keep in stock](stock.md)** · A binary Gaussian model gives a sharp condition for fixing the order of tests. Across 30 fits, two kits each of three assay types preserve 74.34% of the information after one kit is lost. With one copy of all 47 types the worst remaining fraction is 39.21%. The [public-input programs](extension/stock.py) read the first-round workbook directly.
+
 ## Choose both the sample and the next measurement
 
 [Policy](extension/acquire.py) · [Original partitions](results/extension/acquisition/original_summary.csv) · [Held-out styles](results/extension/acquisition/style_summary.csv) · [Measurements requested](results/extension/acquisition/original_fields.csv) · [Stopping at a price](results/extension/acquisition/stopping.csv)
