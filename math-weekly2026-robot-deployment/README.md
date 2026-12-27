@@ -10,6 +10,10 @@ Download the [offline calculator](results/extension/procurement.html) and open i
 
 For a fixed NPV loss limit the calculator maximises the lowest guarantee first, then the second lowest and so on. To preserve negotiated commitments, enter them and select “Lock current targets”. These floors stay fixed across trial budgets until you unlock them. With two outages, retaining the allocation at 150 and lifting the minimum to 30% costs 170.16009945 in units of CNY 10,000. Enter **170.17** to round up to the next available limit. [Derivation and results](paper/robot_deployment.pdf)
 
+## Keeping every promise as funding increases
+
+The [stable procurement rules](pledges.md) let a city announce a path before it knows its final budget. Under any two supplier losses, matching the unrestricted leximin rank at every budget while keeping every sector's guarantee nondecreasing requires a uniform reserve of **CNY 1.805171 million** in forgone normal NPV. Seven particular budgets force this amount. Every six of them are compatible with a smaller reserve. The [offline calculator](results/extension/procurement.html) offers cash and percentage rules alongside the original allocation and locked commitments.
+
 ## The price of a service promise
 
 | Common target retained after any two losses | Units | Normal NPV given up, CNY 10,000 | Increase from previous row | Largest contributor to the increase |

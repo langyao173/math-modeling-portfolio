@@ -15,7 +15,7 @@ main{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-nume
 th,td{padding:.45rem .55rem;border-bottom:1px solid #ddd}thead{border-block:1.5px solid #111}th:first-child,td:first-child{text-align:left}
 output{font-size:1.1rem;display:block;margin-top:1rem;font-variant-numeric:tabular-nums}
 small,p{max-width:60rem}small{display:block;font-size:.9rem}details{margin-top:1.25rem}summary{cursor:pointer}b{font-weight:650}
-@media print{button{display:none}main{overflow:visible}body{font-size:10pt}}
+select{max-width:100%}@media print{button{display:none}main{overflow:visible}body{font-size:10pt}}
 </style>
 <h1>Robot procurement under supplier outages</h1>
 <p>If any one or two suppliers stop providing service, how much of each sector’s target must the fleet still meet? Enter whole percentages to maximise net present value (NPV) under normal operation. All amounts are in units of CNY 10,000. A cap of 153 means CNY 1.53 million.</p>
@@ -25,12 +25,18 @@ small,p{max-width:60rem}small{display:block;font-size:.9rem}details{margin-top:1
 <button data-t="0">0%</button><button data-t="20">20%</button><button data-t="30">30%</button><button data-t="40">40%</button><button data-t="max">Sector maxima</button>
 </fieldset>
 <h2>Allocate guarantees under an NPV loss limit</h2>
-<small>The allocation maximises the lowest guarantee, then the second lowest, and so on. To honour existing commitments, enter them below and select “Lock current targets”. The original targets stay fixed while you compare budgets. A higher spending limit can otherwise reduce an individual guarantee.</small>
+<small>The unrestricted allocation maximises the lowest guarantee, then the second lowest, and so on. To honour existing commitments, enter them below and select “Lock current targets”. The original targets stay fixed while you compare budgets. A higher spending limit can otherwise reduce an individual guarantee.</small>
 <fieldset>
 <label>Maximum NPV loss <input id="cap" type="number" min="0" max="9000" step="0.01" value="153" required> × CNY 10,000</label>
+<label>Allocation <select id="policy">
+<option value="free">Unrestricted</option>
+<option value="cash">Stable, smallest cash reserve</option>
+<option value="rate">Stable, smallest percentage reserve</option>
+</select></label>
 <label><input type="checkbox" id="keep"> Lock current targets</label>
 <button id="allocate">Allocate guarantees</button>
 </fieldset>
+<small>A stable rule keeps every sector’s guarantee level or higher as the limit rises. Stay with the same rule and outage count across budgets. Enter the actual spending limit. The calculator will never add the reserve automatically.</small>
 <small id="floors"></small>
 <small id="remark" role="status"></small>
 <main>
@@ -47,7 +53,8 @@ small,p{max-width:60rem}small{display:block;font-size:.9rem}details{margin-top:1
 <h2>How the allocation works</h2>
 <p>Choose one feasible configuration per site. An outage lasts for the fleet’s entire service life. All committed costs remain due, and only surviving robots at the same site can take over. We first maximise normal NPV within each sector. For each shared budget the sum of the highest sector expenditures among these plans remains within the citywide limit. Any combination of these sector optima is therefore feasible for the stated budgets and one percentage point grid.</p>
 <p>Under an NPV loss limit we add one sector at a time and sort the guarantees in ascending order. We discard an allocation when another costs no more and has a better sequence at the first differing position. Inserting the same next guarantee in both sequences preserves that order.</p>
-<small>Indices start at zero. Calculations run locally using the project’s menu.csv, menu_plans.csv and site tables. The guarantee covers service after an outage. Financial returns after an outage can vary.</small>
+<p>Each stable rule follows a sequence of single-sector upgrades. The reserve is the largest extra loss needed to match the unrestricted sorted guarantees across all budgets. The cash rule minimises that amount. The percentage rule minimises its ratio to the original limit. Both allow the fleet to be redesigned before purchase. A sector’s guarantee can be preserved even when the equipment changes.</p>
+<small>Indices start at zero. Calculations run locally using the project’s menu.csv, menu_plans.csv, upgrades.csv and site tables. The guarantee covers service after an outage. Financial returns after an outage can vary.</small>
 <script>
 const data=/*DATA*/null;
 const el=id=>document.getElementById(id), money=v=>Number(v).toFixed(2);
@@ -91,11 +98,16 @@ el("keep").addEventListener("change",()=>{
   }
   locked=el("keep").checked?rows.map(({input})=>input.valueAsNumber):null;
   el("d").disabled=!!locked;
+  el("policy").disabled=!!locked;
   for(const {input} of rows) input.readOnly=!!locked;
   for(const button of document.querySelectorAll("[data-t]")) button.disabled=!!locked;
   el("floors").textContent=locked?"The locked minimum percentages in table order are "+locked.join(", ")+". Unlock to edit the targets or outage scenario.":"";
 });
 el("cap").addEventListener("input",clearRemark);
+el("policy").addEventListener("change",()=>{
+  el("keep").disabled=el("policy").value!=="free";
+  clearRemark();
+});
 el("allocate").onclick=()=>{
   const cap=el("cap"),keep=el("keep").checked;
   if(!cap.reportValidity()) return;
@@ -110,6 +122,23 @@ el("allocate").onclick=()=>{
     return;
   }
   const best=states[j<0?states.length-1:j-1],low=best.rank[0];
+  const rule=el("policy").value;
+  if(rule!=="free"){
+    const path=data.paths[el("d").value+"_"+rule];
+    const firstOver=path.findIndex(p=>p[0]>ticks);
+    const point=path[firstOver<0?path.length-1:firstOver-1];
+    const match=path.find(p=>compare(p.slice(1).sort((a,b)=>a-b),best.rank)>=0);
+    rows.forEach(({input},g)=>{input.value=point[g+1];});
+    render();
+    const difference=match[0]-ticks;
+    el("remark").textContent="The lowest stable guarantee is "+Math.min(...point.slice(1))+"%. "+
+      (difference>0?"Matching the unrestricted sorted guarantees on this path requires a limit of "+
+        price({cost:match[0]})+" (an additional "+price({cost:difference})+").":
+        "This path matches the unrestricted sorted guarantees at this limit.")+
+      (firstOver<0?" All sectors are at their maxima.":" The next upgrade is in "+
+        data.names[path[firstOver].slice(1).findIndex((v,k)=>v>point[k+1])]+" at "+price({cost:path[firstOver][0]})+".");
+    return;
+  }
   const higher=states.find(p=>p.rank[0]>low);
   rows.forEach(({input},g)=>{input.value=best.levels[g];});
   render();

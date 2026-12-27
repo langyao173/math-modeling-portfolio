@@ -4,6 +4,8 @@
 
 **[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [All fourteen studies](../reanalysis/collection.pdf)
 
+**How much advance notice does rescheduling require?** Across the full feasible range, a change in the power cap of up to 4.416 W requires at most **99** revised job assignments within the one-cent tolerance. At 4.417 W the sharp guarantee becomes **100**, even though each of the two critical moves can be planned separately with 99. [Proof and schedules](transfers.md#9-the-exact-revision-limit-when-the-next-cap-is-unknown) · [Command-line dispatch](extension/e15_ramps.py) · [Reduced path](results/extension/e17_sweep.csv)
+
 **Earlier editions.** [The extended edition](paper/TAILOR_DC_SAFE_paper_zh_extended.pdf) pairs the [Chinese competition paper](paper/TAILOR_DC_SAFE_paper_zh.pdf) with the English research extension (pp. E-1 to E-3). The public copies credit the author as `langyao173`. The analysis is unchanged.
 
 **December 2026.** At a capacity threshold of 35.381856 kW, exactly 99 of 588 jobs must change to keep both schedules within one US cent of their respective optima. [Offline peak calculator](results/extension/peak.html) · [Method and results](transfers.md) · [Research volume, p. 16](../reanalysis/studies.pdf#page=16)

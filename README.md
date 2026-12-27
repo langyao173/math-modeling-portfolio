@@ -4,6 +4,16 @@
 
 Competition projects by **langyao173** and collaborators, University of Southampton / Jiangxi University of Finance and Economics. There are **14 studies in 13 project folders**. The two MathorCup rounds share a directory. Each folder distinguishes the competition submission from later work.
 
+## Decisions under changing constraints
+
+A choice can be optimal at each budget and impossible to maintain across budgets. Three studies ask how much can be decided early and how much must wait for new information.
+
+| Study | Decision | Result |
+|---|---|---|
+| [Robot procurement](math-weekly2026-robot-deployment/pledges.md) | Keep every named sector's service guarantee as the budget rises | Seven budgets force a reserve of CNY 1.805171 million under two supplier outages. Every six of them allow less. [Calculator](math-weekly2026-robot-deployment/results/extension/procurement.html) |
+| [Data centre scheduling](ising-challenge2026-datacenter-qubo/transfers.md#9-the-exact-revision-limit-when-the-next-cap-is-unknown) | Publish one schedule before the next power cap is known | Within one US cent of minimum risk, the sharp revision limit for 588 jobs rises from 99 to 100 as the permitted step increases from 4.416 to 4.417 W. |
+| [Energy investment](simulation-challenge2026-a-energy-transition/timing.md) | Choose when to change investment priorities | One construction threshold attains the best of 4,478,976 timing policies on the model grid. In a separate 360,448-scenario challenge it avoids an increase in four cumulative quantities at each year-end through 2070. |
+
 ## When does a common price work?
 
 A price per request can give the exact total driving cost after rounding. Can the dispatcher also use that price to assign every route? Across 435 recorded periods, 47 of 1,408 pooled quotas require an exception. **Two periods designated in advance suffice for every quota**, with at most one used per plan. No single period suffices, even if the price changes with the quota.

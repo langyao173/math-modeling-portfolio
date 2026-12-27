@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 
 from outage import ROOT, OUT
-from fair_prices import groups
+from fair_prices import groups, ticks
 
 NAMES = ["Industrial inspection", "Hotels and retail", "Elder care", "Medical support", "Public reception", "Emergency response", "Science education"]
 
@@ -40,7 +40,14 @@ def package():
                            cost=costs[row.count, row.sector, row.last_pct],
                            units=row.units, retained=row.attained, budget=[row.purchase, row.maintenance, row.first_year],
                            loss=" + ".join(suppliers[j] for j in worst), order=order))
-    return dict(names=NAMES, menu=result)
+    paths = {}
+    upgrades = pd.read_csv(OUT / "upgrades.csv", dtype={"price": str})
+    for (d, rule), block in upgrades.groupby(["count", "rule"], sort=False):
+        zero = [0, *[offers[0][1] for offers in groups(d)]]
+        columns = [f"sector_{i}" for i in range(7)]
+        paths[f"{d}_{rule}"] = [zero]+[
+            [ticks(p), *x] for p, x in zip(block.price, block[columns].values.tolist())]
+    return dict(names=NAMES, menu=result, paths=paths)
 
 
 if __name__ == "__main__":

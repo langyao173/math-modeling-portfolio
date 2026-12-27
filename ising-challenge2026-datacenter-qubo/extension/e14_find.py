@@ -1,15 +1,16 @@
-"""Generate candidate prices and job counts for E14. The proof uses e14_revisions.py.
+"""Generate candidate prices and job counts for E14 or E16. The proof uses e14_revisions.py.
 
 The search may return a different candidate with another LP implementation.
 It writes JSON to stdout and never replaces the checked-in witness.
 """
+from argparse import ArgumentParser
 import json
 import sys
 
 import numpy as np
 from scipy.optimize import linprog
 
-from e14_revisions import INF, ORIGIN, SCALE, job_data, prepare, step64
+from e14_revisions import INF, ORIGIN, SCALE, job_data, network, restricted, step64
 
 THRESHOLD = 35381856
 Q = 1_000_000
@@ -170,15 +171,23 @@ def find_pair(cases, sizes, samples, phi):
 
 
 if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--second-cap", type=int, help="Generate only prices for a second cap in ticks")
+    args = parser.parse_args()
     _, groups, _, hours = job_data()
     sizes = [int(g["size"]) for g in groups]
-    cases = list(prepare(groups, hours, THRESHOLD))
+    space = network(groups, hours)
+    caps = [THRESHOLD-1, THRESHOLD if args.second_cap is None else args.second_cap]
+    cases = [restricted(cap, space) for cap in caps]
     samples = []
     for case in cases:
         _, x, cost = oracle(case, np.zeros((len(groups), max(sizes)+1), np.int64))
         samples.append({tuple(x): cost})
     prices(cases, sizes, samples, True)
     dual = prices(cases, sizes, samples, False)
+    if args.second_cap is not None:
+        print(json.dumps(dict(caps=caps, denominator=Q, multipliers=dual[-2:], prices=dual[:-2])))
+        sys.exit()
     table = np.zeros((len(groups), max(sizes)+1))
     table[np.repeat(np.arange(len(groups)), sizes), np.concatenate([np.arange(n) for n in sizes])+1] = (
         np.asarray(dual[:-2])/Q)

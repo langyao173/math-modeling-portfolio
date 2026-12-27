@@ -188,7 +188,7 @@ Take adjacent limits **35.381855 and 35.381856 kW**. The E13 path changes 148 jo
 | 35.381855 | 35.004288 | 81.535394316 | 0.009146092 |
 | 35.381856 | 35.381856 | 81.493791144 | 0.006842885 |
 
-The two loads differ by a net gain of 15.136 kW in slot 11, with reductions of 12.882 and 9.583 kW in slots 9 and 5. The one-milliwatt change is the resolution of the encoded capacity. The experiment locates a discrete threshold in the model. It does not measure the precision of a power meter. This pair alone does not replace the complete path in the preceding section.
+The two loads differ by a net gain of 15.136 kW in slot 11, with reductions of 12.882 and 9.583 kW in slots 9 and 5. The one-milliwatt change is the resolution of the encoded capacity. The experiment locates a discrete threshold in the model. It does not measure the precision of a power meter. Section 9 embeds this pair in a path covering every feasible capacity.
 
 [Job-by-job assignments](results/extension/e14_jobs.csv) · [Exact costs](results/extension/e14_schedules.csv) · [Prices and count vectors](results/extension/e14_witness.json) · [Search by hour](results/extension/e14_search.csv) · [Proof calculation](extension/e14_revisions.py)
 
@@ -240,6 +240,86 @@ python extension/e13_bottleneck.py
 python extension/e12_reschedule.py 32 --priority largest --cents 1 > jobs_at_32_kw.csv
 python extension/e14_revisions.py
 python extension/e14_find.py > candidate_pair.json
+~~~
+
+## 9. The exact revision limit when the next cap is unknown
+
+The first schedule must be chosen **before** the next cap is known. All 588 jobs still need a valid action. At every feasible cap the five-scenario risk must be within USD 0.01 of the minimum there. Measure the distance between schedules by the number of jobs whose action changes. All decisions are made before execution.
+
+For any positive integer step limit $s$ in milliwatts, allow the new cap to move either way by at most $s$ ticks. The following values minimise the largest possible revision, over the entire feasible range from 24.603648 kW upward.
+
+| Maximum step | Smallest possible worst revision |
+|---|---:|
+| 1 through 4,416 ticks (up to 4.416 W) | **99 jobs** |
+| 4,417 through 10,000 ticks (up to 10 W) | **100 jobs** |
+
+For a zero change the same schedule suffices. Larger steps remain open. These statements refer to the integer cap in the model. The quoting program rounds a real-valued input down to an integer tick.
+
+![Edit counts across the full power range and near the critical change](../reanalysis/figures/dispatch_steps.png)
+
+### Constructing one policy over the full range
+
+The earlier E13 path uses only schedules associated with archived load profiles. It changes more than 99 actions at twelve transitions. E15 adds schedules that need only satisfy the one-cent allowance. For most transitions, use the E14 priced dynamic program to search near an interpolation of the two count vectors. A small weight on distance breaks tariff ties and a larger weight can trade some tariff slack for fewer edits. At 33.252768 kW the search places two plans before the jump. At 42.054432 kW it uses both sides. The E14 schedules anchor the hardest transition. The search is constructive. Its stopping rule plays no role in the lower bound.
+
+Each offer on an interval $[l,r]$ passes two independent tests. Reconstruct its job actions and check the peak at $l$. Evaluate its exact rational tariff against a lower bound at $r$ or a higher cap. The optimal risk can only fall as the cap rises. The last offer uses the unrestricted lower bound. Hence both tests hold throughout the interval. For a pair of disjoint ordered intervals the smallest step between them is the distance between their inward endpoints. Check **every** pair within 10,000 ticks of one another, including those separated by other intervals. The ordering of jobs within a group is fixed, so the sum of absolute count changes equals the number of altered actions for these offers.
+
+The resulting [476 offers](results/extension/e15_ramps.csv) attain the two upper bounds with the [same path](results/extension/e15_ramps_jumps.csv). The one-tick E14 lower bound already settles the first range.
+
+### Why one more milliwatt costs one more revision
+
+Let the starting cap be $a=35.381855$ kW. The next cap could be $b=35.381856$ or $c=35.386272$ kW. Consider these four qualifying schedules.
+
+| Plan | Cap | Group 67 | Group 76 | Edits to B | Edits to C |
+|---|---:|---:|---:|---:|---:|
+| A | $a$ | 0 | 1 | 99 | 100 |
+| A2 | $a$ | 2 | 1 | 102 | 99 |
+| B | $b$ | 0 | 1 | 0 | 9 |
+| C | $c$ | 2 | 1 | 9 | 0 |
+
+The rows alone show that each pair of caps can be served separately with at most 99 revisions. They cannot establish impossibility because the starting and destination schedules could both change. E16 therefore tests all feasible alternatives.
+
+1. Exclude starts with a positive count in group 67 from any qualifying pair for $a,b$ with at most 99 revisions.
+2. Exclude starts with counts $(0,0)$ in groups 67 and 76 from the same problem.
+3. Group 76 contains one job. Every remaining start has counts $(0,1)$. Exclude these starts from the problem for $a,c$ with at most 99 revisions.
+
+On each branch, add a one-dollar penalty in the *priced lower-bound calculation* for each forbidden first-side group count. Any allowed path pays zero, so the priced minimum remains a valid bound for that branch. Filter the forbidden counts explicitly in the joint search. All three relaxed sets of pairs are empty by hour 17. The [hourly counts](results/extension/e16_exclusions.csv) retain the lower bounds as integer ratios. This exhausts the possibilities for the starting schedule.
+
+The second destination is 4,417 ticks away. No rule observing just the current cap can guarantee 99 for both destinations, even if the second schedule is chosen freely after the change. The same argument covers a controller with memory facing these possibilities on its first move. The construction works on repeated moves. Thus the bound is sharp for arbitrary sequences of permitted steps.
+
+[Four schedules and rational costs](results/extension/e16_pairs.csv) · [Second set of prices](results/extension/e16_prices.json) · [Proof](extension/e16_fork.py) · [Offer construction](extension/e15_generate.py) · [Additional endpoint bounds](results/extension/e15_bounds.csv)
+
+### Reducing total disruption
+
+A planner may also care about the sum of revisions when increasing the cap through every offer. E17 revisits one interval at a time with its neighbours fixed. If their group counts are $u$ and $v$, the contribution of count $x$ to the two incident distances is
+
+$$
+|u-x|+|x-v|=|u-v|+2\,{\rm dist}(x,[\min(u,v),\max(u,v)]).
+$$
+
+Use distance to this box as an extra integer index in the hourly dynamic program. Try cheaper detours first and accept only a strict decrease compatible with both step bounds, including jumps across multiple offers. Round the tariff allowance inward when proposing a schedule and check the published path with the exact tariff. At the endpoints use the only neighbour twice. The total is a nonnegative integer, so repeated sweeps terminate.
+
+| Path | Offers | Worst adjacent change | Total over an increasing sweep |
+|---|---:|---:|---:|
+| E13 archived profiles | 461 | 149 | 17,141 |
+| E15 connected path | 476 | 99 | 17,345 |
+| E17 reduced total | 472 | 99 | 9,795 |
+
+Four adjacent duplicate offers have been merged. The improvement from E15 is 43.5%. The total is a feasible upper bound. Keeping one low-tariff candidate per distance can miss another candidate that meets a neighbouring step limit. The exact minimax result concerns the largest revision.
+
+[Search](extension/e17_sweep.py) · [Six passes](results/extension/e17_iterations.csv) · [Reduced path](results/extension/e17_sweep.csv) · [Worst steps](results/extension/e17_sweep_jumps.csv)
+
+### Using the paths
+
+The first command prints only the changed jobs. Omit the previous cap for all jobs, or omit the sweep switch for the original E15 path. Use the same path for both caps. Reading the offers and checking them uses the standard library. The search and proof use the E14 environment. The last command generates a candidate price vector independently of the archived proof.
+
+~~~sh
+python extension/e15_ramps.py 35.386272 --previous 35.381855 --sweep
+python extension/e15_ramps.py
+python extension/e15_ramps.py --sweep
+python extension/e15_generate.py
+python extension/e16_fork.py
+python extension/e17_sweep.py
+python extension/e14_find.py --second-cap 35386272 > candidate_prices.json
 ~~~
 
 ## Run

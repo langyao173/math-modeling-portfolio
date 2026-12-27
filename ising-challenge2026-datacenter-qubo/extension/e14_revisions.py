@@ -84,7 +84,7 @@ def small_stage(stage, before, after, net, old_size):
     return anchor, parts, lines, ids, coords[keep], key[keep], project
 
 
-def prepare(groups, hours, threshold):
+def network(groups, hours):
     integer = [{k: int(v) for k, v in r.items()} for r in groups]
     arcs, pairs = transfers(integer)
     stages, error = layers(hours, arcs)
@@ -95,14 +95,24 @@ def prepare(groups, hours, threshold):
     for _, _, _, _, (left, right, _, lines) in stages:
         span = int(max(abs(left[:, 0])) + max(abs(right[:, 0])))
         high += max(abs(int(m))*span+abs(int(c)) for _, _, m, c in lines)
-    assert high < INF
+    assert high+2*SCALE < INF  # E16 can also price two group violations.
+    return stages, hours, arcs, pairs, error, nets
+
+
+def restricted(cap, space):
+    stages, hours, arcs, pairs, error, nets = space
+    low, upper, _, _ = solve(cap, stages, hours, arcs, pairs, error)
+    limit = floor((upper+CENT)*SCALE)
+    active = list(viable(cap, limit, stages))
+    narrow = [small_stage(s, active[i], active[i+1], nets[i], stages[i-1][1] if i else 1)
+              for i, s in enumerate(stages)]
+    return cap, low, upper, limit, narrow
+
+
+def prepare(groups, hours, threshold):
+    space = network(groups, hours)
     for cap in (threshold-1, threshold):
-        low, upper, _, _ = solve(cap, stages, hours, arcs, pairs, error)
-        limit = floor((upper+CENT)*SCALE)
-        active = list(viable(cap, limit, stages))
-        narrow = [small_stage(s, active[i], active[i+1], nets[i], stages[i-1][1] if i else 1)
-                  for i, s in enumerate(stages)]
-        yield cap, low, upper, limit, narrow
+        yield restricted(cap, space)
 
 
 def passes(cap, stages, terms):
@@ -186,7 +196,7 @@ def nondominated(labels):
         yield a, b, count, used
 
 
-def exclude(cases, multipliers, duals, unit, target, original_suffix):
+def exclude(cases, multipliers, duals, unit, target, original_suffix, allowed=None):
     lower = sum(u*(int(dual[0][-1][0])-case[3])
                 for u, dual, case in zip(multipliers, duals, cases))
     gap = target*unit-lower
@@ -198,11 +208,20 @@ def exclude(cases, multipliers, duals, unit, target, original_suffix):
     for h, ((xr, xadj), (yr, yadj)) in enumerate(zip(*sides, strict=True)):
         room_a = cases[0][3]-original_suffix[0][h+1]
         room_b = cases[1][3]-original_suffix[1][h+1]
+        # In a conditional proof only the left schedule is restricted.
+        if allowed:
+            ids = cases[0][4][h][3]
+            for group, values in allowed.items():
+                if group in ids:
+                    i = ids.index(group)
+                    xr = [[x for x in choices if x[i] in values] for choices in xr]
         pending = defaultdict(list)
         distances = {}
         for (i, j), labels in live.items():
             least = min(q[3] for q in labels)
             for a, w, e in xadj[i]:
+                if not xr[a]:
+                    continue
                 for b, u, f in yadj[j]:
                     if e+f+least > gap:
                         continue
@@ -214,9 +233,9 @@ def exclude(cases, multipliers, duals, unit, target, original_suffix):
                     assert extra >= 0
                     if extra+least > gap:
                         continue
+                    ma, mb, rem = room_a[a]-w, room_b[b]-u, gap-extra
                     for va, vb, count, used in labels:
-                        if (used+extra <= gap and count+d <= target
-                                and va+w <= room_a[a] and vb+u <= room_b[b]):
+                        if used <= rem and count+d <= target and va <= ma and vb <= mb:
                             pending[a, b].append((va+w, vb+u, count+d, used+extra))
         live = {key: list(nondominated(raw)) for key, raw in pending.items()}
         report.append(dict(max_edits=target, hour=h, pairs=len(live), labels=sum(map(len, live.values())),

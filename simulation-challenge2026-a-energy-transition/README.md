@@ -4,6 +4,8 @@
 
 **[English research paper](paper/study_en.pdf)** · [Source](paper/study_en.tex) · [All fourteen studies](../reanalysis/collection.pdf)
 
+**When should the transition begin?** A two-year opening rule uses one observation about construction time. It keeps cumulative emissions, electricity shortages, direct fuel shortages and investment within the reference at every year-end in 360,448 simulated scenarios. The minimum cumulative saving by 2060 in this sample is 13,493.17 Mt. [Evidence and model](timing.md) · [Timing decisions](extension/e20_opening.py) · [All 4,478,976 start policies](extension/e21_start_map.py)
+
 **Earlier editions.** [`paper/ACSF2605371_paper_zh_extended.pdf`](paper/ACSF2605371_paper_zh_extended.pdf) — the extended edition: the submitted document, unchanged (Part I, in Chinese), followed by the post-competition extensions written up in English as Part II (pages E-1 to E-3). The file as submitted, `paper/ACSF2605371_paper_zh.pdf`, is kept as handed in.
 
 **December 2026.** Across 15,606 simulated cases, mixing two price rules reveals a shortage missed at the endpoints. The 2053 switch between coal and gas explains why emissions savings change abruptly. [Method and results](priorities.md) · [Research volume, p. 21](../reanalysis/studies.pdf#page=21)

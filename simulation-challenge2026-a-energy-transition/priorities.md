@@ -6,6 +6,8 @@ The same installed capacity can support several expectations about future orders
 
 All numbers refer to the competition simulator. They are comparisons with the original unit priorities **at the same inputs**, accumulated over 2025–2060. The model need not describe how real investment, demand or dispatch would respond. The percentage limits are specific to the action set, the delay mechanism and the finite grid of expectations.
 
+[Further study](timing.md) separates technologies and allows priorities to change over time. The design now covers all eleven construction classes and constrains cumulative outcomes at each year-end.
+
 ## 1. Separate installed capacity from expected construction
 
 Set the initial queue for wind and solar so that all runs start with the observed 2025 capacities of 640.01 and 1,201.73 GW respectively. The queue and the growth assumptions used in new orders can differ. Write $g^0$ for mean annual net additions over 2022–2024 and $g^1$ for the 2025 additions. Investors' reference increments are
