@@ -6,7 +6,7 @@
 
 **Earlier editions.** [`paper/Capmcm24201771_paper_en_extended.pdf`](paper/Capmcm24201771_paper_en_extended.pdf) — the extended edition: the submitted document, unchanged (Part I), followed by the post-competition extensions written up as Part II (pages E-1 to E-5). The file as submitted, `paper/Capmcm24201771_paper_en.pdf`, is kept as handed in.
 
-**Sharing production capacity.** With no pairing information, the smallest three-year reserve for a shared line equals that for two dedicated lines. A bound on pair probabilities gives a measurable saving. [Proof, sensitivity and annual decisions](../reanalysis/capacity.md)
+**Sharing production capacity.** How much is it worth to allocate production after orders arrive? With two units per dog and one per cat, sharing saves 39.479% of reserve at independence. The largest saving of 39.922% occurs just after the first increase in the dedicated reserve. Allowing every pairing removes the saving. The scenarios transfer forecast errors from demographic series to hypothetical production requirements. [Model and proof](../reanalysis/capacity.md) · [All 2,694 shared reserve intervals](../reanalysis/results/capacity_shared.csv) · [Offline calculator](../reanalysis/results/reserve.html)
 
 **December 2026.** When a shortage costs nine times as much as excess, a reserve reduces held-out loss by 40.1% on 1,088 demographic series. A reserve around ARIMA performs similarly. [Method and results](../reanalysis/small_samples.md#a-price-for-undersupply) · [Research volume, p. 9](../reanalysis/studies.pdf#page=9)
 

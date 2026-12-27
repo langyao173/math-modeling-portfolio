@@ -398,13 +398,23 @@ def diagnostic_tests():
     finish(fig, HERE/"figures/diagnostic_tests")
 
 
+def saving_curve(table):
+    from fractions import Fraction
+    steps = table["plans"]
+    x = np.array([1., *[float(Fraction(row[0])) for row in steps]])
+    y = [100*(1-sum(row[1:4])/sum(table["lines"][row[4]])) for row in steps]
+    return x, np.array([y[0], *y])
+
+
 def capacity():
+    from reserve_tool import load
+    tables = load()
     df = pd.read_csv(HERE/"results/capacity.csv")
     fig, (a, b) = pair(height=3.32)
-    for r, ls, c, mk in [(1, "--", GREY, "s"), (2, "-", INK, "o"), (4, ":", "0.47", "^")]:
-        t = df.loc[df.dog_units == r]
-        a.plot(t.cap, 100*(1-t.pooled/t.dedicated), color=c, lw=1.45, ls=ls, marker=mk, ms=4,
-               mfc=c if r == 2 else "white", label=f"{r} unit"+("s" if r > 1 else "")+" per dog")
+    for r, ls, c in [(1, "--", GREY), (2, "-", INK), (4, ":", "0.39")]:
+        x, y = saving_curve(tables[str(r)])
+        a.step(x, y, where="pre", color=c, lw=1.5, ls=ls,
+               label=f"{r} unit"+("s" if r > 1 else "")+" per dog")
     t = df.loc[df.dog_units == 2]
     b.axhline(10, ls="--", color="0.5", lw=1.)
     b.text(1.15, 10.55, "10% limit", fontsize=8.8, va="bottom", color=GREY)
@@ -422,6 +432,62 @@ def capacity():
     b.set(title="B   Risk under a different pairing", ylabel="Three-year failure probability (%)",
           ylim=(0, 23), yticks=range(0, 21, 5))
     finish(fig, HERE/"figures/capacity")
+
+
+def near_independence():
+    from fractions import Fraction
+    from reserve_tool import load
+    table = load()["2"]
+    fig, (a, b) = pair(3.48)
+    x, y = saving_curve(table)
+    x = 100*(x-1)
+    a.step(x, y, where="pre", color=INK, lw=1.32)
+    for k, value, label, xy in [(277/275, 39.921856, "39.922%", (.44, 39.97)),
+                                (8033/7865, 39.907747, "39.908%", (1.84, 39.96))]:
+        u = 100*(k-1)
+        a.annotate(label, (u, value), xy, ha="center", va="bottom",
+                   arrowprops=dict(arrowstyle="-", lw=.8, color=INK))
+    a.set(title="A   Two increases in the saving", ylabel="Reserve saved (%)", xlim=(-.03, 2.62),
+          xticks=[0, .5, 1, 1.5, 2, 2.5], ylim=(39.3, 40.06), xlabel="Increase in the pair cap above independence (%)")
+    for k in (277/275, 8033/7865):
+        u = 100*(k-1)
+        j = abs(x-u).argmin()
+        a.scatter([x[j]], [y[j]], color=INK, s=17, zorder=3)
+        a.scatter([x[j]], [y[j+1]], facecolor="white", edgecolor=INK, s=18, zorder=3)
+    intervals = table["risk"]
+    k = np.array([1., *[float(Fraction(row[0])) for row in intervals]])
+    v = np.array([3545., *[c+d*u for (_, c, d), u in zip(intervals, k[1:])]])
+    samples = np.unique(np.r_[k, np.geomspace(1, 128, 1025)])
+    b.plot(samples, 100*np.interp(samples, k, v)/35456, lw=1.6, color=INK)
+    b.axhline(10, color=GREY, ls="--", lw=1)
+    b.set(title="B   No change to the original reserve", ylabel="Worst shortage probability (%)",
+          xscale="log", xlim=(.97, 140), ylim=(8, 21.7), xticks=2**np.arange(8),
+          xticklabels=2**np.arange(8), yticks=[8, 10, 12, 14, 16, 18, 20], xlabel="Pair cap relative to independence")
+    b.minorticks_off()
+    b.text(120, 10.23, "10% limit", ha="right")
+    b.annotate("20.324%", (128, 100*v[-1]/35456), (34, 18.2),
+               arrowprops=dict(arrowstyle="-", lw=.75, color=INK))
+    b.annotate("12.692%", (2, 100*4500/35456), (1.18, 15.8),
+               arrowprops=dict(arrowstyle="-", lw=.75, color=INK))
+    finish(fig, HERE/"figures/near_independence")
+
+
+def excess_reserve():
+    from fractions import Fraction
+    q = pd.read_csv(HERE/"results/capacity_excess.csv")
+    fig, axes = pair(2.88)
+    for ax, d, title in zip(axes, [2, 4], ["A   Two units per dog", "B   Four units per dog"]):
+        g = q[q.dog_units == d]
+        start, end = [np.array([100*float(Fraction(v)-1) for v in vals]) for vals in (g.start, g.end)]
+        y = g.excess.to_numpy()/1e5
+        ax.bar(start, y, width=end-start, align="edge", facecolor="0.78", edgecolor=INK, lw=.85)
+        ax.set(title=title, xlabel="Increase in the pair cap above independence (%)",
+               xticks=[0, .2, .4, .6, .8], yticks=range(0, 36, 10), ylim=(0, 38), xlim=(0, .82))
+        i = y.argmax()
+        ax.text((start[i]+end[i])/2, y[i]+.65, f"{y[i]:.2f}", ha="center", va="bottom")
+        ax.text(.80, 36, f"{len(g)} intervals", ha="right", va="top", color=GREY)
+    axes[0].set_ylabel("Excess reserve (thousand units)")
+    finish(fig, HERE/"figures/excess_reserve")
 
 
 def mailing():
@@ -576,6 +642,8 @@ if __name__ == "__main__":
     partition_games()
     diagnostic_tests()
     capacity()
+    near_independence()
+    excess_reserve()
     mailing()
     calibration()
     third_route()
