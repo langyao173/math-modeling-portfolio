@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="228"
+ viewBox="0 0 432 228" role="img" font-family="Arial, Helvetica, sans-serif" fill="#171717">
+<title>Minutes outside the frequency band</title>
+<desc>7: On-hour floor 7,163, Chosen start 6,405. 14: On-hour floor 5,473, Chosen start 4,399. 28: On-hour floor 3,947, Chosen start 3,497.</desc>
+<rect width="432" height="228" fill="#fff"/>
+<text x="8" y="22" text-anchor="start" font-size="18" font-weight="700">Minutes outside the frequency band</text>
+<rect x="9" y="42" width="21" height="10" fill="#eee" stroke="#555"/>
+<text x="39" y="53" text-anchor="start" font-size="16" font-weight="400">On-hour lower bound</text>
+<rect x="72" y="73" width="286.52" height="11" fill="#eee" stroke="#555"/>
+<text x="366.52" y="84" text-anchor="start" font-size="16" font-weight="400">7,163</text>
+<text x="60" y="93" text-anchor="end" font-size="15" font-weight="400">Gain 7</text>
+<rect x="72" y="123" width="218.92" height="11" fill="#eee" stroke="#555"/>
+<text x="298.92" y="134" text-anchor="start" font-size="16" font-weight="400">5,473</text>
+<text x="60" y="143" text-anchor="end" font-size="15" font-weight="400">Gain 14</text>
+<rect x="72" y="173" width="157.88" height="11" fill="#eee" stroke="#555"/>
+<text x="237.88" y="184" text-anchor="start" font-size="16" font-weight="400">3,947</text>
+<text x="60" y="193" text-anchor="end" font-size="15" font-weight="400">Gain 28</text>
+<rect x="222" y="42" width="21" height="10" fill="#222"/>
+<text x="252" y="53" text-anchor="start" font-size="16" font-weight="400">Chosen start</text>
+<rect x="72" y="90" width="256.20" height="11" fill="#222"/>
+<text x="336.2" y="101" text-anchor="start" font-size="16" font-weight="700">6,405</text>
+<rect x="72" y="140" width="175.96" height="11" fill="#222"/>
+<text x="255.96" y="151" text-anchor="start" font-size="16" font-weight="700">4,399</text>
+<rect x="72" y="190" width="139.88" height="11" fill="#222"/>
+<text x="219.88" y="201" text-anchor="start" font-size="16" font-weight="700">3,497</text>
+<path d="M72 68v139" stroke="#444"/>
+</svg>

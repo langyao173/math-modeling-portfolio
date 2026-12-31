@@ -2,17 +2,21 @@
 
 **langyao173** · University of Southampton · Jiangxi University of Finance and Economics
 
+[langyao173@outlook.com](mailto:langyao173@outlook.com) · [hy1e25@soton.ac.uk](mailto:hy1e25@soton.ac.uk)
+
 How much flexibility should a decision maker keep until better information arrives? I study that question using discrete optimization, statistical estimation and numerical simulation.
 
 [Research website](https://langyao173.github.io/math-modeling-portfolio/) · [One-page overview](https://langyao173.github.io/math-modeling-portfolio/overview.pdf) · [Research catalogue](CATALOGUE.md) · [English collection, 142 pages](https://langyao173.github.io/math-modeling-portfolio/collection.pdf) · [Plain text](https://langyao173.github.io/math-modeling-portfolio/portfolio.txt)
 
-**My contribution.** I independently completed the modeling, programming and writing for the competition work behind these 14 studies (2024–2026). I led the subsequent research, using generative AI to challenge assumptions, explore new approaches and help implement and communicate the analyses. [Competition records and AI use](RESEARCH.md)
+**My contribution.** I independently completed the modeling, programming and writing for the competition work behind these 14 studies (2024–2026). I led the subsequent research, using generative AI to challenge assumptions, explore new approaches and help implement and communicate the analyses. [About, competition records and AI use](RESEARCH.md)
 
 ## Selected research
 
 ### How many jobs must a data center reschedule?
 
-A data center schedules 588 jobs before it knows whether its power cap will rise or fall. I constructed schedules within one US cent of the minimum risk cost at each cap. I used dynamic programming to prove a lower bound on how many jobs must move. On this instance, increasing the maximum cap change from 4.416 to 4.417 watts raises the minimum worst-case number of jobs that must move from **99 to 100**. The starting schedule must work in both directions.
+A data center assigns 588 jobs before it knows whether its power cap will rise or fall. I built schedules that stay within one US cent of minimum risk cost. If the cap moves by up to 4.416 watts in either direction, at most **99 jobs** need new assignments. Allow one more milliwatt and that limit rises to **100**. I used dynamic programming to prove both limits are tight.
+
+![Schedule A needs 99 edits to reach B and 100 to reach C. A2 needs 102 and 99, respectively.](docs/figures/schedule-edits.svg)
 
 [Construction and proof](ising-challenge2026-datacenter-qubo/transfers.md#9-the-exact-revision-limit-when-the-next-cap-is-unknown) · [Python](ising-challenge2026-datacenter-qubo/extension/e16_fork.py) · [Four schedules](ising-challenge2026-datacenter-qubo/results/extension/e16_pairs.csv)
 
@@ -20,11 +24,15 @@ A data center schedules 588 jobs before it knows whether its power cap will rise
 
 I compared two policies on the Hillstrom randomized email trial with 64,000 customers. One commits to a list that limits worst-case predicted loss. The other waits until the message mix is known. With boosting, waiting cost an estimated **0.90 visits per 1,000** at 30% reach and gained **1.30** at 50%, averaging over all integer quotas. When both campaigns average a 50–50 mix, the smallest average shift in message share that erases this increase is **9.22 percentage points** on the pooled estimates.
 
+![Predicted and held-out gains per 1,000 are +1.14 and −0.90 at 30% reach, then +1.36 and +1.30 at 50%.](docs/figures/mailing-gain.svg)
+
 [Experiment](meituan2026-coupon-uplift/commitment.md) · [Distribution shift](meituan2026-coupon-uplift/quota_shift.md) · [Two-page note](https://langyao173.github.io/math-modeling-portfolio/quota-shift.pdf) · [Python](meituan2026-coupon-uplift/extension/e8_quota_shift.py) · [Results](meituan2026-coupon-uplift/results/extension/e8_bounds.csv)
 
 ### Which half hour should a grid controller use?
 
-A storage command takes two minutes to affect frequency. I derived a bound on how much a delayed controller can correct. Across 50,166 simulated hours at the reference gain, starting on the hour forces at least **5,473 minutes** outside the target band, even with perfect foresight. Choosing the start from earlier records gave **4,399 minutes** under the same allowance and used more of it.
+A storage command takes two minutes to affect frequency. I derived a bound on how much a delayed controller can correct. Across 50,166 simulated hours at the reference gain of 14, starting on the hour forces at least **5,473 minutes** outside the target band, even with perfect foresight. Choosing the start from earlier records gave **4,399 minutes** under the same allowance and used more of it.
+
+![For gains 7, 14 and 28, the selected window yields 6,405, 4,399 and 3,497 minutes outside the band, all below the respective on-hour bounds.](docs/figures/grid-timing.svg)
 
 [Model and bound](orsc-grid-frequency-response/availability.md) · [Python](orsc-grid-frequency-response/extension/duty.py) · [Simulations](orsc-grid-frequency-response/results/extension/tail_duty_test.csv)
 

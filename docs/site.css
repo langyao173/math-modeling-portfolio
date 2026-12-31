@@ -7,7 +7,7 @@ a:hover { text-decoration-thickness: .13em; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: .2em; }
 .skip { position: absolute; top: -6em; background: white; padding: .5em; }
 .skip:focus { top: 0; }
-nav, .byline, .links, .field, .credit, footer, figcaption, table, caption {
+nav, .byline, .contact, .links, .field, .credit, footer, figcaption, table, caption {
   font-family: system-ui, sans-serif;
 }
 nav { display: flex; flex-wrap: wrap; gap: .55rem 1.25rem; align-items: baseline; padding: 1.15rem 0;
@@ -24,8 +24,10 @@ h3 { font-size: 1.28rem; margin: 1.4rem 0 .5rem; }
 p, ol, ul { margin: .8rem 0; }
 li + li { margin-top: .38em; }
 main { overflow-wrap: anywhere; }
-main > .links, .links, .byline { color: #333; line-height: 1.75; font-size: .85rem; }
-.byline { margin: .25rem 0 1rem; }
+main > .links, .links, .byline, .contact { color: #333; line-height: 1.75; font-size: .85rem; }
+.identity { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .15rem 1rem; margin: .25rem 0 1rem; }
+.identity p { margin: 0; }
+.contact a { white-space: nowrap; }
 .lead { font-size: 1.31rem; line-height: 1.38; max-width: 41em; }
 .credit { font-size: .86rem; line-height: 1.55; max-width: 65rem; }
 .home h2 { border-bottom: 1px solid; padding-bottom: .5rem; }
@@ -36,6 +38,11 @@ main > .links, .links, .byline { color: #333; line-height: 1.75; font-size: .85r
 .field { font-size: .78rem; font-weight: 600; letter-spacing: .02em; color: #4c4c4c; margin: 0; }
 figcaption, caption { font-size: .81rem; line-height: 1.4; text-align: left; }
 figure { margin: 0; min-width: 0; }
+.home figure { max-width: 26rem; }
+figure svg { display: block; width: 100%; height: auto; font-variant-numeric: tabular-nums; }
+figure details { margin-top: .4rem; }
+figure summary { cursor: pointer; width: fit-content; font: .8rem/1.6 system-ui, sans-serif; }
+figure details .scroll { margin-top: .5rem; }
 figcaption { color: #424242; margin-top: .55rem; }
 caption { padding-bottom: .55rem; color: #161616; font-weight: 600; }
 table { font-size: .84rem; line-height: 1.42; font-variant-numeric: tabular-nums; width: 100%;
@@ -63,7 +70,7 @@ hr { border: 0; border-top: 1px solid #aaa; margin: 1.6rem 0; }
 @media (max-width: 920px) {
   .home .level3 { display: block; }
   .home, .article { max-width: 40rem; }
-  figure { margin: 1rem 0 .5rem; }
+  figure { margin: 1rem auto .5rem; }
 }
 @media (max-width: 560px) {
   html { font-size: 105%; }
@@ -73,7 +80,7 @@ hr { border: 0; border-top: 1px solid #aaa; margin: 1.6rem 0; }
   nav a:first-child { width: 100%; }
   .home h1 { font-size: clamp(1.65rem, 7.8vw, 2.15rem); margin-top: 1.15rem; }
   .lead { font-size: 1.13rem; }
-  .links, .byline { font-size: .8rem; }
+  .links, .byline, .contact { font-size: .8rem; }
   .home .links a { display: inline-block; }
   .home .level3 { padding: .65rem 0 .95rem; }
   .home .level2 > .scroll td:first-child { width: 36%; }
@@ -84,7 +91,7 @@ hr { border: 0; border-top: 1px solid #aaa; margin: 1.6rem 0; }
 @media print {
   body, .home, .article { width: 100%; max-width: none; }
   html { font-size: 10.5pt; }
-  header, footer, .skip { display: none; }
+  header, footer, .skip, figure details { display: none; }
   .home .level3 { break-inside: avoid; padding: .45rem 0; }
   h1, h2, h3 { break-after: avoid; }
   .scroll, .equation, pre { overflow: visible; }

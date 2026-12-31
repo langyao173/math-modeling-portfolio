@@ -10,6 +10,7 @@ import posixpath
 import re
 import shutil
 import subprocess
+import sys
 from urllib.parse import unquote, urljoin
 
 from bs4 import BeautifulSoup
@@ -54,7 +55,7 @@ FILES = {
     "common-prices.pdf": "reanalysis/common_prices.pdf",
     "quota-shift.pdf": "meituan2026-coupon-uplift/paper/quota_shift.pdf",
     "overview.pdf": "docs/overview.pdf",
-    "peak.html": "ising-challenge2026-datacenter-qubo/results/extension/peak.html",
+    "peak-offline.html": "ising-challenge2026-datacenter-qubo/results/extension/peak.html",
     "reserve.html": "reanalysis/results/reserve.html",
     "procurement.html": "math-weekly2026-robot-deployment/results/extension/procurement.html",
     "scheduling.py.txt": "ising-challenge2026-datacenter-qubo/extension/e16_fork.py",
@@ -101,31 +102,98 @@ def link(source, href):
     return OUTPUT.get(target, f"{GIT}/blob/main/{target}")+sep+tag
 
 
-def table(caption, labels, rows, note):
+def label(x, y, text, anchor="start", weight=400, size=16):
+    return (f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="{size}" '
+            f'font-weight="{weight}">{escape(str(text))}</text>')
+
+
+def figure(filename, caption, labels, rows, note, marks):
+    """Share one vector plot between GitHub and the inline, script-free reading site."""
+    desc = " ".join(f"{row[0]}: "+", ".join(
+        f"{k} {v}" for k, v in zip(labels[1:], row[1:], strict=True))+"." for row in rows)
+    drawing = "\n".join(marks)
+    vector = f"""<svg xmlns="http://www.w3.org/2000/svg" width="432" height="228"
+ viewBox="0 0 432 228" role="img" font-family="Arial, Helvetica, sans-serif" fill="#171717">
+<title>{escape(caption)}</title>
+<desc>{escape(desc)}</desc>
+<rect width="432" height="228" fill="#fff"/>
+{label(8, 22, caption, weight=700, size=18)}
+{drawing}
+</svg>"""
+    (SITE/"figures"/filename).write_text(vector+"\n", encoding="utf-8", newline="\n")
     head = "".join(f'<th scope="col">{x}</th>' for x in labels)
     body = "".join('<tr><th scope="row">'+r[0]+'</th>'+
                    "".join(f'<td>{v}</td>' for v in r[1:])+'</tr>' for r in rows)
-    return BeautifulSoup(f"""<figure><table><caption>{caption}</caption>
-        <thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>
-        <figcaption>{note}</figcaption></figure>""", "html.parser")
+    panel = BeautifulSoup(f"""<figure>{vector}
+        <figcaption>{note}</figcaption>
+        <details><summary>Data table</summary>
+        <table><caption>{caption}</caption><thead><tr>{head}</tr></thead>
+        <tbody>{body}</tbody></table></details></figure>""", "html.parser")
+    # The HTML parser lowercases attributes, but SVG needs a case-sensitive viewBox.
+    panel.svg["viewBox"] = panel.svg.attrs.pop("viewbox")
+    return filename, panel
 
 
-def examples():
+def schedule_figure():
     with (SITE/"schedules.csv").open() as f:
-        plans = list(csv.DictReader(f))[:2]
-    yield table("Jobs revised after a cap increase", ["Initial plan", "+1 mW", "+4,417 mW"],
-                [(name, row["edits_to_B"], row["edits_to_C"]) for name, row in zip(("A", "A′"), plans)],
-                "Two plans at the same initial cap. Each reaches a different destination in 99 edits.")
+        plans = {r["plan"]: r for r in csv.DictReader(f)}
+    changes = [f'+{int(plans[k]["cap"])-int(plans["A"]["cap"]):,} mW' for k in ("B", "C")]
+    rows = [(k, plans[k]["edits_to_B"], plans[k]["edits_to_C"]) for k in ("A", "A2")]
+    marks = [label(8, 53, "Initial plan"), label(166, 53, "Revisions", "middle"),
+             label(308, 53, "Cap increase")]
+    for i, (_, *edits) in enumerate(rows):
+        y = 92 + 100*i
+        for j, number in enumerate(edits):
+            end = 92 + 100*j
+            style = 'stroke="#171717" stroke-width="2.8"' if number == "99" else (
+                'stroke="#626262" stroke-width="1.8" stroke-dasharray="6 4"')
+            marks.append(f'<path d="M44 {y} L288 {end}" {style}/>')
+    for i, (name, *edits) in enumerate(rows):
+        y = 92 + 100*i
+        for j, number in enumerate(edits):
+            x, mid = (166, y) if i == j else (122, y + (1-2*i)*32)
+            marks += [f'<rect x="{x-19}" y="{mid-11}" width="38" height="22" fill="white"/>',
+                      label(x, mid+6, number, "middle", 700 if number == "99" else 400, 18)]
+        for x, tag in [(44, name), (288, ("B", "C")[i])]:
+            marks += [f'<circle cx="{x}" cy="{y}" r="19" fill="white" stroke="#222" stroke-width="1.7"/>',
+                      label(x, y+6, tag, "middle", 700, 17)]
+        marks.append(label(319, y+6, changes[i]))
+    return figure("schedule-edits.svg", "Job revisions after a power cap increase",
+                  ["Initial plan", *changes], rows,
+                  "A and A2 start at the same cap. Each can reach a different target in 99 revisions. "
+                  "The proof considers every feasible starting plan.", marks)
 
+
+def mailing_figure():
     with (SITE/"bounds.csv").open() as f:
         gains = {r["estimate"]: r for r in csv.DictReader(f)
                  if r["repeat"] == "mean" and r["learner"] == "boosting" and r["fixed"] == "protected"}
-    yield table("Gain from waiting per 1,000 customers", ["Visits", "30% reach", "50% reach"],
-                [(name, *(f'{float(gains[key][r]):+.2f}'.replace("-", "−")
-                          for r in ("uniform30", "uniform50")))
-                 for key, name in [("model", "Predicted"), ("dr", "Held out")]],
-                "Five partitions of one trial. The second row uses a doubly robust estimate.")
+    rows, marks = [], [label(8, 54, "Reach", weight=700)]
+    for tick in (-1, -.5, 0, .5, 1, 1.5):
+        x = 191 + 104*tick
+        color = "#666" if tick == 0 else "#ddd"
+        marks += [f'<path d="M{x} 68v123" stroke="{color}"/>',
+                  label(x, 214, str(tick).replace("-", "−"), "middle", size=15)]
+    for i, (key, name) in enumerate([("model", "Predicted"), ("dr", "Held out")]):
+        values = [float(gains[key][r]) for r in ("uniform30", "uniform50")]
+        row = (name, *(f"{v:+.2f}".replace("-", "−") for v in values))
+        rows.append(row)
+        fill = "#171717" if i else "white"
+        symbol = f'r="5.7" fill="{fill}" stroke="#171717" stroke-width="2"'
+        marks += [f'<circle cx="{104+i*169}" cy="48" {symbol}/>', label(118+i*169, 54, name)]
+        for j, value in enumerate(values):
+            y, x = 83 + 26*i + 68*j, 191 + 104*value
+            marks += [f'<path d="M191 {y}H{x:.2f}" stroke="#454545" stroke-width="1.8"/>',
+                      f'<circle cx="{x:.2f}" cy="{y}" {symbol}/>',
+                      label(422, y+6, row[j+1], "end", 700 if i else 400, 17)]
+    marks += [label(8, 102, "30%", weight=700), label(8, 170, "50%", weight=700)]
+    return figure("mailing-gain.svg", "Extra visits per 1,000 from waiting",
+                  ["Estimate", "30% reach", "50% reach"], rows,
+                  "At 30% reach, the held-out estimate reverses the predicted sign. "
+                  "The doubly robust estimates average five splits of one trial.", marks)
 
+
+def grid_figure():
     counts = {g: [0, 0] for g in ("7", "14", "28")}
     with (SITE/"windows.csv").open() as f:
         for r in csv.DictReader(f):
@@ -134,15 +202,34 @@ def examples():
                 pair[0] += int(r["floor"])
             if r["start"] == r["selected"]:
                 pair[1] += int(r["minutes"])
-    yield table("Minutes outside the frequency band", ["Gain", "On-hour floor", "Chosen start"],
-                [(g, f"{a:,}", f"{b:,}") for g, (a, b) in counts.items()],
-                "The bound applies to any policy starting on the hour. Each alternative start uses earlier data.")
+    marks = []
+    for i, name in enumerate(("On-hour lower bound", "Chosen start")):
+        style = 'fill="#222"' if i else 'fill="#eee" stroke="#555"'
+        x = 9 + 213*i
+        marks += [f'<rect x="{x}" y="42" width="21" height="10" {style}/>', label(x+30, 53, name)]
+        for j, (gain, values) in enumerate(counts.items()):
+            y, w = 73 + 50*j + 17*i, values[i]/25
+            marks += [f'<rect x="72" y="{y}" width="{w:.2f}" height="11" {style}/>',
+                      label(round(80+w, 2), y+11, f"{values[i]:,}", weight=700 if i else 400)]
+            if i == 0:
+                marks.append(label(60, y+20, f"Gain {gain}", "end", size=15))
+    marks.append('<path d="M72 68v139" stroke="#444"/>')
+    return figure("grid-timing.svg", "Minutes outside the frequency band",
+                  ["Gain", "On-hour floor", "Chosen start"],
+                  [(g, f"{a:,}", f"{b:,}") for g, (a, b) in counts.items()],
+                  "Choosing the start from earlier records yields fewer minutes outside the band than the on-hour lower bound. "
+                  "Gain 14 is the reference case.", marks)
 
 
 def homepage(doc):
     head = doc.find("section")
     head.h1.string = "Mathematical modeling"
-    byline, lead, links, author = head.find_all("p", recursive=False)[:4]
+    byline, contact, lead, links, author = head.find_all("p", recursive=False)[:5]
+    contact["class"] = ["contact"]
+    identity = doc.new_tag("div", attrs={"class": "identity"})
+    byline.insert_before(identity)
+    identity.append(byline.extract())
+    identity.append(contact.extract())
     byline["class"], lead["class"], links["class"], author["class"] = ["byline"], ["lead"], ["links"], ["credit"]
     labels = {"index.html": "Studies", "overview.pdf": "One page",
               "catalogue.html": "Catalogue", "collection.pdf": "Collection PDF"}
@@ -152,7 +239,13 @@ def homepage(doc):
         if a["href"] == "index.html":
             a["href"] = "#all-14-studies"
     fields = ["Operations research", "Statistics and data science", "Scientific computing"]
-    for section, field, figure in zip(doc.select("section.level3"), fields, examples(), strict=True):
+    plots = (schedule_figure, mailing_figure, grid_figure)
+    for section, field, plot in zip(doc.select("section.level3"), fields, plots, strict=True):
+        filename, panel = plot()
+        image = section.find("img")
+        if image["src"] != "docs/figures/"+filename:
+            raise ValueError(f"Expected the README figure {filename}")
+        image.parent.decompose()
         prose = doc.new_tag("div")
         for child in list(section.children):
             prose.append(child.extract())
@@ -161,7 +254,7 @@ def homepage(doc):
         prose.insert(0, label)
         prose.find_all("p")[-1]["class"] = ["links"]
         section.append(prose)
-        section.append(figure)
+        section.append(panel)
     tools = BeautifulSoup('<p class="links">Try a decision &nbsp; <a href="peak.html">Schedule jobs</a> · '
                           '<a href="reserve.html">Size a reserve</a> · '
                           '<a href="procurement.html">Choose a robot fleet</a></p>', "html.parser")
@@ -178,6 +271,9 @@ def render(slug, source):
     doc = BeautifulSoup(html, "html.parser")
     for a in doc.find_all("a", href=True):
         a["href"] = link(source, a["href"])
+    landing = slug == "index"
+    if landing:
+        homepage(doc)
     for img in doc.select("img"):
         target = posixpath.normpath(posixpath.join(posixpath.dirname(source), img["src"]))
         dest = "figures/"+Path(target).name
@@ -190,9 +286,8 @@ def render(slug, source):
         img["loading"] = "lazy"
     title = doc.h1.get_text()
     summary = doc.p.get_text(" ", strip=True)
-    landing = slug == "index"
     if landing:
-        homepage(doc)
+        title = "langyao173 · Mathematical modeling"
         summary = "langyao173’s 14 mathematical modeling studies in operations research, statistics and scientific computing. Independent competition work and subsequent research, 2024–2026."
     else:
         title += " | langyao173"
@@ -228,7 +323,7 @@ def render(slug, source):
 <header><nav aria-label="Portfolio">
 <a href="index.html">langyao173</a>
 <a href="index.html#all-14-studies">14 studies</a>
-<a href="record.html">Author’s note</a>
+<a href="record.html">About &amp; contact</a>
 <a href="overview.pdf">Brief PDF</a>
 <a href="{GIT}">GitHub</a>
 </nav></header>
@@ -249,6 +344,7 @@ def render(slug, source):
     # Preserve equations in TeX and supply absolute addresses in the text edition.
     def absolute(m):
         return "]("+urljoin(URL, link(source, m[1]))+")"
+    text = re.sub(r"^!\[([^\]]+)\]\(docs/figures/[^)]+\.svg\)$", r"\1", text, flags=re.M)
     return canon+"\n"+re.sub(r"\]\(([^()\s]+)\)", absolute, text).strip()+"\n"
 
 
@@ -262,6 +358,8 @@ def main():
     for alias, source in FILES.items():
         if SITE/alias != ROOT/source:
             shutil.copyfile(ROOT/source, SITE/alias)
+    subprocess.run([sys.executable, ROOT/"ising-challenge2026-datacenter-qubo/extension/e11_calculator.py",
+                    "--site", SITE], check=True)
     sections = [render(slug, source) for slug, source in PAGES.items()]
     (SITE/"portfolio.txt").write_text(sections[0], encoding="utf-8", newline="\n")
     (SITE/"research.txt").write_text("\n\n".join(sections), encoding="utf-8", newline="\n")

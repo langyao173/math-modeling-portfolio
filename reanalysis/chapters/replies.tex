@@ -2,6 +2,11 @@
 \topic{Five questions when one answer may be wrong}{replies}
 A supplier asks a buyer about thermal preferences. A compiler asks whether a readout error exceeds a threshold. In both cases a second question can depend on the first reply. If one answer might be wrong, repeating each comparison three times costs up to six questions. Five suffice. When two questions are genuinely necessary with correct replies, five are necessary too.
 
+\subt{Search and function evaluation}
+In the R\'enyi--Ulam game, identifying one of four items with one lie takes five questions. Four questions give only $16$ transcripts, while each item needs five distinct transcripts for zero or one lie. The procedure below protects two successive bisections in five questions. See \href{https://dspace.mit.edu/entities/publication/915c31ef-47f7-48f6-bf18-495b379054a0}{\underline{Berlekamp (1964)}} on feedback coding, \href{https://people.csail.mit.edu/rivest/pubs/RMSKW80.pdf}{\underline{Rivest et al.\ (1980)}} on ordered search and \href{https://www.sciencedirect.com/science/article/pii/S0304397501003036}{\underline{Pelc (2002, \S\S3 and 8.1)}} for a survey.
+
+Both settings fix the input. Here the goal is to compute a prescribed function, as in \href{https://www.cs.princeton.edu/research/techreps/789}{\underline{Kenyon and Yao (1990)}} on unreliable bit tests. An unrestricted question about the value of a binary function needs only three repetitions for one lie. With one coordinate per question, even the AND of two threshold bits needs five. The two-output proof below uses the geometry of the cuts.
+
 \subt{The precise claim}
 Fix a deterministic decision on a product of intervals, given by a finite tree of binary coordinate comparisons. Equality goes to the upper interval. Let $d\le 2$ be the minimum worst-case number of comparisons for correct replies. Keep the input fixed and allow an adversary to corrupt at most $e$ replies. The minimum worst-case question count to preserve the decision is
 \[

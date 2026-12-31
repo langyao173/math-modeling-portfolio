@@ -3,17 +3,21 @@ https://langyao173.github.io/math-modeling-portfolio/
 
 **langyao173** · University of Southampton · Jiangxi University of Finance and Economics
 
+[langyao173@outlook.com](mailto:langyao173@outlook.com) · [hy1e25@soton.ac.uk](mailto:hy1e25@soton.ac.uk)
+
 How much flexibility should a decision maker keep until better information arrives? I study that question using discrete optimization, statistical estimation and numerical simulation.
 
 [Research website](https://langyao173.github.io/math-modeling-portfolio/index.html) · [One-page overview](https://langyao173.github.io/math-modeling-portfolio/overview.pdf) · [Research catalogue](https://langyao173.github.io/math-modeling-portfolio/catalogue.html) · [English collection, 142 pages](https://langyao173.github.io/math-modeling-portfolio/collection.pdf) · [Plain text](https://langyao173.github.io/math-modeling-portfolio/portfolio.txt)
 
-**My contribution.** I independently completed the modeling, programming and writing for the competition work behind these 14 studies (2024–2026). I led the subsequent research, using generative AI to challenge assumptions, explore new approaches and help implement and communicate the analyses. [Competition records and AI use](https://langyao173.github.io/math-modeling-portfolio/record.html)
+**My contribution.** I independently completed the modeling, programming and writing for the competition work behind these 14 studies (2024–2026). I led the subsequent research, using generative AI to challenge assumptions, explore new approaches and help implement and communicate the analyses. [About, competition records and AI use](https://langyao173.github.io/math-modeling-portfolio/record.html)
 
 ## Selected research
 
 ### How many jobs must a data center reschedule?
 
-A data center schedules 588 jobs before it knows whether its power cap will rise or fall. I constructed schedules within one US cent of the minimum risk cost at each cap. I used dynamic programming to prove a lower bound on how many jobs must move. On this instance, increasing the maximum cap change from 4.416 to 4.417 watts raises the minimum worst-case number of jobs that must move from **99 to 100**. The starting schedule must work in both directions.
+A data center assigns 588 jobs before it knows whether its power cap will rise or fall. I built schedules that stay within one US cent of minimum risk cost. If the cap moves by up to 4.416 watts in either direction, at most **99 jobs** need new assignments. Allow one more milliwatt and that limit rises to **100**. I used dynamic programming to prove both limits are tight.
+
+Schedule A needs 99 edits to reach B and 100 to reach C. A2 needs 102 and 99, respectively.
 
 [Construction and proof](https://langyao173.github.io/math-modeling-portfolio/scheduling.html#9-the-exact-revision-limit-when-the-next-cap-is-unknown) · [Python](https://langyao173.github.io/math-modeling-portfolio/scheduling.py.txt) · [Four schedules](https://langyao173.github.io/math-modeling-portfolio/schedules.csv)
 
@@ -21,11 +25,15 @@ A data center schedules 588 jobs before it knows whether its power cap will rise
 
 I compared two policies on the Hillstrom randomized email trial with 64,000 customers. One commits to a list that limits worst-case predicted loss. The other waits until the message mix is known. With boosting, waiting cost an estimated **0.90 visits per 1,000** at 30% reach and gained **1.30** at 50%, averaging over all integer quotas. When both campaigns average a 50–50 mix, the smallest average shift in message share that erases this increase is **9.22 percentage points** on the pooled estimates.
 
+Predicted and held-out gains per 1,000 are +1.14 and −0.90 at 30% reach, then +1.36 and +1.30 at 50%.
+
 [Experiment](https://langyao173.github.io/math-modeling-portfolio/mailing.html) · [Distribution shift](https://langyao173.github.io/math-modeling-portfolio/quota-shift.html) · [Two-page note](https://langyao173.github.io/math-modeling-portfolio/quota-shift.pdf) · [Python](https://langyao173.github.io/math-modeling-portfolio/quota-shift.py.txt) · [Results](https://langyao173.github.io/math-modeling-portfolio/bounds.csv)
 
 ### Which half hour should a grid controller use?
 
-A storage command takes two minutes to affect frequency. I derived a bound on how much a delayed controller can correct. Across 50,166 simulated hours at the reference gain, starting on the hour forces at least **5,473 minutes** outside the target band, even with perfect foresight. Choosing the start from earlier records gave **4,399 minutes** under the same allowance and used more of it.
+A storage command takes two minutes to affect frequency. I derived a bound on how much a delayed controller can correct. Across 50,166 simulated hours at the reference gain of 14, starting on the hour forces at least **5,473 minutes** outside the target band, even with perfect foresight. Choosing the start from earlier records gave **4,399 minutes** under the same allowance and used more of it.
+
+For gains 7, 14 and 28, the selected window yields 6,405, 4,399 and 3,497 minutes outside the band, all below the respective on-hour bounds.
 
 [Model and bound](https://langyao173.github.io/math-modeling-portfolio/grid.html) · [Python](https://langyao173.github.io/math-modeling-portfolio/duty.py.txt) · [Simulations](https://langyao173.github.io/math-modeling-portfolio/windows.csv)
 
@@ -178,7 +186,7 @@ The one-tick exclusion raises the optimum by USD 0.000212856918. That exceeds bo
 
 ## 6. A one-cent guarantee at every capacity
 
-Use the [offline calculator](https://langyao173.github.io/math-modeling-portfolio/peak.html) to enter a cap and a nonnegative demand charge. Download the HTML file and open it locally. The same calculation is available as a standard-library [Python command](https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/extension/e11_quote.py). Both implementations select from the same 2,588 priced schedules. At 32 kW and USD 0.10 per kW the selected schedule reaches 31.962336 kW, with USD 81.636081706 in risk cost and USD 84.832315306 including the charge.
+Enter a cap and a nonnegative demand charge in the [peak calculator](https://langyao173.github.io/math-modeling-portfolio/peak.html). To work offline, download the [standalone HTML file](https://langyao173.github.io/math-modeling-portfolio/peak-offline.html) and open it locally. The same calculation is available as a standard-library [Python command](https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/extension/e11_quote.py). Both implementations select from the same 2,588 priced schedules. At 32 kW and USD 0.10 per kW the selected schedule reaches 31.962336 kW, with USD 81.636081706 in risk cost and USD 84.832315306 including the charge.
 
 **E10.** Let $V(p)$ be the optimum at allowed peak $p$. For a feasible price $U(a)$ at the smaller limit and a lower bound $L(b)$ at the larger limit,
 
@@ -2138,11 +2146,19 @@ The E19 and E20 sequences use SciPy's scrambled Sobol engine with seeds 1,209,14
 https://langyao173.github.io/math-modeling-portfolio/questions.html
 # Five questions when one answer may be wrong
 
-A buyer reports one thermal weight. A device reports whether a wire's readout error has crossed a threshold. In either setting two successive comparisons can determine a decision. Suppose one reply can be incorrect, at an unknown time and in either direction.
+A compiler has two routes. It uses the first exactly when the readout errors on **both** of two wires meet or exceed their respective cutoffs. How many yes-or-no questions does it need if one answer can be wrong?
 
-**Five comparisons suffice, and every decision that genuinely needs two comparisons without errors requires all five in the worst case.** The result applies even when the final output has just two possible values. On 137 of the compiler's 264 rules, asking a fixed list of questions would require nine.
+If the device can answer “Do both wires meet their cutoffs?”, three repetitions and a majority vote suffice. If each question tests **one wire at a time**, the worst case takes **five**. For a fixed input in a product of intervals, suppose the best threshold tree needs exactly two questions with truthful replies. With up to $e$ wrong replies, the optimal worst-case count is $3e+2$.
 
 [Interactive question procedure](https://langyao173.github.io/math-modeling-portfolio/questions.py.txt) · [All 268 rules at zero, one and two errors](https://langyao173.github.io/math-modeling-portfolio/rules.csv) · [Cooling menus](https://langyao173.github.io/math-modeling-portfolio/cooling.html) · [Compiler policies](https://langyao173.github.io/math-modeling-portfolio/compiler.html)
+
+## Where the five questions come from
+
+In the classical Rényi–Ulam game the questioner identifies a hidden item by asking whether it belongs to a chosen subset. [Berlekamp (1964)](https://dspace.mit.edu/entities/publication/915c31ef-47f7-48f6-bf18-495b379054a0) developed the related coding problem with noiseless feedback. [Rivest et al. (1980)](https://people.csail.mit.edu/rivest/pubs/RMSKW80.pdf) studied search by comparisons with an ordered target. [Pelc (2002, §§3 and 8.1)](https://www.sciencedirect.com/science/article/pii/S0304397501003036) surveys both search games and function evaluation.
+
+**Four items, one lie.** Four binary questions give at most $2^4=16$ transcripts. For each item the truthful run and each of four possible single flips give five distinct transcripts, since they differ at the first flipped reply. Shorter runs can be padded. Identification would require $4(1+4)=20$ transcripts. Five suffice by protecting two successive bisections. In fact the match extends to every $e$. The three-output argument below works for arbitrary binary questions, so it gives a lower bound of $3e+2$ for four items. The two bisections attain it.
+
+**Two routes, one lie.** The input is fixed in both problems. Here only the value of a known function $f(x)$ matters. Many inputs can share a route, and the allowed tests are $x_i\ge t$. A closer precedent is [Kenyon and Yao (1990)](https://www.cs.princeton.edu/research/techreps/789), who evaluate Boolean functions through unreliable bit queries. On the two threshold bits the routing rule is simply Boolean AND. With just two outputs the four-item counting argument no longer applies. The lower bound below uses three inputs and the fact that a coordinate cut cannot isolate the middle one. This also covers real-valued inputs and repeated cuts on one coordinate.
 
 ## An example
 
@@ -2215,6 +2231,13 @@ python reanalysis/reliable_answers.py --wire 1363 qasmbench_hs4_n4 --errors 2
 ```
 
 Running `python reanalysis/reliable_answers.py` without a case regenerates the table. It collapses redundant boundaries, constructs a minimum-depth decision tree and enumerates all reply changes up to the stated allowance on every cell for $e=0,1,2$. The calculations use only the Python standard library.
+
+## References
+
+- E. R. Berlekamp (1964). [Block coding with noiseless feedback](https://dspace.mit.edu/entities/publication/915c31ef-47f7-48f6-bf18-495b379054a0). PhD thesis, Massachusetts Institute of Technology.
+- R. L. Rivest, A. R. Meyer, D. J. Kleitman, K. Winklmann and J. Spencer (1980). [Coping with errors in binary search procedures](https://people.csail.mit.edu/rivest/pubs/RMSKW80.pdf). *Journal of Computer and System Sciences* 20(3), 396–404.
+- C. Kenyon and A. C. Yao (1990). [On evaluating Boolean functions with unreliable tests](https://doi.org/10.1142/S0129054190000023). *International Journal of Foundations of Computer Science* 1(1), 1–10. [Princeton report TR-263-90](https://www.cs.princeton.edu/research/techreps/789).
+- A. Pelc (2002). [Searching games with errors—fifty years of coping with liars](https://www.sciencedirect.com/science/article/pii/S0304397501003036). *Theoretical Computer Science* 270(1–2), 71–109.
 
 
 https://langyao173.github.io/math-modeling-portfolio/routes.html
@@ -2377,9 +2400,15 @@ python extension/e23_panel.py
 
 
 https://langyao173.github.io/math-modeling-portfolio/record.html
-# How I developed these studies
+# About langyao173
 
-**langyao173** · University of Southampton · Jiangxi University of Finance and Economics
+I study decisions under uncertainty. In operations research, I ask how much a plan must change when a constraint moves. In statistics and scientific computing, I ask whether waiting for better information improves the decision enough to justify the delay.
+
+**Academic affiliations** · University of Southampton · Jiangxi University of Finance and Economics
+
+**Contact** · [langyao173@outlook.com](mailto:langyao173@outlook.com) · [hy1e25@soton.ac.uk](mailto:hy1e25@soton.ac.uk)
+
+## How I developed these studies
 
 I carried out the competition modeling, programming and writing for all 14 studies independently. I led the subsequent research.
 
@@ -2533,7 +2562,7 @@ Each English paper explains the original competition model and presents the subs
 | [FinTechathon 2026 · Credit scores](https://github.com/langyao173/math-modeling-portfolio/blob/main/fintechathon2026-credit-score-stability/README.md) | [English](https://github.com/langyao173/math-modeling-portfolio/blob/main/fintechathon2026-credit-score-stability/paper/study_en.pdf) · [Archive](https://github.com/langyao173/math-modeling-portfolio/blob/main/fintechathon2026-credit-score-stability/paper/043_report_extended_zh.pdf) | [Across two models, linear penalties miss 20 of 44 nondominated choices on the development folds. A direct budget recovers the entire trade-off between edits and exceptions.](https://langyao173.github.io/math-modeling-portfolio/scores.html) |
 | [ShuWei 2026 C · Restocking](https://github.com/langyao173/math-modeling-portfolio/blob/main/shuwei2026-c-restocking/README.md) | [English](https://github.com/langyao173/math-modeling-portfolio/blob/main/shuwei2026-c-restocking/paper/study_en.pdf) · [Archive](https://github.com/langyao173/math-modeling-portfolio/blob/main/shuwei2026-c-restocking/paper/CSWBMCM2639496_extended.pdf) | [A stopping rule keeps expected spending within 24 calls for all 45,451 possible mixtures of winners in a 300-seed pool. A hard cap changes the rule.](https://langyao173.github.io/math-modeling-portfolio/pilots.html#restocking) |
 | [QPool · Quantum ride pooling](https://github.com/langyao173/math-modeling-portfolio/blob/main/qpool-quantum-ridepooling/README.md) | [English](https://github.com/langyao173/math-modeling-portfolio/blob/main/qpool-quantum-ridepooling/paper/study_en.pdf) · [Archive](https://github.com/langyao173/math-modeling-portfolio/blob/main/qpool-quantum-ridepooling/paper/QPool_report_zh_extended.pdf) | [A direct service quota saves up to 14 vehicle minutes in the 435 recorded periods. A common price and at most one exception attain all 1,408 pooled quotas.](https://langyao173.github.io/math-modeling-portfolio/pricing.html) |
-| [Ising Challenge 2026 · Data-centre scheduling](https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/README.md) | [English](https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/paper/study_en.pdf) · [Archive](https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/paper/TAILOR_DC_SAFE_paper_zh_extended.pdf) | [At a capacity threshold of 35.381856 kW, exactly 99 of 588 jobs must change to keep both schedules within one US cent of their respective optima.](https://langyao173.github.io/math-modeling-portfolio/scheduling.html) · [Offline peak calculator](https://langyao173.github.io/math-modeling-portfolio/peak.html) |
+| [Ising Challenge 2026 · Data-centre scheduling](https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/README.md) | [English](https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/paper/study_en.pdf) · [Archive](https://github.com/langyao173/math-modeling-portfolio/blob/main/ising-challenge2026-datacenter-qubo/paper/TAILOR_DC_SAFE_paper_zh_extended.pdf) | [At a capacity threshold of 35.381856 kW, exactly 99 of 588 jobs must change to keep both schedules within one US cent of their respective optima.](https://langyao173.github.io/math-modeling-portfolio/scheduling.html) · [Peak calculator](https://langyao173.github.io/math-modeling-portfolio/peak.html) · [Offline HTML](https://langyao173.github.io/math-modeling-portfolio/peak-offline.html) |
 | [SpinQ 2026 · Noise-adaptive compilation](https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/README.md) | [English](https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/report/study_en.pdf) · [Archive](https://github.com/langyao173/math-modeling-portfolio/blob/main/lxb-noise-adaptive-quantum-compiler/report/report_extended.pdf) | [On 24 new simulated error maps, fused channels score eight candidates per input in 0.295 seconds per library at the median. The original two take 0.500 seconds and miss 23 of 264 maxima.](https://langyao173.github.io/math-modeling-portfolio/simulation.html) |
 | [Simulation Challenge 2026 A · Energy transition](https://github.com/langyao173/math-modeling-portfolio/blob/main/simulation-challenge2026-a-energy-transition/README.md) | [English](https://github.com/langyao173/math-modeling-portfolio/blob/main/simulation-challenge2026-a-energy-transition/paper/study_en.pdf) · [Archive](https://github.com/langyao173/math-modeling-portfolio/blob/main/simulation-challenge2026-a-energy-transition/paper/ACSF2605371_paper_zh_extended.pdf) | [Across 15,606 simulated cases, mixing two price rules reveals a shortage missed at the endpoints. The 2053 switch between coal and gas explains why emissions savings change abruptly.](https://github.com/langyao173/math-modeling-portfolio/blob/main/simulation-challenge2026-a-energy-transition/priorities.md) |
 

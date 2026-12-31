@@ -19,7 +19,7 @@
 <header><nav aria-label="Portfolio">
 <a href="index.html">langyao173</a>
 <a href="index.html#all-14-studies">14 studies</a>
-<a href="record.html">Author’s note</a>
+<a href="record.html">About &amp; contact</a>
 <a href="overview.pdf">Brief PDF</a>
 <a href="https://github.com/langyao173/math-modeling-portfolio">GitHub</a>
 </nav></header>
@@ -27,33 +27,134 @@
 
 <section class="level1" id="langyao173--mathematical-modeling">
 <h1>Mathematical modeling</h1>
-<p class="byline"><strong>langyao173</strong> · University of Southampton · Jiangxi University of Finance and Economics</p>
+<div class="identity"><p class="byline"><strong>langyao173</strong> · University of Southampton · Jiangxi University of Finance and Economics</p><p class="contact"><a href="mailto:langyao173@outlook.com"><span>langyao173@outlook.com</span></a> · <a href="mailto:hy1e25@soton.ac.uk"><span>hy1e25@soton.ac.uk</span></a></p></div>
+
 <p class="lead">How much flexibility should a decision maker keep until better information arrives? I study that question using discrete optimization, statistical estimation and numerical simulation.</p>
 <p class="links"><a href="#all-14-studies">Studies</a> · <a href="overview.pdf">One page</a> · <a href="catalogue.html">Catalogue</a> · <a href="collection.pdf">Collection PDF</a> · <a href="portfolio.txt">Plain text</a></p>
-<p class="credit"><strong>My contribution.</strong> I independently completed the modeling, programming and writing for the competition work behind these 14 studies (2024–2026). I led the subsequent research, using generative AI to challenge assumptions, explore new approaches and help implement and communicate the analyses. <a href="record.html">Competition records and AI use</a></p>
+<p class="credit"><strong>My contribution.</strong> I independently completed the modeling, programming and writing for the competition work behind these 14 studies (2024–2026). I led the subsequent research, using generative AI to challenge assumptions, explore new approaches and help implement and communicate the analyses. <a href="record.html">About, competition records and AI use</a></p>
 <section class="level2" id="selected-research">
 <h2>Selected research</h2>
 <section class="level3" id="how-many-jobs-must-a-data-center-reschedule"><div><p class="field">Operations research</p>
 <h3>How many jobs must a data center reschedule?</h3>
-<p>A data center schedules 588 jobs before it knows whether its power cap will rise or fall. I constructed schedules within one US cent of the minimum risk cost at each cap. I used dynamic programming to prove a lower bound on how many jobs must move. On this instance, increasing the maximum cap change from 4.416 to 4.417 watts raises the minimum worst-case number of jobs that must move from <strong>99 to 100</strong>. The starting schedule must work in both directions.</p>
+<p>A data center assigns 588 jobs before it knows whether its power cap will rise or fall. I built schedules that stay within one US cent of minimum risk cost. If the cap moves by up to 4.416 watts in either direction, at most <strong>99 jobs</strong> need new assignments. Allow one more milliwatt and that limit rises to <strong>100</strong>. I used dynamic programming to prove both limits are tight.</p>
+
 <p class="links"><a href="scheduling.html#9-the-exact-revision-limit-when-the-next-cap-is-unknown">Construction and proof</a> · <a href="scheduling.py.txt">Python</a> · <a href="schedules.csv">Four schedules</a></p>
-</div><figure><div class="scroll" tabindex="0"><table><caption>Jobs revised after a cap increase</caption>
-<thead><tr><th scope="col">Initial plan</th><th scope="col">+1 mW</th><th scope="col">+4,417 mW</th></tr></thead><tbody><tr><th scope="row">A</th><td>99</td><td>100</td></tr><tr><th scope="row">A′</th><td>102</td><td>99</td></tr></tbody></table></div>
-<figcaption>Two plans at the same initial cap. Each reaches a different destination in 99 edits.</figcaption></figure></section>
+</div><figure><svg fill="#171717" font-family="Arial, Helvetica, sans-serif" height="228" role="img" viewBox="0 0 432 228" width="432" xmlns="http://www.w3.org/2000/svg">
+<title>Job revisions after a power cap increase</title>
+<desc>A: +1 mW 99, +4,417 mW 100. A2: +1 mW 102, +4,417 mW 99.</desc>
+<rect fill="#fff" height="228" width="432"></rect>
+<text font-size="18" font-weight="700" text-anchor="start" x="8" y="22">Job revisions after a power cap increase</text>
+<text font-size="16" font-weight="400" text-anchor="start" x="8" y="53">Initial plan</text>
+<text font-size="16" font-weight="400" text-anchor="middle" x="166" y="53">Revisions</text>
+<text font-size="16" font-weight="400" text-anchor="start" x="308" y="53">Cap increase</text>
+<path d="M44 92 L288 92" stroke="#171717" stroke-width="2.8"></path>
+<path d="M44 92 L288 192" stroke="#626262" stroke-dasharray="6 4" stroke-width="1.8"></path>
+<path d="M44 192 L288 92" stroke="#626262" stroke-dasharray="6 4" stroke-width="1.8"></path>
+<path d="M44 192 L288 192" stroke="#171717" stroke-width="2.8"></path>
+<rect fill="white" height="22" width="38" x="147" y="81"></rect>
+<text font-size="18" font-weight="700" text-anchor="middle" x="166" y="98">99</text>
+<rect fill="white" height="22" width="38" x="103" y="113"></rect>
+<text font-size="18" font-weight="400" text-anchor="middle" x="122" y="130">100</text>
+<circle cx="44" cy="92" fill="white" r="19" stroke="#222" stroke-width="1.7"></circle>
+<text font-size="17" font-weight="700" text-anchor="middle" x="44" y="98">A</text>
+<circle cx="288" cy="92" fill="white" r="19" stroke="#222" stroke-width="1.7"></circle>
+<text font-size="17" font-weight="700" text-anchor="middle" x="288" y="98">B</text>
+<text font-size="16" font-weight="400" text-anchor="start" x="319" y="98">+1 mW</text>
+<rect fill="white" height="22" width="38" x="103" y="149"></rect>
+<text font-size="18" font-weight="400" text-anchor="middle" x="122" y="166">102</text>
+<rect fill="white" height="22" width="38" x="147" y="181"></rect>
+<text font-size="18" font-weight="700" text-anchor="middle" x="166" y="198">99</text>
+<circle cx="44" cy="192" fill="white" r="19" stroke="#222" stroke-width="1.7"></circle>
+<text font-size="17" font-weight="700" text-anchor="middle" x="44" y="198">A2</text>
+<circle cx="288" cy="192" fill="white" r="19" stroke="#222" stroke-width="1.7"></circle>
+<text font-size="17" font-weight="700" text-anchor="middle" x="288" y="198">C</text>
+<text font-size="16" font-weight="400" text-anchor="start" x="319" y="198">+4,417 mW</text>
+</svg>
+<figcaption>A and A2 start at the same cap. Each can reach a different target in 99 revisions. The proof considers every feasible starting plan.</figcaption>
+<details><summary>Data table</summary>
+<div class="scroll" tabindex="0"><table><caption>Job revisions after a power cap increase</caption><thead><tr><th scope="col">Initial plan</th><th scope="col">+1 mW</th><th scope="col">+4,417 mW</th></tr></thead>
+<tbody><tr><th scope="row">A</th><td>99</td><td>100</td></tr><tr><th scope="row">A2</th><td>102</td><td>99</td></tr></tbody></table></div></details></figure></section>
 <section class="level3" id="when-should-a-retailer-finalize-a-mailing-list"><div><p class="field">Statistics and data science</p>
 <h3>When should a retailer finalize a mailing list?</h3>
 <p>I compared two policies on the Hillstrom randomized email trial with 64,000 customers. One commits to a list that limits worst-case predicted loss. The other waits until the message mix is known. With boosting, waiting cost an estimated <strong>0.90 visits per 1,000</strong> at 30% reach and gained <strong>1.30</strong> at 50%, averaging over all integer quotas. When both campaigns average a 50–50 mix, the smallest average shift in message share that erases this increase is <strong>9.22 percentage points</strong> on the pooled estimates.</p>
+
 <p class="links"><a href="mailing.html">Experiment</a> · <a href="quota-shift.html">Distribution shift</a> · <a href="quota-shift.pdf">Two-page note</a> · <a href="quota-shift.py.txt">Python</a> · <a href="bounds.csv">Results</a></p>
-</div><figure><div class="scroll" tabindex="0"><table><caption>Gain from waiting per 1,000 customers</caption>
-<thead><tr><th scope="col">Visits</th><th scope="col">30% reach</th><th scope="col">50% reach</th></tr></thead><tbody><tr><th scope="row">Predicted</th><td>+1.14</td><td>+1.36</td></tr><tr><th scope="row">Held out</th><td>−0.90</td><td>+1.30</td></tr></tbody></table></div>
-<figcaption>Five partitions of one trial. The second row uses a doubly robust estimate.</figcaption></figure></section>
+</div><figure><svg fill="#171717" font-family="Arial, Helvetica, sans-serif" height="228" role="img" viewBox="0 0 432 228" width="432" xmlns="http://www.w3.org/2000/svg">
+<title>Extra visits per 1,000 from waiting</title>
+<desc>Predicted: 30% reach +1.14, 50% reach +1.36. Held out: 30% reach −0.90, 50% reach +1.30.</desc>
+<rect fill="#fff" height="228" width="432"></rect>
+<text font-size="18" font-weight="700" text-anchor="start" x="8" y="22">Extra visits per 1,000 from waiting</text>
+<text font-size="16" font-weight="700" text-anchor="start" x="8" y="54">Reach</text>
+<path d="M87 68v123" stroke="#ddd"></path>
+<text font-size="15" font-weight="400" text-anchor="middle" x="87" y="214">−1</text>
+<path d="M139.0 68v123" stroke="#ddd"></path>
+<text font-size="15" font-weight="400" text-anchor="middle" x="139.0" y="214">−0.5</text>
+<path d="M191 68v123" stroke="#666"></path>
+<text font-size="15" font-weight="400" text-anchor="middle" x="191" y="214">0</text>
+<path d="M243.0 68v123" stroke="#ddd"></path>
+<text font-size="15" font-weight="400" text-anchor="middle" x="243.0" y="214">0.5</text>
+<path d="M295 68v123" stroke="#ddd"></path>
+<text font-size="15" font-weight="400" text-anchor="middle" x="295" y="214">1</text>
+<path d="M347.0 68v123" stroke="#ddd"></path>
+<text font-size="15" font-weight="400" text-anchor="middle" x="347.0" y="214">1.5</text>
+<circle cx="104" cy="48" fill="white" r="5.7" stroke="#171717" stroke-width="2"></circle>
+<text font-size="16" font-weight="400" text-anchor="start" x="118" y="54">Predicted</text>
+<path d="M191 83H309.96" stroke="#454545" stroke-width="1.8"></path>
+<circle cx="309.96" cy="83" fill="white" r="5.7" stroke="#171717" stroke-width="2"></circle>
+<text font-size="17" font-weight="400" text-anchor="end" x="422" y="89">+1.14</text>
+<path d="M191 151H332.36" stroke="#454545" stroke-width="1.8"></path>
+<circle cx="332.36" cy="151" fill="white" r="5.7" stroke="#171717" stroke-width="2"></circle>
+<text font-size="17" font-weight="400" text-anchor="end" x="422" y="157">+1.36</text>
+<circle cx="273" cy="48" fill="#171717" r="5.7" stroke="#171717" stroke-width="2"></circle>
+<text font-size="16" font-weight="400" text-anchor="start" x="287" y="54">Held out</text>
+<path d="M191 109H97.70" stroke="#454545" stroke-width="1.8"></path>
+<circle cx="97.70" cy="109" fill="#171717" r="5.7" stroke="#171717" stroke-width="2"></circle>
+<text font-size="17" font-weight="700" text-anchor="end" x="422" y="115">−0.90</text>
+<path d="M191 177H326.41" stroke="#454545" stroke-width="1.8"></path>
+<circle cx="326.41" cy="177" fill="#171717" r="5.7" stroke="#171717" stroke-width="2"></circle>
+<text font-size="17" font-weight="700" text-anchor="end" x="422" y="183">+1.30</text>
+<text font-size="16" font-weight="700" text-anchor="start" x="8" y="102">30%</text>
+<text font-size="16" font-weight="700" text-anchor="start" x="8" y="170">50%</text>
+</svg>
+<figcaption>At 30% reach, the held-out estimate reverses the predicted sign. The doubly robust estimates average five splits of one trial.</figcaption>
+<details><summary>Data table</summary>
+<div class="scroll" tabindex="0"><table><caption>Extra visits per 1,000 from waiting</caption><thead><tr><th scope="col">Estimate</th><th scope="col">30% reach</th><th scope="col">50% reach</th></tr></thead>
+<tbody><tr><th scope="row">Predicted</th><td>+1.14</td><td>+1.36</td></tr><tr><th scope="row">Held out</th><td>−0.90</td><td>+1.30</td></tr></tbody></table></div></details></figure></section>
 <section class="level3" id="which-half-hour-should-a-grid-controller-use"><div><p class="field">Scientific computing</p>
 <h3>Which half hour should a grid controller use?</h3>
-<p>A storage command takes two minutes to affect frequency. I derived a bound on how much a delayed controller can correct. Across 50,166 simulated hours at the reference gain, starting on the hour forces at least <strong>5,473 minutes</strong> outside the target band, even with perfect foresight. Choosing the start from earlier records gave <strong>4,399 minutes</strong> under the same allowance and used more of it.</p>
+<p>A storage command takes two minutes to affect frequency. I derived a bound on how much a delayed controller can correct. Across 50,166 simulated hours at the reference gain of 14, starting on the hour forces at least <strong>5,473 minutes</strong> outside the target band, even with perfect foresight. Choosing the start from earlier records gave <strong>4,399 minutes</strong> under the same allowance and used more of it.</p>
+
 <p class="links"><a href="grid.html">Model and bound</a> · <a href="duty.py.txt">Python</a> · <a href="windows.csv">Simulations</a></p>
-</div><figure><div class="scroll" tabindex="0"><table><caption>Minutes outside the frequency band</caption>
-<thead><tr><th scope="col">Gain</th><th scope="col">On-hour floor</th><th scope="col">Chosen start</th></tr></thead><tbody><tr><th scope="row">7</th><td>7,163</td><td>6,405</td></tr><tr><th scope="row">14</th><td>5,473</td><td>4,399</td></tr><tr><th scope="row">28</th><td>3,947</td><td>3,497</td></tr></tbody></table></div>
-<figcaption>The bound applies to any policy starting on the hour. Each alternative start uses earlier data.</figcaption></figure></section>
+</div><figure><svg fill="#171717" font-family="Arial, Helvetica, sans-serif" height="228" role="img" viewBox="0 0 432 228" width="432" xmlns="http://www.w3.org/2000/svg">
+<title>Minutes outside the frequency band</title>
+<desc>7: On-hour floor 7,163, Chosen start 6,405. 14: On-hour floor 5,473, Chosen start 4,399. 28: On-hour floor 3,947, Chosen start 3,497.</desc>
+<rect fill="#fff" height="228" width="432"></rect>
+<text font-size="18" font-weight="700" text-anchor="start" x="8" y="22">Minutes outside the frequency band</text>
+<rect fill="#eee" height="10" stroke="#555" width="21" x="9" y="42"></rect>
+<text font-size="16" font-weight="400" text-anchor="start" x="39" y="53">On-hour lower bound</text>
+<rect fill="#eee" height="11" stroke="#555" width="286.52" x="72" y="73"></rect>
+<text font-size="16" font-weight="400" text-anchor="start" x="366.52" y="84">7,163</text>
+<text font-size="15" font-weight="400" text-anchor="end" x="60" y="93">Gain 7</text>
+<rect fill="#eee" height="11" stroke="#555" width="218.92" x="72" y="123"></rect>
+<text font-size="16" font-weight="400" text-anchor="start" x="298.92" y="134">5,473</text>
+<text font-size="15" font-weight="400" text-anchor="end" x="60" y="143">Gain 14</text>
+<rect fill="#eee" height="11" stroke="#555" width="157.88" x="72" y="173"></rect>
+<text font-size="16" font-weight="400" text-anchor="start" x="237.88" y="184">3,947</text>
+<text font-size="15" font-weight="400" text-anchor="end" x="60" y="193">Gain 28</text>
+<rect fill="#222" height="10" width="21" x="222" y="42"></rect>
+<text font-size="16" font-weight="400" text-anchor="start" x="252" y="53">Chosen start</text>
+<rect fill="#222" height="11" width="256.20" x="72" y="90"></rect>
+<text font-size="16" font-weight="700" text-anchor="start" x="336.2" y="101">6,405</text>
+<rect fill="#222" height="11" width="175.96" x="72" y="140"></rect>
+<text font-size="16" font-weight="700" text-anchor="start" x="255.96" y="151">4,399</text>
+<rect fill="#222" height="11" width="139.88" x="72" y="190"></rect>
+<text font-size="16" font-weight="700" text-anchor="start" x="219.88" y="201">3,497</text>
+<path d="M72 68v139" stroke="#444"></path>
+</svg>
+<figcaption>Choosing the start from earlier records yields fewer minutes outside the band than the on-hour lower bound. Gain 14 is the reference case.</figcaption>
+<details><summary>Data table</summary>
+<div class="scroll" tabindex="0"><table><caption>Minutes outside the frequency band</caption><thead><tr><th scope="col">Gain</th><th scope="col">On-hour floor</th><th scope="col">Chosen start</th></tr></thead>
+<tbody><tr><th scope="row">7</th><td>7,163</td><td>6,405</td></tr><tr><th scope="row">14</th><td>5,473</td><td>4,399</td></tr><tr><th scope="row">28</th><td>3,947</td><td>3,497</td></tr></tbody></table></div></details></figure></section>
 </section>
 <section class="level2" id="all-14-studies">
 <h2>All 14 studies</h2>

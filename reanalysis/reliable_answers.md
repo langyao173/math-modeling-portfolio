@@ -1,10 +1,18 @@
 # Five questions when one answer may be wrong
 
-A buyer reports one thermal weight. A device reports whether a wire's readout error has crossed a threshold. In either setting two successive comparisons can determine a decision. Suppose one reply can be incorrect, at an unknown time and in either direction.
+A compiler has two routes. It uses the first exactly when the readout errors on **both** of two wires meet or exceed their respective cutoffs. How many yes-or-no questions does it need if one answer can be wrong?
 
-**Five comparisons suffice, and every decision that genuinely needs two comparisons without errors requires all five in the worst case.** The result applies even when the final output has just two possible values. On 137 of the compiler's 264 rules, asking a fixed list of questions would require nine.
+If the device can answer “Do both wires meet their cutoffs?”, three repetitions and a majority vote suffice. If each question tests **one wire at a time**, the worst case takes **five**. For a fixed input in a product of intervals, suppose the best threshold tree needs exactly two questions with truthful replies. With up to $e$ wrong replies, the optimal worst-case count is $3e+2$.
 
 [Interactive question procedure](reliable_answers.py) · [All 268 rules at zero, one and two errors](results/reliable_answers.csv) · [Cooling menus](chip_menu.md) · [Compiler policies](../lxb-noise-adaptive-quantum-compiler/alarms.md)
+
+## Where the five questions come from
+
+In the classical Rényi–Ulam game the questioner identifies a hidden item by asking whether it belongs to a chosen subset. [Berlekamp (1964)](https://dspace.mit.edu/entities/publication/915c31ef-47f7-48f6-bf18-495b379054a0) developed the related coding problem with noiseless feedback. [Rivest et al. (1980)](https://people.csail.mit.edu/rivest/pubs/RMSKW80.pdf) studied search by comparisons with an ordered target. [Pelc (2002, §§3 and 8.1)](https://www.sciencedirect.com/science/article/pii/S0304397501003036) surveys both search games and function evaluation.
+
+**Four items, one lie.** Four binary questions give at most $2^4=16$ transcripts. For each item the truthful run and each of four possible single flips give five distinct transcripts, since they differ at the first flipped reply. Shorter runs can be padded. Identification would require $4(1+4)=20$ transcripts. Five suffice by protecting two successive bisections. In fact the match extends to every $e$. The three-output argument below works for arbitrary binary questions, so it gives a lower bound of $3e+2$ for four items. The two bisections attain it.
+
+**Two routes, one lie.** The input is fixed in both problems. Here only the value of a known function $f(x)$ matters. Many inputs can share a route, and the allowed tests are $x_i\ge t$. A closer precedent is [Kenyon and Yao (1990)](https://www.cs.princeton.edu/research/techreps/789), who evaluate Boolean functions through unreliable bit queries. On the two threshold bits the routing rule is simply Boolean AND. With just two outputs the four-item counting argument no longer applies. The lower bound below uses three inputs and the fact that a coordinate cut cannot isolate the middle one. This also covers real-valued inputs and repeated cuts on one coordinate.
 
 ## An example
 
@@ -77,3 +85,10 @@ python reanalysis/reliable_answers.py --wire 1363 qasmbench_hs4_n4 --errors 2
 ```
 
 Running `python reanalysis/reliable_answers.py` without a case regenerates the table. It collapses redundant boundaries, constructs a minimum-depth decision tree and enumerates all reply changes up to the stated allowance on every cell for $e=0,1,2$. The calculations use only the Python standard library.
+
+## References
+
+- E. R. Berlekamp (1964). [Block coding with noiseless feedback](https://dspace.mit.edu/entities/publication/915c31ef-47f7-48f6-bf18-495b379054a0). PhD thesis, Massachusetts Institute of Technology.
+- R. L. Rivest, A. R. Meyer, D. J. Kleitman, K. Winklmann and J. Spencer (1980). [Coping with errors in binary search procedures](https://people.csail.mit.edu/rivest/pubs/RMSKW80.pdf). *Journal of Computer and System Sciences* 20(3), 396–404.
+- C. Kenyon and A. C. Yao (1990). [On evaluating Boolean functions with unreliable tests](https://doi.org/10.1142/S0129054190000023). *International Journal of Foundations of Computer Science* 1(1), 1–10. [Princeton report TR-263-90](https://www.cs.princeton.edu/research/techreps/789).
+- A. Pelc (2002). [Searching games with errors—fifty years of coping with liars](https://www.sciencedirect.com/science/article/pii/S0304397501003036). *Theoretical Computer Science* 270(1–2), 71–109.

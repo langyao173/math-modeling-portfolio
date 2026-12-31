@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Five questions when one answer may be wrong | langyao173</title>
 <meta name="author" content="langyao173">
-<meta name="description" content="A buyer reports one thermal weight. A device reports whether a wire&#x27;s readout error has crossed a threshold. In either setting two successive comparisons can determine a decision. Suppose one reply can be incorrect, at an unknown time and in either direction.">
+<meta name="description" content="A compiler has two routes. It uses the first exactly when the readout errors on both of two wires meet or exceed their respective cutoffs. How many yes-or-no questions does it need if one answer can be wrong?">
 <meta property="og:title" content="Five questions when one answer may be wrong | langyao173">
-<meta property="og:description" content="A buyer reports one thermal weight. A device reports whether a wire&#x27;s readout error has crossed a threshold. In either setting two successive comparisons can determine a decision. Suppose one reply can be incorrect, at an unknown time and in either direction.">
+<meta property="og:description" content="A compiler has two routes. It uses the first exactly when the readout errors on both of two wires meet or exceed their respective cutoffs. How many yes-or-no questions does it need if one answer can be wrong?">
 <meta property="og:url" content="https://langyao173.github.io/math-modeling-portfolio/questions.html">
 <link rel="canonical" href="https://langyao173.github.io/math-modeling-portfolio/questions.html">
 <link rel="sitemap" type="application/xml" href="https://langyao173.github.io/math-modeling-portfolio/sitemap.xml">
@@ -19,7 +19,7 @@
 <header><nav aria-label="Portfolio">
 <a href="index.html">langyao173</a>
 <a href="index.html#all-14-studies">14 studies</a>
-<a href="record.html">Author’s note</a>
+<a href="record.html">About &amp; contact</a>
 <a href="overview.pdf">Brief PDF</a>
 <a href="https://github.com/langyao173/math-modeling-portfolio">GitHub</a>
 </nav></header>
@@ -27,9 +27,15 @@
 
 <section class="level1" id="five-questions-when-one-answer-may-be-wrong">
 <h1>Five questions when one answer may be wrong</h1>
-<p>A buyer reports one thermal weight. A device reports whether a wire's readout error has crossed a threshold. In either setting two successive comparisons can determine a decision. Suppose one reply can be incorrect, at an unknown time and in either direction.</p>
-<p><strong>Five comparisons suffice, and every decision that genuinely needs two comparisons without errors requires all five in the worst case.</strong> The result applies even when the final output has just two possible values. On 137 of the compiler's 264 rules, asking a fixed list of questions would require nine.</p>
+<p>A compiler has two routes. It uses the first exactly when the readout errors on <strong>both</strong> of two wires meet or exceed their respective cutoffs. How many yes-or-no questions does it need if one answer can be wrong?</p>
+<p>If the device can answer “Do both wires meet their cutoffs?”, three repetitions and a majority vote suffice. If each question tests <strong>one wire at a time</strong>, the worst case takes <strong>five</strong>. For a fixed input in a product of intervals, suppose the best threshold tree needs exactly two questions with truthful replies. With up to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math> wrong replies, the optimal worst-case count is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>e</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">3e+2</annotation></semantics></math>.</p>
 <p><a href="questions.py.txt">Interactive question procedure</a> · <a href="rules.csv">All 268 rules at zero, one and two errors</a> · <a href="cooling.html">Cooling menus</a> · <a href="compiler.html">Compiler policies</a></p>
+<section class="level2" id="where-the-five-questions-come-from">
+<h2>Where the five questions come from</h2>
+<p>In the classical Rényi–Ulam game the questioner identifies a hidden item by asking whether it belongs to a chosen subset. <a href="https://dspace.mit.edu/entities/publication/915c31ef-47f7-48f6-bf18-495b379054a0">Berlekamp (1964)</a> developed the related coding problem with noiseless feedback. <a href="https://people.csail.mit.edu/rivest/pubs/RMSKW80.pdf">Rivest et al. (1980)</a> studied search by comparisons with an ordered target. <a href="https://www.sciencedirect.com/science/article/pii/S0304397501003036">Pelc (2002, §§3 and 8.1)</a> surveys both search games and function evaluation.</p>
+<p><strong>Four items, one lie.</strong> Four binary questions give at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>4</mn></msup><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">2^4=16</annotation></semantics></math> transcripts. For each item the truthful run and each of four possible single flips give five distinct transcripts, since they differ at the first flipped reply. Shorter runs can be padded. Identification would require <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>4</mn><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">4(1+4)=20</annotation></semantics></math> transcripts. Five suffice by protecting two successive bisections. In fact the match extends to every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>. The three-output argument below works for arbitrary binary questions, so it gives a lower bound of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>e</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">3e+2</annotation></semantics></math> for four items. The two bisections attain it.</p>
+<p><strong>Two routes, one lie.</strong> The input is fixed in both problems. Here only the value of a known function <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math> matters. Many inputs can share a route, and the allowed tests are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>≥</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">x_i\ge t</annotation></semantics></math>. A closer precedent is <a href="https://www.cs.princeton.edu/research/techreps/789">Kenyon and Yao (1990)</a>, who evaluate Boolean functions through unreliable bit queries. On the two threshold bits the routing rule is simply Boolean AND. With just two outputs the four-item counting argument no longer applies. The lower bound below uses three inputs and the fact that a coordinate cut cannot isolate the middle one. This also covers real-valued inputs and repeated cuts on one coordinate.</p>
+</section>
 <section class="level2" id="an-example">
 <h2>An example</h2>
 <p>On HS4, map 1345, use route 1 if both wire 2 and wire 6 have sufficiently high error. Use route 6 otherwise. The thresholds are approximately 4.046099% and 4.236577% respectively. One answer to either question leaves a branch on which both decisions are possible.</p>
@@ -179,6 +185,15 @@
 <span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="ex">python</span> reanalysis/reliable_answers.py <span class="at">--wire</span> 1345 qasmbench_hs4_n4 <span class="at">--errors</span> 1</span>
 <span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="ex">python</span> reanalysis/reliable_answers.py <span class="at">--wire</span> 1363 qasmbench_hs4_n4 <span class="at">--errors</span> 2</span></code></pre></div>
 <p>Running <code>python reanalysis/reliable_answers.py</code> without a case regenerates the table. It collapses redundant boundaries, constructs a minimum-depth decision tree and enumerates all reply changes up to the stated allowance on every cell for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">e=0,1,2</annotation></semantics></math>. The calculations use only the Python standard library.</p>
+</section>
+<section class="level2" id="references">
+<h2>References</h2>
+<ul>
+<li>E. R. Berlekamp (1964). <a href="https://dspace.mit.edu/entities/publication/915c31ef-47f7-48f6-bf18-495b379054a0">Block coding with noiseless feedback</a>. PhD thesis, Massachusetts Institute of Technology.</li>
+<li>R. L. Rivest, A. R. Meyer, D. J. Kleitman, K. Winklmann and J. Spencer (1980). <a href="https://people.csail.mit.edu/rivest/pubs/RMSKW80.pdf">Coping with errors in binary search procedures</a>. <em>Journal of Computer and System Sciences</em> 20(3), 396–404.</li>
+<li>C. Kenyon and A. C. Yao (1990). <a href="https://doi.org/10.1142/S0129054190000023">On evaluating Boolean functions with unreliable tests</a>. <em>International Journal of Foundations of Computer Science</em> 1(1), 1–10. <a href="https://www.cs.princeton.edu/research/techreps/789">Princeton report TR-263-90</a>.</li>
+<li>A. Pelc (2002). <a href="https://www.sciencedirect.com/science/article/pii/S0304397501003036">Searching games with errors—fifty years of coping with liars</a>. <em>Theoretical Computer Science</em> 270(1–2), 71–109.</li>
+</ul>
 </section>
 </section>
 

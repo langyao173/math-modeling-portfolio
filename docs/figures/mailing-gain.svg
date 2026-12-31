@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="228"
+ viewBox="0 0 432 228" role="img" font-family="Arial, Helvetica, sans-serif" fill="#171717">
+<title>Extra visits per 1,000 from waiting</title>
+<desc>Predicted: 30% reach +1.14, 50% reach +1.36. Held out: 30% reach −0.90, 50% reach +1.30.</desc>
+<rect width="432" height="228" fill="#fff"/>
+<text x="8" y="22" text-anchor="start" font-size="18" font-weight="700">Extra visits per 1,000 from waiting</text>
+<text x="8" y="54" text-anchor="start" font-size="16" font-weight="700">Reach</text>
+<path d="M87 68v123" stroke="#ddd"/>
+<text x="87" y="214" text-anchor="middle" font-size="15" font-weight="400">−1</text>
+<path d="M139.0 68v123" stroke="#ddd"/>
+<text x="139.0" y="214" text-anchor="middle" font-size="15" font-weight="400">−0.5</text>
+<path d="M191 68v123" stroke="#666"/>
+<text x="191" y="214" text-anchor="middle" font-size="15" font-weight="400">0</text>
+<path d="M243.0 68v123" stroke="#ddd"/>
+<text x="243.0" y="214" text-anchor="middle" font-size="15" font-weight="400">0.5</text>
+<path d="M295 68v123" stroke="#ddd"/>
+<text x="295" y="214" text-anchor="middle" font-size="15" font-weight="400">1</text>
+<path d="M347.0 68v123" stroke="#ddd"/>
+<text x="347.0" y="214" text-anchor="middle" font-size="15" font-weight="400">1.5</text>
+<circle cx="104" cy="48" r="5.7" fill="white" stroke="#171717" stroke-width="2"/>
+<text x="118" y="54" text-anchor="start" font-size="16" font-weight="400">Predicted</text>
+<path d="M191 83H309.96" stroke="#454545" stroke-width="1.8"/>
+<circle cx="309.96" cy="83" r="5.7" fill="white" stroke="#171717" stroke-width="2"/>
+<text x="422" y="89" text-anchor="end" font-size="17" font-weight="400">+1.14</text>
+<path d="M191 151H332.36" stroke="#454545" stroke-width="1.8"/>
+<circle cx="332.36" cy="151" r="5.7" fill="white" stroke="#171717" stroke-width="2"/>
+<text x="422" y="157" text-anchor="end" font-size="17" font-weight="400">+1.36</text>
+<circle cx="273" cy="48" r="5.7" fill="#171717" stroke="#171717" stroke-width="2"/>
+<text x="287" y="54" text-anchor="start" font-size="16" font-weight="400">Held out</text>
+<path d="M191 109H97.70" stroke="#454545" stroke-width="1.8"/>
+<circle cx="97.70" cy="109" r="5.7" fill="#171717" stroke="#171717" stroke-width="2"/>
+<text x="422" y="115" text-anchor="end" font-size="17" font-weight="700">−0.90</text>
+<path d="M191 177H326.41" stroke="#454545" stroke-width="1.8"/>
+<circle cx="326.41" cy="177" r="5.7" fill="#171717" stroke="#171717" stroke-width="2"/>
+<text x="422" y="183" text-anchor="end" font-size="17" font-weight="700">+1.30</text>
+<text x="8" y="102" text-anchor="start" font-size="16" font-weight="700">30%</text>
+<text x="8" y="170" text-anchor="start" font-size="16" font-weight="700">50%</text>
+</svg>

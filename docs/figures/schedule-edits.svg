@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="228"
+ viewBox="0 0 432 228" role="img" font-family="Arial, Helvetica, sans-serif" fill="#171717">
+<title>Job revisions after a power cap increase</title>
+<desc>A: +1 mW 99, +4,417 mW 100. A2: +1 mW 102, +4,417 mW 99.</desc>
+<rect width="432" height="228" fill="#fff"/>
+<text x="8" y="22" text-anchor="start" font-size="18" font-weight="700">Job revisions after a power cap increase</text>
+<text x="8" y="53" text-anchor="start" font-size="16" font-weight="400">Initial plan</text>
+<text x="166" y="53" text-anchor="middle" font-size="16" font-weight="400">Revisions</text>
+<text x="308" y="53" text-anchor="start" font-size="16" font-weight="400">Cap increase</text>
+<path d="M44 92 L288 92" stroke="#171717" stroke-width="2.8"/>
+<path d="M44 92 L288 192" stroke="#626262" stroke-width="1.8" stroke-dasharray="6 4"/>
+<path d="M44 192 L288 92" stroke="#626262" stroke-width="1.8" stroke-dasharray="6 4"/>
+<path d="M44 192 L288 192" stroke="#171717" stroke-width="2.8"/>
+<rect x="147" y="81" width="38" height="22" fill="white"/>
+<text x="166" y="98" text-anchor="middle" font-size="18" font-weight="700">99</text>
+<rect x="103" y="113" width="38" height="22" fill="white"/>
+<text x="122" y="130" text-anchor="middle" font-size="18" font-weight="400">100</text>
+<circle cx="44" cy="92" r="19" fill="white" stroke="#222" stroke-width="1.7"/>
+<text x="44" y="98" text-anchor="middle" font-size="17" font-weight="700">A</text>
+<circle cx="288" cy="92" r="19" fill="white" stroke="#222" stroke-width="1.7"/>
+<text x="288" y="98" text-anchor="middle" font-size="17" font-weight="700">B</text>
+<text x="319" y="98" text-anchor="start" font-size="16" font-weight="400">+1 mW</text>
+<rect x="103" y="149" width="38" height="22" fill="white"/>
+<text x="122" y="166" text-anchor="middle" font-size="18" font-weight="400">102</text>
+<rect x="147" y="181" width="38" height="22" fill="white"/>
+<text x="166" y="198" text-anchor="middle" font-size="18" font-weight="700">99</text>
+<circle cx="44" cy="192" r="19" fill="white" stroke="#222" stroke-width="1.7"/>
+<text x="44" y="198" text-anchor="middle" font-size="17" font-weight="700">A2</text>
+<circle cx="288" cy="192" r="19" fill="white" stroke="#222" stroke-width="1.7"/>
+<text x="288" y="198" text-anchor="middle" font-size="17" font-weight="700">C</text>
+<text x="319" y="198" text-anchor="start" font-size="16" font-weight="400">+4,417 mW</text>
+</svg>

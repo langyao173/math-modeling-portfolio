@@ -1,6 +1,12 @@
-# How I developed these studies
+# About langyao173
 
-**langyao173** · University of Southampton · Jiangxi University of Finance and Economics
+I study decisions under uncertainty. In operations research, I ask how much a plan must change when a constraint moves. In statistics and scientific computing, I ask whether waiting for better information improves the decision enough to justify the delay.
+
+**Academic affiliations** · University of Southampton · Jiangxi University of Finance and Economics
+
+**Contact** · [langyao173@outlook.com](mailto:langyao173@outlook.com) · [hy1e25@soton.ac.uk](mailto:hy1e25@soton.ac.uk)
+
+## How I developed these studies
 
 I carried out the competition modeling, programming and writing for all 14 studies independently. I led the subsequent research.
 

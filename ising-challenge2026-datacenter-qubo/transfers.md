@@ -116,7 +116,7 @@ The one-tick exclusion raises the optimum by USD 0.000212856918. That exceeds bo
 
 ## 6. A one-cent guarantee at every capacity
 
-Use the [offline calculator](results/extension/peak.html) to enter a cap and a nonnegative demand charge. Download the HTML file and open it locally. The same calculation is available as a standard-library [Python command](extension/e11_quote.py). Both implementations select from the same 2,588 priced schedules. At 32 kW and USD 0.10 per kW the selected schedule reaches 31.962336 kW, with USD 81.636081706 in risk cost and USD 84.832315306 including the charge.
+Enter a cap and a nonnegative demand charge in the [peak calculator](https://langyao173.github.io/math-modeling-portfolio/peak.html). To work offline, download the [standalone HTML file](results/extension/peak.html) and open it locally. The same calculation is available as a standard-library [Python command](extension/e11_quote.py). Both implementations select from the same 2,588 priced schedules. At 32 kW and USD 0.10 per kW the selected schedule reaches 31.962336 kW, with USD 81.636081706 in risk cost and USD 84.832315306 including the charge.
 
 **E10.** Let $V(p)$ be the optimum at allowed peak $p$. For a feasible price $U(a)$ at the smaller limit and a lower bound $L(b)$ at the larger limit,
 
