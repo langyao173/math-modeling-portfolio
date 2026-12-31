@@ -2,7 +2,9 @@
 
 **langyao173** · University of Southampton · Jiangxi University of Finance and Economics
 
-I independently carried out the mathematical modeling, programming and writing for the competition work behind these 14 studies. I led the subsequent research. That account describes my contribution to the work. The archived papers retain their original team names, identifiers and acknowledgments.
+I carried out the competition modeling, programming and writing for all 14 studies independently. I led the subsequent research.
+
+I publish as `langyao173`. This name appears on the public covers of the data center paper and in the account menu of the [ride-pooling platform screenshot](qpool-quantum-ridepooling/results/stage2/calibration/platform_screenshot.png). Only the account label and its adjacent icon changed in the screenshot. The job details, timing and results are unchanged. The papers retain their team names, identifiers and acknowledgments.
 
 ## From competition questions to research questions
 
@@ -25,7 +27,7 @@ Contest-stage use varied by event. The [first MathorCup paper, PDF page 30](math
 | [Collected edition](reanalysis/collection.pdf) | The earlier English papers, a short note on common prices and a second series of studies on decisions under changing constraints. |
 | [Quota sensitivity study](https://github.com/langyao173/math-modeling-portfolio/commit/655640269bcc86794fea859cb509ffd05f28a70f) | The [optimal transport calculation](meituan2026-coupon-uplift/quota_shift.md) extends the email analysis beyond the collected edition. |
 
-These dates mark public releases. The competition years in the table below identify the events. I count the two MathorCup rounds separately because they ask different questions and have separate papers. They share a project folder. The English papers combine the competition model with subsequent work. The linked competition records below preserve the earlier material.
+These dates mark the original public releases. On 31 December 2026 I standardized the author credit as `langyao173` across the archive. The linked commits preserve the original dates and reflect the updated byline. The competition years in the table below identify the events. I count the two MathorCup rounds separately because they ask different questions and have separate papers. They share a project folder. The English papers combine the competition model with subsequent work. The linked competition records below preserve the earlier material.
 
 ## Competition records
 
