@@ -1,6 +1,7 @@
 # Research catalogue
 
-**langyao173** · University of Southampton · Jiangxi University of Finance and Economics
+**langyao173** · [2+2 undergraduate dual degree](RESEARCH.md#education)<br>
+Jiangxi University of Finance and Economics · University of Southampton
 
 [Research website](https://langyao173.github.io/math-modeling-portfolio/) · [One-page overview](https://langyao173.github.io/math-modeling-portfolio/overview.pdf) · [English collection, 142 pages](https://langyao173.github.io/math-modeling-portfolio/collection.pdf) · [Complete research notes in plain text](https://langyao173.github.io/math-modeling-portfolio/research.txt)
 

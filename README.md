@@ -1,6 +1,7 @@
 # langyao173 · Mathematical modeling
 
-**langyao173** · University of Southampton · Jiangxi University of Finance and Economics
+**langyao173** · [2+2 undergraduate dual degree](RESEARCH.md#education)<br>
+Jiangxi University of Finance and Economics · University of Southampton
 
 [langyao173@outlook.com](mailto:langyao173@outlook.com) · [hy1e25@soton.ac.uk](mailto:hy1e25@soton.ac.uk)
 

@@ -2,9 +2,17 @@
 
 I study decisions under uncertainty. In operations research, I ask how much a plan must change when a constraint moves. In statistics and scientific computing, I ask whether waiting for better information improves the decision enough to justify the delay.
 
-**Academic affiliations** · University of Southampton · Jiangxi University of Finance and Economics
-
 **Contact** · [langyao173@outlook.com](mailto:langyao173@outlook.com) · [hy1e25@soton.ac.uk](mailto:hy1e25@soton.ac.uk)
+
+## Education
+
+I spent my first two undergraduate years at Jiangxi University of Finance and Economics (JUFE) and am completing my final two on campus at the University of Southampton. Through the 2+2 undergraduate dual-degree programme, I am working towards a bachelor’s degree from each university.
+
+I entered JUFE through China’s national college entrance examination (Gaokao). I later applied to Southampton through JUFE’s international office. Southampton’s admissions team reviewed my GPA, English language test results and academic reference. I received an offer after the two universities confirmed the arrangements.
+
+To graduate, I must submit two undergraduate dissertations, one to each university, and defend my work orally.
+
+[Southampton’s partnership with JUFE](https://www.southampton.ac.uk/fss-international/partners-and-programmes/jufe.page) · [JUFE’s 2+2 application guide (in Chinese)](https://oec.jxufe.edu.cn/news-show-3546.html)
 
 ## How I developed these studies
 

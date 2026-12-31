@@ -344,6 +344,7 @@ def render(slug, source):
     # Preserve equations in TeX and supply absolute addresses in the text edition.
     def absolute(m):
         return "]("+urljoin(URL, link(source, m[1]))+")"
+    text = text.replace("<br>\n", "\n")
     text = re.sub(r"^!\[([^\]]+)\]\(docs/figures/[^)]+\.svg\)$", r"\1", text, flags=re.M)
     return canon+"\n"+re.sub(r"\]\(([^()\s]+)\)", absolute, text).strip()+"\n"
 
